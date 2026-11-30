@@ -1863,6 +1863,22 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -2282,6 +2298,286 @@
     
   
     5. Défi du jour 1
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-contenir-et-eradiquer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Contenir et éradiquer
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-preserver-les-preuves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Préserver les preuves
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-restaurer-et-surveiller/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Restaurer et surveiller
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-defi-jour-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Défi du jour 2
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-gerer-une-crise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Gérer une crise
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-exercice-de-crise-sur-table/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Exercice de crise sur table
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-retour-experience-rapport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Retour d'expérience et rapport post-incident
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-defi-final/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Défi final
   
 
     
@@ -4521,73 +4817,90 @@
 <p class="admonition-title">Pourquoi un mot de passe faible délibéré ?</p>
 <p>En dehors de ce lab, ne jamais créer un compte avec un mot de passe aussi simple, même « pour tester » : un service exposé sur Internet avec un mot de passe de ce type est retrouvé et attaqué en quelques heures par des robots qui scannent en continu. Ici, l'objectif est pédagogique : observer, en environnement fermé, ce qu'un tel mot de passe permet à un attaquant, et surtout <strong>comment on le détecte</strong>.</p>
 </div>
+<p>1️⃣ Toujours sur <code>incidents-cible</code>, créer un petit fichier de données fictives — il servira d'enjeu dans les parties 10, 11 et 13 (jour 3) :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>adminlab@incidents-cible:~$ sudo mkdir -p /srv/donnees
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>adminlab@incidents-cible:~$ sudo tee /srv/donnees/clients.csv &lt;&lt;'EOF'
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>id;nom;prenom;email;telephone
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>1;Martin;Claire;claire.martin@exemple.invalid;0600000001
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>2;Bernard;Louis;louis.bernard@exemple.invalid;0600000002
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>3;Petit;Emma;emma.petit@exemple.invalid;0600000003
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>4;Durand;Hugo;hugo.durand@exemple.invalid;0600000004
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>5;Leroy;Lea;lea.leroy@exemple.invalid;0600000005
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>EOF
+</code></pre></div>
 <p>2️⃣ Sur <strong><code>incidents-attaquante</code></strong>, installer les outils d'attaque et d'analyse réseau :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>adminlab@incidents-attaquante:~$ sudo apt update &amp;&amp; sudo apt install -y nmap hydra sshpass netcat-openbsd dnsutils
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>[...]
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>adminlab@incidents-attaquante:~$ nmap --version | head -1
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>Nmap version 7.95 ( https://nmap.org )
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>adminlab@incidents-attaquante:~$ hydra -h | head -1
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>Hydra v9.5 (c) 2023 by van Hauser/THC &amp; David Maciejak
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>adminlab@incidents-attaquante:~$ sudo apt update &amp;&amp; sudo apt install -y nmap hydra sshpass netcat-openbsd dnsutils
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>[...]
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>adminlab@incidents-attaquante:~$ nmap --version | head -1
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>Nmap version 7.95 ( https://nmap.org )
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>adminlab@incidents-attaquante:~$ hydra -h | head -1
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>Hydra v9.5 (c) 2023 by van Hauser/THC &amp; David Maciejak
 </code></pre></div>
 <div class="admonition danger">
 <p class="admonition-title">Un usage strictement limité à ce lab</p>
 <p><code>hydra</code> est un outil d'audit de mots de passe reconnu, utilisé par les professionnels de la sécurité dans le cadre de tests d'intrusion <strong>autorisés</strong>. L'utiliser contre un système sans l'autorisation explicite et écrite de son propriétaire est <strong>un délit</strong> en France (article 323-1 du code pénal, accès ou maintien frauduleux dans un système de traitement automatisé de données). Dans ce lab, il ne sert que contre <code>incidents-cible</code>, une machine que l'on a soi-même créée dans un réseau isolé.</p>
 </div>
 <p>Toujours sur <code>incidents-attaquante</code>, préparer la liste de mots de passe qui servira à la force brute de la partie 3 :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>adminlab@incidents-attaquante:~$ cat &gt; /home/adminlab/mots-de-passe.txt &lt;&lt;'EOF'
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>123456
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>password
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>azerty
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>azerty123
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>qwerty
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>motdepasse
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>admin
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>bienvenue
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>soleil
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>soleil123
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>iloveyou
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>letmein
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>football
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>marseille
-<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>support123
-<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>EOF
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>adminlab@incidents-attaquante:~$ cat &gt; /home/adminlab/mots-de-passe.txt &lt;&lt;'EOF'
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>123456
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>password
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>azerty
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>azerty123
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>qwerty
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>motdepasse
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>admin
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>bienvenue
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>soleil
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>soleil123
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>iloveyou
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>letmein
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>football
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>marseille
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>support123
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>EOF
 </code></pre></div>
 <h3 id="24-preparer-la-detection-les-regles-daudit">2.4 Préparer la détection : les règles d'audit<a class="headerlink" href="#24-preparer-la-detection-les-regles-daudit" title="Permanent link">&para;</a></h3>
 <p>La préparation ne s'arrête pas à installer des logiciels : sans configuration, <code>auditd</code> tourne mais ne surveille rien de précis. 1️⃣ Sur <code>incidents-cible</code>, définir des règles qui serviront à l'analyse de la partie 4 — en particulier, surveiller toute modification des tâches planifiées :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>adminlab@incidents-cible:~$ sudo tee /etc/audit/rules.d/50-lab-incident.rules &lt;&lt;'EOF'
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>## Lab incidents : journaliser les commandes lancées par les comptes utilisateurs et les changements de planification
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>-a always,exit -F arch=b64 -S execve -F auid&gt;=1000 -F auid!=unset -k cmd_utilisateur
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>-w /var/spool/cron/crontabs -p wa -k cron_modif
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>-w /etc/passwd -p wa -k comptes_modif
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>-w /etc/ssh/sshd_config -p wa -k ssh_conf
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>EOF
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>adminlab@incidents-cible:~$ sudo augenrules --load
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>adminlab@incidents-cible:~$ sudo systemctl restart auditd
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>adminlab@incidents-cible:~$ sudo auditctl -l
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>-a always,exit -F arch=b64 -S execve -F auid&gt;=1000 -F auid!=-1 -F key=cmd_utilisateur
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>-w /var/spool/cron/crontabs -p wa -k cron_modif
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>-w /etc/passwd -p wa -k comptes_modif
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>-w /etc/ssh/sshd_config -p wa -k ssh_conf
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>adminlab@incidents-cible:~$ sudo tee /etc/audit/rules.d/50-lab-incident.rules &lt;&lt;'EOF'
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>## Lab incidents : journaliser les commandes lancées par les comptes utilisateurs, les changements de planification et l'accès au fichier de données clients
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>-a always,exit -F arch=b64 -S execve -F auid&gt;=1000 -F auid!=unset -k cmd_utilisateur
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>-w /var/spool/cron/crontabs -p wa -k cron_modif
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>-w /etc/passwd -p wa -k comptes_modif
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>-w /etc/ssh/sshd_config -p wa -k ssh_conf
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>-w /srv/donnees/clients.csv -p r -k lecture_donnees_clients
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>EOF
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>adminlab@incidents-cible:~$ sudo augenrules --load
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>adminlab@incidents-cible:~$ sudo systemctl restart auditd
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>adminlab@incidents-cible:~$ sudo auditctl -l
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>-a always,exit -F arch=b64 -S execve -F auid&gt;=1000 -F auid!=-1 -F key=cmd_utilisateur
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>-w /var/spool/cron/crontabs -p wa -k cron_modif
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>-w /etc/passwd -p wa -k comptes_modif
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>-w /etc/ssh/sshd_config -p wa -k ssh_conf
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>-w /srv/donnees/clients.csv -p r -k lecture_donnees_clients
 </code></pre></div>
-<p>La clé <strong><code>cron_modif</code></strong> est celle qu'utilisera la partie 4 pour retrouver qui a modifié une tâche planifiée : sans cette règle écrite maintenant, l'information n'existera tout simplement pas dans les journaux au moment de l'analyser.</p>
+<p>La clé <strong><code>cron_modif</code></strong> est celle qu'utilisera la partie 4 pour retrouver qui a modifié une tâche planifiée ; <strong><code>lecture_donnees_clients</code></strong> servira à prouver, parties 7 et 10, qu'un compte a lu le fichier de données. Sans ces règles écrites maintenant, l'information n'existera tout simplement pas dans les journaux au moment de l'analyser.</p>
+<div class="admonition question">
+<p class="admonition-title">Ces règles couvrent-elles tout ce qu'un attaquant pourrait faire ?</p>
+<p>Non — aucune liste de règles n'est jamais exhaustive. Le défi final (partie 13) fait découvrir, de façon volontaire, un moyen de persistance que ces règles précises ne couvrent pas.</p>
+</div>
 <h3 id="25-verifier-son-lab">2.5 Vérifier son lab<a class="headerlink" href="#25-verifier-son-lab" title="Permanent link">&para;</a></h3>
 <div class="admonition success">
 <p class="admonition-title">Vérifier son lab</p>
 <p>Depuis <code>incidents-attaquante</code>, vérifier que les deux machines se joignent et que le service web répond :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>root@incidents-attaquante:~# ping -c1 192.168.8.100
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>PING 192.168.8.100 (192.168.8.100) 56(84) bytes of data.
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>64 bytes from 192.168.8.100: icmp_seq=1 ttl=64 time=0.175 ms
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>root@incidents-attaquante:~# curl -s -o /dev/null -w "%{http_code}\n" http://192.168.8.100
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>200
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>root@incidents-attaquante:~# ping -c1 192.168.8.100
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>PING 192.168.8.100 (192.168.8.100) 56(84) bytes of data.
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>64 bytes from 192.168.8.100: icmp_seq=1 ttl=64 time=0.175 ms
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>root@incidents-attaquante:~# curl -s -o /dev/null -w "%{http_code}\n" http://192.168.8.100
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>200
 </code></pre></div>
 <p>Un code <strong>200</strong> confirme que nginx répond. Un <code>ping</code> qui échoue, à ce stade, vient presque toujours d'un réseau mal choisi dans l'hyperviseur (vérifier que les deux VM sont bien sur le même réseau NAT).</p>
 </div>
 <div class="admonition success">
 <p class="admonition-title">Prendre l'instantané <code>00-systemes-prets</code></p>
 <p>🛟 Les deux VM sont prêtes, avant toute attaque, avec les règles d'audit en place. C'est le point de départ auquel revenir pour rejouer le scénario depuis zéro.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>virsh<span class="w"> </span>snapshot-create-as<span class="w"> </span>incidents-cible<span class="w"> </span><span class="m">00</span>-systemes-prets<span class="w"> </span><span class="s2">"avant toute attaque, auditd configuré"</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>virsh<span class="w"> </span>snapshot-create-as<span class="w"> </span>incidents-attaquante<span class="w"> </span><span class="m">00</span>-systemes-prets<span class="w"> </span><span class="s2">"avant toute attaque"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>virsh<span class="w"> </span>snapshot-create-as<span class="w"> </span>incidents-cible<span class="w"> </span><span class="m">00</span>-systemes-prets<span class="w"> </span><span class="s2">"avant toute attaque, auditd configuré"</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>virsh<span class="w"> </span>snapshot-create-as<span class="w"> </span>incidents-attaquante<span class="w"> </span><span class="m">00</span>-systemes-prets<span class="w"> </span><span class="s2">"avant toute attaque"</span>
 </code></pre></div>
 <p>Sous VMware Workstation ou VirtualBox, l'équivalent est un instantané (<em>snapshot</em>) pris depuis l'interface graphique, sur chaque VM.</p>
 </div>
