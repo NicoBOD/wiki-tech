@@ -14,14 +14,14 @@ status: publié
 # 12. Retour d'expérience et rapport post-incident
 
 !!! abstract "Résumé"
-    Un incident clos qui ne laisse aucune trace écrite n'a presque rien appris à l'organisation. Cette partie explique comment conduire un retour d'expérience **sans chercher de coupable**, puis rédige le rapport post-incident du scénario des jours 1 et 2, à partir de la fiche d'incident (partie 4), de la chronologie et des preuves déjà collectées (partie 7).
+    Un rapport d'incident transmet les constats et les décisions aux personnes qui devront mettre en œuvre les suites. Cette partie explique comment conduire un retour d'expérience **sans chercher de coupable**, puis rédige le rapport post-incident du scénario des jours 1 et 2, à partir de la fiche d'incident (partie 4), de la chronologie et des preuves déjà collectées (partie 7).
 
 | Propriété | Valeur |
 |-----------|--------|
 | Difficulté | Intermédiaire |
 | Durée estimée | 1 h 30 |
 | Place dans le parcours | Partie 12 sur 13 du parcours [Gestion des incidents et des crises](index.md) — jour 3 |
-| Dernière mise à jour | 2026-11-30 |
+| Dernière mise à jour | 2026-12-01 |
 
 ## 1. Le retour d'expérience, sans blâme
 
@@ -50,20 +50,23 @@ Le rapport post-incident est le document qui survit à l'incident : il sert à i
 | Actions prises | confinement, éradication, restauration |
 | Recommandations | ce qui doit changer, avec responsable et échéance |
 
-### 2.1 TP : rédiger le rapport du scénario
+!!! question "Comment rendre une action facile à suivre ?"
+    Indiquer un résultat observable, un responsable et une échéance. Exemple pour ce scénario. L'administrateur vérifie les comptes SSH du serveur dans la semaine et dépose le relevé des comptes examinés dans le dossier d'incident.
+
+### 2.1 Exercice : rédiger le rapport du scénario
 
 À partir de la fiche d'incident (partie 4), de la chronologie établie avec `auditd` (partie 4) et des preuves collectées (partie 7), rédiger le rapport post-incident complet de **INC-2026-11-30-001**.
 
 ??? success "Proposition de rapport"
-    **Résumé** : le 30 novembre 2026, le compte `support` d'`incidents-cible`, protégé par un mot de passe faible, a été deviné par force brute SSH depuis une adresse externe au réseau de confiance, utilisé pour lire le fichier de données clients, puis pour poser une tâche planifiée de persistance. L'incident a été confiné, documenté puis éradiqué le jour même ; aucune propagation à d'autres systèmes n'a été constatée.
+    **Résumé** : le scénario indique que le mot de passe de `support` a été deviné. Sur `incidents-cible`, les journaux montrent des refus SSH, des connexions réussies et des actions du compte : ouverture du fichier clients en lecture et modification de la table cron. Le traitement a compris le confinement, la collecte des preuves et le retrait de la tâche.
 
-    **Chronologie** : voir le tableau de la partie 4, section 3.4 (scan, force brute, connexion, persistance), complété par les actions des parties 6 à 8 (confinement à 23:03, éradication à 23:04, restauration à 23:07 — horodatages du lab).
+    **Chronologie** : voir la [chronologie de la partie 4](04-analyser-qualifier-incident.md#35-construire-la-chronologie). Ajouter les actions des parties 6 à 8 et leur source. Le fichier d'horodatage de la collecte indique `2026-11-30T22:44:32Z`, soit 23 h 44 min 32 s dans le fuseau UTC+1 de l'exemple.
 
     **Cause profonde** : un compte disposant d'un mot de passe ne respectant pas la politique de complexité du reste du parc, et une absence de détection automatique des échecs d'authentification répétés au moment des faits.
 
-    **Impact** : un compte compromis, une tâche de persistance active pendant la durée de l'incident, lecture confirmée d'un fichier de 5 fiches clients (voir la partie 10 pour la suite réglementaire), aucun autre système touché.
+    **Impact** : un compte compromis, une tâche de persistance active pendant la durée de l'incident, ouverture en lecture d'un fichier de 5 fiches fictives. Le dossier situe les faits sur `incidents-cible`. Aucun transfert de données hors de la VM n'est établi par les extraits.
 
-    **Actions prises** : compte verrouillé puis réactivé avec un mot de passe conforme ; adresse de l'attaquant bloquée au pare-feu ; preuves collectées et vérifiées (chaîne de conservation) ; tâche de persistance supprimée ; absence d'autre foothold vérifiée.
+    **Actions prises** : compte verrouillé puis réactivé avec un mot de passe conforme ; adresse de l'attaquant bloquée au pare-feu ; preuves collectées et vérifiées (chaîne de conservation) ; tâche de persistance supprimée ; recherche de traces de persistance complémentaires dans les emplacements vérifiés en partie 7.
 
     **Recommandations** :
 
@@ -92,8 +95,8 @@ Le retour d'expérience referme la boucle ouverte en partie 1 : dans le profil C
 
 ## Ressources
 
-- NIST SP 800-61 révision 3, section sur la catégorie Improvement (ID.IM).
-- ANSSI, *Crise d'origine cyber* (ANSSI-PA-089), fiche 18 « tirer les leçons de la crise ».
+- [NIST SP 800-61 révision 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) — catégorie Improvement (ID.IM).
+- [ANSSI, Crise d'origine cyber](https://messervices.cyber.gouv.fr/documents-guides/anssi-guide-gestion_crise_cyber.pdf) — fiche 18, tirer les leçons de la crise.
 
 Partie précédente : [11. Exercice de crise sur table](11-exercice-de-crise-sur-table.md) · Partie suivante : [13. Défi final](13-defi-final.md)
 

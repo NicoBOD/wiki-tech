@@ -22,7 +22,7 @@ status: publié
 | Durée estimée | 2 h |
 | Version décrite | Debian 13.7, nftables 1.1.3 |
 | Place dans le parcours | Partie 6 sur 13 du parcours [Gestion des incidents et des crises](index.md) — jour 2 |
-| Dernière mise à jour | 2026-11-30 |
+| Dernière mise à jour | 2026-12-01 |
 
 !!! info "Convention de lecture"
     🖥️ **PC hôte** · 1️⃣ **incidents-cible** · 2️⃣ **incidents-attaquante** · 🐧 commande Linux · 🛟 instantané.
@@ -32,7 +32,7 @@ status: publié
 **Confiner**, c'est limiter l'ampleur de l'incident **tout de suite**, sans attendre d'en connaître tous les détails. On distingue en général deux temps :
 
 - **Le confinement à court terme** : des mesures rapides et souvent réversibles — débrancher un câble réseau, désactiver un compte, bloquer une adresse IP au pare-feu, arrêter un service. Le but est d'arrêter la progression de l'attaquant en quelques minutes, quitte à perturber un peu le service.
-- **Le confinement à long terme** : des mesures plus durables, prises une fois l'analyse plus avancée — isoler un segment réseau entier, placer les systèmes sensibles sur un VLAN dédié, renforcer temporairement l'authentification. Il prépare la transition vers l'éradication.
+- **Le confinement à long terme** : des mesures plus durables, prises une fois l'analyse plus avancée — isoler une partie du réseau, placer les systèmes sensibles sur un VLAN (réseau local séparé logiquement), renforcer temporairement l'authentification. Il prépare la transition vers l'éradication.
 
 !!! question "Pourquoi ne pas simplement couper la machine ?"
     Éteindre une machine compromise semble la mesure de confinement la plus radicale, mais elle a un coût : elle peut faire perdre des preuves qui n'existent qu'en mémoire vive (processus en cours, connexions réseau actives) et elle interrompt un service que l'organisation utilise peut-être encore. Le confinement cherche l'action **la moins perturbante qui arrête l'attaquant** — verrouiller un compte ou bloquer une adresse réseau est souvent suffisant et bien moins coûteux qu'un arrêt complet.
@@ -44,11 +44,13 @@ status: publié
 
 ## 2. Confiner `incidents-cible`
 
-🛟 Partir de l'instantané `01-attaque-simulee` (fin de la partie 3).
+🛟 Partir de la copie de travail dans l'état `01-attaque-simulee`. Si cet état est indisponible, utiliser les sorties ci-dessous pour expliquer ce que chaque contrôle vérifie.
+
+1️⃣ Ouvrir la **console de la VM cible** et exécuter `sudo -i` depuis `adminlab`. Garder la console ouverte pendant le réglage du pare-feu. C'est l'accès de secours si la configuration coupe le réseau.
 
 ### 2.1 Verrouiller le compte compromis
 
-1️⃣ Sur `incidents-cible`, vérifier qu'aucune session du compte `support` n'est active, puis le verrouiller — sans le supprimer, pour ne pas perdre sa configuration ni son historique :
+1️⃣ Sur `incidents-cible`, vérifier qu'aucune session du compte `support` n'est active, puis verrouiller son mot de passe. `who` affiche les sessions enregistrées et `ps -u support` liste les processus du compte. Si une session est encore active, noter ses caractéristiques et décider de son arrêt depuis la console avant de poursuivre.
 
 ```text
 root@incidents-cible:~# who | grep support
@@ -63,15 +65,16 @@ support L 2026-11-30 0 99999 7 -1
 Le `L` confirme que le mot de passe est verrouillé : toute authentification **par mot de passe**, y compris avec le bon mot de passe, échoue désormais.
 
 !!! warning "Un verrouillage de mot de passe ne suffit pas toujours"
-    `passwd -l` ne bloque ni une authentification par **clé SSH** déjà en place sur le compte, ni une **session déjà ouverte**. Ici, `support` n'a pas de clé autorisée au moment du confinement : le verrouillage suffit. Mais le défi final (partie 13) montre justement un attaquant qui pose sa propre clé SSH — ce que ce seul verrouillage ne contrerait pas : il faudrait aussi vider `~/.ssh/authorized_keys` et couper les sessions déjà ouvertes (`pkill -u support`, ou l'équivalent pour la session SSH précise).
+    `passwd -l` ne bloque ni une authentification par **clé SSH** déjà en place sur le compte, ni une **session déjà ouverte**. Dans le scénario de cette partie, la règle réseau complète le verrouillage du mot de passe. Si une clé SSH inconnue ou une session ouverte est repérée, documenter son état avant d'interrompre l'accès concerné. Le défi final examine ce cas.
 
 ### 2.2 Bloquer l'adresse de l'attaquant
 
-1️⃣ Installer `nftables` (le pare-feu standard de Debian 13) et bloquer l'adresse `192.168.8.200` en entrée :
+1️⃣ Installer `nftables` (le pare-feu standard de Debian 13) et bloquer les paquets provenant de `192.168.8.200`. Dans `nftables`, une **table** regroupe des **chaînes** de règles. La chaîne `input` examine les paquets destinés à la VM. Depuis un poste autorisé, vérifier que l'intranet répond avant la modification, comme à la partie 2. Ajouter la règle une seule fois.
 
 ```text
 root@incidents-cible:~# apt install -y nftables
 [...]
+root@incidents-cible:~# cp -p /etc/nftables.conf /root/nftables-avant-confinement.conf
 root@incidents-cible:~# tee -a /etc/nftables.conf <<'EOF'
 
 table inet filter {
@@ -81,32 +84,47 @@ table inet filter {
   }
 }
 EOF
-root@incidents-cible:~# systemctl enable --now nftables
-root@incidents-cible:~# nft list ruleset
+root@incidents-cible:~# nft -c -f /etc/nftables.conf
+root@incidents-cible:~# systemctl enable nftables
+root@incidents-cible:~# systemctl restart nftables
+root@incidents-cible:~# nft list chain inet filter input
 table inet filter {
 	chain input {
 		type filter hook input priority filter; policy accept;
 		ip saddr 192.168.8.200 drop
 	}
-    [...]
 }
 ```
 
+`nft -c -f` vérifie le fichier avant de l'appliquer. Si le contrôle signale une erreur ou si un accès légitime disparaît, revenir à la configuration précédente depuis la console. Dans le résultat, `ip saddr` désigne l'adresse IPv4 source et `drop` ordonne de jeter le paquet.
+
+```bash
+cp -p /root/nftables-avant-confinement.conf /etc/nftables.conf
+nft -c -f /etc/nftables.conf && systemctl restart nftables
+```
+
+Effectuer ce retour arrière uniquement en cas de problème. Il retire le blocage ajouté à cette étape.
+
+![Sortie nftables montrant le blocage de l’adresse source 192.168.8.200 en entrée et la chaîne de sortie sans règle de blocage](images/06-001-nftables.png){ loading=lazy }
+/// caption
+La chaîne `input` contient le blocage. Cette règle porte sur les paquets entrants. La tâche cron reste en place pour la collecte de preuves.
+///
+
 !!! success "Vérifier son lab"
-    2️⃣ Depuis `incidents-attaquante`, confirmer que la connexion est bien bloquée :
+    2️⃣ Depuis `incidents-attaquante` allumée sur le même réseau, confirmer depuis cette source que la connexion est bloquée :
 
     ```text
-    root@incidents-attaquante:~# ssh -o ConnectTimeout=3 root@192.168.8.100
+    adminlab@incidents-attaquante:~$ ssh -o ConnectTimeout=3 adminlab@192.168.8.100
     ssh: connect to host 192.168.8.100 port 22: Connection timed out
     ```
 
-    Un blocage par pare-feu se traduit par un **délai d'attente** (les paquets sont silencieusement jetés), à ne pas confondre avec un refus immédiat (`Connection refused`, qui indiquerait un service arrêté).
+    Le délai d'attente est cohérent avec une règle `drop`. Contrôler que SSH reste actif sur la cible avec `systemctl is-active ssh` et que l'intranet répond toujours depuis le poste autorisé utilisé avant la modification.
 
 !!! success "Prendre l'instantané `02-confinement`"
     🛟 Compte verrouillé, adresse bloquée, tâche cron toujours présente (volontairement, voir plus haut) :
 
     ```bash
-    virsh snapshot-create-as incidents-cible 02-confinement --disk-only --atomic "compte support verrouillé, 192.168.8.200 bloqué"
+    virsh -c qemu:///system snapshot-create-as incidents-cible 02-confinement --disk-only --atomic "compte support verrouillé, 192.168.8.200 bloqué"
     ```
 
 ## 3. Les stratégies d'éradication
@@ -136,7 +154,7 @@ Dans ce lab, l'intrusion est bien circonscrite (un compte, une tâche cron) : l'
     1. Confiner arrête la progression de l'attaquant tout de suite, souvent par une mesure réversible (verrouiller, bloquer). Éradiquer retire durablement ce qui a permis l'intrusion (compte, persistance, vulnérabilité), de façon généralement irréversible.
     2. Parce que le compte sert encore (c'est un compte `support` légitime de l'organisation) et que le verrouiller est réversible : une fois l'incident clos, on peut le déverrouiller avec un nouveau mot de passe, sans perdre sa configuration ni recréer le compte depuis zéro.
     3. Parce que l'éradication est destructrice : supprimer une tâche cron ou changer un mot de passe avant d'avoir collecté de preuve efface ce qui aurait permis de comprendre l'étendue exacte de l'intrusion, ou de l'utiliser dans une éventuelle procédure.
-    4. Quand l'étendue de la compromission est incertaine ou qu'un accès root a pu être obtenu : on ne peut pas prouver qu'aucune autre porte dérobée n'a été posée ailleurs, donc repartir d'une sauvegarde saine élimine ce doute.
+    4. Quand l'étendue de la compromission est incertaine ou qu'un accès root a pu être obtenu : on ne peut pas prouver qu'aucune autre porte dérobée n'a été posée ailleurs, donc repartir d'une sauvegarde saine réduit ce risque.
 
 ## Ressources
 
