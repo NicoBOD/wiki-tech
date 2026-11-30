@@ -33,7 +33,7 @@ Tous les TP se déroulent dans un **laboratoire virtuel** : les captures d'écra
 
     ---
 
-    Détecter, analyser et traiter un incident de cybersécurité (force brute, persistance) à travers un scénario rejoué en laboratoire, puis coordonner une crise : cellule de crise, communication, obligations réglementaires (RGPD, NIS2) et retour d'expérience.
+    Détecter, analyser et traiter un incident de cybersécurité (force brute, persistance) à travers un scénario d'intrusion mis en scène dans un laboratoire virtuel, puis coordonner une crise : cellule de crise, communication, obligations réglementaires (RGPD, NIS2) et retour d'expérience.
 
     [:octicons-arrow-right-24: Commencer le parcours](gestion-incidents-crises/index.md)
 

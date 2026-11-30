@@ -33,10 +33,10 @@ status: publié
 |-----------|--------|
 | Public | Personnes ayant des bases de cybersécurité, de gestion de projet et de gestion des risques informatiques |
 | Durée totale | 3 jours de 7 h (21 h) ; chaque partie inclut ses questions de révision |
-| Version décrite | Debian **13.7** « trixie », NIST SP 800-61 révision 3 (avril 2025), ISO/IEC 27035-1/-2:2023, MITRE ATT&CK v20.1 |
+| Version décrite | Debian **13.7** « trixie », NIST SP 800-61 révision 3 (avril 2025), ISO/IEC 27035-1/-2:2023, MITRE ATT&CK v20.1, fail2ban 1.1, nftables 1.1.3 |
 | Dernière mise à jour | 2026-11-30 |
 
-<!-- NOTE DE RÉDACTION (non affichée) : Parcours construit en novembre 2026 à partir d'une fiche de programme (Ycode A2627_0247, Mastère 2 Cybersécurité) qui ne contenait ni cours ni TP, seulement des objectifs pédagogiques et des volumes horaires (28 h dont 7 h d'e-learning hors parcours, 21 h en classe réparties ici sur 3 jours). Contenu et scénario construits de toutes pièces, vérifiés contre les sources officielles (NIST, ISO, CNIL, EUR-Lex, ANSSI, FIRST, MITRE) le 30 novembre 2026 - voir le résumé des écarts livré avec la PR. Jour 1 rejoué dans un lab KVM (Debian 13.7, image cloud) le 30 novembre 2026 : scan nmap, force brute hydra contre un compte volontairement faible, persistance par tâche cron, analyse des traces (auth.log, audit). Jours 2 et 3 : contenu rédigé d'après les sources officielles, confinement/éradication/forensique et exercice de crise non rejoués dans le lab (à signaler). Public déduit des seuls prérequis du document source, jamais la classe ou le niveau. -->
+<!-- NOTE DE RÉDACTION (non affichée) : Parcours construit en novembre 2026 à partir d'une fiche de programme (Ycode A2627_0247, Mastère 2 Cybersécurité) qui ne contenait ni cours ni TP, seulement des objectifs pédagogiques et des volumes horaires (28 h dont 7 h d'e-learning hors parcours, 21 h en classe réparties ici sur 3 jours). Contenu et scénario construits de toutes pièces, vérifiés contre les sources officielles (NIST, ISO, CNIL, EUR-Lex, ANSSI, FIRST, MITRE) le 30 novembre 2026 - voir le résumé des écarts livré avec la PR. Jours 1 et 2 rejoués intégralement dans un lab KVM (Debian 13.7, image cloud) le 30 novembre 2026 : scan nmap, force brute hydra, persistance par tâche cron, analyse auth.log/audit, confinement (verrouillage de compte, nftables), préservation de preuves (sha256sum, export, vérification), éradication, restauration, surveillance (fail2ban, testé en conditions réelles). Le défi final (partie 13) introduit une variante de persistance (clé SSH autorisée, T1098.004) elle aussi rejouée et vérifiée, y compris l'angle mort des règles d'audit de la partie 2 et sa correction. Jour 3 (parties 10 à 12) : contenu de cours/exercice, pas de lab (pas de VM à l'appui) ; faits réglementaires (RGPD, NIS2) vérifiés par agent dédié, état de la transposition française de NIS2 à vérifier de nouveau avant le cours si la date a changé. Public déduit des seuls prérequis du document source, jamais la classe ou le niveau. -->
 
 ---
 
@@ -66,26 +66,25 @@ Chaque partie mêle explications et pratique ; les durées sont indicatives. « 
 | 4 | [Analyser et qualifier un incident](04-analyser-qualifier-incident.md) | TP | 1 h 30 | incidents-cible |
 | 5 | [Défi du jour 1](05-defi-jour-1.md) | mise en situation | 45 min | incidents-cible |
 
-### Jour 2 — Traiter l'incident *(à publier)*
+### Jour 2 — Traiter l'incident
+
+| # | Partie | Type | Durée | Machines allumées |
+|---|--------|------|-------|---|
+| 6 | [Contenir et éradiquer](06-contenir-et-eradiquer.md) | mixte | 2 h | incidents-cible, incidents-attaquante |
+| 7 | [Préserver les preuves (chaîne de conservation, collecte)](07-preserver-les-preuves.md) | TP | 2 h | incidents-cible |
+| 8 | [Restaurer et surveiller](08-restaurer-et-surveiller.md) | TP | 1 h 30 | incidents-cible |
+| 9 | [Défi du jour 2](09-defi-jour-2.md) | mise en situation | 1 h 30 | incidents-cible, incidents-attaquante |
+
+### Jour 3 — Gérer la crise
 
 | # | Partie | Type | Durée |
 |---|--------|------|-------|
-| 6 | Contenir et éradiquer | mixte | 2 h |
-| 7 | Préserver les preuves (chaîne de conservation, collecte) | TP | 2 h |
-| 8 | Restaurer et surveiller | TP | 1 h 30 |
-| 9 | Défi du jour 2 | mise en situation | 1 h 30 |
+| 10 | [Gérer une crise : cellule de crise, communication, obligations réglementaires](10-gerer-une-crise.md) | cours | 2 h |
+| 11 | [Exercice de crise sur table](11-exercice-de-crise-sur-table.md) | exercice | 2 h |
+| 12 | [Retour d'expérience et rapport post-incident](12-retour-experience-rapport.md) | mixte | 1 h 30 |
+| 13 | [Défi final](13-defi-final.md) | mise en situation | 1 h 30 |
 
-### Jour 3 — Gérer la crise *(à publier)*
-
-| # | Partie | Type | Durée |
-|---|--------|------|-------|
-| 10 | Gérer une crise : cellule de crise, communication, obligations réglementaires | cours | 2 h |
-| 11 | Exercice de crise sur table | exercice | 2 h |
-| 12 | Retour d'expérience et rapport post-incident | mixte | 1 h 30 |
-| 13 | Défi final | mise en situation | 1 h 30 |
-
-!!! note "Jours 2 et 3"
-    Seul le jour 1 est publié pour l'instant. Les jours 2 et 3 suivent dans les prochains jours.
+Le jour 3 n'utilise plus les VM du lab : il se joue sur table (exercice) ou par écrit (rapport).
 
 ## Schéma du lab
 
@@ -143,7 +142,7 @@ Les deux machines sont reliées à un même réseau NAT. Un réseau NAT équival
 |---|---|---|---|
 | incidents-cible, incidents-attaquante | `root` | `TutoIncidents-Lab1!` | superutilisateur |
 | incidents-cible, incidents-attaquante | `adminlab` | `TutoIncidents-Lab1!` | `sudo` |
-| incidents-cible | `support` | `soleil123` | utilisateur standard (**mot de passe faible, volontaire**) |
+| incidents-cible | `support` | `soleil123` jusqu'à la partie 7, puis `Sup-P0rt-Secur!se` à partir de la partie 8 | utilisateur standard (**mot de passe faible, volontaire**, puis corrigé une fois l'incident traité) |
 
 ## Dimensionnement des VM
 
@@ -163,6 +162,9 @@ Avec la configuration minimale (1 vCPU / 1 Go), un scan nmap et une force brute 
 |---|---|---|
 | incidents-cible, incidents-attaquante | `00-systemes-prets` | avant toute attaque (fin de la partie 2) |
 | incidents-cible, incidents-attaquante | `01-attaque-simulee` | juste après l'attaque, avant l'analyse (fin de la partie 3, avant la partie 4) |
+| incidents-cible | `02-confinement` | compte verrouillé, attaquant bloqué, persistance encore présente (fin de la partie 6) |
+| incidents-cible | `03-preuves-et-eradication` | preuves collectées et vérifiées, persistance supprimée (fin de la partie 7) |
+| incidents-cible | `04-restaure-surveille` | compte restauré avec un mot de passe conforme, fail2ban vérifié (fin de la partie 8) |
 
 ## Logiciels à télécharger
 

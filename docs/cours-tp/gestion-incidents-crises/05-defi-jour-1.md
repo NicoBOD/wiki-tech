@@ -51,4 +51,4 @@ Aucune machine n'est à conserver dans un état particulier après ce défi : on
 
     Un point souvent manqué : la **justification** de la gravité (pourquoi ce niveau et pas un autre) est aussi importante que le niveau choisi lui-même — une fiche d'incident sert à ce qu'une autre personne comprenne la décision sans avoir mené l'investigation elle-même.
 
-Partie précédente : [4. Analyser et qualifier un incident](04-analyser-qualifier-incident.md) · [Retour à l'accueil du parcours](index.md)
+Partie précédente : [4. Analyser et qualifier un incident](04-analyser-qualifier-incident.md) · Partie suivante : [6. Contenir et éradiquer](06-contenir-et-eradiquer.md)

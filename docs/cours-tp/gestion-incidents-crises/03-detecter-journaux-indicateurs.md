@@ -21,7 +21,7 @@ status: publié
 |-----------|--------|
 | Difficulté | Intermédiaire |
 | Durée estimée | 1 h 45 |
-| Version décrite | MITRE ATT&CK Enterprise v20.1 (13 octobre 2026), Hydra 9.5, Nmap 7.95 |
+| Version décrite | MITRE ATT&CK Enterprise v20 (13 octobre 2026), mise à jour mineure v20.1, Hydra 9.5, Nmap 7.95 |
 | Place dans le parcours | Partie 3 sur 13 du parcours [Gestion des incidents et des crises](index.md) — jour 1 |
 | Dernière mise à jour | 2026-11-30 |
 
@@ -137,14 +137,26 @@ support@incidents-cible:~$ crontab -l
 
 **T1053.003 — Cron.** Cette tâche planifiée contacte `incidents-attaquante` toutes les 5 minutes : c'est une **balise** (*beacon*), un mécanisme classique pour qu'un attaquant garde un canal de retour même après la fermeture de la session initiale. Dans un incident réel, cette adresse serait celle d'un serveur de commande et de contrôle (C2) hors du réseau de la victime.
 
+### 3.5 Consulter des données accessibles
+
+Une fois installé, un attaquant regarde en général ce que le compte compromis peut lire. 2️⃣ Toujours depuis la session `support` :
+
+```text
+support@incidents-cible:~$ cat /srv/donnees/clients.csv > /tmp/clients-voles.csv
+```
+
+Ce simple `cat` sera la trace exploitée aux parties 7 et 10 : un compte compromis qui a accès à des données personnelles pose, en plus du problème technique, une question réglementaire (voir la partie 10).
+
 !!! success "Vérifier son lab"
-    Avant de prendre l'instantané, confirmer que les trois traces attendues sont bien là :
+    Avant de prendre l'instantané, confirmer que les quatre traces attendues sont bien là :
 
     ```text
     root@incidents-cible:~# grep "Accepted password for support" /var/log/auth.log | tail -1
     [...] Accepted password for support from 192.168.8.200 port [...] ssh2
     root@incidents-cible:~# crontab -l -u support
     */5 * * * * curl -s http://192.168.8.200:4444/beacon >/dev/null 2>&1
+    root@incidents-cible:~# ausearch --input /var/log/audit/audit.log -k lecture_donnees_clients -i | grep -o 'auid=support' | tail -1
+    auid=support
     ```
 
     Si la seconde commande renvoie « no crontab for support », reprendre la section 3.4 : la persistance n'a pas été posée.

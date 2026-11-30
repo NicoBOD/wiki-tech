@@ -104,7 +104,19 @@ root@incidents-cible:~# crontab -l -u support
 
 L'adresse `192.168.8.200` est celle d'`incidents-attaquante` : dans un incident réel, ce serait un indicateur de compromission (IOC) à rechercher ailleurs dans l'infrastructure — un même serveur contacté depuis plusieurs machines internes serait un signe de propagation.
 
-### 3.4 Construire la chronologie
+### 3.4 Vérifier l'accès aux données
+
+La règle `lecture_donnees_clients` posée en partie 2 permet de confirmer, sans ambiguïté, que le fichier de données a bien été lu par le compte compromis :
+
+```text
+root@incidents-cible:~# ausearch --input /var/log/audit/audit.log -k lecture_donnees_clients -i | tail -8
+
+type=SYSCALL msg=audit(30/11/2026 23:44:01.539:1785) : arch=x86_64 syscall=openat success=yes exit=3 [...] comm=cat exe=/usr/bin/cat subj=unconfined key=lecture_donnees_clients AUID=support UID=support GID=support [...]
+```
+
+Le champ `AUID=support` confirme que cette lecture vient bien du compte compromis, pas d'un processus système légitime (une sauvegarde planifiée, par exemple, aurait un `AUID` différent). C'est cette preuve précise qui déclenchera les obligations réglementaires de la partie 10.
+
+### 3.5 Construire la chronologie
 
 En recoupant `auth.log` (partie 3) et `auditd` (ci-dessus), la chronologie de l'incident s'écrit :
 
@@ -114,6 +126,7 @@ En recoupant `auth.log` (partie 3) et `auditd` (ci-dessus), la chronologie de l'
 | 22:21:06 – 22:21:12 | `auth.log` (`incidents-cible`) | rafale d'échecs d'authentification SSH pour `support` depuis 192.168.8.200 |
 | 22:21:09 | `auth.log` | première connexion réussie du compte `support` depuis 192.168.8.200 |
 | 22:21:24 | `auditd` (clé `cron_modif`) | le compte `support` modifie sa table cron (ajout d'une tâche) |
+| 22:44:01 | `auditd` (clé `lecture_donnees_clients`) | le compte `support` lit `/srv/donnees/clients.csv` |
 | continu | — | tâche cron active toutes les 5 minutes, contact vers 192.168.8.200:4444 |
 
 ![Frise chronologique en cinq points : 22:21:03 début de la force brute, 22:21:06-12 rafale d'échecs SSH, 22:21:09 connexion réussie, 22:21:24 tâche cron posée, en continu la balise réseau](images/schema-chronologie-incident.svg){ loading=lazy }
@@ -140,9 +153,9 @@ Trois sources (Hydra, auth.log, auditd) recoupées en une seule chronologie.
     | **Date et heure de détection** | 2026-11-30, 22:21 CET |
     | **Détecté par** | suivi en direct de `/var/log/auth.log` (analyste) |
     | **Systèmes concernés** | `incidents-cible` (192.168.8.100) |
-    | **Description** | Le compte `support`, protégé par un mot de passe faible, a été deviné par force brute SSH depuis 192.168.8.200 puis utilisé pour poser une tâche planifiée de persistance (balise réseau toutes les 5 minutes). |
-    | **Indicateurs de compromission** | compte `support@incidents-cible` ; adresse source 192.168.8.200 ; techniques T1046, T1110.001, T1078.003, T1053.003 ; commande de persistance `curl -s http://192.168.8.200:4444/beacon` |
-    | **Gravité** | **Élevée** : compte compromis avec persistance active sur un système exposé ; pas de propagation constatée à ce stade, mais le risque existe tant que la persistance n'est pas supprimée |
+    | **Description** | Le compte `support`, protégé par un mot de passe faible, a été deviné par force brute SSH depuis 192.168.8.200, utilisé pour lire le fichier de données clients `/srv/donnees/clients.csv`, puis pour poser une tâche planifiée de persistance (balise réseau toutes les 5 minutes). |
+    | **Indicateurs de compromission** | compte `support@incidents-cible` ; adresse source 192.168.8.200 ; techniques T1046, T1110.001, T1078.003, T1053.003 ; fichier consulté `/srv/donnees/clients.csv` ; commande de persistance `curl -s http://192.168.8.200:4444/beacon` |
+    | **Gravité** | **Élevée** : compte compromis avec persistance active sur un système exposé, et lecture confirmée d'un fichier de données personnelles — voir la partie 10 pour les obligations réglementaires que cela déclenche ; pas de propagation constatée à ce stade |
     | **Actions engagées** | voir le jour 2 (confinement, éradication, restauration) |
     | **Statut** | en cours de traitement |
 
