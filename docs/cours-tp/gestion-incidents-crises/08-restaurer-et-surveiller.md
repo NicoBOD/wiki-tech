@@ -98,11 +98,11 @@ LC_ALL=C fail2ban-regex /root/preuves-INC-2026-11-30-001/auth-support.log /etc/f
 fail2ban-client status sshd
 ```
 
-Dans l'extrait du scénario, le filtre fait correspondre 10 des 44 lignes. Le nombre varie avec le journal. Ce contrôle vérifie la reconnaissance des événements. Le journal de fail2ban montre l'action effectuée lors d'un test du service actif.
+Dans l'extrait du scénario, le filtre fait correspondre 10 des 44 lignes. Le nombre varie avec le journal. Ce contrôle vérifie la reconnaissance des événements dans un fichier. `status sshd` confirme que la jail est chargée. Ces commandes ne déclenchent pas de bannissement. La capture associe un état de la jail à deux lignes d'un test antérieur conservées dans le journal.
 
 ![État de la jail sshd et deux lignes du journal fail2ban montrant le bannissement puis le débannissement de 192.168.8.1](images/08-001-fail2ban.png){ loading=lazy }
 /// caption
-L'état actuel affiche zéro adresse bannie. Les lignes `Ban` et `Unban` du journal conservent la trace du bannissement de test et de sa levée.
+L'état de la jail affiche zéro adresse bannie. Les lignes datées `Ban` et `Unban` proviennent d'un test antérieur du service actif.
 ///
 
 !!! success "Vérifier son lab"

@@ -173,7 +173,7 @@ Brancher les machines sur un même **réseau virtuel privé**. Le **NAT** permet
 |---|---|---|
 | incidents-cible, incidents-attaquante | `00-systemes-prets` | avant toute attaque (fin de la partie 2) |
 | incidents-cible, incidents-attaquante | `01-attaque-simulee` | scénario déjà en place, avant l'analyse et le confinement (parties 3 à 6) |
-| incidents-cible | `02-confinement` | compte verrouillé, attaquant bloqué, persistance encore présente (fin de la partie 6) |
+| incidents-cible | `02-confinement` | compte verrouillé, trafic bloqué en entrée et en sortie, tâche cron encore présente (fin de la partie 6) |
 | incidents-cible | `03-preuves-et-eradication` | preuves collectées et vérifiées, persistance supprimée (fin de la partie 7) |
 | incidents-cible | `04-restaure-surveille` | compte restauré avec un mot de passe conforme, fail2ban vérifié (fin de la partie 8) |
 

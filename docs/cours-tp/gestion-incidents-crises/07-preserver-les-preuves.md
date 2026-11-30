@@ -184,7 +184,7 @@ Le fichier `authorized_keys` liste les clés publiques autorisées pour accéder
     1. Parce que toute manipulation risque de modifier accidentellement la preuve (changer une date d'accès, écraser un fichier) et parce qu'une preuve altérée, même involontairement, perd sa valeur : elle ne peut plus garantir qu'elle reflète l'état exact du système au moment des faits.
     2. Elle permet de vérifier, à tout moment après la collecte, qu'un fichier n'a pas été modifié d'un seul octet depuis que son empreinte a été calculée : il suffit de recalculer l'empreinte et de la comparer à celle enregistrée au moment de la collecte.
     3. Parce que la machine compromise reste un système sur lequel l'attaquant a eu un accès : tant que les preuves n'existent qu'à cet endroit, un attaquant encore présent (ou revenu) pourrait les altérer ou les supprimer.
-    4. Non, cela ne garantit rien de façon absolue : ces deux vérifications ciblent des mécanisme de persistances précis et connus (clé SSH, comptes). Une compromission plus profonde (par exemple avec un accès root) pourrait avoir laissé d'autres traces non couvertes par ces seules vérifications — d'où l'intérêt, en cas de doute, d'envisager une réinstallation complète (partie 6, section 3).
+    4. Non, cela ne garantit rien de façon absolue : ces deux vérifications ciblent des mécanismes de persistance précis et connus (clé SSH, comptes). Une compromission plus profonde (par exemple avec un accès root) pourrait avoir laissé d'autres traces non couvertes par ces seules vérifications — d'où l'intérêt, en cas de doute, d'envisager une réinstallation complète (partie 6, section 3).
 
 ## Ressources
 

@@ -14,7 +14,7 @@ status: publié
 # 6. Contenir et éradiquer
 
 !!! abstract "Résumé"
-    L'incident est qualifié (partie 4) : il faut maintenant agir. Cette partie distingue deux réflexes qu'on confond souvent — **confiner** (arrêter l'hémorragie tout de suite, sans tout casser) et **éradiquer** (retirer durablement ce qui a permis l'intrusion) — et explique pourquoi l'ordre entre les deux compte. Le compte compromis de `incidents-cible` est verrouillé et l'adresse de l'attaquant bloquée ; l'éradication proprement dite attendra la partie 7, une fois les preuves mises en sécurité.
+    L'incident est qualifié (partie 4) : il faut maintenant agir. Cette partie distingue deux réflexes qu'on confond souvent — **confiner** (arrêter l'hémorragie tout de suite, sans tout casser) et **éradiquer** (retirer durablement ce qui a permis l'intrusion) — et explique pourquoi l'ordre entre les deux compte. Le compte compromis de `incidents-cible` est verrouillé et les échanges avec l'adresse source bloqués dans les deux sens ; l'éradication proprement dite attendra la partie 7, une fois les preuves mises en sécurité.
 
 | Propriété | Valeur |
 |-----------|--------|
@@ -67,12 +67,12 @@ Le `L` confirme que le mot de passe est verrouillé : toute authentification **p
 !!! warning "Un verrouillage de mot de passe ne suffit pas toujours"
     `passwd -l` ne bloque ni une authentification par **clé SSH** déjà en place sur le compte, ni une **session déjà ouverte**. Dans le scénario de cette partie, la règle réseau complète le verrouillage du mot de passe. Si une clé SSH inconnue ou une session ouverte est repérée, documenter son état avant d'interrompre l'accès concerné. Le défi final examine ce cas.
 
-### 2.2 Bloquer l'adresse de l'attaquant
+### 2.2 Bloquer les échanges avec l’adresse source
 
-1️⃣ Installer `nftables` (le pare-feu standard de Debian 13) et bloquer les paquets provenant de `192.168.8.200`. Dans `nftables`, une **table** regroupe des **chaînes** de règles. La chaîne `input` examine les paquets destinés à la VM. Depuis un poste autorisé, vérifier que l'intranet répond avant la modification, comme à la partie 2. Ajouter la règle une seule fois.
+1️⃣ Installer `nftables` (le pare-feu standard de Debian 13) et bloquer les paquets provenant de `192.168.8.200` ou destinés à cette adresse. Dans `nftables`, une **table** regroupe des **chaînes** de règles. La chaîne `input` examine les paquets destinés à la VM. La chaîne `output` examine ceux que la VM émet. Depuis un poste autorisé, vérifier que l'intranet répond avant la modification, comme à la partie 2. Ajouter la règle une seule fois.
 
 ```text
-root@incidents-cible:~# apt install -y nftables
+root@incidents-cible:~# apt install -y nftables iputils-ping
 [...]
 root@incidents-cible:~# cp -p /etc/nftables.conf /root/nftables-avant-confinement.conf
 root@incidents-cible:~# tee -a /etc/nftables.conf <<'EOF'
@@ -80,7 +80,11 @@ root@incidents-cible:~# tee -a /etc/nftables.conf <<'EOF'
 table inet filter {
   chain input {
     type filter hook input priority 0;
-    ip saddr 192.168.8.200 drop
+    ip saddr 192.168.8.200 counter drop
+  }
+  chain output {
+    type filter hook output priority 0;
+    ip daddr 192.168.8.200 counter drop
   }
 }
 EOF
@@ -91,12 +95,12 @@ root@incidents-cible:~# nft list chain inet filter input
 table inet filter {
 	chain input {
 		type filter hook input priority filter; policy accept;
-		ip saddr 192.168.8.200 drop
+		ip saddr 192.168.8.200 counter packets 0 bytes 0 drop
 	}
 }
 ```
 
-`nft -c -f` vérifie le fichier avant de l'appliquer. Si le contrôle signale une erreur ou si un accès légitime disparaît, revenir à la configuration précédente depuis la console. Dans le résultat, `ip saddr` désigne l'adresse IPv4 source et `drop` ordonne de jeter le paquet.
+`nft -c -f` vérifie le fichier avant de l'appliquer. Si le contrôle signale une erreur ou si un accès légitime disparaît, revenir à la configuration précédente depuis la console. Dans le résultat, `ip saddr` désigne l'adresse IPv4 source et `ip daddr` l'adresse de destination. `counter` compte les paquets qui atteignent la règle et `drop` les jette.
 
 ```bash
 cp -p /root/nftables-avant-confinement.conf /etc/nftables.conf
@@ -105,10 +109,13 @@ nft -c -f /etc/nftables.conf && systemctl restart nftables
 
 Effectuer ce retour arrière uniquement en cas de problème. Il retire le blocage ajouté à cette étape.
 
-![Sortie nftables montrant le blocage de l’adresse source 192.168.8.200 en entrée et la chaîne de sortie sans règle de blocage](images/06-001-nftables.png){ loading=lazy }
+![Sorties de nftables montrant un paquet bloqué en entrée et un en sortie pour l'adresse 192.168.8.200](images/06-001-nftables.png){ loading=lazy }
 /// caption
-La chaîne `input` contient le blocage. Cette règle porte sur les paquets entrants. La tâche cron reste en place pour la collecte de preuves.
+Le test dans un espace réseau isolé de la VM montre un paquet rejeté dans chaque sens, avec un accès maintenu vers une autre adresse.
 ///
+
+!!! question "Pourquoi filtrer dans les deux sens ?"
+    Bloquer seulement l'entrée empêcherait les réponses provenant de l'adresse source. La cible pourrait encore émettre vers cette adresse. La règle sortante bloque ces envois pendant que la tâche cron est conservée pour la collecte.
 
 !!! success "Vérifier son lab"
     2️⃣ Depuis `incidents-attaquante` allumée sur le même réseau, confirmer depuis cette source que la connexion est bloquée :
@@ -120,11 +127,21 @@ La chaîne `input` contient le blocage. Cette règle porte sur les paquets entra
 
     Le délai d'attente est cohérent avec une règle `drop`. Contrôler que SSH reste actif sur la cible avec `systemctl is-active ssh` et que l'intranet répond toujours depuis le poste autorisé utilisé avant la modification.
 
-!!! success "Prendre l'instantané `02-confinement`"
-    🛟 Compte verrouillé, adresse bloquée, tâche cron toujours présente (volontairement, voir plus haut) :
+    1️⃣ Sur la cible, consulter le compteur de la règle de sortie, lancer le test de connectivité, puis consulter de nouveau le compteur.
 
     ```bash
-    virsh -c qemu:///system snapshot-create-as incidents-cible 02-confinement --disk-only --atomic "compte support verrouillé, 192.168.8.200 bloqué"
+    nft list chain inet filter output
+    ping -c 1 -W 2 192.168.8.200
+    nft list chain inet filter output
+    ```
+
+    Le ping ne reçoit pas de réponse. Une augmentation du compteur `ip daddr 192.168.8.200` montre que le pare-feu de la cible a rejeté le paquet en sortie. Pour le contrôle entrant, vérifier aussi le compteur `ip saddr 192.168.8.200` après la tentative SSH.
+
+!!! success "Prendre l'instantané `02-confinement`"
+    🛟 Compte verrouillé, trafic filtré dans les deux sens et tâche cron toujours présente. Dans la console de la cible, exécuter `sync` pour écrire les modifications en attente sur le disque. Si la VM peut être arrêtée, l'éteindre proprement avant la prise de l'instantané. Lancer ensuite la commande depuis le PC hôte.
+
+    ```bash
+    virsh -c qemu:///system snapshot-create-as incidents-cible 02-confinement --disk-only --atomic "compte support verrouillé, trafic vers et depuis 192.168.8.200 bloqué"
     ```
 
 ## 3. Les stratégies d'éradication
