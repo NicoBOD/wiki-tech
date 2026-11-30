@@ -102,7 +102,7 @@ Un document accompagne les preuves : qui les a collectées, quand, comment, où 
     | Système source | incidents-cible (192.168.8.100) |
     | Collecté par | analyste |
     | Méthode | copie directe + `sha256sum`, puis `scp` vers une machine de confiance |
-    | Vérification après transfert | `sha256sum -c SHA256SUMS` → Réussi (3/3) |
+    | Vérification après transfert | `sha256sum -c SHA256SUMS` → Réussi (4/4) |
     | Éléments | `crontab-support.txt`, `auth-support.log`, `audit-cron_modif.log`, `audit-lecture_donnees_clients.log` |
 
 ## 4. Éradiquer, preuves en main

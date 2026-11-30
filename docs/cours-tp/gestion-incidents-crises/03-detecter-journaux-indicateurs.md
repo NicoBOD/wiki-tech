@@ -151,15 +151,17 @@ Ce simple `cat` sera la trace exploitée aux parties 7 et 10 : un compte comprom
     Avant de prendre l'instantané, confirmer que les quatre traces attendues sont bien là :
 
     ```text
+    root@incidents-cible:~# grep -c "Failed password for support" /var/log/auth.log
+    [...] (un nombre non nul, proche du nombre de mots de passe testés avant le bon)
     root@incidents-cible:~# grep "Accepted password for support" /var/log/auth.log | tail -1
     [...] Accepted password for support from 192.168.8.200 port [...] ssh2
     root@incidents-cible:~# crontab -l -u support
     */5 * * * * curl -s http://192.168.8.200:4444/beacon >/dev/null 2>&1
-    root@incidents-cible:~# ausearch --input /var/log/audit/audit.log -k lecture_donnees_clients -i | grep -o 'auid=support' | tail -1
+    root@incidents-cible:~# ausearch --input /var/log/audit/audit.log -k lecture_donnees_clients -i | grep -io 'auid=support' | tail -1
     auid=support
     ```
 
-    Si la seconde commande renvoie « no crontab for support », reprendre la section 3.4 : la persistance n'a pas été posée.
+    Dans l'ordre : la rafale d'échecs (section 3.3), la connexion réussie, la persistance (section 3.4), puis la lecture des données (section 3.5). Si la troisième commande renvoie « no crontab for support », reprendre la section 3.4 : la persistance n'a pas été posée.
 
 !!! success "Prendre l'instantané `01-attaque-simulee`"
     🛟 L'attaque est posée, avant l'analyse de la partie 4. Prendre un instantané à chaud (en marche) :

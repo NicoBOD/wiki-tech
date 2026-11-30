@@ -58,7 +58,7 @@ status: publié
     ```
     Cette technique correspond à **T1098.004 — SSH Authorized Keys** (sous-technique de T1098 Account Manipulation), tactiques Persistence et Privilege Escalation.
 
-    4. Vérifié dans ce lab : les règles posées en partie 2 (`cron_modif`, `comptes_modif`, `ssh_conf`, `cmd_utilisateur`) ne surveillent **pas** `~/.ssh/authorized_keys` : l'action ne produit aucun événement sur ces clés. C'est un **angle mort volontaire** de ce parcours, pour illustrer qu'une préparation (partie 2) n'est jamais exhaustive.
+    4. Vérifié dans ce lab : la règle `cmd_utilisateur` (qui journalise l'exécution de toute commande par un compte `auid>=1000`) capture bien le `cat` qui écrit dans `authorized_keys` — mais seulement comme « le compte `support` a exécuté `cat` », sans dire *quel fichier* a été modifié. Aucune des quatre règles ne surveille **spécifiquement** `~/.ssh/authorized_keys` comme `cron_modif` surveille `/var/spool/cron/crontabs` : la modification du fichier lui-même reste invisible, seule l'exécution de la commande l'est. C'est un **angle mort volontaire** de ce parcours, pour illustrer qu'une préparation (partie 2) n'est jamais exhaustive — et que « une commande a été exécutée » n'est pas la même preuve que « ce fichier précis a été modifié ».
 
     5. Une règle supplémentaire comble ce blanc, vérifiée dans ce lab :
     ```text

@@ -60,7 +60,10 @@ root@incidents-cible:~# passwd -S support
 support L 2026-11-30 0 99999 7 -1
 ```
 
-Le `L` confirme que le compte est verrouillé : toute tentative de connexion, y compris avec le bon mot de passe, échoue désormais.
+Le `L` confirme que le mot de passe est verrouillé : toute authentification **par mot de passe**, y compris avec le bon mot de passe, échoue désormais.
+
+!!! warning "Un verrouillage de mot de passe ne suffit pas toujours"
+    `passwd -l` ne bloque ni une authentification par **clé SSH** déjà en place sur le compte, ni une **session déjà ouverte**. Ici, `support` n'a pas de clé autorisée au moment du confinement : le verrouillage suffit. Mais le défi final (partie 13) montre justement un attaquant qui pose sa propre clé SSH — ce que ce seul verrouillage ne contrerait pas : il faudrait aussi vider `~/.ssh/authorized_keys` et couper les sessions déjà ouvertes (`pkill -u support`, ou l'équivalent pour la session SSH précise).
 
 ### 2.2 Bloquer l'adresse de l'attaquant
 
