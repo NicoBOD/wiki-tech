@@ -69,35 +69,39 @@ Le `L` confirme que le mot de passe est verrouillé : toute authentification **p
 
 ### 2.2 Bloquer les échanges avec l’adresse source
 
-1️⃣ Installer `nftables` (le pare-feu standard de Debian 13) et bloquer les paquets provenant de `192.168.8.200` ou destinés à cette adresse. Dans `nftables`, une **table** regroupe des **chaînes** de règles. La chaîne `input` examine les paquets destinés à la VM. La chaîne `output` examine ceux que la VM émet. Depuis un poste autorisé, vérifier que l'intranet répond avant la modification, comme à la partie 2. Ajouter la règle une seule fois.
+1️⃣ Installer `nftables`, sauvegarder sa configuration et l'ouvrir dans Nano. Avant de modifier le fichier, vérifier que l'intranet répond depuis un poste autorisé, comme à la partie 2.
 
-```text
-root@incidents-cible:~# apt install -y nftables iputils-ping
-[...]
-root@incidents-cible:~# cp -p /etc/nftables.conf /root/nftables-avant-confinement.conf
-root@incidents-cible:~# tee -a /etc/nftables.conf <<'EOF'
+```bash
+apt install -y nftables iputils-ping nano
+cp -p /etc/nftables.conf /root/nftables-avant-confinement.conf
+nano /etc/nftables.conf
+```
 
+Dans la table `inet filter` du fichier Debian, ajouter les deux lignes `ip` ci-dessous aux chaînes existantes. La chaîne `input` examine les paquets destinés à la VM. La chaîne `output` examine ceux que la VM émet. Laisser en place la chaîne `forward` et les autres lignes du fichier.
+
+```nftables
 table inet filter {
   chain input {
-    type filter hook input priority 0;
+    type filter hook input priority filter;
     ip saddr 192.168.8.200 counter drop
   }
+  chain forward {
+    type filter hook forward priority filter;
+  }
   chain output {
-    type filter hook output priority 0;
+    type filter hook output priority filter;
     ip daddr 192.168.8.200 counter drop
   }
 }
-EOF
-root@incidents-cible:~# nft -c -f /etc/nftables.conf
-root@incidents-cible:~# systemctl enable nftables
-root@incidents-cible:~# systemctl restart nftables
-root@incidents-cible:~# nft list chain inet filter input
-table inet filter {
-	chain input {
-		type filter hook input priority filter; policy accept;
-		ip saddr 192.168.8.200 counter packets 0 bytes 0 drop
-	}
-}
+```
+
+Dans Nano, faire **Ctrl+O**, puis **Entrée** pour enregistrer et **Ctrl+X** pour quitter. Vérifier la configuration avant d'appliquer les règles.
+
+```bash
+nft -c -f /etc/nftables.conf &&
+    systemctl enable nftables &&
+    systemctl restart nftables
+nft list table inet filter
 ```
 
 `nft -c -f` vérifie le fichier avant de l'appliquer. Si le contrôle signale une erreur ou si un accès légitime disparaît, revenir à la configuration précédente depuis la console. Dans le résultat, `ip saddr` désigne l'adresse IPv4 source et `ip daddr` l'adresse de destination. `counter` compte les paquets qui atteignent la règle et `drop` les jette.
