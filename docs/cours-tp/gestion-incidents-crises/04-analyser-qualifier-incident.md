@@ -88,12 +88,15 @@ root@incidents-cible:~# ausearch -k cron_modif
 ```text
 root@incidents-cible:~# ausearch --input /var/log/audit/audit.log -k cron_modif -i
 
-type=SYSCALL msg=audit(30/11/2026 22:21:24.486:423) : arch=x86_64 syscall=openat success=yes exit=3 [...] comm=crontab exe=/usr/bin/crontab subj=unconfined key=cron_modif AUID=support UID=support GID=support EUID=support SUID=support FSUID=support EGID=crontab SGID=crontab FSGID=crontab
-type=SYSCALL msg=audit(30/11/2026 22:21:24.514:424) : arch=x86_64 syscall=fchmod success=yes exit=0 [...] comm=crontab exe=/usr/bin/crontab subj=unconfined key=cron_modif AUID=support [...]
-type=SYSCALL msg=audit(30/11/2026 22:21:24.514:425) : arch=x86_64 syscall=rename success=yes exit=0 [...] comm=crontab exe=/usr/bin/crontab subj=unconfined key=cron_modif AUID=support [...]
+type=SYSCALL msg=audit(01/12/2026 00:01:34.934:614) : arch=x86_64 syscall=openat success=yes exit=3 [...] auid=support uid=support gid=support [...] comm=crontab exe=/usr/bin/crontab subj=unconfined key=cron_modif
+type=SYSCALL msg=audit(01/12/2026 00:01:34.974:615) : arch=x86_64 syscall=fchmod success=yes exit=0 [...] auid=support uid=support gid=support [...] comm=crontab exe=/usr/bin/crontab subj=unconfined key=cron_modif
+type=SYSCALL msg=audit(01/12/2026 00:01:34.974:616) : arch=x86_64 syscall=rename success=yes exit=0 [...] auid=support uid=support gid=support [...] comm=crontab exe=/usr/bin/crontab subj=unconfined key=cron_modif
 ```
 
-Trois appels système (`openat`, `fchmod`, `rename`) correspondent exactement à la façon dont la commande `crontab` enregistre une nouvelle tâche : elle écrit un fichier temporaire, ajuste ses droits, puis le renomme à la place de l'ancien. Le champ **`AUID=support`** (*audit user ID*, l'identité d'origine de la session, qui ne change pas même après un `sudo`) confirme que c'est bien le compte compromis qui a posé cette tâche, et non un processus système.
+Trois appels système (`openat`, `fchmod`, `rename`) correspondent exactement à la façon dont la commande `crontab` enregistre une nouvelle tâche : elle écrit un fichier temporaire, ajuste ses droits, puis le renomme à la place de l'ancien. Le champ **`auid=support`** (*audit user ID*, l'identité d'origine de la session, qui ne change pas même après un `sudo`) confirme que c'est bien le compte compromis qui a posé cette tâche, et non un processus système.
+
+!!! question "Pourquoi `auid` et pas seulement `uid` ?"
+    Avec le format `RAW` posé en partie 2, `ausearch -i` affiche directement le nom résolu dans le champ `auid` lui-même (`auid=support`), sans champ supplémentaire en majuscules. D'autres configurations d'auditd (format `ENRICHED`) ajoutent en plus un second bloc de champs traduits en majuscules (`AUID="support"`...) : un même événement peut donc s'afficher différemment selon la configuration de la machine qui l'a journalisé. Ce qui compte est le **nom du champ** (`auid`, qu'il soit en minuscules ou en majuscules), pas la casse.
 
 ### 3.3 Lire la crontab elle-même
 
@@ -104,7 +107,19 @@ root@incidents-cible:~# crontab -l -u support
 
 L'adresse `192.168.8.200` est celle d'`incidents-attaquante` : dans un incident réel, ce serait un indicateur de compromission (IOC) à rechercher ailleurs dans l'infrastructure — un même serveur contacté depuis plusieurs machines internes serait un signe de propagation.
 
-### 3.4 Construire la chronologie
+### 3.4 Vérifier l'accès aux données
+
+La règle `lecture_donnees_clients` posée en partie 2 permet de confirmer, sans ambiguïté, que le fichier de données a bien été lu par le compte compromis :
+
+```text
+root@incidents-cible:~# ausearch --input /var/log/audit/audit.log -k lecture_donnees_clients -i | tail -8
+
+type=SYSCALL msg=audit(30/11/2026 23:44:01.539:1785) : arch=x86_64 syscall=openat success=yes exit=3 [...] auid=support uid=support gid=support [...] comm=cat exe=/usr/bin/cat subj=unconfined key=lecture_donnees_clients
+```
+
+Le champ `auid=support` confirme que cette lecture vient bien du compte compromis, pas d'un processus système légitime (une sauvegarde planifiée, par exemple, aurait un `auid` différent). C'est cette preuve précise qui déclenchera les obligations réglementaires de la partie 10.
+
+### 3.5 Construire la chronologie
 
 En recoupant `auth.log` (partie 3) et `auditd` (ci-dessus), la chronologie de l'incident s'écrit :
 
@@ -114,6 +129,7 @@ En recoupant `auth.log` (partie 3) et `auditd` (ci-dessus), la chronologie de l'
 | 22:21:06 – 22:21:12 | `auth.log` (`incidents-cible`) | rafale d'échecs d'authentification SSH pour `support` depuis 192.168.8.200 |
 | 22:21:09 | `auth.log` | première connexion réussie du compte `support` depuis 192.168.8.200 |
 | 22:21:24 | `auditd` (clé `cron_modif`) | le compte `support` modifie sa table cron (ajout d'une tâche) |
+| 22:44:01 | `auditd` (clé `lecture_donnees_clients`) | le compte `support` lit `/srv/donnees/clients.csv` |
 | continu | — | tâche cron active toutes les 5 minutes, contact vers 192.168.8.200:4444 |
 
 ![Frise chronologique en cinq points : 22:21:03 début de la force brute, 22:21:06-12 rafale d'échecs SSH, 22:21:09 connexion réussie, 22:21:24 tâche cron posée, en continu la balise réseau](images/schema-chronologie-incident.svg){ loading=lazy }
@@ -125,11 +141,11 @@ Trois sources (Hydra, auth.log, auditd) recoupées en une seule chronologie.
     Avant de qualifier l'incident, s'assurer que la chronologie ci-dessus est bien reproductible depuis les seuls journaux de `incidents-cible` :
 
     ```text
-    root@incidents-cible:~# ausearch --input /var/log/audit/audit.log -k cron_modif -i | grep -o 'AUID=[a-z]*' | sort -u
-    AUID=support
+    root@incidents-cible:~# ausearch --input /var/log/audit/audit.log -k cron_modif -i | grep -io 'auid=[a-z]*' | sort -u
+    auid=support
     ```
 
-    Si `AUID` renvoie autre chose que `support` (ou rien du tout), reprendre la section 3.2 avant de continuer : la chaîne de preuve n'est pas complète.
+    Si `auid` renvoie autre chose que `support` (ou rien du tout), reprendre la section 3.2 avant de continuer : la chaîne de preuve n'est pas complète.
 
 ## 4. Remplir la fiche d'incident
 
@@ -140,9 +156,9 @@ Trois sources (Hydra, auth.log, auditd) recoupées en une seule chronologie.
     | **Date et heure de détection** | 2026-11-30, 22:21 CET |
     | **Détecté par** | suivi en direct de `/var/log/auth.log` (analyste) |
     | **Systèmes concernés** | `incidents-cible` (192.168.8.100) |
-    | **Description** | Le compte `support`, protégé par un mot de passe faible, a été deviné par force brute SSH depuis 192.168.8.200 puis utilisé pour poser une tâche planifiée de persistance (balise réseau toutes les 5 minutes). |
-    | **Indicateurs de compromission** | compte `support@incidents-cible` ; adresse source 192.168.8.200 ; techniques T1046, T1110.001, T1078.003, T1053.003 ; commande de persistance `curl -s http://192.168.8.200:4444/beacon` |
-    | **Gravité** | **Élevée** : compte compromis avec persistance active sur un système exposé ; pas de propagation constatée à ce stade, mais le risque existe tant que la persistance n'est pas supprimée |
+    | **Description** | Le compte `support`, protégé par un mot de passe faible, a été deviné par force brute SSH depuis 192.168.8.200, utilisé pour lire le fichier de données clients `/srv/donnees/clients.csv`, puis pour poser une tâche planifiée de persistance (balise réseau toutes les 5 minutes). |
+    | **Indicateurs de compromission** | compte `support@incidents-cible` ; adresse source 192.168.8.200 ; techniques T1046, T1110.001, T1078.003, T1053.003 ; fichier consulté `/srv/donnees/clients.csv` ; commande de persistance `curl -s http://192.168.8.200:4444/beacon` |
+    | **Gravité** | **Élevée** : compte compromis avec persistance active sur un système exposé, et lecture confirmée d'un fichier de données personnelles — voir la partie 10 pour les obligations réglementaires que cela déclenche ; pas de propagation constatée à ce stade |
     | **Actions engagées** | voir le jour 2 (confinement, éradication, restauration) |
     | **Statut** | en cours de traitement |
 

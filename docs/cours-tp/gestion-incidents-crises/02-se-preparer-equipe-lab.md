@@ -152,6 +152,20 @@ Entrez le nouveau mot de passe UNIX : soleil123
 !!! warning "Pourquoi un mot de passe faible délibéré ?"
     En dehors de ce lab, ne jamais créer un compte avec un mot de passe aussi simple, même « pour tester » : un service exposé sur Internet avec un mot de passe de ce type est retrouvé et attaqué en quelques heures par des robots qui scannent en continu. Ici, l'objectif est pédagogique : observer, en environnement fermé, ce qu'un tel mot de passe permet à un attaquant, et surtout **comment on le détecte**.
 
+1️⃣ Toujours sur `incidents-cible`, créer un petit fichier de données fictives — il servira d'enjeu dans les parties 10, 11 et 13 (jour 3) :
+
+```text
+adminlab@incidents-cible:~$ sudo mkdir -p /srv/donnees
+adminlab@incidents-cible:~$ sudo tee /srv/donnees/clients.csv <<'EOF'
+id;nom;prenom;email;telephone
+1;Martin;Claire;claire.martin@exemple.invalid;0600000001
+2;Bernard;Louis;louis.bernard@exemple.invalid;0600000002
+3;Petit;Emma;emma.petit@exemple.invalid;0600000003
+4;Durand;Hugo;hugo.durand@exemple.invalid;0600000004
+5;Leroy;Lea;lea.leroy@exemple.invalid;0600000005
+EOF
+```
+
 2️⃣ Sur **`incidents-attaquante`**, installer les outils d'attaque et d'analyse réseau :
 
 ```text
@@ -194,11 +208,12 @@ La préparation ne s'arrête pas à installer des logiciels : sans configuration
 
 ```text
 adminlab@incidents-cible:~$ sudo tee /etc/audit/rules.d/50-lab-incident.rules <<'EOF'
-## Lab incidents : journaliser les commandes lancées par les comptes utilisateurs et les changements de planification
+## Lab incidents : journaliser les commandes lancées par les comptes utilisateurs, les changements de planification et l'accès au fichier de données clients
 -a always,exit -F arch=b64 -S execve -F auid>=1000 -F auid!=unset -k cmd_utilisateur
 -w /var/spool/cron/crontabs -p wa -k cron_modif
 -w /etc/passwd -p wa -k comptes_modif
 -w /etc/ssh/sshd_config -p wa -k ssh_conf
+-w /srv/donnees/clients.csv -p r -k lecture_donnees_clients
 EOF
 adminlab@incidents-cible:~$ sudo augenrules --load
 adminlab@incidents-cible:~$ sudo systemctl restart auditd
@@ -207,9 +222,13 @@ adminlab@incidents-cible:~$ sudo auditctl -l
 -w /var/spool/cron/crontabs -p wa -k cron_modif
 -w /etc/passwd -p wa -k comptes_modif
 -w /etc/ssh/sshd_config -p wa -k ssh_conf
+-w /srv/donnees/clients.csv -p r -k lecture_donnees_clients
 ```
 
-La clé **`cron_modif`** est celle qu'utilisera la partie 4 pour retrouver qui a modifié une tâche planifiée : sans cette règle écrite maintenant, l'information n'existera tout simplement pas dans les journaux au moment de l'analyser.
+La clé **`cron_modif`** est celle qu'utilisera la partie 4 pour retrouver qui a modifié une tâche planifiée ; **`lecture_donnees_clients`** servira à prouver, parties 7 et 10, qu'un compte a lu le fichier de données. Sans ces règles écrites maintenant, l'information n'existera tout simplement pas dans les journaux au moment de l'analyser.
+
+!!! question "Ces règles couvrent-elles tout ce qu'un attaquant pourrait faire ?"
+    Non — aucune liste de règles n'est jamais exhaustive. Le défi final (partie 13) fait découvrir, de façon volontaire, un moyen de persistance que ces règles précises ne couvrent pas.
 
 ### 2.5 Vérifier son lab
 
