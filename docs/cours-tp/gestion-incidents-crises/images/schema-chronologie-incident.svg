@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="260" viewBox="0 0 860 260" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Chronologie de l'incident simulé</title>
+  <desc id="d">Frise chronologique en cinq étapes : 22:21:03 début de la force brute Hydra contre le compte support, repéré dans le journal d'Hydra sur incidents-attaquante ; 22:21:06 à 22:21:12 rafale d'échecs d'authentification SSH visible dans auth.log sur incidents-cible ; 22:21:09 première connexion réussie du compte support, toujours dans auth.log ; 22:21:24 le compte support modifie sa table cron, détecté par auditd avec la clé cron_modif ; en continu ensuite, la tâche cron contacte toutes les 5 minutes l'adresse 192.168.8.200 sur le port 4444.</desc>
+  <defs>
+    <marker id="pt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <style>
+    .heure { font-size:12.5px; font-weight:700; fill:#0f172a; }
+    .source { font-size:11px; fill:#64748b; font-style:italic; }
+    .fait { font-size:12px; fill:#1e293b; }
+    .pt { fill:#2563eb; stroke:#1e3a8a; stroke-width:1.5; }
+  </style>
+
+  <line x1="40" y1="130" x2="820" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#pt)"/>
+
+  <circle cx="90" cy="130" r="7" class="pt"/>
+  <text x="90" y="100" text-anchor="middle" class="heure">22:21:03</text>
+  <text x="90" y="116" text-anchor="middle" class="source">journal Hydra</text>
+  <text x="90" y="150" text-anchor="middle" class="fait">Début de la</text>
+  <text x="90" y="165" text-anchor="middle" class="fait">force brute</text>
+
+  <circle cx="280" cy="130" r="7" class="pt"/>
+  <text x="280" y="100" text-anchor="middle" class="heure">22:21:06–12</text>
+  <text x="280" y="116" text-anchor="middle" class="source">auth.log</text>
+  <text x="280" y="150" text-anchor="middle" class="fait">Rafale d'échecs</text>
+  <text x="280" y="165" text-anchor="middle" class="fait">SSH (support)</text>
+
+  <circle cx="470" cy="130" r="7" class="pt"/>
+  <text x="470" y="100" text-anchor="middle" class="heure">22:21:09</text>
+  <text x="470" y="116" text-anchor="middle" class="source">auth.log</text>
+  <text x="470" y="150" text-anchor="middle" class="fait">Connexion</text>
+  <text x="470" y="165" text-anchor="middle" class="fait">réussie</text>
+
+  <circle cx="650" cy="130" r="7" class="pt"/>
+  <text x="650" y="100" text-anchor="middle" class="heure">22:21:24</text>
+  <text x="650" y="116" text-anchor="middle" class="source">auditd (cron_modif)</text>
+  <text x="650" y="150" text-anchor="middle" class="fait">Tâche cron</text>
+  <text x="650" y="165" text-anchor="middle" class="fait">posée</text>
+
+  <circle cx="790" cy="130" r="7" class="pt"/>
+  <text x="790" y="100" text-anchor="middle" class="heure">en continu</text>
+  <text x="790" y="150" text-anchor="middle" class="fait">Balise</text>
+  <text x="790" y="165" text-anchor="middle" class="fait">toutes les 5 min</text>
+
+  <text x="430" y="210" text-anchor="middle" font-size="12" fill="#475569">Trois sources recoupées (Hydra, auth.log, auditd) pour une seule chronologie — voir la partie 4, section 3.4.</text>
+</svg>
