@@ -4400,7 +4400,7 @@
 <h1 id="gestion-des-incidents-et-des-crises-de-cybersecurite-cours-et-travaux-pratiques-en-3-jours">Gestion des incidents et des crises de cybersécurité : cours et travaux pratiques en 3 jours<a class="headerlink" href="#gestion-des-incidents-et-des-crises-de-cybersecurite-cours-et-travaux-pratiques-en-3-jours" title="Permanent link">&para;</a></h1>
 <div class="admonition abstract">
 <p class="admonition-title">Résumé</p>
-<p>Ce parcours de <strong>trois jours</strong> apprend à <strong>détecter, analyser et traiter un incident de cybersécurité</strong>, puis à <strong>coordonner une crise</strong> quand l'incident dépasse les capacités habituelles d'une organisation. Les deux premiers jours suivent le cycle de réponse à incident (préparation, détection, analyse, confinement, éradication, reprise, préservation des preuves) sur un <strong>scénario d'intrusion dans un laboratoire virtuel</strong>. Le scénario commence avec un compte compromis et une tâche planifiée inconnue. Les parties d'analyse utilisent l'état préparé du lab ou les extraits de journaux fournis. Le troisième jour aborde la <strong>gestion de crise</strong> : cellule de crise, communication, obligations réglementaires (RGPD, NIS2), exercice sur table et rapport post-incident.</p>
+<p>Ce parcours de <strong>trois jours</strong> apprend à <strong>détecter, analyser et traiter un incident de cybersécurité</strong>, puis à <strong>coordonner une crise</strong> quand l'incident dépasse les capacités habituelles d'une organisation. Les deux premiers jours suivent le cycle de réponse à incident (préparation, détection, analyse, confinement, éradication, reprise, préservation des preuves) sur un <strong>scénario d'intrusion mis en scène dans un laboratoire virtuel</strong> : un compte à mot de passe faible est deviné par force brute, puis utilisé pour poser une tâche de persistance et lire un fichier de données. Chaque étape — l'attaque comme l'investigation — se mène soi-même, sur ses propres machines. Le troisième jour aborde la <strong>gestion de crise</strong> : cellule de crise, communication, obligations réglementaires (RGPD, NIS2), exercice sur table et rapport post-incident.</p>
 <p>Tout se passe dans deux machines virtuelles <strong>Debian 13</strong> en ligne de commande, créées avec <strong>VMware Workstation</strong>, <strong>VirtualBox</strong>, <strong>Proxmox VE</strong> ou <strong>KVM/virt-manager</strong>. Cette page rassemble ce qu'il faut garder sous la main pendant tout le parcours : le plan, le schéma du lab, les accès, le dimensionnement des machines virtuelles et les instantanés conseillés.</p>
 </div>
 <table>
@@ -4442,7 +4442,7 @@
 <li><strong>conduire un retour d'expérience</strong> et rédiger un rapport post-incident exploitable.</li>
 </ul>
 <h2 id="plan-du-parcours">Plan du parcours<a class="headerlink" href="#plan-du-parcours" title="Permanent link">&para;</a></h2>
-<p>Les durées sont indicatives. Le lab préparé sert aux manipulations. Les extraits des parties 3 et 4 permettent de mener l'analyse du jour 1 sur dossier. Au jour 2, ils permettent de préparer les décisions et de lire les résultats attendus. Pour intervenir sur l'état compromis, utiliser la copie de travail décrite à la section <a href="#instantanes-conseilles">Instantanés conseillés</a>.</p>
+<p>Chaque partie mêle explications et pratique ; les durées sont indicatives. « TP » utilise les VM du lab, « cours » n'en a pas besoin, « mixte » alterne les deux. Les instantanés conseillés permettent de revenir à un point précis du scénario entre les parties (voir <a href="#instantanes-conseilles">Instantanés conseillés</a>).</p>
 <h3 id="jour-1-comprendre-et-detecter">Jour 1 — Comprendre et détecter<a class="headerlink" href="#jour-1-comprendre-et-detecter" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4477,8 +4477,8 @@
 <td><a href="03-detecter-journaux-indicateurs/">Détecter : journaux, indicateurs, MITRE ATT&amp;CK</a></td>
 <td>TP</td>
 <td>1 h 45</td>
-<td>Journaux et techniques ATT&amp;CK</td>
-<td>incidents-cible, ou extraits</td>
+<td>Attaque menée puis observée, journaux et techniques ATT&amp;CK</td>
+<td>incidents-cible, incidents-attaquante</td>
 </tr>
 <tr>
 <td>4</td>
@@ -4486,15 +4486,15 @@
 <td>TP</td>
 <td>1 h 30</td>
 <td>Qualification et chronologie</td>
-<td>incidents-cible, ou extraits</td>
+<td>incidents-cible</td>
 </tr>
 <tr>
 <td>5</td>
 <td><a href="05-defi-jour-1/">Défi du jour 1</a></td>
 <td>mise en situation</td>
 <td>45 min</td>
-<td>Fiche d’incident</td>
-<td>incidents-cible, ou extraits</td>
+<td>Attaque et fiche d'incident, en autonomie</td>
+<td>incidents-cible, incidents-attaquante</td>
 </tr>
 </tbody>
 </table>
@@ -4587,24 +4587,24 @@
 <td><a href="13-defi-final/">Défi final</a></td>
 <td>mise en situation</td>
 <td>1 h 30</td>
-<td>Investigation et décisions sur dossier</td>
-<td>aucune</td>
+<td>Variante de persistance (clé SSH) + volet crise</td>
+<td>incidents-cible, incidents-attaquante</td>
 </tr>
 </tbody>
 </table>
-<p>Le jour 3 se joue sur table ou par écrit. Le défi final comporte une analyse technique sur dossier.</p>
+<p>Les parties 10 à 12 du jour 3 se jouent sans VM (cours, exercice sur table, rapport écrit). Le défi final (partie 13) revient aux VM du lab pour une variante technique à traiter de bout en bout, avant son volet crise.</p>
 <h2 id="schema-du-lab">Schéma du lab<a class="headerlink" href="#schema-du-lab" title="Permanent link">&para;</a></h2>
 <figure>
 <p><img alt="Schéma du lab : deux VM Debian reliées par un réseau NAT 192.168.8.0/24" loading="lazy" src="images/schema-lab.svg" /></p>
 <figcaption>
-<p>La VM incidents-cible héberge l'intranet et les journaux à analyser. La seconde VM représente la source réseau du scénario.</p>
+<p>incidents-attaquante mène le scénario (scan, force brute, persistance) ; incidents-cible héberge l'intranet et les journaux à surveiller et à investiguer.</p>
 </figcaption>
 </figure>
 <h2 id="plan-dadressage">Plan d'adressage<a class="headerlink" href="#plan-dadressage" title="Permanent link">&para;</a></h2>
 <p>Brancher les machines sur un même <strong>réseau virtuel privé</strong>. Le <strong>NAT</strong> permet aux VM de joindre Internet pour installer les paquets en passant par l'hôte. La <strong>passerelle</strong> est l'adresse utilisée par les VM pour atteindre les autres réseaux. Dans <code>192.168.8.100/24</code>, le suffixe <code>/24</code> correspond au masque <code>255.255.255.0</code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Choisir un réseau qui ne chevauche pas un réseau existant</p>
-<p>Les adresses du tableau correspondent au réseau utilisé dans ce parcours. Si l'hyperviseur utilise un autre sous-réseau ou si <code>192.168.8.0/24</code> est déjà utilisé par le réseau du PC, choisir un sous-réseau privé libre. Choisir les adresses fixes hors de la plage DHCP ou les réserver. Reporter les adresses choisies dans les vérifications, les redirections, les commandes de transfert et la règle de confinement. Les extraits historiques gardent leurs propres adresses.</p>
+<p>Les adresses du tableau correspondent au réseau utilisé dans ce parcours. Si l'hyperviseur utilise un autre sous-réseau ou si <code>192.168.8.0/24</code> est déjà utilisé par le réseau du PC, choisir un sous-réseau privé libre. Choisir les adresses fixes hors de la plage DHCP ou les réserver, puis reporter les adresses choisies dans les vérifications, les redirections, les commandes de transfert et la règle de confinement.</p>
 </div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">KVM / virt-manager (ce lab)</label><label for="__tabbed_1_2">VMware Workstation</label><label for="__tabbed_1_3">VirtualBox</label><label for="__tabbed_1_4">Proxmox VE</label></div>
 <div class="tabbed-content">
@@ -4747,10 +4747,10 @@
 </thead>
 <tbody>
 <tr>
-<td>Lab préparé</td>
+<td>incidents-cible, incidents-attaquante</td>
 <td><code>root</code></td>
 <td><code>TutoIncidents-Lab1!</code></td>
-<td>console locale. Avec l'installation manuelle de la partie 2, utiliser <code>sudo -i</code> depuis <code>adminlab</code></td>
+<td>superutilisateur (ou <code>sudo -i</code> depuis <code>adminlab</code>)</td>
 </tr>
 <tr>
 <td>incidents-cible, incidents-attaquante</td>
@@ -4790,18 +4790,16 @@
 <td>1</td>
 <td>1 Go</td>
 <td>10 Go</td>
-<td>1 Go de RAM par VM</td>
+<td>tient sur un PC de 16 Go avec les deux VM démarrées en même temps et l'hyperviseur ouvert</td>
 </tr>
 </tbody>
 </table>
+<p>Avec la configuration minimale (1 vCPU / 1 Go par VM), le scan nmap et la force brute Hydra (15 mots de passe) s'exécutent sans ralentissement perceptible ; seule l'installation initiale des paquets est un peu plus lente.</p>
 <h2 id="instantanes-conseilles">Instantanés conseillés<a class="headerlink" href="#instantanes-conseilles" title="Permanent link">&para;</a></h2>
+<p>Prendre un instantané à chaque jalon du TP permet de revenir en arrière sans tout refaire, et de reprendre un défi depuis le bon point de départ.</p>
 <div class="admonition info">
 <p class="admonition-title">Un instantané n'est pas une sauvegarde</p>
-<p>Un <strong>instantané</strong> conserve un point de reprise lié aux disques de la VM. Pour récupérer d'une perte des disques, il faut une sauvegarde indépendante. Prendre les instantanés depuis le PC hôte. Sur les hyperviseurs à interface graphique, utiliser la commande d'instantané de la VM concernée et reprendre les mêmes noms.</p>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">Reprendre le lab KVM préparé</p>
-<p>L'instantané <code>00-systemes-prets</code> est interne et les suivants sont des instantanés disque externes. Utiliser une copie de travail préparée dans l'état voulu. Éviter la restauration directe de <code>00</code> depuis la chaîne externe : la cohérence des fichiers de la chaîne dépend de la procédure de reprise. Un instantané disque seul conserve les données du disque, sans le contenu de la mémoire vive.</p>
+<p>Un instantané dépend du disque de la VM au moment où il a été pris : il ne protège pas d'une panne de disque et ne remplace pas une sauvegarde externe. Il sert ici à revenir rapidement à un point précis du scénario.</p>
 </div>
 <table>
 <thead>
@@ -4820,7 +4818,7 @@
 <tr>
 <td>incidents-cible, incidents-attaquante</td>
 <td><code>01-attaque-simulee</code></td>
-<td>scénario déjà en place, avant l'analyse et le confinement (parties 3 à 6)</td>
+<td>juste après l'attaque, avant l'analyse et le confinement (fin de la partie 3)</td>
 </tr>
 <tr>
 <td>incidents-cible</td>
@@ -4839,15 +4837,7 @@
 </tr>
 </tbody>
 </table>
-<div class="admonition note">
-<p class="admonition-title">Démarrer la copie de travail KVM</p>
-<p>Dans le dossier local du lab préparé, le disque privé <code>reprise/01-attaque-simulee-cible.qcow2</code> contient l'état de départ. Conserver ce fichier comme référence. En faire une copie distincte et, dans virt-manager, créer une VM avec <strong>Importer une image disque existante</strong>. Choisir la copie du disque, Debian 13, 2 Go de RAM et 2 vCPU. Attacher la VM au réseau NAT du lab. Laisser la cible d'origine éteinte pendant l'utilisation de cette copie : elles ont la même adresse. Ouvrir la console de la VM de travail avec <code>adminlab</code>, puis vérifier les traces de la <a href="03-detecter-journaux-indicateurs/">partie 3</a>.</p>
-<p>Dans un terminal Bash sur l'hôte, renseigner le <strong>nom libvirt de la copie</strong>. Il peut différer du nom affiché dans la console Debian. Remplacer le nom d'exemple par celui indiqué dans virt-manager.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">vm_cible</span><span class="o">=</span><span class="s1">'incidents-cible-travail'</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>virsh<span class="w"> </span>-c<span class="w"> </span>qemu:///system<span class="w"> </span>domblklist<span class="w"> </span><span class="s2">"</span><span class="nv">$vm_cible</span><span class="s2">"</span>
-</code></pre></div>
-<p>Lire la colonne <code>Source</code> pour <code>vda</code>. Elle doit désigner le disque de la copie ou le fichier d'instantané externe devenu actif pour cette copie. Utiliser ce terminal hôte pour les instantanés des parties 6 à 8. Si un autre terminal est ouvert, y redéfinir <code>vm_cible</code> et vérifier son disque.</p>
-</div>
+<p>Sous <strong>KVM / virt-manager</strong>, chaque instantané se prend avec <code>virsh snapshot-create-as &lt;vm&gt; &lt;nom&gt; "&lt;description&gt;"</code> et se restaure avec <code>virsh snapshot-revert &lt;vm&gt; &lt;nom&gt;</code>. Sous <strong>VMware Workstation</strong>, <strong>VirtualBox</strong> ou <strong>Proxmox VE</strong>, utiliser la fonction d'instantané (<em>snapshot</em>) de l'interface, en reprenant les mêmes noms.</p>
 <h2 id="logiciels-a-telecharger">Logiciels à télécharger<a class="headerlink" href="#logiciels-a-telecharger" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

@@ -4494,8 +4494,8 @@
 <p>Éradiquer avant d'avoir collecté de preuves, c'est détruire ce qui aurait permis de comprendre l'étendue réelle de l'intrusion, d'alimenter une éventuelle procédure judiciaire, ou de vérifier que l'éradication a bien tout couvert. C'est pourquoi ce parcours confine dans cette partie, <strong>sans toucher à la tâche cron posée par l'attaquant</strong>, et réserve l'éradication à la fin de la partie 7, une fois les preuves en sécurité.</p>
 </div>
 <h2 id="2-confiner-incidents-cible">2. Confiner <code>incidents-cible</code><a class="headerlink" href="#2-confiner-incidents-cible" title="Permanent link">&para;</a></h2>
-<p>🛟 Partir de la copie de travail dans l'état <code>01-attaque-simulee</code>. Si cet état est indisponible, utiliser les sorties ci-dessous pour expliquer ce que chaque contrôle vérifie.</p>
-<p>1️⃣ Ouvrir la <strong>console de la VM cible</strong> et exécuter <code>sudo -i</code> depuis <code>adminlab</code>. Garder la console ouverte pendant le réglage du pare-feu. C'est l'accès de secours si la configuration coupe le réseau.</p>
+<p>🛟 Partir de l'instantané <code>01-attaque-simulee</code> (fin de la partie 3).</p>
+<p>1️⃣ Ouvrir la <strong>console de <code>incidents-cible</code></strong> (dans l'interface de l'hyperviseur) et passer administrateur avec <code>sudo -i</code> depuis <code>adminlab</code>. Garder cette console ouverte pendant tout le réglage du pare-feu : c'est l'accès de secours si une règle coupe le réseau par erreur.</p>
 <h3 id="21-verrouiller-le-compte-compromis">2.1 Verrouiller le compte compromis<a class="headerlink" href="#21-verrouiller-le-compte-compromis" title="Permanent link">&para;</a></h3>
 <p>1️⃣ Sur <code>incidents-cible</code>, vérifier qu'aucune session du compte <code>support</code> n'est active, puis verrouiller son mot de passe. <code>who</code> affiche les sessions enregistrées et <code>ps -u support</code> liste les processus du compte. Si une session est encore active, noter ses caractéristiques et décider de son arrêt depuis la console avant de poursuivre.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>root@incidents-cible:~# who | grep support
@@ -4546,7 +4546,7 @@
 <figure>
 <p><img alt="Sorties de nftables montrant un paquet bloqué en entrée et un en sortie pour l'adresse 192.168.8.200" loading="lazy" src="../images/06-001-nftables.png" /></p>
 <figcaption>
-<p>Le test dans un espace réseau isolé de la VM montre un paquet rejeté dans chaque sens, avec un accès maintenu vers une autre adresse.</p>
+<p>Les compteurs de <code>incidents-cible</code> : un paquet bloqué en entrée (<code>ip saddr</code>) et un en sortie (<code>ip daddr</code>) vers 192.168.8.200. Le trafic vers une autre adresse n'est pas affecté.</p>
 </figcaption>
 </figure>
 <div class="admonition question">
@@ -4569,11 +4569,10 @@
 </div>
 <div class="admonition success">
 <p class="admonition-title">Prendre l'instantané <code>02-confinement</code></p>
-<p>🛟 Compte verrouillé, trafic filtré dans les deux sens et tâche cron toujours présente. Dans la console de la cible, exécuter <code>sync</code> pour écrire les modifications en attente sur le disque. Si la VM peut être arrêtée, l'éteindre proprement avant la prise de l'instantané. Sous KVM, lancer ensuite la commande depuis le <a href="../#instantanes-conseilles">terminal hôte où la copie est identifiée</a>. Avec un autre hyperviseur, prendre l'instantané de la copie dans son interface.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>virsh<span class="w"> </span>-c<span class="w"> </span>qemu:///system<span class="w"> </span>snapshot-create-as<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="s2">"</span><span class="si">${</span><span class="nv">vm_cible</span><span class="p">:?Renseigner le nom libvirt de la copie</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="m">02</span>-confinement<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span>--disk-only<span class="w"> </span>--atomic<span class="w"> </span><span class="s2">"compte support verrouillé, trafic vers et depuis 192.168.8.200 bloqué"</span>
+<p>🛟 Compte verrouillé, trafic filtré dans les deux sens et tâche cron toujours présente (volontairement, pour la collecte de la partie 7).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>virsh<span class="w"> </span>snapshot-create-as<span class="w"> </span>incidents-cible<span class="w"> </span><span class="m">02</span>-confinement<span class="w"> </span><span class="s2">"compte support verrouillé, trafic vers et depuis 192.168.8.200 bloqué"</span>
 </code></pre></div>
+<p>Sous VMware Workstation, VirtualBox ou Proxmox VE, prendre l'instantané équivalent depuis l'interface.</p>
 </div>
 <h2 id="3-les-strategies-deradication">3. Les stratégies d'éradication<a class="headerlink" href="#3-les-strategies-deradication" title="Permanent link">&para;</a></h2>
 <p>Une fois les preuves collectées (partie 7), plusieurs stratégies d'éradication sont possibles, de la plus légère à la plus radicale :</p>

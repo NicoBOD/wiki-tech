@@ -4571,7 +4571,7 @@
 <h1 id="2-se-preparer-equipe-roles-procedures-montage-du-lab">2. Se préparer : équipe, rôles, procédures, montage du lab<a class="headerlink" href="#2-se-preparer-equipe-roles-procedures-montage-du-lab" title="Permanent link">&para;</a></h1>
 <div class="admonition abstract">
 <p class="admonition-title">Résumé</p>
-<p>Préparer les rôles, les accès et les journaux permet de commencer l'analyse dès les premiers signalements. Cette partie présente l'équipe type, les rôles et les documents qui se préparent <strong>avant</strong> qu'un incident survienne, puis bascule en pratique : on construit les deux machines virtuelles du lab qui serviront jusqu'à la fin du parcours.</p>
+<p>La préparation est la phase la plus longue et la moins visible de la réponse à incident : c'est elle qui décide si un incident se traite en deux heures ou en deux jours. Cette partie présente l'équipe type, les rôles et les documents qui se préparent <strong>avant</strong> qu'un incident survienne, puis bascule en pratique : on construit les deux machines virtuelles du lab qui serviront jusqu'à la fin du parcours.</p>
 </div>
 <table>
 <thead>
@@ -4587,11 +4587,11 @@
 </tr>
 <tr>
 <td>Durée estimée</td>
-<td>1 h 30 (installation des deux VM comprise)</td>
+<td>1 h 30 (dont environ 30 minutes d'installation des deux VM)</td>
 </tr>
 <tr>
 <td>Version décrite</td>
-<td>Debian 13.7 « trixie », OpenSSH 10.0, nginx 1.26, auditd (paquet <code>audit</code> 1:4.0.2-2+deb13u1)</td>
+<td>Debian 13.7 « trixie », OpenSSH 10.0, nginx 1.26, auditd (paquet <code>audit</code> 1:4.0.2-2+deb13u1), nmap 7.95, Hydra 9.5</td>
 </tr>
 <tr>
 <td>Place dans le parcours</td>
@@ -4664,7 +4664,7 @@
 </ul>
 <p>Ce parcours ne peut pas restituer des mois de préparation réelle. Les parties 3 et 4 partent du principe qu'un minimum de préparation existe déjà (journalisation activée) pour se concentrer sur la détection et l'analyse ; la partie suivante construit ce minimum dans le lab.</p>
 <h2 id="2-monter-le-lab">2. Monter le lab<a class="headerlink" href="#2-monter-le-lab" title="Permanent link">&para;</a></h2>
-<p>Le scénario du parcours oppose deux machines Debian 13 : <strong><code>incidents-cible</code></strong>, qui héberge un petit intranet et un accès SSH, et <strong><code>incidents-attaquante</code></strong>, qui joue le rôle de l'attaquant. Pour monter le lab depuis zéro, créer les deux VM ci-dessous. Si les VM et l'état <code>01-attaque-simulee</code> sont déjà fournis, passer à <a href="../03-detecter-journaux-indicateurs/">la lecture des journaux</a>.</p>
+<p>Le scénario du parcours oppose deux machines Debian 13 : <strong><code>incidents-cible</code></strong>, qui héberge un petit intranet et un accès SSH, et <strong><code>incidents-attaquante</code></strong>, qui joue le rôle de l'attaquant. Les deux VM sont créées de la même façon ; seuls le nom de machine, l'adresse IP et les logiciels installés ensuite changent.</p>
 <h3 id="21-reglages-communs-aux-deux-vm">2.1 Réglages communs aux deux VM<a class="headerlink" href="#21-reglages-communs-aux-deux-vm" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4692,7 +4692,7 @@
 </tr>
 <tr>
 <td>Image d'installation</td>
-<td><a href="https://www.debian.org/distrib/netinst">ISO <code>netinst</code> Debian 13 pour amd64</a></td>
+<td><code>debian-13.7.0-amd64-netinst.iso</code>, ou la version 13.x la plus récente</td>
 </tr>
 </tbody>
 </table>
@@ -4702,12 +4702,12 @@
 <ol>
 <li>🖥️ <strong>File &gt; New Virtual Machine</strong>, <strong>Installer disc image file (iso)</strong> avec l'image Debian, puis <strong>Linux</strong> / <strong>Debian 13.x 64-bit</strong>.</li>
 <li>🖥️ Nommer la VM (<code>incidents-cible</code> ou <code>incidents-attaquante</code>), disque <strong>10 Go</strong>, puis <strong>Customize Hardware</strong> : <strong>Memory</strong> 2048 Mo, <strong>Processors</strong> 2.</li>
-<li>🖥️ Avant le démarrage, relever le <a href="../#plan-dadressage">sous-réseau et la passerelle de VMnet8</a>. Raccorder les deux VM à ce même réseau NAT et choisir deux adresses libres.</li>
+<li>🖥️ Avant le premier démarrage : <strong>Edit &gt; Virtual Network Editor</strong>, sélectionner <strong>VMnet8 (NAT)</strong>, régler le sous-réseau sur <strong>192.168.8.0 / 255.255.255.0</strong> (la passerelle NAT devient automatiquement <code>.2</code>). Dans les réglages de la VM, laisser la carte réseau sur <strong>VMnet8</strong>.</li>
 </ol>
 </div>
 <div class="tabbed-block">
 <ol>
-<li>🖥️ <strong>Fichier &gt; Outils &gt; Gestionnaire de réseau &gt; Réseaux NAT</strong>, créer un réseau NAT sur <strong>192.168.8.0/24</strong> si ce sous-réseau est libre, puis désactiver son serveur DHCP pour saisir les adresses à l'installation.</li>
+<li>🖥️ <strong>Fichier &gt; Outils &gt; Gestionnaire de réseau hôte &gt; Réseaux NAT</strong>, créer un réseau NAT sur <strong>192.168.8.0/24</strong>, puis désactiver son serveur DHCP (on fixera les adresses dans chaque VM).</li>
 <li>🖥️ <strong>Machine &gt; Nouvelle…</strong>, nommer la VM, image ISO de Debian, type <strong>Linux</strong> / <strong>Debian (64-bit)</strong>. Laisser l'<strong>installation automatique</strong> décochée.</li>
 <li>🖥️ Mémoire <strong>2048 Mo</strong>, <strong>2 processeurs</strong>, disque <strong>10 Go</strong> dynamique.</li>
 <li>🖥️ <strong>Configuration &gt; Réseau</strong>, carte 1 en mode <strong>Réseau NAT</strong>, sélectionner le réseau créé à l'étape 1.</li>
@@ -4715,7 +4715,7 @@
 </div>
 <div class="tabbed-block">
 <ol>
-<li>🖥️ Préparer un pont Linux dédié avec sortie NAT selon le <a href="../#plan-dadressage">plan d'adressage Proxmox</a>. Dans l'exemple, le pont <code>vmbr1</code> a l'adresse <code>192.168.8.1/24</code>.</li>
+<li>🖥️ Si ce n'est pas déjà fait : créer un bridge <strong><code>vmbr1</code></strong> (Système &gt; Réseau) avec l'adresse <strong>192.168.8.1/24</strong>, cocher <strong>Autostart</strong> et <strong>NAT/Masquerade</strong>.</li>
 <li>🖥️ <strong>Créer VM</strong>, système Linux, type de disque invité <strong>Debian 13.x</strong>, ISO de Debian.</li>
 <li>🖥️ Processeur <strong>2 vCPU</strong>, mémoire <strong>2048 Mo</strong>, disque <strong>10 Go</strong> (stockage <code>local-lvm</code> ou équivalent).</li>
 <li>🖥️ Réseau : bridge <strong><code>vmbr1</code></strong>.</li>
@@ -4723,8 +4723,8 @@
 </div>
 <div class="tabbed-block">
 <ol>
-<li>🖥️ Relever les réseaux disponibles avec <code>virsh -c qemu:///system net-list --all</code>, puis vérifier le sous-réseau du réseau NAT choisi comme indiqué dans le <a href="../#plan-dadressage">plan d'adressage</a>.</li>
-<li>🖥️ <strong>Nouvelle VM</strong>, choisir le média d'installation ISO, mémoire <strong>2048 Mio</strong>, <strong>2 vCPU</strong>, disque <strong>10 Go</strong> (format qcow2). Attacher les deux VM au même réseau NAT.</li>
+<li>🖥️ Le réseau NAT <strong><code>default</code></strong> de libvirt (192.168.8.0/24) est créé automatiquement à l'installation de KVM ; vérifier avec <code>virsh net-list --all</code>.</li>
+<li>🖥️ <strong>Nouvelle VM</strong>, importer l'ISO Debian, mémoire <strong>2048 Mio</strong>, <strong>2 vCPU</strong>, disque <strong>10 Go</strong> (format qcow2), réseau <strong>default</strong>.</li>
 </ol>
 </div>
 </div>
@@ -4757,12 +4757,12 @@
 </tr>
 <tr>
 <td>Configuration réseau</td>
-<td>IP statique <strong>192.168.8.100/24</strong>, passerelle selon le <a href="../#plan-dadressage">réseau du lab</a>, serveur DNS <code>1.1.1.1</code> si accessible</td>
+<td>IP statique <strong>192.168.8.100/24</strong>, passerelle selon l'hyperviseur (voir le <a href="../#plan-dadressage">plan d'adressage</a>), DNS <code>1.1.1.1</code></td>
 <td>IP statique <strong>192.168.8.200/24</strong>, même passerelle et DNS</td>
 </tr>
 <tr>
 <td>Mot de passe de <code>root</code></td>
-<td>laisser les deux champs vides pour que Debian configure <code>sudo</code> pour <code>adminlab</code></td>
+<td><code>TutoIncidents-Lab1!</code></td>
 <td>idem</td>
 </tr>
 <tr>
@@ -4787,13 +4787,9 @@
 </tr>
 </tbody>
 </table>
-<p>Si la configuration automatique du réseau est proposée, revenir au menu de configuration réseau de l'installateur et choisir la configuration manuelle pour saisir les valeurs du tableau. Si le réseau utilise un autre sous-réseau, remplacer les deux adresses d'exemple par celles relevées. Voir le <a href="https://www.debian.org/releases/trixie/amd64/ch06s03.fr.html">guide d'installation Debian 13</a>.</p>
-<div class="admonition question">
-<p class="admonition-title">Que fait <code>sudo</code> ?</p>
-<p>Il exécute une commande avec les droits d'administration quand le compte y est autorisé. Après l'installation manuelle, ouvrir une console avec <code>adminlab</code> et exécuter <code>sudo -v</code>. Saisir le mot de passe d'<code>adminlab</code> si Debian le demande. Le terminal masque les caractères pendant la saisie.</p>
-</div>
+<p>L'installation dure 10 à 15 minutes par VM.</p>
 <h3 id="23-installer-les-services-propres-a-chaque-vm">2.3 Installer les services propres à chaque VM<a class="headerlink" href="#23-installer-les-services-propres-a-chaque-vm" title="Permanent link">&para;</a></h3>
-<p>1️⃣ Sur <strong><code>incidents-cible</code></strong>, vérifier la résolution du dépôt avec <code>getent ahostsv4 deb.debian.org</code>. Une ou plusieurs lignes d'adresse indiquent que le nom a été résolu. Installer ensuite le serveur web et la journalisation :</p>
+<p>1️⃣ Sur <strong><code>incidents-cible</code></strong>, installer le serveur web et la journalisation :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>adminlab@incidents-cible:~$ sudo apt update &amp;&amp; sudo apt install -y nginx rsyslog auditd cron
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>[...]
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>adminlab@incidents-cible:~$ nginx -v
@@ -4804,13 +4800,20 @@
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>active
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>active
 </code></pre></div>
-<div class="admonition note">
-<p class="admonition-title">À quoi servent les paquets installés ?</p>
-<p><code>nginx</code> sert la page web. <code>rsyslog</code> écrit notamment les événements d'authentification dans un fichier. <code>auditd</code> conserve les événements signalés par les règles d'audit Linux. <code>cron</code> exécute les tâches planifiées et permet de consulter leur configuration avec <code>crontab</code>.</p>
+<div class="admonition question">
+<p class="admonition-title">Pourquoi installer <code>cron</code> explicitement ?</p>
+<p>Sur une installation Debian minimale (dont l'image utilisée pour ce lab), le paquet <code>cron</code> n'est pas toujours présent par défaut. Il est pourtant nécessaire pour la partie 3 : c'est par une tâche planifiée qu'un attaquant installe sa persistance.</p>
 </div>
-<p>Sur la cible, créer le compte <code>support</code> avec le mot de passe indiqué dans le <a href="../#comptes-et-mots-de-passe">tableau des comptes</a>. Il sera le compte examiné pendant l'investigation.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>adduser<span class="w"> </span>support
+<p>Créer ensuite un compte supplémentaire <strong><code>support</code></strong>, avec un mot de passe volontairement faible — ce sera le point d'entrée du scénario des parties 3 et 4 :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>adminlab@incidents-cible:~$ sudo adduser support
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Ajout de l'utilisateur « support »...
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>[...]
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>Entrez le nouveau mot de passe UNIX : soleil123
 </code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Pourquoi un mot de passe faible délibéré ?</p>
+<p>En dehors de ce lab, ne jamais créer un compte avec un mot de passe aussi simple, même « pour tester » : un service exposé sur Internet avec un mot de passe de ce type est retrouvé et attaqué en quelques heures par des robots qui scannent en continu. Ici, l'objectif est pédagogique : observer, en environnement fermé, ce qu'un tel mot de passe permet à un attaquant, et surtout <strong>comment on le détecte</strong>.</p>
+</div>
 <p>1️⃣ Toujours sur <code>incidents-cible</code>, créer un petit fichier de données fictives — il servira d'enjeu dans les parties 10, 11 et 13 (jour 3) :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>adminlab@incidents-cible:~$ sudo mkdir -p /srv/donnees
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>adminlab@incidents-cible:~$ sudo tee /srv/donnees/clients.csv &lt;&lt;'EOF'
@@ -4822,61 +4825,87 @@
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>5;Leroy;Lea;lea.leroy@exemple.invalid;0600000005
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>EOF
 </code></pre></div>
-<p>2️⃣ Sur <strong><code>incidents-attaquante</code></strong>, installer les clients nécessaires aux contrôles de connectivité :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>curl<span class="w"> </span>openssh-client<span class="w"> </span>iputils-ping
+<p>2️⃣ Sur <strong><code>incidents-attaquante</code></strong>, installer les outils d'attaque et d'analyse réseau :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>adminlab@incidents-attaquante:~$ sudo apt update &amp;&amp; sudo apt install -y nmap hydra sshpass netcat-openbsd dnsutils
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>[...]
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>adminlab@incidents-attaquante:~$ nmap --version | head -1
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>Nmap version 7.95 ( https://nmap.org )
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>adminlab@incidents-attaquante:~$ hydra -h | head -1
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>Hydra v9.5 (c) 2023 by van Hauser/THC &amp; David Maciejak
+</code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title">Un usage strictement limité à ce lab</p>
+<p><code>hydra</code> est un outil d'audit de mots de passe reconnu, utilisé par les professionnels de la sécurité dans le cadre de tests d'intrusion <strong>autorisés</strong>. L'utiliser contre un système sans l'autorisation explicite et écrite de son propriétaire est <strong>un délit</strong> en France (article 323-1 du code pénal, accès ou maintien frauduleux dans un système de traitement automatisé de données). Dans ce lab, il ne sert que contre <code>incidents-cible</code>, une machine que l'on a soi-même créée dans un réseau isolé.</p>
+</div>
+<p>Toujours sur <code>incidents-attaquante</code>, préparer la liste de mots de passe qui servira à la force brute de la partie 3 :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>adminlab@incidents-attaquante:~$ cat &gt; /home/adminlab/mots-de-passe.txt &lt;&lt;'EOF'
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>123456
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>password
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>azerty
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>azerty123
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>qwerty
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>motdepasse
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>admin
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>bienvenue
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>soleil
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>soleil123
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>iloveyou
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>letmein
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>football
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>marseille
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>support123
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>EOF
 </code></pre></div>
 <h3 id="24-preparer-la-detection-les-regles-daudit">2.4 Préparer la détection : les règles d'audit<a class="headerlink" href="#24-preparer-la-detection-les-regles-daudit" title="Permanent link">&para;</a></h3>
-<p>La préparation ne s'arrête pas à installer des logiciels : les règles indiquent quels événements Linux doit transmettre à <code>auditd</code> pour ce scénario. 1️⃣ Sur <code>incidents-cible</code>, définir des règles qui serviront à l'analyse de la partie 4 — en particulier, surveiller toute modification des tâches planifiées :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>adminlab@incidents-cible:~$ sudo tee /etc/audit/rules.d/50-lab-incident.rules &lt;&lt;'EOF'
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>## Lab incidents : journaliser les commandes lancées par les comptes utilisateurs, les changements de planification et l'accès au fichier de données clients
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>-a always,exit -F arch=b64 -S execve -F auid&gt;=1000 -F auid!=unset -k cmd_utilisateur
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>-w /var/spool/cron/crontabs -p wa -k cron_modif
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>-w /etc/passwd -p wa -k comptes_modif
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>-w /etc/ssh/sshd_config -p wa -k ssh_conf
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>-w /srv/donnees/clients.csv -p r -k lecture_donnees_clients
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>EOF
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>adminlab@incidents-cible:~$ sudo augenrules --load
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>adminlab@incidents-cible:~$ sudo systemctl restart auditd
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>adminlab@incidents-cible:~$ sudo auditctl -l
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>-a always,exit -F arch=b64 -S execve -F auid&gt;=1000 -F auid!=-1 -F key=cmd_utilisateur
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>-w /var/spool/cron/crontabs -p wa -k cron_modif
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>-w /etc/passwd -p wa -k comptes_modif
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>-w /etc/ssh/sshd_config -p wa -k ssh_conf
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>-w /srv/donnees/clients.csv -p r -k lecture_donnees_clients
+<p>La préparation ne s'arrête pas à installer des logiciels : sans configuration, <code>auditd</code> tourne mais ne surveille rien de précis. 1️⃣ Sur <code>incidents-cible</code>, définir des règles qui serviront à l'analyse de la partie 4 — en particulier, surveiller toute modification des tâches planifiées :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>adminlab@incidents-cible:~$ sudo tee /etc/audit/rules.d/50-lab-incident.rules &lt;&lt;'EOF'
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>## Lab incidents : journaliser les commandes lancées par les comptes utilisateurs, les changements de planification et l'accès au fichier de données clients
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>-a always,exit -F arch=b64 -S execve -F auid&gt;=1000 -F auid!=unset -k cmd_utilisateur
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>-w /var/spool/cron/crontabs -p wa -k cron_modif
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>-w /etc/passwd -p wa -k comptes_modif
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>-w /etc/ssh/sshd_config -p wa -k ssh_conf
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>-w /srv/donnees/clients.csv -p r -k lecture_donnees_clients
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>EOF
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>adminlab@incidents-cible:~$ sudo augenrules --load
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>adminlab@incidents-cible:~$ sudo auditctl -l
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>-a always,exit -F arch=b64 -S execve -F auid&gt;=1000 -F auid!=-1 -F key=cmd_utilisateur
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>-w /var/spool/cron/crontabs -p wa -k cron_modif
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>-w /etc/passwd -p wa -k comptes_modif
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>-w /etc/ssh/sshd_config -p wa -k ssh_conf
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>-w /srv/donnees/clients.csv -p r -k lecture_donnees_clients
 </code></pre></div>
-<p>La clé <strong><code>cron_modif</code></strong> est celle qu'utilisera la partie 4 pour retrouver qui a modifié une tâche planifiée ; <strong><code>lecture_donnees_clients</code></strong> sert à repérer les ouvertures en lecture du fichier de données aux parties 4 et 7. Sans ces règles écrites maintenant, l'information n'existera tout simplement pas dans les journaux au moment de l'analyser.</p>
+<p>La clé <strong><code>cron_modif</code></strong> est celle qu'utilisera la partie 4 pour retrouver qui a modifié une tâche planifiée ; <strong><code>lecture_donnees_clients</code></strong> servira à prouver, parties 7 et 10, qu'un compte a lu le fichier de données. Sans ces règles écrites maintenant, l'information n'existera tout simplement pas dans les journaux au moment de l'analyser.</p>
 <div class="admonition question">
 <p class="admonition-title">Ces règles couvrent-elles tout ce qu'un attaquant pourrait faire ?</p>
-<p>Les règles correspondent à des opérations et à des chemins précis. Le défi final fait examiner ce que le journal permet d'établir à propos d'un fichier qui n'est pas surveillé.</p>
+<p>Non — aucune liste de règles n'est jamais exhaustive. Le défi final (partie 13) fait découvrir, de façon volontaire, un moyen de persistance que ces règles précises ne couvrent pas.</p>
 </div>
 <h3 id="25-verifier-son-lab">2.5 Vérifier son lab<a class="headerlink" href="#25-verifier-son-lab" title="Permanent link">&para;</a></h3>
 <div class="admonition success">
 <p class="admonition-title">Vérifier son lab</p>
 <p>Depuis <code>incidents-attaquante</code>, vérifier que les deux machines se joignent et que le service web répond :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>adminlab@incidents-attaquante:~$ ping -c1 192.168.8.100
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>PING 192.168.8.100 (192.168.8.100) 56(84) bytes of data.
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>64 bytes from 192.168.8.100: icmp_seq=1 ttl=64 time=0.175 ms
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>adminlab@incidents-attaquante:~$ curl -s -o /dev/null -w "%{http_code}\n" http://192.168.8.100
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>200
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>root@incidents-attaquante:~# ping -c1 192.168.8.100
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>PING 192.168.8.100 (192.168.8.100) 56(84) bytes of data.
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>64 bytes from 192.168.8.100: icmp_seq=1 ttl=64 time=0.175 ms
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>root@incidents-attaquante:~# curl -s -o /dev/null -w "%{http_code}\n" http://192.168.8.100
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>200
 </code></pre></div>
-<p>Un code HTTP <strong>200</strong> indique que le serveur a traité la requête avec succès. Si le contrôle échoue, vérifier l'adresse avec <code>ip -4 -br addr</code>, le réseau sélectionné pour chaque VM, puis l'état du service sur la cible avec <code>systemctl is-active nginx</code>.</p>
-</div>
-<p>🌐 Sur un poste qui peut joindre le réseau du lab, ouvrir <code>http://192.168.8.100/</code>. Avec les redirections VirtualBox du <a href="../#plan-dadressage">plan d'adressage</a>, ouvrir <code>http://127.0.0.1:8080/</code> depuis le PC hôte. Sur une installation manuelle, la page d'accueil de nginx peut différer de l'intranet de l'état préparé.</p>
+<p>Un code <strong>200</strong> confirme que nginx répond. Un <code>ping</code> qui échoue, à ce stade, vient presque toujours d'un réseau mal choisi dans l'hyperviseur (vérifier que les deux VM sont bien sur le même réseau NAT).</p>
+<p>🌐 Depuis un navigateur sur le PC hôte, ouvrir <code>http://192.168.8.100/</code> affiche la page de l'intranet :</p>
 <figure>
 <p><img alt="Page de l'intranet de la Société Lumière servie par nginx sur incidents-cible" loading="lazy" src="../images/02-001-nginx.png" /></p>
 <figcaption>
-<p>La page de l'état fourni confirme que le navigateur atteint la cible en HTTP.</p>
+<p>La page d'accueil de l'intranet, servie par nginx sur la cible.</p>
 </figcaption>
 </figure>
+</div>
 <div class="admonition success">
 <p class="admonition-title">Prendre l'instantané <code>00-systemes-prets</code></p>
-<p>🛟 Les deux VM sont prêtes, avant toute attaque, avec les règles d'audit en place. Cet état sert de point de reprise de la configuration initiale. À partir de ces VM neuves, suivre l'analyse sur extraits. Pour réaliser la suite sur l'état préparé, ouvrir la <a href="../#instantanes-conseilles">copie de travail KVM</a>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>virsh<span class="w"> </span>-c<span class="w"> </span>qemu:///system<span class="w"> </span>snapshot-create-as<span class="w"> </span>incidents-cible<span class="w"> </span><span class="m">00</span>-systemes-prets<span class="w"> </span>--disk-only<span class="w"> </span>--atomic<span class="w"> </span><span class="s2">"avant toute attaque, auditd configuré"</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>virsh<span class="w"> </span>-c<span class="w"> </span>qemu:///system<span class="w"> </span>snapshot-create-as<span class="w"> </span>incidents-attaquante<span class="w"> </span><span class="m">00</span>-systemes-prets<span class="w"> </span>--disk-only<span class="w"> </span>--atomic<span class="w"> </span><span class="s2">"avant toute attaque"</span>
+<p>🛟 Les deux VM sont prêtes, avant toute attaque, avec les règles d'audit en place. C'est le point de départ auquel revenir pour reprendre le scénario depuis zéro.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>virsh<span class="w"> </span>snapshot-create-as<span class="w"> </span>incidents-cible<span class="w"> </span><span class="m">00</span>-systemes-prets<span class="w"> </span><span class="s2">"avant toute attaque, auditd configuré"</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>virsh<span class="w"> </span>snapshot-create-as<span class="w"> </span>incidents-attaquante<span class="w"> </span><span class="m">00</span>-systemes-prets<span class="w"> </span><span class="s2">"avant toute attaque"</span>
 </code></pre></div>
-<p>Sous VMware Workstation ou VirtualBox, l'équivalent est un instantané (<em>snapshot</em>) pris depuis l'interface graphique, sur chaque VM.</p>
+<p>Sous VMware Workstation ou VirtualBox, l'équivalent est un instantané (<em>snapshot</em>) pris depuis l'interface graphique, sur chaque VM. Sous KVM, ces instantanés internes se recommencent avec <code>virsh snapshot-revert &lt;vm&gt; 00-systemes-prets</code>.</p>
 </div>
 <h2 id="3-questions-de-revision">3. Questions de révision<a class="headerlink" href="#3-questions-de-revision" title="Permanent link">&para;</a></h2>
 <ol>
@@ -4891,13 +4920,12 @@
 <li>Aucune différence de fonction : les deux termes désignent une équipe de réponse à incident de cybersécurité. « <abbr title="Computer Emergency Response Team">CERT</abbr> » est l'appellation historique, née aux États-Unis à la fin des années 1980, encore utilisée par les équipes nationales comme <abbr title="Computer Emergency Response Team">CERT</abbr>-FR ; « <abbr title="Computer Security Incident Response Team">CSIRT</abbr> » est le terme plus générique aujourd'hui répandu dans les entreprises et les normes.</li>
 <li>Parce que la décision doit être prise en quelques minutes pendant un incident actif : si personne ne sait qui a autorité pour agir, l'équipe perd un temps précieux à chercher un responsable au lieu de confiner l'incident, et le risque (propagation, perte de données) continue de grandir pendant ce temps.</li>
 <li>Parce qu'un journal ne peut enregistrer que ce qui se passe <em>après</em> son activation. Si l'on attend de détecter un incident pour allumer la journalisation, tout ce qui s'est passé avant — notamment les premières actions de l'attaquant — est définitivement perdu.</li>
-<li>Pour servir de point d'entrée volontaire au scénario pédagogique : il représente un compte insuffisamment protégé dans l'incident étudié. Les parties 3 et 4 montrent les indices que l'équipe de réponse retrouve dans les journaux.</li>
+<li>Pour servir de point d'entrée volontaire au scénario pédagogique : il doit être assez faible pour être deviné rapidement par un outil de force brute (partie 3), afin d'observer ensuite, dans les journaux, les traces que laisse ce type d'attaque (partie 4). Ce choix n'est acceptable que dans un lab isolé, jamais sur un système réel exposé.</li>
 </ol>
 </details>
 <h2 id="ressources">Ressources<a class="headerlink" href="#ressources" title="Permanent link">&para;</a></h2>
 <ul>
 <li>ANSSI, qualification <strong><abbr title="Prestataire de réponse aux incidents de sécurité">PRIS</abbr></strong> (prestataires de réponse aux incidents de sécurité) : <a href="https://cyber.gouv.fr/">cyber.gouv.fr</a></li>
-<li><a href="https://developers.cloudflare.com/1.1.1.1/ip-addresses/">Adresses du résolveur Cloudflare</a> — serveur DNS de l'exemple. Si ce serveur est inaccessible, utiliser le DNS fourni par le réseau.</li>
 <li>Documentation Debian, installation du système : <a href="https://www.debian.org/releases/stable/installmanual">debian.org/releases/stable/installmanual</a></li>
 </ul>
 <p>Partie précédente : <a href="../01-comprendre-incident-crise-cadres/">1. Comprendre incident, crise et cadres de référence</a> · Partie suivante : <a href="../03-detecter-journaux-indicateurs/">3. Détecter : journaux, indicateurs, MITRE ATT&amp;CK</a></p>

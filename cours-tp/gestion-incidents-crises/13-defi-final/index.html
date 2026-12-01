@@ -2446,41 +2446,13 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-la-mise-en-situation" class="md-nav__link">
+  <a href="#la-mise-en-situation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. La mise en situation
+        La mise en situation
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="1. La mise en situation">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#dossier-technique" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Dossier technique
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#decisions-de-crise" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Décisions de crise
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -4200,41 +4172,13 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-la-mise-en-situation" class="md-nav__link">
+  <a href="#la-mise-en-situation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. La mise en situation
+        La mise en situation
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="1. La mise en situation">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#dossier-technique" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Dossier technique
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#decisions-de-crise" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Décisions de crise
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -4383,7 +4327,7 @@
 <h1 id="13-defi-final">13. Défi final<a class="headerlink" href="#13-defi-final" title="Permanent link">&para;</a></h1>
 <div class="admonition abstract">
 <p class="admonition-title">Résumé</p>
-<p>Le défi de synthèse s'appuie sur le dossier d'une nouvelle intrusion. Il faut apprécier ce que les traces permettent d'établir, proposer un confinement et une surveillance, puis documenter les décisions de crise.</p>
+<p>Le défi de synthèse du parcours : une variante technique inédite à détecter et traiter de bout en bout, puis son volet crise à documenter — sans pas-à-pas, en mobilisant les trois jours.</p>
 </div>
 <table>
 <thead>
@@ -4415,49 +4359,63 @@
 </tr>
 </tbody>
 </table>
-<h2 id="1-la-mise-en-situation">1. La mise en situation<a class="headerlink" href="#1-la-mise-en-situation" title="Permanent link">&para;</a></h2>
-<p>Le dossier prolonge l'<a href="../04-analyser-qualifier-incident/">incident des parties 3 et 4</a>. Dans cette variante fictive, le dossier d'enquête indique une entrée inconnue dans <code>/home/support/.ssh/authorized_keys</code> et une authentification par clé du compte <code>support</code>. Pour l'exercice, retenir aussi l'accès en lecture au fichier clients établi dans le <a href="../04-analyser-qualifier-incident/#34-verifier-lacces-aux-donnees">journal de la partie 4</a>.</p>
-<p>Une <strong>clé publique autorisée</strong> est une entrée qu'OpenSSH peut accepter pour authentifier un compte lorsque le client prouve qu'il détient la clé privée correspondante. Une entrée ajoutée sans autorisation relève de la sous-technique MITRE ATT&amp;CK <strong>T1098.004</strong>.</p>
-<h3 id="dossier-technique">Dossier technique<a class="headerlink" href="#dossier-technique" title="Permanent link">&para;</a></h3>
-<p>Extrait des règles actives de la cible. La commande <code>sudo auditctl -l</code> permet de consulter ces règles si la VM est disponible.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>-a always,exit -F arch=b64 -S execve -F auid&gt;=1000 -F auid!=-1 -F key=cmd_utilisateur
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>-w /var/spool/cron/crontabs -p wa -k cron_modif
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>-w /etc/passwd -p wa -k comptes_modif
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>-w /etc/ssh/sshd_config -p wa -k ssh_conf
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>-w /srv/donnees/clients.csv -p r -k lecture_donnees_clients
-</code></pre></div>
+<h2 id="la-mise-en-situation">La mise en situation<a class="headerlink" href="#la-mise-en-situation" title="Permanent link">&para;</a></h2>
+<p>🛟 Repartir de l'instantané <code>00-systemes-prets</code>. Cette fois, une fois le compte <code>support</code> compromis (partie 3), l'attaquant <strong>n'utilise pas de tâche cron</strong> : il ajoute sa propre clé publique au fichier <code>~/.ssh/authorized_keys</code> du compte <code>support</code> — une autre façon, parmi d'autres, de poser une persistance.</p>
+<p><strong>Partie technique</strong></p>
 <ol>
-<li>Indiquer ce que ces règles peuvent établir à propos de l'exécution d'un programme et de la modification du fichier de clés.</li>
-<li>Proposer une surveillance qui permette d'attribuer une future modification du fichier. Indiquer comment vérifier le dispositif avec une modification bénigne.</li>
-<li>Proposer des actions de confinement, collecte, éradication, restauration et surveillance. Pour chacune, préciser le résultat attendu ou la trace à garder.</li>
+<li>Reproduire la reconnaissance et la force brute (partie 3) jusqu'à obtenir l'accès à <code>support</code>.</li>
+<li>Depuis ce compte, générer une paire de clés sur <code>incidents-attaquante</code> et ajouter la clé publique au fichier <code>authorized_keys</code> de <code>support</code> sur <code>incidents-cible</code>.</li>
+<li>Vérifier que cette clé permet bien de se reconnecter sans mot de passe.</li>
+<li>Avec les règles d'audit telles que configurées en partie 2, cette action est-elle détectée ? Vérifier, puis conclure.</li>
+<li>Si elle ne l'est pas : proposer et mettre en place une règle qui la détecterait, et la vérifier réellement.</li>
+<li>Mener le reste du cycle (confinement, preuves, éradication, restauration, surveillance) comme aux parties 6 à 8, adapté à cette persistance.</li>
 </ol>
-<h3 id="decisions-de-crise">Décisions de crise<a class="headerlink" href="#decisions-de-crise" title="Permanent link">&para;</a></h3>
+<p><strong>Partie crise</strong></p>
 <ol>
-<li>Rédiger un projet de notification à la <abbr title="Commission nationale de l'informatique et des libertés">CNIL</abbr> en appliquant l'article 33, paragraphe 3 du <abbr title="Règlement général sur la protection des données">RGPD</abbr> au scénario fictif.</li>
-<li>Justifier la décision d'activer la cellule de crise ou de poursuivre avec les procédures habituelles. Indiquer quel fait nouveau pourrait changer cette décision.</li>
-<li>Rédiger un rapport post-incident qui distingue les faits établis, les risques et les questions ouvertes.</li>
+<li>Le fichier <code>/srv/donnees/clients.csv</code> a été lu par le compte compromis pendant l'intrusion. Rédiger les éléments d'une notification à la <abbr title="Commission nationale de l'informatique et des libertés">CNIL</abbr> (contenu minimal de l'article 33(3), voir la partie 10), <strong>sans</strong> l'envoyer réellement.</li>
+<li>Décider, en le justifiant, si la cellule de crise doit être activée pour cet incident précis.</li>
+<li>Rédiger le rapport post-incident complet (partie 12).</li>
 </ol>
 <details class="success">
 <summary>Corrigé : déroulé attendu et points de contrôle</summary>
+<p><strong>Partie technique</strong></p>
+<p>1-3. Même déroulé que la partie 3, puis :
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>root@incidents-attaquante:~# ssh support@192.168.8.100
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>support@incidents-cible:~$ exit
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>root@incidents-attaquante:~# ssh-keygen -t ed25519 -N "" -f /root/.ssh/id_persistance -q
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>root@incidents-attaquante:~# ssh support@192.168.8.100 "cat &gt;&gt; ~/.ssh/authorized_keys" &lt; /root/.ssh/id_persistance.pub
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>root@incidents-attaquante:~# ssh -i /root/.ssh/id_persistance -o IdentitiesOnly=yes support@192.168.8.100 whoami
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>support
+</code></pre></div>
+Cette technique correspond à <strong>T1098.004 — SSH Authorized Keys</strong> (sous-technique de T1098 Account Manipulation), tactiques Persistence et Privilege Escalation.</p>
 <ol>
-<li>La règle <code>cmd_utilisateur</code> journalise les exécutions qui correspondent à ses critères. Le dossier indique qu'une session SSH par clé a abouti et qu'une entrée inconnue est présente. Les règles affichées surveillent la configuration du serveur SSH (<code>sshd_config</code>). Aucune ne surveille les modifications du fichier de clés du compte. Conserver séparément les constats provenant de l'authentification, de l'examen du fichier et de l'audit.</li>
-<li>Une règle de surveillance possible est <code>-w /home/support/.ssh/authorized_keys -p wa -k ssh_cles_modif</code> si le fichier existe. L'option <code>-p wa</code> vise les écritures et les changements d'attributs. Après chargement de la règle, une modification bénigne des attributs à ce chemin dans une copie de travail de la VM permet de contrôler le résultat avec <code>ausearch --input /var/log/audit/audit.log -k ssh_cles_modif -i</code>. Rapprocher le chemin du fichier, l'heure et l'identité de session pour le même événement. La nouvelle règle renseigne sur les événements ultérieurs à son activation.</li>
-<li>Limiter l'accès réseau en gardant la console d'administration. Documenter les sessions ouvertes et, si nécessaire, les interrompre. Conserver le fichier de clés et les journaux, horodater la collecte et vérifier les empreintes après le transfert. Retirer l'entrée inconnue en préservant les entrées légitimes. Contrôler les accès et surveiller les changements ultérieurs. Le verrouillage du mot de passe seul laisse possible l'authentification avec une clé autorisée.</li>
 <li>
-<p>Décrire la nature de la violation simulée, les catégories de données et le nombre approximatif de personnes et d'enregistrements, le point de contact, les conséquences probables et les mesures prises. Dans un cas réel, l'<a href="../10-gerer-une-crise/">évaluation du risque</a> détermine s'il faut transmettre la notification.
-   Exemple de notification fictive. « L'équipe a établi qu'un compte compromis a ouvert un fichier de coordonnées. Le dossier concerne cinq personnes et cinq fiches. Nous étudions un risque de messages frauduleux ciblés. La source est bloquée et les preuves sont conservées. Nous compléterons l'évaluation après examen des transferts. Le point de contact est le DPO de l'organisation fictive. »</p>
+<p>La règle <code>cmd_utilisateur</code> (qui journalise l'exécution de toute commande par un compte <code>auid&gt;=1000</code>) capture bien le <code>cat</code> qui écrit dans <code>authorized_keys</code> — mais seulement comme « le compte <code>support</code> a exécuté <code>cat</code> », sans dire <em>quel fichier</em> a été modifié. Aucune des quatre règles ne surveille <strong>spécifiquement</strong> <code>~/.ssh/authorized_keys</code> comme <code>cron_modif</code> surveille <code>/var/spool/cron/crontabs</code> : la modification du fichier lui-même reste invisible, seule l'exécution de la commande l'est. C'est un <strong>angle mort volontaire</strong> de ce parcours, pour illustrer qu'une préparation (partie 2) n'est jamais exhaustive — et que « une commande a été exécutée » n'est pas la même preuve que « ce fichier précis a été modifié ».</p>
 </li>
 <li>
-<p>Motiver la décision selon les critères d'escalade de l'organisation. Par exemple, une divulgation confirmée et une sollicitation de la presse peuvent justifier la coordination par une cellule de crise. Le responsable de traitement suit les échéances réglementaires même si la situation relève encore des procédures habituelles.</p>
+<p>Une règle supplémentaire comble ce blanc :
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>root@incidents-cible:~# echo '-w /home/support/.ssh/authorized_keys -p wa -k ssh_cles_modif' &gt;&gt; /etc/audit/rules.d/50-lab-incident.rules
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>root@incidents-cible:~# augenrules --load
+</code></pre></div>
+Une nouvelle tentative d'écriture sur ce fichier apparaît alors avec <code>ausearch --input /var/log/audit/audit.log -k ssh_cles_modif -i</code>.</p>
 </li>
-<li>Reprendre la structure du <a href="../12-retour-experience-rapport/">rapport post-incident</a>. Préciser la limite des journaux disponibles et prévoir un contrôle régulier de la couverture d'audit.</li>
+<li>
+<p>Confinement : verrouiller <code>support</code>, bloquer l'adresse de l'attaquant. Preuves : copier <code>authorized_keys</code>, l'extrait d'<code>auth.log</code>, et l'événement <code>ssh_cles_modif</code> une fois la règle ajoutée. Éradication : retirer la ligne ajoutée dans <code>authorized_keys</code> (pas tout le fichier). Restauration : nouveau mot de passe conforme. Surveillance : conserver la nouvelle règle d'audit en plus de <code>fail2ban</code>.</p>
+</li>
 </ol>
+<p><strong>Partie crise</strong></p>
+<ol>
+<li>Contenu minimal attendu (<abbr title="Règlement général sur la protection des données">RGPD</abbr> art. 33(3)) : nature de la violation (accès à un fichier de données clients via un compte compromis), catégories et nombre approximatif de personnes concernées (5 clients fictifs), point de contact, conséquences probables, mesures prises.</li>
+<li>Une activation de la cellule de crise se justifie si des données personnelles sont confirmées lues par un tiers non autorisé et que les délais réglementaires commencent à courir — ce qui est le cas ici dès que la lecture du fichier est confirmée (comme à l'inject 2 de la partie 11).</li>
+<li>Même structure qu'à la partie 12, avec cette fois une section « Impact » qui mentionne l'exposition potentielle de données personnelles, et des recommandations qui incluent la couverture des règles d'audit (point 5 ci-dessus).</li>
+</ol>
+<p>Un point qui distingue une bonne réponse d'une réponse excellente : avoir <strong>cherché soi-même</strong> la limite des règles d'audit de la partie 2 (point 4), plutôt que de supposer qu'elles couvraient tout parce qu'elles avaient suffi aux parties précédentes.</p>
 </details>
 <h2 id="ressources">Ressources<a class="headerlink" href="#ressources" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="https://attack.mitre.org/techniques/T1098/004/">MITRE ATT&amp;CK, T1098.004</a> — référence pour identifier le comportement.</li>
-<li><a href="https://manpages.debian.org/trixie/auditd/auditctl.8.en.html">Manuel d'<code>auditctl</code> sous Debian 13</a> — liste des règles et signification des permissions de surveillance.</li>
-<li><a href="https://manpages.debian.org/trixie/openssh-server/sshd.8.en.html">Manuel de <code>sshd</code> sous Debian 13</a> — format du fichier de clés autorisées.</li>
+<li><a href="https://attack.mitre.org/techniques/T1098/004/">MITRE ATT&amp;CK, T1098.004</a> — SSH Authorized Keys, pour qualifier le comportement.</li>
+<li><a href="https://manpages.debian.org/trixie/auditd/auditctl.8.en.html">Manuel d'<code>auditctl</code> sous Debian 13</a> — syntaxe des règles de surveillance de fichier.</li>
+<li><a href="https://manpages.debian.org/trixie/openssh-server/sshd.8.en.html">Manuel de <code>sshd</code> sous Debian 13</a> — format du fichier <code>authorized_keys</code>.</li>
 </ul>
 <p>Partie précédente : <a href="../12-retour-experience-rapport/">12. Retour d'expérience et rapport post-incident</a> · <a href="../">Retour à l'accueil du parcours</a></p>
 

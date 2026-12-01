@@ -2305,10 +2305,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#31-verifier-le-filtre-et-le-service" class="md-nav__link">
+  <a href="#31-verifier-que-la-surveillance-fonctionne-reellement" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.1 Vérifier le filtre et le service
+        3.1 Vérifier que la surveillance fonctionne réellement
       
     </span>
   </a>
@@ -4256,10 +4256,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#31-verifier-le-filtre-et-le-service" class="md-nav__link">
+  <a href="#31-verifier-que-la-surveillance-fonctionne-reellement" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.1 Vérifier le filtre et le service
+        3.1 Vérifier que la surveillance fonctionne réellement
       
     </span>
   </a>
@@ -4459,7 +4459,7 @@
 <h2 id="1-decider-du-retour-en-production">1. Décider du retour en production<a class="headerlink" href="#1-decider-du-retour-en-production" title="Permanent link">&para;</a></h2>
 <p>Revenir à un fonctionnement normal n'est pas automatique dès que l'éradication est faite : quelques questions se posent avant de rouvrir un service ou de réactiver un compte.</p>
 <ul>
-<li><strong>L'éradication est-elle complète ?</strong> (voir la vérification de la partie 7 : contrôles des mécanismes de persistance)</li>
+<li><strong>L'éradication est-elle complète ?</strong> (voir la vérification de la partie 7 : pas d'autre foothold trouvé)</li>
 <li><strong>La cause profonde est-elle traitée ?</strong> Dans ce lab, un mot de passe faible : le réactiver à l'identique referait recommencer l'incident immédiatement.</li>
 <li><strong>Une surveillance est-elle en place</strong> pour détecter une récidive plus tôt que la dernière fois ?</li>
 </ul>
@@ -4468,15 +4468,17 @@
 <p>Ce serait la solution la plus simple, mais elle suppose que le compte n'a plus d'usage légitime — ce qui n'est pas toujours vrai en dehors d'un lab pédagogique. Ce parcours choisit de le réactiver avec un mot de passe conforme, pour illustrer le cas le plus fréquent en entreprise : un compte légitime, mal protégé, qu'il faut corriger plutôt que supprimer.</p>
 </div>
 <h2 id="2-restaurer-le-service">2. Restaurer le service<a class="headerlink" href="#2-restaurer-le-service" title="Permanent link">&para;</a></h2>
-<p>1️⃣ Ouvrir la console d'<code>incidents-cible</code> et passer en administrateur (<code>sudo -i</code>). Définir directement le <a href="../#comptes-et-mots-de-passe">nouveau mot de passe de <code>support</code></a>. La commande de changement remplace le mot de passe verrouillé par le nouveau. Ainsi, l'ancien mot de passe reste inutilisable pendant la remise en service.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>root@incidents-cible:~# passwd support
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Nouveau mot de passe :
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Retapez le nouveau mot de passe :
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>passwd : mot de passe mis à jour avec succès
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>root@incidents-cible:~# passwd -S support
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>support P 2026-11-30 0 99999 7 -1
+<p>1️⃣ Sur <code>incidents-cible</code>, déverrouiller le compte <code>support</code> et lui donner un mot de passe qui respecte la politique du lab (au moins 12 caractères, majuscule, minuscule, chiffre, caractère spécial, sans année ; celui du <a href="../#comptes-et-mots-de-passe">tableau des comptes</a>). La saisie est masquée :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>root@incidents-cible:~# passwd -u support
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>passwd : mot de passe changé.
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>root@incidents-cible:~# passwd support
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Nouveau mot de passe :
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Retapez le nouveau mot de passe :
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>passwd : mot de passe mis à jour avec succès
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>root@incidents-cible:~# passwd -S support
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>support P 2026-11-30 0 99999 7 -1
 </code></pre></div>
-<p>Le <code>P</code> indique qu'un mot de passe utilisable est défini. Ici, le <code>L</code> de la partie 6 indiquait le verrouillage du mot de passe.</p>
+<p>Le <code>P</code> confirme que le compte a de nouveau un mot de passe valide (au lieu du <code>L</code> verrouillé de la partie 6).</p>
 <div class="admonition success">
 <p class="admonition-title">Vérifier son lab</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>root@incidents-cible:~# systemctl is-active nginx ssh auditd
@@ -4484,78 +4486,84 @@
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>active
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>active
 </code></pre></div>
-<p>Vérifier aussi l'ouverture de l'intranet depuis un poste autorisé (voir <a href="../02-se-preparer-equipe-lab/#25-verifier-son-lab">partie 2</a>). Les contrôles de service en console indiquent que les processus tournent. Le navigateur vérifie que le site est accessible depuis le poste qui doit l'utiliser.</p>
+<p>Les services qui comptent pour l'intranet et l'investigation sont bien actifs.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title">Et l'adresse 192.168.8.200, toujours bloquée ?</p>
-<p>Le blocage posé en partie 6 reste en place : dans ce scénario, l'adresse appartient à la machine qui a servi à l'attaque. Le maintien ou la levée de ce blocage fait partie des décisions à consigner selon le risque résiduel et les besoins de service.</p>
+<p>Le blocage posé en partie 6 reste en place : dans ce scénario, l'adresse appartient à la machine qui a servi à l'attaque. Il ne serait levé qu'une fois cette machine elle-même vérifiée saine — ce qui n'a pas été fait ici, puisque <code>incidents-attaquante</code> joue volontairement l'attaquant pour tout le parcours. Si l'adresse avait appartenu à une infrastructure extérieure clairement malveillante, elle resterait bloquée durablement, en liste noire.</p>
 </div>
 <h2 id="3-mettre-en-place-une-surveillance">3. Mettre en place une surveillance<a class="headerlink" href="#3-mettre-en-place-une-surveillance" title="Permanent link">&para;</a></h2>
-<p>1️⃣ Installer et configurer <code>fail2ban</code>. Un <strong>filtre</strong> reconnaît des lignes de journal. Une <strong>jail</strong> associe un filtre, des seuils et une action de blocage pour un service. Dans ce TP, la jail <code>sshd</code> surveille la journalisation du serveur SSH.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>root@incidents-cible:~# apt install -y fail2ban python3-systemd
+<p>Une force brute aussi simple que celle de la partie 3 (15 mots de passe) se détecte très bien avec un outil dédié, qui bloque automatiquement une adresse après un nombre défini d'échecs. 1️⃣ Installer et configurer <code>fail2ban</code> :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>root@incidents-cible:~# apt install -y fail2ban
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>[...]
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>root@incidents-cible:~# tee /etc/fail2ban/jail.d/lab-ssh.conf &lt;&lt;'EOF'
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>[sshd]
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>enabled = true
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>backend = systemd
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>banaction = nftables
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>maxretry = 5
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>bantime = 1h
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>findtime = 10m
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>EOF
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>root@incidents-cible:~# fail2ban-client -t
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>root@incidents-cible:~# systemctl enable fail2ban
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>root@incidents-cible:~# systemctl restart fail2ban
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>maxretry = 5
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>bantime = 1h
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>findtime = 10m
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>EOF
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>root@incidents-cible:~# systemctl enable --now fail2ban
 </code></pre></div>
 <p><code>maxretry = 5</code> et <code>findtime = 10m</code> signifient : 5 échecs en moins de 10 minutes depuis la même adresse déclenchent un bannissement d'une heure (<code>bantime = 1h</code>).</p>
-<h3 id="31-verifier-le-filtre-et-le-service">3.1 Vérifier le filtre et le service<a class="headerlink" href="#31-verifier-le-filtre-et-le-service" title="Permanent link">&para;</a></h3>
-<p>1️⃣ Sur la cible, tester le filtre à partir du fichier d'authentification collecté en partie 7. Le test lit les lignes du fichier et indique combien le filtre en reconnaît. Reporter le nom du dossier de la partie 7 s'il diffère de l'exemple.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">LC_ALL</span><span class="o">=</span>C<span class="w"> </span>fail2ban-regex<span class="w"> </span>/root/preuves-INC-2026-11-30-001/auth-support.log<span class="w"> </span>/etc/fail2ban/filter.d/sshd.conf
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>fail2ban-client<span class="w"> </span>status<span class="w"> </span>sshd
+<h3 id="31-verifier-que-la-surveillance-fonctionne-reellement">3.1 Vérifier que la surveillance fonctionne réellement<a class="headerlink" href="#31-verifier-que-la-surveillance-fonctionne-reellement" title="Permanent link">&para;</a></h3>
+<p>Une configuration qu'on n'a jamais vue agir n'est qu'une promesse. 🖥️ Depuis une machine qui n'est <strong>pas</strong> déjà bloquée par le pare-feu (par exemple le PC hôte, via la passerelle du réseau NAT), provoquer volontairement plusieurs échecs. Chaque tentative demande un mot de passe : appuyer sur <strong>Entrée</strong> (mot de passe vide) à chaque invite pour provoquer un échec.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>user@pc-hote:~$ for i in 1 2 3 4 5 6; do ssh -o ConnectTimeout=3 utilisateurinconnu@192.168.8.100; done
 </code></pre></div>
-<p>Dans l'extrait du scénario, le filtre fait correspondre 10 des 44 lignes. Le nombre varie avec le journal. Ce contrôle vérifie la reconnaissance des événements dans un fichier. <code>status sshd</code> confirme que la jail est chargée. Ces commandes ne déclenchent pas de bannissement. La capture associe un état de la jail à deux lignes d'un test antérieur conservées dans le journal.</p>
+<p>1️⃣ Sur <code>incidents-cible</code>, constater le bannissement :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>root@incidents-cible:~# fail2ban-client status sshd
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Status for the jail: sshd
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>|- Filter
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>|  |- Currently failed: 0
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>|  |- Total failed: 5
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>|  `- Journal matches:  _SYSTEMD_UNIT=ssh.service + _COMM=sshd
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>`- Actions
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>   |- Currently banned: 1
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>   |- Total banned: 1
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>   `- Banned IP list:   192.168.8.1
+</code></pre></div>
+<p>L'adresse qui a multiplié les échecs apparaît bannie. <code>fail2ban</code> agit en ajoutant ses propres règles au pare-feu (une table <code>f2b-table</code> distincte de celle posée à la partie 6), visibles avec <code>nft list ruleset</code>.</p>
+<div class="admonition question">
+<p class="admonition-title">Pourquoi tester avec une autre adresse que celle de l'attaquant du scénario ?</p>
+<p>Parce que <code>192.168.8.200</code> est déjà bloquée par la règle posée en partie 6 : les paquets n'atteignent jamais <code>fail2ban</code>, qui ne voit donc rien à bannir depuis cette adresse. Tester avec une adresse encore autorisée (ici celle du PC hôte, via la passerelle) est le seul moyen de vérifier que <code>fail2ban</code> réagit bien de lui-même.</p>
+</div>
+<p>Pour ne pas rester bloqué après le test :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>root@incidents-cible:~# fail2ban-client set sshd unbanip 192.168.8.1
+</code></pre></div>
+<p>Le journal <code>fail2ban.log</code> garde une trace du bannissement puis du débannissement de l'adresse de test :</p>
 <figure>
-<p><img alt="État de la jail sshd et deux lignes du journal fail2ban montrant le bannissement puis le débannissement de 192.168.8.1" loading="lazy" src="../images/08-001-fail2ban.png" /></p>
+<p><img alt="Statut de la jail sshd (plus aucune adresse bannie) et deux lignes du journal fail2ban : Ban puis Unban de 192.168.8.1" loading="lazy" src="../images/08-001-fail2ban.png" /></p>
 <figcaption>
-<p>L'état de la jail affiche zéro adresse bannie. Les lignes datées <code>Ban</code> et <code>Unban</code> proviennent d'un test antérieur du service actif.</p>
+<p>Après le débannissement, la jail n'a plus d'adresse bannie, et <code>/var/log/fail2ban.log</code> conserve le bannissement de test puis sa levée.</p>
 </figcaption>
 </figure>
 <div class="admonition success">
-<p class="admonition-title">Vérifier son lab</p>
-<p>Sur la cible, <code>fail2ban-client status sshd</code> doit afficher les sections <code>Filter</code> et <code>Actions</code>. Comparer aussi les résultats de <code>fail2ban-client get sshd maxretry</code>, <code>fail2ban-client get sshd findtime</code> et <code>fail2ban-client get sshd bantime</code> aux valeurs attendues : <code>5</code>, <code>600</code> et <code>3600</code> (durées en secondes).</p>
-</div>
-<div class="admonition note">
-<p class="admonition-title">Comment lire les compteurs ?</p>
-<p><code>Currently banned</code> est le nombre d'adresses actuellement bannies. <code>Total banned</code> reflète les bannissements comptés par la jail en cours. Les lignes datées du journal permettent de retrouver les événements antérieurs. Avec l'action nftables, les règles de bannissement peuvent être installées au premier bannissement.</p>
-</div>
-<div class="admonition success">
 <p class="admonition-title">Prendre l'instantané <code>04-restaure-surveille</code></p>
-<p>🛟 Compte <code>support</code> réactivé avec un mot de passe conforme, <code>fail2ban</code> installé et vérifié, règle de confinement conservée :</p>
-<p>Sous KVM, lancer la commande depuis le terminal hôte qui identifie la copie. Avec un autre hyperviseur, prendre un instantané de la copie dans son interface.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>virsh<span class="w"> </span>-c<span class="w"> </span>qemu:///system<span class="w"> </span>snapshot-create-as<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="s2">"</span><span class="si">${</span><span class="nv">vm_cible</span><span class="p">:?Renseigner le nom libvirt de la copie</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="m">04</span>-restaure-surveille<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span>--disk-only<span class="w"> </span>--atomic<span class="w"> </span><span class="s2">"support réactivé, fail2ban vérifié"</span>
+<p>🛟 Compte <code>support</code> réactivé avec un mot de passe conforme, <code>fail2ban</code> installé et vérifié, blocage de l'attaquant conservé :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>virsh<span class="w"> </span>snapshot-create-as<span class="w"> </span>incidents-cible<span class="w"> </span><span class="m">04</span>-restaure-surveille<span class="w"> </span><span class="s2">"support réactivé, fail2ban vérifié"</span>
 </code></pre></div>
+<p>Sous VMware Workstation, VirtualBox ou Proxmox VE, prendre l'instantané équivalent depuis l'interface.</p>
 </div>
 <h2 id="4-questions-de-revision">4. Questions de révision<a class="headerlink" href="#4-questions-de-revision" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Citer deux conditions à vérifier avant de considérer un retour à la normale comme sûr.</li>
 <li>Que signifie exactement <code>maxretry = 5</code> et <code>findtime = 10m</code> dans une configuration fail2ban ?</li>
-<li>Que vérifient respectivement <code>fail2ban-regex</code> et <code>fail2ban-client status sshd</code> ?</li>
-<li>Un seuil de cinq échecs garantit-il l'absence de connexion non autorisée ?</li>
+<li>Pourquoi le test de la section 3.1 utilise-t-il une adresse différente de celle du scénario d'attaque ?</li>
+<li><code>fail2ban</code> aurait-il empêché la force brute réussie de la partie 3 ?</li>
 </ol>
 <details class="success">
 <summary>Corrigé</summary>
 <ol>
-<li>Par exemple : l'éradication est vérifiée complète (contrôles des mécanismes de persistance), et la cause profonde (ici, le mot de passe faible) est corrigée — réactiver le compte à l'identique aurait recréé la même faille.</li>
+<li>Par exemple : l'éradication est vérifiée complète (pas d'autre foothold trouvé), et la cause profonde (ici, le mot de passe faible) est corrigée — réactiver le compte à l'identique aurait recréé la même faille.</li>
 <li>5 échecs d'authentification pour la même adresse IP, survenus en moins de 10 minutes, déclenchent le bannissement de cette adresse (pour la durée définie par <code>bantime</code>).</li>
-<li><code>fail2ban-regex</code> vérifie la reconnaissance des traces dans un fichier. <code>status sshd</code> indique que la jail est chargée et présente ses compteurs. Les événements <code>Ban</code> et <code>Unban</code> documentent l'action effectivement réalisée.</li>
-<li>Le seuil déclenche le bannissement après le nombre d'échecs surveillés pour une même adresse. Une authentification avec un identifiant valide peut réussir avant cette limite. La protection des comptes et la surveillance des connexions réussies restent utiles.</li>
+<li>Parce que l'adresse de l'attaquant du scénario (<code>192.168.8.200</code>) est déjà bloquée par la règle nftables posée à la partie 6 : ses paquets n'atteignent jamais le service SSH, donc fail2ban ne peut rien observer depuis cette adresse. Une adresse encore autorisée est nécessaire pour vérifier que fail2ban agit de lui-même.</li>
+<li>Oui, très probablement : 15 tentatives en quelques secondes dépasse largement le seuil de 5 échecs en 10 minutes ; l'adresse de l'attaquant aurait été bannie bien avant que la bonne combinaison (<code>support</code> / <code>soleil123</code>) ne soit atteinte, ce qui aurait empêché la connexion réussie.</li>
 </ol>
 </details>
 <h2 id="ressources">Ressources<a class="headerlink" href="#ressources" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="https://manpages.debian.org/trixie/fail2ban/jail.conf.5.en.html">Manuel de la configuration fail2ban sur Debian 13</a> — fonctionnement d'une jail, choix du journal et seuils.</li>
+<li>Documentation fail2ban : <a href="https://github.com/fail2ban/fail2ban/wiki">github.com/fail2ban/fail2ban/wiki</a></li>
 <li>NIST SP 800-61 révision 3, fonction <strong>Recover</strong> : critères de retour à un fonctionnement normal.</li>
 </ul>
 <p>Partie précédente : <a href="../07-preserver-les-preuves/">7. Préserver les preuves</a> · Partie suivante : <a href="../09-defi-jour-2/">9. Défi du jour 2</a></p>
