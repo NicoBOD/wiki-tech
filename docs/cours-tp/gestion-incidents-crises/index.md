@@ -180,6 +180,15 @@ Brancher les machines sur un même **réseau virtuel privé**. Le **NAT** permet
 !!! note "Démarrer la copie de travail KVM"
     Dans le dossier local du lab préparé, le disque privé `reprise/01-attaque-simulee-cible.qcow2` contient l'état de départ. Conserver ce fichier comme référence. En faire une copie distincte et, dans virt-manager, créer une VM avec **Importer une image disque existante**. Choisir la copie du disque, Debian 13, 2 Go de RAM et 2 vCPU. Attacher la VM au réseau NAT du lab. Laisser la cible d'origine éteinte pendant l'utilisation de cette copie : elles ont la même adresse. Ouvrir la console de la VM de travail avec `adminlab`, puis vérifier les traces de la [partie 3](03-detecter-journaux-indicateurs.md).
 
+    Dans un terminal Bash sur l'hôte, renseigner le **nom libvirt de la copie**. Il peut différer du nom affiché dans la console Debian. Remplacer le nom d'exemple par celui indiqué dans virt-manager.
+
+    ```bash
+    vm_cible='incidents-cible-travail'
+    virsh -c qemu:///system domblklist "$vm_cible"
+    ```
+
+    Lire la colonne `Source` pour `vda`. Elle doit désigner le disque de la copie ou le fichier d'instantané externe devenu actif pour cette copie. Utiliser ce terminal hôte pour les instantanés des parties 6 à 8. Si un autre terminal est ouvert, y redéfinir `vm_cible` et vérifier son disque.
+
 ## Logiciels à télécharger
 
 | Logiciel | Lien officiel | Taille approx. | Compte requis |

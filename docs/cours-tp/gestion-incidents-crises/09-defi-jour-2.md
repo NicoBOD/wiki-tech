@@ -25,7 +25,11 @@ status: publié
 
 ## 1. La mise en situation
 
-Depuis l'état préparé `01-attaque-simulee`, le compte `support` d'`incidents-cible` est de nouveau compromis, avec sa tâche cron de persistance. À vous de mener tout le cycle de traitement, sans relire les parties 6 à 8 pour l'instant :
+Depuis l'état préparé `01-attaque-simulee`, le compte `support` d'`incidents-cible` est de nouveau compromis, avec sa tâche cron de persistance.
+
+🛟 Après la partie 8, repartir d'une nouvelle copie de l'état `01-attaque-simulee`. Éteindre la première copie avant de démarrer la suivante si elles partagent la même adresse. Sous KVM, suivre les [consignes de reprise](index.md#instantanes-conseilles), puis renseigner `vm_cible` avec le nouveau nom et vérifier son disque. Avec un autre hyperviseur, utiliser une copie de travail préparée dans le même état.
+
+Mener le cycle de traitement sans relire les parties 6 à 8 pour l'instant :
 
 1. **Confiner** : arrêter la progression sans encore rien éradiquer.
 2. **Préserver les preuves** : collecter, horodater, calculer une empreinte, sortir les preuves de la machine, vérifier leur intégrité après transfert.

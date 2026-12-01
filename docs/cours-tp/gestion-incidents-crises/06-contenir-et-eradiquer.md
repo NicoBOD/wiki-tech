@@ -142,10 +142,12 @@ Le test dans un espace réseau isolé de la VM montre un paquet rejeté dans cha
     Le ping ne reçoit pas de réponse. Une augmentation du compteur `ip daddr 192.168.8.200` montre que le pare-feu de la cible a rejeté le paquet en sortie. Pour le contrôle entrant, vérifier aussi le compteur `ip saddr 192.168.8.200` après la tentative SSH.
 
 !!! success "Prendre l'instantané `02-confinement`"
-    🛟 Compte verrouillé, trafic filtré dans les deux sens et tâche cron toujours présente. Dans la console de la cible, exécuter `sync` pour écrire les modifications en attente sur le disque. Si la VM peut être arrêtée, l'éteindre proprement avant la prise de l'instantané. Lancer ensuite la commande depuis le PC hôte.
+    🛟 Compte verrouillé, trafic filtré dans les deux sens et tâche cron toujours présente. Dans la console de la cible, exécuter `sync` pour écrire les modifications en attente sur le disque. Si la VM peut être arrêtée, l'éteindre proprement avant la prise de l'instantané. Sous KVM, lancer ensuite la commande depuis le [terminal hôte où la copie est identifiée](index.md#instantanes-conseilles). Avec un autre hyperviseur, prendre l'instantané de la copie dans son interface.
 
     ```bash
-    virsh -c qemu:///system snapshot-create-as incidents-cible 02-confinement --disk-only --atomic "compte support verrouillé, trafic vers et depuis 192.168.8.200 bloqué"
+    virsh -c qemu:///system snapshot-create-as \
+        "${vm_cible:?Renseigner le nom libvirt de la copie}" 02-confinement \
+        --disk-only --atomic "compte support verrouillé, trafic vers et depuis 192.168.8.200 bloqué"
     ```
 
 ## 3. Les stratégies d'éradication
