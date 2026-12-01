@@ -2235,10 +2235,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#22-bloquer-ladresse-de-lattaquant" class="md-nav__link">
+  <a href="#22-bloquer-les-echanges-avec-ladresse-source" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.2 Bloquer l'adresse de l'attaquant
+        2.2 Bloquer les échanges avec l’adresse source
       
     </span>
   </a>
@@ -4267,10 +4267,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#22-bloquer-ladresse-de-lattaquant" class="md-nav__link">
+  <a href="#22-bloquer-les-echanges-avec-ladresse-source" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.2 Bloquer l'adresse de l'attaquant
+        2.2 Bloquer les échanges avec l’adresse source
       
     </span>
   </a>
@@ -4442,7 +4442,7 @@
 <h1 id="6-contenir-et-eradiquer">6. Contenir et éradiquer<a class="headerlink" href="#6-contenir-et-eradiquer" title="Permanent link">&para;</a></h1>
 <div class="admonition abstract">
 <p class="admonition-title">Résumé</p>
-<p>L'incident est qualifié (partie 4) : il faut maintenant agir. Cette partie distingue deux réflexes qu'on confond souvent — <strong>confiner</strong> (arrêter l'hémorragie tout de suite, sans tout casser) et <strong>éradiquer</strong> (retirer durablement ce qui a permis l'intrusion) — et explique pourquoi l'ordre entre les deux compte. Le compte compromis de <code>incidents-cible</code> est verrouillé et l'adresse de l'attaquant bloquée ; l'éradication proprement dite attendra la partie 7, une fois les preuves mises en sécurité.</p>
+<p>L'incident est qualifié (partie 4) : il faut maintenant agir. Cette partie distingue deux réflexes qu'on confond souvent — <strong>confiner</strong> (arrêter l'hémorragie tout de suite, sans tout casser) et <strong>éradiquer</strong> (retirer durablement ce qui a permis l'intrusion) — et explique pourquoi l'ordre entre les deux compte. Le compte compromis de <code>incidents-cible</code> est verrouillé et les échanges avec l'adresse source bloqués dans les deux sens ; l'éradication proprement dite attendra la partie 7, une fois les preuves mises en sécurité.</p>
 </div>
 <table>
 <thead>
@@ -4470,7 +4470,7 @@
 </tr>
 <tr>
 <td>Dernière mise à jour</td>
-<td>2026-11-30</td>
+<td>2026-12-01</td>
 </tr>
 </tbody>
 </table>
@@ -4482,7 +4482,7 @@
 <p><strong>Confiner</strong>, c'est limiter l'ampleur de l'incident <strong>tout de suite</strong>, sans attendre d'en connaître tous les détails. On distingue en général deux temps :</p>
 <ul>
 <li><strong>Le confinement à court terme</strong> : des mesures rapides et souvent réversibles — débrancher un câble réseau, désactiver un compte, bloquer une adresse IP au pare-feu, arrêter un service. Le but est d'arrêter la progression de l'attaquant en quelques minutes, quitte à perturber un peu le service.</li>
-<li><strong>Le confinement à long terme</strong> : des mesures plus durables, prises une fois l'analyse plus avancée — isoler un segment réseau entier, placer les systèmes sensibles sur un VLAN dédié, renforcer temporairement l'authentification. Il prépare la transition vers l'éradication.</li>
+<li><strong>Le confinement à long terme</strong> : des mesures plus durables, prises une fois l'analyse plus avancée — isoler une partie du réseau, placer les systèmes sensibles sur un VLAN (réseau local séparé logiquement), renforcer temporairement l'authentification. Il prépare la transition vers l'éradication.</li>
 </ul>
 <div class="admonition question">
 <p class="admonition-title">Pourquoi ne pas simplement couper la machine ?</p>
@@ -4494,9 +4494,10 @@
 <p>Éradiquer avant d'avoir collecté de preuves, c'est détruire ce qui aurait permis de comprendre l'étendue réelle de l'intrusion, d'alimenter une éventuelle procédure judiciaire, ou de vérifier que l'éradication a bien tout couvert. C'est pourquoi ce parcours confine dans cette partie, <strong>sans toucher à la tâche cron posée par l'attaquant</strong>, et réserve l'éradication à la fin de la partie 7, une fois les preuves en sécurité.</p>
 </div>
 <h2 id="2-confiner-incidents-cible">2. Confiner <code>incidents-cible</code><a class="headerlink" href="#2-confiner-incidents-cible" title="Permanent link">&para;</a></h2>
-<p>🛟 Partir de l'instantané <code>01-attaque-simulee</code> (fin de la partie 3).</p>
+<p>🛟 Partir de la copie de travail dans l'état <code>01-attaque-simulee</code>. Si cet état est indisponible, utiliser les sorties ci-dessous pour expliquer ce que chaque contrôle vérifie.</p>
+<p>1️⃣ Ouvrir la <strong>console de la VM cible</strong> et exécuter <code>sudo -i</code> depuis <code>adminlab</code>. Garder la console ouverte pendant le réglage du pare-feu. C'est l'accès de secours si la configuration coupe le réseau.</p>
 <h3 id="21-verrouiller-le-compte-compromis">2.1 Verrouiller le compte compromis<a class="headerlink" href="#21-verrouiller-le-compte-compromis" title="Permanent link">&para;</a></h3>
-<p>1️⃣ Sur <code>incidents-cible</code>, vérifier qu'aucune session du compte <code>support</code> n'est active, puis le verrouiller — sans le supprimer, pour ne pas perdre sa configuration ni son historique :</p>
+<p>1️⃣ Sur <code>incidents-cible</code>, vérifier qu'aucune session du compte <code>support</code> n'est active, puis verrouiller son mot de passe. <code>who</code> affiche les sessions enregistrées et <code>ps -u support</code> liste les processus du compte. Si une session est encore active, noter ses caractéristiques et décider de son arrêt depuis la console avant de poursuivre.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>root@incidents-cible:~# who | grep support
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>root@incidents-cible:~# ps -u support
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    PID TTY          TIME CMD
@@ -4508,43 +4509,68 @@
 <p>Le <code>L</code> confirme que le mot de passe est verrouillé : toute authentification <strong>par mot de passe</strong>, y compris avec le bon mot de passe, échoue désormais.</p>
 <div class="admonition warning">
 <p class="admonition-title">Un verrouillage de mot de passe ne suffit pas toujours</p>
-<p><code>passwd -l</code> ne bloque ni une authentification par <strong>clé SSH</strong> déjà en place sur le compte, ni une <strong>session déjà ouverte</strong>. Ici, <code>support</code> n'a pas de clé autorisée au moment du confinement : le verrouillage suffit. Mais le défi final (partie 13) montre justement un attaquant qui pose sa propre clé SSH — ce que ce seul verrouillage ne contrerait pas : il faudrait aussi vider <code>~/.ssh/authorized_keys</code> et couper les sessions déjà ouvertes (<code>pkill -u support</code>, ou l'équivalent pour la session SSH précise).</p>
+<p><code>passwd -l</code> ne bloque ni une authentification par <strong>clé SSH</strong> déjà en place sur le compte, ni une <strong>session déjà ouverte</strong>. Dans le scénario de cette partie, la règle réseau complète le verrouillage du mot de passe. Si une clé SSH inconnue ou une session ouverte est repérée, documenter son état avant d'interrompre l'accès concerné. Le défi final examine ce cas.</p>
 </div>
-<h3 id="22-bloquer-ladresse-de-lattaquant">2.2 Bloquer l'adresse de l'attaquant<a class="headerlink" href="#22-bloquer-ladresse-de-lattaquant" title="Permanent link">&para;</a></h3>
-<p>1️⃣ Installer <code>nftables</code> (le pare-feu standard de Debian 13) et bloquer l'adresse <code>192.168.8.200</code> en entrée :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>root@incidents-cible:~# apt install -y nftables
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>[...]
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>root@incidents-cible:~# tee -a /etc/nftables.conf &lt;&lt;'EOF'
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>table inet filter {
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>  chain input {
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    type filter hook input priority 0;
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    ip saddr 192.168.8.200 drop
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>  }
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>}
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>EOF
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>root@incidents-cible:~# systemctl enable --now nftables
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>root@incidents-cible:~# nft list ruleset
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>table inet filter {
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    chain input {
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>        type filter hook input priority filter; policy accept;
-<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>        ip saddr 192.168.8.200 drop
-<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    }
-<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    [...]
-<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>}
+<h3 id="22-bloquer-les-echanges-avec-ladresse-source">2.2 Bloquer les échanges avec l’adresse source<a class="headerlink" href="#22-bloquer-les-echanges-avec-ladresse-source" title="Permanent link">&para;</a></h3>
+<p>1️⃣ Installer <code>nftables</code>, sauvegarder sa configuration et l'ouvrir dans Nano. Avant de modifier le fichier, vérifier que l'intranet répond depuis un poste autorisé, comme à la partie 2.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>nftables<span class="w"> </span>iputils-ping<span class="w"> </span>nano
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cp<span class="w"> </span>-p<span class="w"> </span>/etc/nftables.conf<span class="w"> </span>/root/nftables-avant-confinement.conf
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>nano<span class="w"> </span>/etc/nftables.conf
 </code></pre></div>
+<p>Dans la table <code>inet filter</code> du fichier Debian, ajouter les deux lignes <code>ip</code> ci-dessous aux chaînes existantes. La chaîne <code>input</code> examine les paquets destinés à la VM. La chaîne <code>output</code> examine ceux que la VM émet. Laisser en place la chaîne <code>forward</code> et les autres lignes du fichier.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>table inet filter {
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  chain input {
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    type filter hook input priority filter;
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    ip saddr 192.168.8.200 counter drop
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>  }
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>  chain forward {
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    type filter hook forward priority filter;
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>  }
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>  chain output {
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    type filter hook output priority filter;
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    ip daddr 192.168.8.200 counter drop
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>  }
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>}
+</code></pre></div>
+<p>Dans Nano, faire <strong>Ctrl+O</strong>, puis <strong>Entrée</strong> pour enregistrer et <strong>Ctrl+X</strong> pour quitter. Vérifier la configuration avant d'appliquer les règles.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>nft<span class="w"> </span>-c<span class="w"> </span>-f<span class="w"> </span>/etc/nftables.conf<span class="w"> </span><span class="o">&amp;&amp;</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>nftables<span class="w"> </span><span class="o">&amp;&amp;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span>systemctl<span class="w"> </span>restart<span class="w"> </span>nftables
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>nft<span class="w"> </span>list<span class="w"> </span>table<span class="w"> </span>inet<span class="w"> </span>filter
+</code></pre></div>
+<p><code>nft -c -f</code> vérifie le fichier avant de l'appliquer. Si le contrôle signale une erreur ou si un accès légitime disparaît, revenir à la configuration précédente depuis la console. Dans le résultat, <code>ip saddr</code> désigne l'adresse IPv4 source et <code>ip daddr</code> l'adresse de destination. <code>counter</code> compte les paquets qui atteignent la règle et <code>drop</code> les jette.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>cp<span class="w"> </span>-p<span class="w"> </span>/root/nftables-avant-confinement.conf<span class="w"> </span>/etc/nftables.conf
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>nft<span class="w"> </span>-c<span class="w"> </span>-f<span class="w"> </span>/etc/nftables.conf<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>nftables
+</code></pre></div>
+<p>Effectuer ce retour arrière uniquement en cas de problème. Il retire le blocage ajouté à cette étape.</p>
+<figure>
+<p><img alt="Sorties de nftables montrant un paquet bloqué en entrée et un en sortie pour l'adresse 192.168.8.200" loading="lazy" src="../images/06-001-nftables.png" /></p>
+<figcaption>
+<p>Le test dans un espace réseau isolé de la VM montre un paquet rejeté dans chaque sens, avec un accès maintenu vers une autre adresse.</p>
+</figcaption>
+</figure>
+<div class="admonition question">
+<p class="admonition-title">Pourquoi filtrer dans les deux sens ?</p>
+<p>Bloquer seulement l'entrée empêcherait les réponses provenant de l'adresse source. La cible pourrait encore émettre vers cette adresse. La règle sortante bloque ces envois pendant que la tâche cron est conservée pour la collecte.</p>
+</div>
 <div class="admonition success">
 <p class="admonition-title">Vérifier son lab</p>
-<p>2️⃣ Depuis <code>incidents-attaquante</code>, confirmer que la connexion est bien bloquée :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>root@incidents-attaquante:~# ssh -o ConnectTimeout=3 root@192.168.8.100
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ssh: connect to host 192.168.8.100 port 22: Connection timed out
+<p>2️⃣ Depuis <code>incidents-attaquante</code> allumée sur le même réseau, confirmer depuis cette source que la connexion est bloquée :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>adminlab@incidents-attaquante:~$ ssh -o ConnectTimeout=3 adminlab@192.168.8.100
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>ssh: connect to host 192.168.8.100 port 22: Connection timed out
 </code></pre></div>
-<p>Un blocage par pare-feu se traduit par un <strong>délai d'attente</strong> (les paquets sont silencieusement jetés), à ne pas confondre avec un refus immédiat (<code>Connection refused</code>, qui indiquerait un service arrêté).</p>
+<p>Le délai d'attente est cohérent avec une règle <code>drop</code>. Contrôler que SSH reste actif sur la cible avec <code>systemctl is-active ssh</code> et que l'intranet répond toujours depuis le poste autorisé utilisé avant la modification.</p>
+<p>1️⃣ Sur la cible, consulter le compteur de la règle de sortie, lancer le test de connectivité, puis consulter de nouveau le compteur.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>nft<span class="w"> </span>list<span class="w"> </span>chain<span class="w"> </span>inet<span class="w"> </span>filter<span class="w"> </span>output
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>-W<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">192</span>.168.8.200
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>nft<span class="w"> </span>list<span class="w"> </span>chain<span class="w"> </span>inet<span class="w"> </span>filter<span class="w"> </span>output
+</code></pre></div>
+<p>Le ping ne reçoit pas de réponse. Une augmentation du compteur <code>ip daddr 192.168.8.200</code> montre que le pare-feu de la cible a rejeté le paquet en sortie. Pour le contrôle entrant, vérifier aussi le compteur <code>ip saddr 192.168.8.200</code> après la tentative SSH.</p>
 </div>
 <div class="admonition success">
 <p class="admonition-title">Prendre l'instantané <code>02-confinement</code></p>
-<p>🛟 Compte verrouillé, adresse bloquée, tâche cron toujours présente (volontairement, voir plus haut) :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>virsh<span class="w"> </span>snapshot-create-as<span class="w"> </span>incidents-cible<span class="w"> </span><span class="m">02</span>-confinement<span class="w"> </span>--disk-only<span class="w"> </span>--atomic<span class="w"> </span><span class="s2">"compte support verrouillé, 192.168.8.200 bloqué"</span>
+<p>🛟 Compte verrouillé, trafic filtré dans les deux sens et tâche cron toujours présente. Dans la console de la cible, exécuter <code>sync</code> pour écrire les modifications en attente sur le disque. Si la VM peut être arrêtée, l'éteindre proprement avant la prise de l'instantané. Lancer ensuite la commande depuis le PC hôte.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>virsh<span class="w"> </span>-c<span class="w"> </span>qemu:///system<span class="w"> </span>snapshot-create-as<span class="w"> </span>incidents-cible<span class="w"> </span><span class="m">02</span>-confinement<span class="w"> </span>--disk-only<span class="w"> </span>--atomic<span class="w"> </span><span class="s2">"compte support verrouillé, trafic vers et depuis 192.168.8.200 bloqué"</span>
 </code></pre></div>
 </div>
 <h2 id="3-les-strategies-deradication">3. Les stratégies d'éradication<a class="headerlink" href="#3-les-strategies-deradication" title="Permanent link">&para;</a></h2>
@@ -4593,7 +4619,7 @@
 <li>Confiner arrête la progression de l'attaquant tout de suite, souvent par une mesure réversible (verrouiller, bloquer). Éradiquer retire durablement ce qui a permis l'intrusion (compte, persistance, vulnérabilité), de façon généralement irréversible.</li>
 <li>Parce que le compte sert encore (c'est un compte <code>support</code> légitime de l'organisation) et que le verrouiller est réversible : une fois l'incident clos, on peut le déverrouiller avec un nouveau mot de passe, sans perdre sa configuration ni recréer le compte depuis zéro.</li>
 <li>Parce que l'éradication est destructrice : supprimer une tâche cron ou changer un mot de passe avant d'avoir collecté de preuve efface ce qui aurait permis de comprendre l'étendue exacte de l'intrusion, ou de l'utiliser dans une éventuelle procédure.</li>
-<li>Quand l'étendue de la compromission est incertaine ou qu'un accès root a pu être obtenu : on ne peut pas prouver qu'aucune autre porte dérobée n'a été posée ailleurs, donc repartir d'une sauvegarde saine élimine ce doute.</li>
+<li>Quand l'étendue de la compromission est incertaine ou qu'un accès root a pu être obtenu : on ne peut pas prouver qu'aucune autre porte dérobée n'a été posée ailleurs, donc repartir d'une sauvegarde saine réduit ce risque.</li>
 </ol>
 </details>
 <h2 id="ressources">Ressources<a class="headerlink" href="#ressources" title="Permanent link">&para;</a></h2>

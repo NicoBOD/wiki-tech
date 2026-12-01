@@ -4499,7 +4499,7 @@
 </tr>
 <tr>
 <td>Dernière mise à jour</td>
-<td>2026-11-30</td>
+<td>2026-12-01</td>
 </tr>
 </tbody>
 </table>
@@ -4526,38 +4526,53 @@
 </ul>
 <div class="admonition question">
 <p class="admonition-title">Pourquoi une empreinte SHA-256 et pas juste une sauvegarde ?</p>
-<p>Une sauvegarde garantit qu'on a <em>une</em> copie du fichier ; elle ne prouve rien sur le fait que cette copie n'a pas été modifiée après coup, volontairement ou non. Une empreinte cryptographique, calculée à la collecte et vérifiée plus tard, détecte la moindre modification : changer un seul caractère du fichier change complètement son empreinte. C'est cette propriété qui permet d'affirmer, des mois plus tard, qu'une preuve est restée intacte.</p>
+<p><code>sha256sum</code> calcule une valeur à partir du contenu du fichier. À la réception, le calcul est refait et comparé à la valeur de référence. Une différence signale que le contenu a changé. Conserver le manifeste des empreintes dans un lieu de confiance et consigner qui a collecté chaque fichier. La comparaison renseigne sur l'intégrité depuis la collecte, tandis que le journal de collecte renseigne sur la provenance.</p>
 </div>
 <h2 id="3-collecter-les-preuves-de-lincident">3. Collecter les preuves de l'incident<a class="headerlink" href="#3-collecter-les-preuves-de-lincident" title="Permanent link">&para;</a></h2>
-<p>1️⃣ Sur <code>incidents-cible</code>, rassembler dans un dossier dédié les éléments qui prouvent l'intrusion : la tâche cron elle-même, l'extrait d'<code>auth.log</code>, l'extrait d'<code>auditd</code> qui relie <code>support</code> à la tâche posée, et — grâce à la règle posée en partie 2 — la preuve que ce même compte a lu le fichier <code>clients.csv</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>root@incidents-cible:~# mkdir /root/preuves-INC-2026-11-30-001
+<p>1️⃣ Depuis la console d'<code>incidents-cible</code> dans l'état de fin de la partie 6, ouvrir un terminal administrateur avec <code>sudo -i</code> et rassembler dans un nouveau dossier les éléments qui prouvent l'intrusion : la tâche cron elle-même, l'extrait d'<code>auth.log</code>, l'extrait d'<code>auditd</code> qui relie <code>support</code> à la tâche posée, et — grâce à la règle posée en partie 2 — la preuve que ce même compte a lu le fichier <code>clients.csv</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>root@incidents-cible:~# mkdir -m 700 /root/preuves-INC-2026-11-30-001
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>root@incidents-cible:~# cd /root/preuves-INC-2026-11-30-001
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>root@incidents-cible:~# crontab -l -u support &gt; crontab-support.txt
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>root@incidents-cible:~# grep "support" /var/log/auth.log &gt; auth-support.log
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>root@incidents-cible:~# ausearch --input /var/log/audit/audit.log -k cron_modif -i &gt; audit-cron_modif.log
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>root@incidents-cible:~# ausearch --input /var/log/audit/audit.log -k lecture_donnees_clients -i &gt; audit-lecture_donnees_clients.log
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>root@incidents-cible:~# date -u +"%Y-%m-%dT%H:%M:%SZ" &gt; horodatage-collecte-utc.txt
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>root@incidents-cible:~# sha256sum crontab-support.txt auth-support.log audit-cron_modif.log audit-lecture_donnees_clients.log &gt; SHA256SUMS
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>root@incidents-cible:~# chmod 600 *
 </code></pre></div>
-<p>Le fichier <code>audit-lecture_donnees_clients.log</code> montre un événement avec <code>comm=cat</code>, <code>exe=/usr/bin/cat</code> et <strong><code>auid=support</code></strong> : la preuve que c'est bien le compte compromis, et non un processus système, qui a consulté <code>clients.csv</code>. C'est cette preuve précise qui alimentera la partie 10 (obligations réglementaires).</p>
+<p>Vérifier que les extractions attendues contiennent des événements avec <code>wc -l *.log</code>. Si le dossier de collecte existe déjà, choisir un nom distinct et le reporter dans la suite. Relier <code>auid=support</code> au chemin <code>clients.csv</code> à l'aide de l'identifiant d'événement de la <a href="../04-analyser-qualifier-incident/#34-verifier-lacces-aux-donnees">partie 4</a>. L'horodatage de collecte est en UTC : le <code>Z</code> final indique ce fuseau.</p>
+<p>Calculer ensuite les empreintes des fichiers.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>root@incidents-cible:~# sha256sum crontab-support.txt auth-support.log audit-cron_modif.log audit-lecture_donnees_clients.log horodatage-collecte-utc.txt &gt; SHA256SUMS
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>root@incidents-cible:~# chmod 600 *
+</code></pre></div>
 <div class="admonition question">
 <p class="admonition-title">Pourquoi utiliser <code>ausearch --input</code> plutôt que la commande sans option ?</p>
 <p>C'est le piège rencontré à la partie 4 : sur cette image, <code>ausearch</code> sans <code>--input</code> ne trouve rien, même quand l'événement existe. L'habitude à garder : préciser toujours le fichier avec <code>--input /var/log/audit/audit.log</code>.</p>
 </div>
 <h3 id="31-sortir-les-preuves-de-la-machine-compromise">3.1 Sortir les preuves de la machine compromise<a class="headerlink" href="#31-sortir-les-preuves-de-la-machine-compromise" title="Permanent link">&para;</a></h3>
-<p>Une règle simple de la chaîne de conservation : <strong>ne jamais laisser l'unique copie d'une preuve sur le système qui a été compromis</strong>. 🖥️ Depuis le PC hôte (ou le poste d'analyse), transférer l'archive puis vérifier qu'elle est arrivée intacte :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>root@incidents-cible:~# tar -czf /tmp/preuves.tar.gz -C /root preuves-INC-2026-11-30-001
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>user@pc-hote:~$ scp -F ~/VMs/lab-gestion-incidents/ssh/config incidents-cible:/tmp/preuves.tar.gz ./
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>user@pc-hote:~$ tar -xzf preuves.tar.gz
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>user@pc-hote:~$ cd preuves-INC-2026-11-30-001 &amp;&amp; sha256sum -c SHA256SUMS
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>crontab-support.txt: Réussi
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>auth-support.log: Réussi
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>audit-cron_modif.log: Réussi
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>audit-lecture_donnees_clients.log: Réussi
+<p>1️⃣ Sur la cible, déposer une archive lisible par <code>adminlab</code> uniquement. La commande <code>mktemp</code> choisit un nom encore libre. Noter le chemin affiché par <code>printf</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nv">archive</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>/home/adminlab/preuves-XXXXXX.tar.gz<span class="k">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>tar<span class="w"> </span>-czf<span class="w"> </span><span class="s2">"</span><span class="nv">$archive</span><span class="s2">"</span><span class="w"> </span>-C<span class="w"> </span>/root<span class="w"> </span>preuves-INC-2026-11-30-001
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>chown<span class="w"> </span>adminlab<span class="w"> </span><span class="s2">"</span><span class="nv">$archive</span><span class="s2">"</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'%s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$archive</span><span class="s2">"</span>
 </code></pre></div>
-<p>Les quatre « Réussi » confirment que les fichiers reçus ont exactement la même empreinte qu'au moment de la collecte : la chaîne de conservation tient.</p>
+<p>🖥️ Depuis un poste de confiance qui peut joindre le réseau du lab, ouvrir un terminal et créer un dossier de réception privé. Utiliser un shell Bash sur ce poste. Les commandes de réception ci-dessous utilisent la syntaxe de Bash. SCP transfère des fichiers via SSH.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">reception</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$reception</span><span class="s2">"</span>
+</code></pre></div>
+<p>Exécuter <code>read -r archive</code>, coller le chemin affiché par la VM et valider. Sur une première connexion, vérifier l'empreinte de la clé présentée par SSH. Sur la console de la cible, <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> affiche l'empreinte de sa clé hôte Ed25519. Comparer les empreintes du même type de clé avant d'accepter.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>scp<span class="w"> </span><span class="s2">"adminlab@192.168.8.100:</span><span class="nv">$archive</span><span class="s2">"</span><span class="w"> </span>preuves.tar.gz
+</code></pre></div>
+<p>Avec la redirection VirtualBox, utiliser <code>scp -P 2222 "adminlab@127.0.0.1:$archive" preuves.tar.gz</code> à la dernière ligne. L'option <code>-P</code>, en majuscule, indique le port de connexion. Saisir le mot de passe d'<code>adminlab</code> si SCP le demande. Si le dossier de collecte a été renommé, utiliser le même nom lors de l'extraction et du test du filtre en partie 8.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>tar<span class="w"> </span>-xzf<span class="w"> </span>preuves.tar.gz
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">cd</span><span class="w"> </span>preuves-INC-2026-11-30-001
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nv">LC_ALL</span><span class="o">=</span>C<span class="w"> </span>sha256sum<span class="w"> </span>-c<span class="w"> </span>SHA256SUMS
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>crontab-support.txt: OK
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>auth-support.log: OK
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>audit-cron_modif.log: OK
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>audit-lecture_donnees_clients.log: OK
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>horodatage-collecte-utc.txt: OK
+</code></pre></div>
+<p>Les cinq résultats indiquent que les fichiers reçus concordent avec le manifeste qui les accompagne. Conserver une référence du manifeste dans le dossier d'incident du poste de confiance et inscrire l'identité de la personne qui a reçu l'archive. En cas d'erreur, vérifier l'archive et le transfert avant l'éradication.</p>
 <h3 id="32-la-fiche-de-chaine-de-conservation">3.2 La fiche de chaîne de conservation<a class="headerlink" href="#32-la-fiche-de-chaine-de-conservation" title="Permanent link">&para;</a></h3>
 <p>Un document accompagne les preuves : qui les a collectées, quand, comment, où elles ont été transférées. Elle se construit en même temps que la collecte, pas après coup.</p>
 <details class="success">
@@ -4583,50 +4598,54 @@
 <td>analyste</td>
 </tr>
 <tr>
+<td>Date de collecte</td>
+<td>2026-11-30T22:44:32Z dans l'exemple</td>
+</tr>
+<tr>
+<td>Remis à, à quelle heure et où</td>
+<td>à compléter à réception : personne, horodatage et emplacement protégé</td>
+</tr>
+<tr>
 <td>Méthode</td>
 <td>copie directe + <code>sha256sum</code>, puis <code>scp</code> vers une machine de confiance</td>
 </tr>
 <tr>
 <td>Vérification après transfert</td>
-<td><code>sha256sum -c SHA256SUMS</code> → Réussi (4/4)</td>
+<td><code>sha256sum -c SHA256SUMS</code> → OK (5/5)</td>
 </tr>
 <tr>
 <td>Éléments</td>
-<td><code>crontab-support.txt</code>, <code>auth-support.log</code>, <code>audit-cron_modif.log</code>, <code>audit-lecture_donnees_clients.log</code></td>
+<td><code>crontab-support.txt</code>, <code>auth-support.log</code>, <code>audit-cron_modif.log</code>, <code>audit-lecture_donnees_clients.log</code>, <code>horodatage-collecte-utc.txt</code></td>
 </tr>
 </tbody>
 </table>
 </details>
 <h2 id="4-eradiquer-preuves-en-main">4. Éradiquer, preuves en main<a class="headerlink" href="#4-eradiquer-preuves-en-main" title="Permanent link">&para;</a></h2>
 <p>Les preuves sont en sécurité et leur intégrité est vérifiée : l'éradication, réservée depuis la partie 6, peut maintenant avoir lieu.</p>
-<p>1️⃣ Retirer <strong>uniquement</strong> la tâche ajoutée par l'attaquant, puis vérifier qu'aucun autre foothold n'a été laissé :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>root@incidents-cible:~# crontab -l -u support
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>*/5 * * * * curl -s http://192.168.8.200:4444/beacon &gt;/dev/null 2&gt;&amp;1
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>root@incidents-cible:~# crontab -l -u support | grep -v "beacon" | crontab -u support -
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>root@incidents-cible:~# crontab -l -u support
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>root@incidents-cible:~# ls -la /home/support/.ssh/
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>-rw------- 1 support support 0 [...] authorized_keys
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>root@incidents-cible:~# ls /etc/cron.d/
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>e2scrub_all
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>root@incidents-cible:~# ausearch --input /var/log/audit/audit.log -k comptes_modif -i | tail -3
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>root@incidents-cible:~# ausearch --input /var/log/audit/audit.log -k ssh_conf -i | tail -3
+<p>1️⃣ Afficher d'abord la table avec <code>crontab -l -u support</code>. Comparer la ligne inconnue à celle conservée dans <code>crontab-support.txt</code>. Ouvrir ensuite la table avec <code>crontab -e -u support</code> et retirer uniquement cette ligne. Si le système demande un éditeur, choisir celui dont on connaît les commandes d'enregistrement et de fermeture.</p>
+<p>Examiner quelques autres emplacements où une persistance pourrait subsister.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/home/support/.ssh<span class="w"> </span>/home/support/.ssh/authorized_keys
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>ls<span class="w"> </span>/etc/cron.d/
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>ausearch<span class="w"> </span>--input<span class="w"> </span>/var/log/audit/audit.log<span class="w"> </span>-k<span class="w"> </span>comptes_modif<span class="w"> </span>-i
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>ausearch<span class="w"> </span>--input<span class="w"> </span>/var/log/audit/audit.log<span class="w"> </span>-k<span class="w"> </span>ssh_conf<span class="w"> </span>-i
 </code></pre></div>
-<p>Un fichier <code>authorized_keys</code> vide, aucune entrée inattendue dans <code>/etc/cron.d/</code>, et aucun événement de modification de <code>/etc/passwd</code> ou de <code>sshd_config</code> (en dehors de la mise en place des règles elles-mêmes, à la partie 2) : l'investigation ne trouve pas d'autre foothold que la tâche cron déjà retirée.</p>
+<p>Sur dossier, utiliser les extraits de la partie 4 pour indiquer les éléments à conserver et la fiche ci-dessus pour consigner la collecte qui serait nécessaire.</p>
+<p>Le fichier <code>authorized_keys</code> liste les clés publiques autorisées pour accéder au compte par SSH. Sur une installation neuve, il peut être absent. Dans l'état fourni, il est vide. Comparer les autres résultats à l'état attendu de la machine. Une recherche ciblée renseigne sur ces emplacements et les règles configurées.</p>
 <div class="admonition question">
-<p class="admonition-title">Pourquoi <code>crontab -l | grep -v … | crontab -</code> plutôt que <code>crontab -r</code> ?</p>
-<p><code>crontab -r</code> supprime <strong>toute</strong> la table cron de l'utilisateur. Ici, l'unique tâche de <code>support</code> est celle de l'attaquant, donc le résultat serait identique — mais retirer précisément la ligne litigieuse, plutôt que tout effacer, reste la bonne habitude à prendre : un compte réel aurait pu avoir ses propres tâches légitimes à côté de celle de l'attaquant, qu'un <code>crontab -r</code> aurait supprimées par erreur.</p>
+<p class="admonition-title">Pourquoi retirer une seule ligne ?</p>
+<p>Sur un système qui exécute aussi des tâches légitimes, supprimer la table entière avec <code>crontab -r</code> interromprait ces tâches. La comparaison avec la copie conservée permet de choisir précisément la ligne à supprimer.</p>
 </div>
 <div class="admonition success">
 <p class="admonition-title">Vérifier son lab</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>root@incidents-cible:~# crontab -l -u support; echo "code=$?"
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>code=0
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>root@incidents-cible:~# crontab -l -u support; echo "code=$?"
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>code=0
 </code></pre></div>
-<p>Un code de sortie <code>0</code> avec une sortie vide confirme que la table cron existe toujours (contrairement à « no crontab for support », qui signalerait qu'elle a été entièrement supprimée) mais ne contient plus aucune tâche.</p>
+<p>Un code de sortie <code>0</code> avec une sortie vide indique que la table est présente et vide. Si elle contenait aussi des tâches légitimes, les vérifier à l'aide de la copie collectée. Avant de poursuivre, vérifier les cinq lignes <code>OK</code> sur le poste de réception.</p>
 </div>
 <div class="admonition success">
 <p class="admonition-title">Prendre l'instantané <code>03-preuves-et-eradication</code></p>
-<p>🛟 Preuves collectées et vérifiées, persistance supprimée, aucun autre foothold trouvé :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>virsh<span class="w"> </span>snapshot-create-as<span class="w"> </span>incidents-cible<span class="w"> </span><span class="m">03</span>-preuves-et-eradication<span class="w"> </span>--disk-only<span class="w"> </span>--atomic<span class="w"> </span><span class="s2">"preuves collectées, persistance supprimée"</span>
+<p>🛟 Preuves collectées et vérifiées, persistance supprimée, aucun autre mécanisme de persistance trouvé :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>virsh<span class="w"> </span>-c<span class="w"> </span>qemu:///system<span class="w"> </span>snapshot-create-as<span class="w"> </span>incidents-cible<span class="w"> </span><span class="m">03</span>-preuves-et-eradication<span class="w"> </span>--disk-only<span class="w"> </span>--atomic<span class="w"> </span><span class="s2">"preuves collectées, persistance supprimée"</span>
 </code></pre></div>
 </div>
 <h2 id="5-questions-de-revision">5. Questions de révision<a class="headerlink" href="#5-questions-de-revision" title="Permanent link">&para;</a></h2>
@@ -4642,7 +4661,7 @@
 <li>Parce que toute manipulation risque de modifier accidentellement la preuve (changer une date d'accès, écraser un fichier) et parce qu'une preuve altérée, même involontairement, perd sa valeur : elle ne peut plus garantir qu'elle reflète l'état exact du système au moment des faits.</li>
 <li>Elle permet de vérifier, à tout moment après la collecte, qu'un fichier n'a pas été modifié d'un seul octet depuis que son empreinte a été calculée : il suffit de recalculer l'empreinte et de la comparer à celle enregistrée au moment de la collecte.</li>
 <li>Parce que la machine compromise reste un système sur lequel l'attaquant a eu un accès : tant que les preuves n'existent qu'à cet endroit, un attaquant encore présent (ou revenu) pourrait les altérer ou les supprimer.</li>
-<li>Non, cela ne garantit rien de façon absolue : ces deux vérifications ciblent des footholds précis et connus (clé SSH, comptes). Une compromission plus profonde (par exemple avec un accès root) pourrait avoir laissé d'autres traces non couvertes par ces seules vérifications — d'où l'intérêt, en cas de doute, d'envisager une réinstallation complète (partie 6, section 3).</li>
+<li>Non, cela ne garantit rien de façon absolue : ces deux vérifications ciblent des mécanismes de persistance précis et connus (clé SSH, comptes). Une compromission plus profonde (par exemple avec un accès root) pourrait avoir laissé d'autres traces non couvertes par ces seules vérifications — d'où l'intérêt, en cas de doute, d'envisager une réinstallation complète (partie 6, section 3).</li>
 </ol>
 </details>
 <h2 id="ressources">Ressources<a class="headerlink" href="#ressources" title="Permanent link">&para;</a></h2>

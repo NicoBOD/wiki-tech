@@ -4510,16 +4510,20 @@
 </tr>
 <tr>
 <td>Dernière mise à jour</td>
-<td>2026-11-30</td>
+<td>2026-12-01</td>
 </tr>
 </tbody>
 </table>
 <h2 id="1-comment-se-deroule-lexercice">1. Comment se déroule l'exercice<a class="headerlink" href="#1-comment-se-deroule-lexercice" title="Permanent link">&para;</a></h2>
-<p>Un exercice sur table se joue à plusieurs (un animateur qui distribue les <strong>injects</strong> — les événements du scénario — et des participants qui tiennent chacun un rôle), ou seul en jouant successivement chaque rôle. Les rôles à distribuer reprennent ceux des parties 2 et 10 : responsable de la réponse à incident, RSSI, référent juridique/DPO, communication, direction.</p>
-<p>Chaque inject arrive à un moment donné (noté <strong>T+…</strong>, le temps écoulé depuis le début de l'exercice) et demande une décision avant de passer au suivant. Il n'y a pas de bonne réponse unique : le but est de s'exercer à décider vite, avec une information incomplète, comme en situation réelle.</p>
+<p>Un exercice sur table se joue à plusieurs (un animateur qui distribue les <strong>injects</strong> — les événements du scénario — et des participants qui tiennent chacun un rôle), ou seul en jouant successivement chaque rôle. Chaque événement est communiqué uniquement au moment prévu. Les rôles à distribuer reprennent ceux des parties 2 et 10 : responsable de la réponse à incident, RSSI, référent juridique/DPO, communication, direction.</p>
+<p>Chaque inject arrive à un moment donné (noté <strong>T+…</strong>, le temps écoulé dans le scénario) et demande une décision avant de passer au suivant. Pour une séance de 2 h, prévoir par exemple 15 min de préparation, 15 min par inject et 30 min de débriefing. Il n'y a pas de bonne réponse unique : le but est de s'exercer à décider vite, avec une information incomplète, comme en situation réelle.</p>
 <div class="admonition question">
 <p class="admonition-title">Pourquoi un exercice sur table plutôt qu'un exercice technique ?</p>
 <p>L'<abbr title="Agence nationale de la sécurité des systèmes d'information">ANSSI</abbr> distingue les deux dans sa collection <em>Gestion de crise cyber</em> : un exercice technique (comme le lab des jours 1 et 2) entraîne les gestes de détection et de traitement ; un exercice sur table entraîne la <strong>décision</strong>, la <strong>coordination</strong> et la <strong>communication</strong> — des compétences qui ne s'exercent pas dans un terminal. Les deux sont complémentaires, et une organisation mature pratique régulièrement les deux.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Garder une trace de chaque décision</p>
+<p>Pour chaque inject, noter l'heure, les faits connus, la décision, la personne chargée de l'exécuter et l'heure du prochain point. En cas de doute sur une information, noter ce qu'il reste à vérifier et qui s'en charge.</p>
 </div>
 <h2 id="2-le-scenario">2. Le scénario<a class="headerlink" href="#2-le-scenario" title="Permanent link">&para;</a></h2>
 <p><strong>Contexte</strong> : une organisation fictive, la « Société Lumière », héberge un serveur intranet sur une machine équivalente à <code>incidents-cible</code>, avec un fichier <code>clients.csv</code> contenant des données de 5 clients (nom, prénom, e-mail, téléphone).</p>
@@ -4535,7 +4539,7 @@
 <p><strong>À décider</strong> : la cellule de crise doit-elle être activée ? Qui en informer en interne ? Quelles obligations réglementaires commencent à courir (partie 10) ?</p>
 <h3 id="inject-3-t45-min">Inject 3 — T+45 min<a class="headerlink" href="#inject-3-t45-min" title="Permanent link">&para;</a></h3>
 <blockquote>
-<p>Une cliente appelle : elle a reçu un e-mail suspect qui cite son numéro de téléphone exact, visiblement tiré du fichier <code>clients.csv</code>. Elle demande si ses données ont fuité.</p>
+<p>Une cliente appelle : elle a reçu un e-mail suspect qui cite son numéro de téléphone exact, qui figure aussi dans <code>clients.csv</code>. L'origine du numéro dans ce message reste à confirmer. Elle demande si ses données ont fuité.</p>
 </blockquote>
 <p><strong>À décider</strong> : que répondre à cette cliente, à ce stade de l'investigation ? Qui est habilité à lui répondre ? Faut-il déjà informer l'ensemble des clients du fichier ?</p>
 <h3 id="inject-4-t1-h-30">Inject 4 — T+1 h 30<a class="headerlink" href="#inject-4-t1-h-30" title="Permanent link">&para;</a></h3>
@@ -4545,21 +4549,21 @@
 <p><strong>À décider</strong> : qui répond au journaliste, et avec quel message ? Quel niveau de détail technique donner (revoir le <abbr title="Traffic Light Protocol">TLP</abbr>, partie 1 et 10) ? Faut-il publier un communiqué avant que l'article ne sorte ?</p>
 <h3 id="inject-5-t2-h">Inject 5 — T+2 h<a class="headerlink" href="#inject-5-t2-h" title="Permanent link">&para;</a></h3>
 <blockquote>
-<p>L'investigation confirme que seules les données du fichier <code>clients.csv</code> ont été consultées (aucune autre base) et que la demande de rançon ne sera pas payée (position de principe de la direction).</p>
+<p>L'investigation confirme que seules les données du fichier <code>clients.csv</code> ont été consultées (aucune autre base) et la direction décide de ne pas donner suite à la demande de rançon.</p>
 </blockquote>
 <p><strong>À décider</strong> : la notification à la <abbr title="Commission nationale de l'informatique et des libertés">CNIL</abbr> (72 heures, partie 10) — le délai a-t-il commencé à courir à l'inject 1 ou à l'inject 2 ? Informer individuellement les 5 clients concernés ? Rédiger un communiqué public ?</p>
 <h2 id="3-debriefing">3. Débriefing<a class="headerlink" href="#3-debriefing" title="Permanent link">&para;</a></h2>
 <p>Une fois les cinq injects joués, reprendre à froid :</p>
 <ol>
 <li>À quel moment la cellule de crise aurait-elle dû être activée, et pourquoi pas plus tôt ou plus tard ?</li>
-<li>Les délais réglementaires (<abbr title="Règlement général sur la protection des données">RGPD</abbr> 72 heures) ont-ils été respectés dans les décisions prises ? À partir de quel moment le délai a-t-il commencé à courir ?</li>
+<li>À quel moment l'équipe a-t-elle établi la violation avec une certitude raisonnable ? Quel risque pour les clients justifiait une notification à la <abbr title="Commission nationale de l'informatique et des libertés">CNIL</abbr>, et à quelle échéance ?</li>
 <li>Les messages donnés à la cliente (inject 3) et au journaliste (inject 4) étaient-ils cohérents entre eux ?</li>
 <li>Qu'est-ce qui aurait été plus facile si la cellule de crise avait eu, à l'avance, des messages types déjà préparés (partie 10, section 3) ?</li>
 </ol>
 <details class="success">
 <summary>Points de repère pour le débriefing</summary>
 <ul>
-<li>Le délai <abbr title="Règlement général sur la protection des données">RGPD</abbr> de 72 heures court <strong>dès qu'il y a connaissance d'une violation susceptible d'engendrer un risque</strong>, donc en pratique à l'inject 2 (confirmation technique), pas seulement quand toute l'investigation est terminée (inject 5) : une notification initiale incomplète, puis complétée, vaut mieux qu'une notification tardive mais complète (<abbr title="Règlement général sur la protection des données">RGPD</abbr> art. 33(4)).</li>
+<li>L'inject 1 justifie une vérification rapide. À l'inject 2, l'accès au compte et au fichier est établi. En cas de notification requise, compter les 72 heures à partir de cette prise de connaissance. Les éléments manquants peuvent être transmis ensuite (article 33, paragraphe 4). Évaluer à part si le risque est assez élevé pour informer directement les clients. Les délais de NIS2 dépendent du champ applicable à l'organisation et du caractère important de l'incident.</li>
 <li>L'inject 3 arrive <strong>avant</strong> que l'organisation ait elle-même décidé de communiquer : c'est une situation fréquente en crise réelle. Une réponse honnête mais prudente (« nous investiguons, nous reviendrons vers vous ») vaut mieux qu'une promesse qui pourrait être démentie plus tard par les faits.</li>
 <li>Le message au journaliste (inject 4) et celui à la cliente (inject 3) doivent rester cohérents : des détails contradictoires entre les deux nuiraient à la crédibilité de l'organisation bien plus que l'incident lui-même.</li>
 <li>Un message type préparé à l'avance (partie 10) ne se rédige pas sous pression : il structure la réponse (ce qui s'est passé, ce qui est fait, ce que le destinataire doit faire) et se personnalise rapidement selon le destinataire.</li>
@@ -4567,8 +4571,8 @@
 </details>
 <h2 id="ressources">Ressources<a class="headerlink" href="#ressources" title="Permanent link">&para;</a></h2>
 <ul>
-<li><abbr title="Agence nationale de la sécurité des systèmes d'information">ANSSI</abbr>, <em>Organising a cyber crisis management exercise</em>, collection « Gestion de crise cyber » (complément du guide cité en partie 10).</li>
-<li><abbr title="Commission nationale de l'informatique et des libertés">CNIL</abbr>, délai de notification d'une violation de données : <a href="https://www.cnil.fr/fr/notifier-une-violation-de-donnees-personnelles">cnil.fr/fr/notifier-une-violation-de-donnees-personnelles</a></li>
+<li><a href="https://messervices.cyber.gouv.fr/guides/organiser-un-exercice-de-gestion-de-crise-cyber"><abbr title="Agence nationale de la sécurité des systèmes d'information">ANSSI</abbr>, organiser un exercice de gestion de crise cyber</a> — préparation, animation et débriefing.</li>
+<li><abbr title="Commission nationale de l'informatique et des libertés">CNIL</abbr>, délai de notification d'une violation de données : <a href="https://cnil.fr/fr/services-en-ligne/notifier-une-violation-de-donnees-personnelles">téléservice de la <abbr title="Commission nationale de l'informatique et des libertés">CNIL</abbr></a></li>
 </ul>
 <p>Partie précédente : <a href="../10-gerer-une-crise/">10. Gérer une crise</a> · Partie suivante : <a href="../12-retour-experience-rapport/">12. Retour d'expérience et rapport post-incident</a></p>
 

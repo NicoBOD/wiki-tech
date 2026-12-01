@@ -4400,8 +4400,8 @@
 <h1 id="gestion-des-incidents-et-des-crises-de-cybersecurite-cours-et-travaux-pratiques-en-3-jours">Gestion des incidents et des crises de cybersécurité : cours et travaux pratiques en 3 jours<a class="headerlink" href="#gestion-des-incidents-et-des-crises-de-cybersecurite-cours-et-travaux-pratiques-en-3-jours" title="Permanent link">&para;</a></h1>
 <div class="admonition abstract">
 <p class="admonition-title">Résumé</p>
-<p>Ce parcours de <strong>trois jours</strong> apprend à <strong>détecter, analyser et traiter un incident de cybersécurité</strong>, puis à <strong>coordonner une crise</strong> quand l'incident dépasse les capacités habituelles d'une organisation. Les deux premiers jours suivent le cycle de réponse à incident (préparation, détection, analyse, confinement, éradication, reprise, préservation des preuves) sur un <strong>scénario d'intrusion mis en scène dans un laboratoire virtuel</strong> : un compte à mot de passe faible est deviné par force brute, puis utilisé pour poser une tâche de persistance. Le troisième jour aborde la <strong>gestion de crise</strong> : cellule de crise, communication, obligations réglementaires (RGPD, NIS2), exercice sur table et rapport post-incident.</p>
-<p>Tout se passe dans deux machines virtuelles <strong>Debian 13</strong> en ligne de commande, créées avec <strong>VMware Workstation</strong>, <strong>VirtualBox</strong>, <strong>Proxmox VE</strong> ou <strong>KVM/virt-manager</strong>. Cette page rassemble ce qu'il faut garder sous la main pendant tout le parcours : le plan, le schéma du lab, les comptes et mots de passe, le dimensionnement des machines virtuelles et les instantanés conseillés.</p>
+<p>Ce parcours de <strong>trois jours</strong> apprend à <strong>détecter, analyser et traiter un incident de cybersécurité</strong>, puis à <strong>coordonner une crise</strong> quand l'incident dépasse les capacités habituelles d'une organisation. Les deux premiers jours suivent le cycle de réponse à incident (préparation, détection, analyse, confinement, éradication, reprise, préservation des preuves) sur un <strong>scénario d'intrusion dans un laboratoire virtuel</strong>. Le scénario commence avec un compte compromis et une tâche planifiée inconnue. Les parties d'analyse utilisent l'état préparé du lab ou les extraits de journaux fournis. Le troisième jour aborde la <strong>gestion de crise</strong> : cellule de crise, communication, obligations réglementaires (RGPD, NIS2), exercice sur table et rapport post-incident.</p>
+<p>Tout se passe dans deux machines virtuelles <strong>Debian 13</strong> en ligne de commande, créées avec <strong>VMware Workstation</strong>, <strong>VirtualBox</strong>, <strong>Proxmox VE</strong> ou <strong>KVM/virt-manager</strong>. Cette page rassemble ce qu'il faut garder sous la main pendant tout le parcours : le plan, le schéma du lab, les accès, le dimensionnement des machines virtuelles et les instantanés conseillés.</p>
 </div>
 <table>
 <thead>
@@ -4417,7 +4417,7 @@
 </tr>
 <tr>
 <td>Durée totale</td>
-<td>3 jours de 7 h (21 h) ; chaque partie inclut ses questions de révision</td>
+<td>3 jours de 7 h (21 h), questions de révision incluses</td>
 </tr>
 <tr>
 <td>Version décrite</td>
@@ -4425,7 +4425,7 @@
 </tr>
 <tr>
 <td>Dernière mise à jour</td>
-<td>2026-11-30</td>
+<td>2026-12-01</td>
 </tr>
 </tbody>
 </table>
@@ -4442,7 +4442,7 @@
 <li><strong>conduire un retour d'expérience</strong> et rédiger un rapport post-incident exploitable.</li>
 </ul>
 <h2 id="plan-du-parcours">Plan du parcours<a class="headerlink" href="#plan-du-parcours" title="Permanent link">&para;</a></h2>
-<p>Chaque partie mêle explications et pratique ; les durées sont indicatives. « TP » utilise les VM du lab, « cours » n'en a pas besoin, « mixte » alterne les deux.</p>
+<p>Les durées sont indicatives. Le lab préparé sert aux manipulations. Les extraits des parties 3 et 4 permettent de mener l'analyse du jour 1 sur dossier. Au jour 2, ils permettent de préparer les décisions et de lire les résultats attendus. Pour intervenir sur l'état compromis, utiliser la copie de travail décrite à la section <a href="#instantanes-conseilles">Instantanés conseillés</a>.</p>
 <h3 id="jour-1-comprendre-et-detecter">Jour 1 — Comprendre et détecter<a class="headerlink" href="#jour-1-comprendre-et-detecter" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4451,6 +4451,7 @@
 <th>Partie</th>
 <th>Type</th>
 <th>Durée</th>
+<th>Contenu</th>
 <th>Machines allumées</th>
 </tr>
 </thead>
@@ -4460,6 +4461,7 @@
 <td><a href="01-comprendre-incident-crise-cadres/">Comprendre incident, crise et cadres de référence</a></td>
 <td>cours</td>
 <td>1 h 30</td>
+<td>Seuils, NIST, ISO et partage d'information</td>
 <td>aucune</td>
 </tr>
 <tr>
@@ -4467,6 +4469,7 @@
 <td><a href="02-se-preparer-equipe-lab/">Se préparer : équipe, rôles, procédures, montage du lab</a></td>
 <td>mixte</td>
 <td>1 h 30</td>
+<td>Rôles, réseau, services et règles d'audit</td>
 <td>incidents-cible, incidents-attaquante</td>
 </tr>
 <tr>
@@ -4474,21 +4477,24 @@
 <td><a href="03-detecter-journaux-indicateurs/">Détecter : journaux, indicateurs, MITRE ATT&amp;CK</a></td>
 <td>TP</td>
 <td>1 h 45</td>
-<td>incidents-cible, incidents-attaquante</td>
+<td>Journaux et techniques ATT&amp;CK</td>
+<td>incidents-cible, ou extraits</td>
 </tr>
 <tr>
 <td>4</td>
 <td><a href="04-analyser-qualifier-incident/">Analyser et qualifier un incident</a></td>
 <td>TP</td>
 <td>1 h 30</td>
-<td>incidents-cible</td>
+<td>Qualification et chronologie</td>
+<td>incidents-cible, ou extraits</td>
 </tr>
 <tr>
 <td>5</td>
 <td><a href="05-defi-jour-1/">Défi du jour 1</a></td>
 <td>mise en situation</td>
 <td>45 min</td>
-<td>incidents-cible</td>
+<td>Fiche d’incident</td>
+<td>incidents-cible, ou extraits</td>
 </tr>
 </tbody>
 </table>
@@ -4500,6 +4506,7 @@
 <th>Partie</th>
 <th>Type</th>
 <th>Durée</th>
+<th>Contenu</th>
 <th>Machines allumées</th>
 </tr>
 </thead>
@@ -4509,6 +4516,7 @@
 <td><a href="06-contenir-et-eradiquer/">Contenir et éradiquer</a></td>
 <td>mixte</td>
 <td>2 h</td>
+<td>Mot de passe et filtrage réseau</td>
 <td>incidents-cible, incidents-attaquante</td>
 </tr>
 <tr>
@@ -4516,6 +4524,7 @@
 <td><a href="07-preserver-les-preuves/">Préserver les preuves (chaîne de conservation, collecte)</a></td>
 <td>TP</td>
 <td>2 h</td>
+<td>Collecte, transfert et retrait de la tâche</td>
 <td>incidents-cible</td>
 </tr>
 <tr>
@@ -4523,6 +4532,7 @@
 <td><a href="08-restaurer-et-surveiller/">Restaurer et surveiller</a></td>
 <td>TP</td>
 <td>1 h 30</td>
+<td>Remise en service et surveillance SSH</td>
 <td>incidents-cible</td>
 </tr>
 <tr>
@@ -4530,6 +4540,7 @@
 <td><a href="09-defi-jour-2/">Défi du jour 2</a></td>
 <td>mise en situation</td>
 <td>1 h 30</td>
+<td>Cycle de traitement complet</td>
 <td>incidents-cible, incidents-attaquante</td>
 </tr>
 </tbody>
@@ -4542,6 +4553,8 @@
 <th>Partie</th>
 <th>Type</th>
 <th>Durée</th>
+<th>Contenu</th>
+<th>Machines allumées</th>
 </tr>
 </thead>
 <tbody>
@@ -4550,37 +4563,49 @@
 <td><a href="10-gerer-une-crise/">Gérer une crise : cellule de crise, communication, obligations réglementaires</a></td>
 <td>cours</td>
 <td>2 h</td>
+<td>Rôles, communication et notifications</td>
+<td>aucune</td>
 </tr>
 <tr>
 <td>11</td>
 <td><a href="11-exercice-de-crise-sur-table/">Exercice de crise sur table</a></td>
 <td>exercice</td>
 <td>2 h</td>
+<td>Décisions sur événements simulés</td>
+<td>aucune</td>
 </tr>
 <tr>
 <td>12</td>
 <td><a href="12-retour-experience-rapport/">Retour d'expérience et rapport post-incident</a></td>
-<td>mixte</td>
+<td>exercice</td>
 <td>1 h 30</td>
+<td>Rapport et suivi des actions</td>
+<td>aucune</td>
 </tr>
 <tr>
 <td>13</td>
 <td><a href="13-defi-final/">Défi final</a></td>
 <td>mise en situation</td>
 <td>1 h 30</td>
+<td>Investigation et décisions sur dossier</td>
+<td>aucune</td>
 </tr>
 </tbody>
 </table>
-<p>Le jour 3 n'utilise plus les VM du lab : il se joue sur table (exercice) ou par écrit (rapport).</p>
+<p>Le jour 3 se joue sur table ou par écrit. Le défi final comporte une analyse technique sur dossier.</p>
 <h2 id="schema-du-lab">Schéma du lab<a class="headerlink" href="#schema-du-lab" title="Permanent link">&para;</a></h2>
 <figure>
 <p><img alt="Schéma du lab : deux VM Debian reliées par un réseau NAT 192.168.8.0/24" loading="lazy" src="images/schema-lab.svg" /></p>
 <figcaption>
-<p>incidents-attaquante mène le scénario, incidents-cible est la machine à surveiller et à investiguer.</p>
+<p>La VM incidents-cible héberge l'intranet et les journaux à analyser. La seconde VM représente la source réseau du scénario.</p>
 </figcaption>
 </figure>
 <h2 id="plan-dadressage">Plan d'adressage<a class="headerlink" href="#plan-dadressage" title="Permanent link">&para;</a></h2>
-<p>Les deux machines sont reliées à un même réseau NAT. Un réseau NAT équivalent se recrée dans n'importe quel hyperviseur ; seule l'adresse de la passerelle change.</p>
+<p>Brancher les machines sur un même <strong>réseau virtuel privé</strong>. Le <strong>NAT</strong> permet aux VM de joindre Internet pour installer les paquets en passant par l'hôte. La <strong>passerelle</strong> est l'adresse utilisée par les VM pour atteindre les autres réseaux. Dans <code>192.168.8.100/24</code>, le suffixe <code>/24</code> correspond au masque <code>255.255.255.0</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Choisir un réseau qui ne chevauche pas un réseau existant</p>
+<p>Les adresses du tableau correspondent au réseau utilisé dans ce parcours. Si l'hyperviseur utilise un autre sous-réseau ou si <code>192.168.8.0/24</code> est déjà utilisé par le réseau du PC, choisir un sous-réseau privé libre. Choisir les adresses fixes hors de la plage DHCP ou les réserver. Reporter les adresses choisies dans les vérifications, les redirections, les commandes de transfert et la règle de confinement. Les extraits historiques gardent leurs propres adresses.</p>
+</div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">KVM / virt-manager (ce lab)</label><label for="__tabbed_1_2">VMware Workstation</label><label for="__tabbed_1_3">VirtualBox</label><label for="__tabbed_1_4">Proxmox VE</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -4605,7 +4630,7 @@
 </tr>
 </tbody>
 </table>
-<p>Réseau NAT par défaut de libvirt (<code>default</code>), créé automatiquement à l'installation de KVM.</p>
+<p>Sur le poste du lab, le réseau libvirt <code>default</code> utilise <code>192.168.8.0/24</code>. Le <a href="https://www.libvirt.org/formatnetwork.html#nat-based-network">réseau d'exemple de libvirt</a> utilise <code>192.168.122.0/24</code>. Vérifier l'adresse du réseau disponible avec <code>virsh -c qemu:///system net-dumpxml default</code> avant de configurer les VM.</p>
 </div>
 <div class="tabbed-block">
 <table>
@@ -4629,31 +4654,7 @@
 </tr>
 </tbody>
 </table>
-<p>Utiliser le réseau <strong>VMnet8 (NAT)</strong> par défaut, ou créer un réseau NAT dédié dans <strong>Edit &gt; Virtual Network Editor</strong>. VMware place sa passerelle NAT sur <code>.2</code> du sous-réseau choisi.</p>
-</div>
-<div class="tabbed-block">
-<table>
-<thead>
-<tr>
-<th>Machine</th>
-<th>IP</th>
-<th>Passerelle</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>incidents-cible</td>
-<td>adresse attribuée par le NAT Network</td>
-<td>—</td>
-</tr>
-<tr>
-<td>incidents-attaquante</td>
-<td>adresse attribuée par le NAT Network</td>
-<td>—</td>
-</tr>
-</tbody>
-</table>
-<p>Créer un <strong>réseau NAT</strong> (pas le simple mode « NAT » par machine, qui isole les VM entre elles) dans <strong>Fichier &gt; Outils &gt; Gestionnaire de réseau hôte</strong>, puis attacher les deux VM à ce réseau NAT. Fixer les adresses dans la configuration de l'interface de chaque VM si l'on veut retrouver <code>.100</code> et <code>.200</code>.</p>
+<p>Dans <strong>Edit &gt; Virtual Network Editor</strong>, relever le sous-réseau de <strong>VMnet8 (NAT)</strong> et la passerelle indiquée dans <strong>NAT Settings</strong>. Si les valeurs diffèrent de l'exemple ci-dessus, utiliser celles de l'éditeur et choisir des adresses libres hors de la plage DHCP. Pour joindre les VM depuis le PC, vérifier que l'adaptateur virtuel hôte est connecté à ce réseau. Voir la <a href="https://knowledge.broadcom.com/external/article/339371/using-the-virtual-network-editor-in-vmwa.html">documentation VMware Workstation</a>.</p>
 </div>
 <div class="tabbed-block">
 <table>
@@ -4677,14 +4678,63 @@
 </tr>
 </tbody>
 </table>
-<p>Créer un bridge Linux dédié (<code>vmbr1</code>) avec une adresse <code>192.168.8.1/24</code> côté hôte Proxmox, cocher <strong>NAT/Masquerade</strong> dans les options réseau du nœud, puis brancher les deux VM sur ce bridge.</p>
+<p>Créer un <strong>réseau NAT</strong> commun dans <strong>Fichier &gt; Outils &gt; Gestionnaire de réseau</strong> et y raccorder les deux VM. Pour atteindre la cible depuis l'hôte, ajouter dans les paramètres du réseau NAT deux redirections TCP limitées à l'adresse hôte <code>127.0.0.1</code> :</p>
+<table>
+<thead>
+<tr>
+<th>Usage</th>
+<th>Port hôte</th>
+<th>Adresse VM</th>
+<th>Port VM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSH et SCP</td>
+<td>2222</td>
+<td>192.168.8.100</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Intranet</td>
+<td>8080</td>
+<td>192.168.8.100</td>
+<td>80</td>
+</tr>
+</tbody>
+</table>
+<p>Depuis les VM, utiliser l'adresse privée de la cible. Depuis le PC hôte, utiliser <code>127.0.0.1</code> avec le port correspondant. Voir la <a href="https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/networkingdetails.html#network_nat_service">documentation réseau VirtualBox</a>.</p>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Machine</th>
+<th>IP</th>
+<th>Passerelle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>incidents-cible</td>
+<td>192.168.8.100/24</td>
+<td>192.168.8.1</td>
+</tr>
+<tr>
+<td>incidents-attaquante</td>
+<td>192.168.8.200/24</td>
+<td>192.168.8.1</td>
+</tr>
+</tbody>
+</table>
+<p>Raccorder les deux VM à un réseau privé avec sortie NAT. Le <a href="https://pve.proxmox.com/pve-docs/pve-admin-guide.html#sysadmin_network_masquerading">guide réseau Proxmox VE</a> décrit la configuration du pont Linux et du masquerading. Pour ouvrir l'intranet et transférer les preuves depuis ce réseau, utiliser un poste d'administration qui peut joindre l'adresse privée de la cible, par exemple le nœud Proxmox lui-même pour SCP.</p>
 </div>
 </div>
 </div>
 <h2 id="comptes-et-mots-de-passe">Comptes et mots de passe<a class="headerlink" href="#comptes-et-mots-de-passe" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Lab pédagogique</p>
-<p>En production, chaque mot de passe serait unique, complexe, et jamais partagé entre plusieurs comptes ou plusieurs machines. Ici, un seul mot de passe sert aux deux machines pour simplifier le suivi du lab ; le compte <code>support</code> a volontairement un mot de passe faible, c'est le point d'entrée du scénario.</p>
+<p>Ces mots de passe sont réservés au lab. En production, utiliser des mots de passe uniques pour chaque compte. Le compte <code>support</code> représente le compte compromis dans le scénario. L'accès d'administration se fait avec <code>adminlab</code> et <code>sudo</code>.</p>
 </div>
 <table>
 <thead>
@@ -4697,10 +4747,10 @@
 </thead>
 <tbody>
 <tr>
-<td>incidents-cible, incidents-attaquante</td>
+<td>Lab préparé</td>
 <td><code>root</code></td>
 <td><code>TutoIncidents-Lab1!</code></td>
-<td>superutilisateur</td>
+<td>console locale. Avec l'installation manuelle de la partie 2, utiliser <code>sudo -i</code> depuis <code>adminlab</code></td>
 </tr>
 <tr>
 <td>incidents-cible, incidents-attaquante</td>
@@ -4733,22 +4783,25 @@
 <td>2</td>
 <td>2 Go</td>
 <td>10 Go</td>
-<td>confort pour compiler/chercher dans les journaux sans ralentir</td>
+<td>marge pour l'installation et les services du lab</td>
 </tr>
 <tr>
 <td>Minimale (testée)</td>
 <td>1</td>
 <td>1 Go</td>
 <td>10 Go</td>
-<td>tient sur un PC de 16 Go avec les deux VM démarrées en même temps et l'hyperviseur ouvert</td>
+<td>1 Go de RAM par VM</td>
 </tr>
 </tbody>
 </table>
-<p>Avec la configuration minimale (1 vCPU / 1 Go), un scan nmap et une force brute hydra de 15 mots de passe s'exécutent sans ralentissement perceptible ; seule l'installation initiale des paquets est un peu plus lente.</p>
 <h2 id="instantanes-conseilles">Instantanés conseillés<a class="headerlink" href="#instantanes-conseilles" title="Permanent link">&para;</a></h2>
 <div class="admonition info">
 <p class="admonition-title">Un instantané n'est pas une sauvegarde</p>
-<p>Un instantané dépend du disque de la VM au moment où il a été pris : il ne protège pas d'une panne de disque et ne remplace pas une sauvegarde externe. Il sert ici à revenir rapidement à un point précis du scénario.</p>
+<p>Un <strong>instantané</strong> conserve un point de reprise lié aux disques de la VM. Pour récupérer d'une perte des disques, il faut une sauvegarde indépendante. Prendre les instantanés depuis le PC hôte. Sur les hyperviseurs à interface graphique, utiliser la commande d'instantané de la VM concernée et reprendre les mêmes noms.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Reprendre le lab KVM préparé</p>
+<p>L'instantané <code>00-systemes-prets</code> est interne et les suivants sont des instantanés disque externes. Utiliser une copie de travail préparée dans l'état voulu. Éviter la restauration directe de <code>00</code> depuis la chaîne externe : la cohérence des fichiers de la chaîne dépend de la procédure de reprise. Un instantané disque seul conserve les données du disque, sans le contenu de la mémoire vive.</p>
 </div>
 <table>
 <thead>
@@ -4767,12 +4820,12 @@
 <tr>
 <td>incidents-cible, incidents-attaquante</td>
 <td><code>01-attaque-simulee</code></td>
-<td>juste après l'attaque, avant l'analyse (fin de la partie 3, avant la partie 4)</td>
+<td>scénario déjà en place, avant l'analyse et le confinement (parties 3 à 6)</td>
 </tr>
 <tr>
 <td>incidents-cible</td>
 <td><code>02-confinement</code></td>
-<td>compte verrouillé, attaquant bloqué, persistance encore présente (fin de la partie 6)</td>
+<td>compte verrouillé, trafic bloqué en entrée et en sortie, tâche cron encore présente (fin de la partie 6)</td>
 </tr>
 <tr>
 <td>incidents-cible</td>
@@ -4786,6 +4839,10 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">Démarrer la copie de travail KVM</p>
+<p>Dans le dossier local du lab préparé, le disque privé <code>reprise/01-attaque-simulee-cible.qcow2</code> contient l'état de départ. Conserver ce fichier comme référence. En faire une copie distincte et, dans virt-manager, créer une VM avec <strong>Importer une image disque existante</strong>. Choisir la copie du disque, Debian 13, 2 Go de RAM et 2 vCPU. Attacher la VM au réseau NAT du lab. Laisser la cible d'origine éteinte pendant l'utilisation de cette copie : elles ont la même adresse. Ouvrir la console de la VM de travail avec <code>adminlab</code>, puis vérifier les traces de la <a href="03-detecter-journaux-indicateurs/">partie 3</a>.</p>
+</div>
 <h2 id="logiciels-a-telecharger">Logiciels à télécharger<a class="headerlink" href="#logiciels-a-telecharger" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4798,9 +4855,9 @@
 </thead>
 <tbody>
 <tr>
-<td>Image cloud Debian 13 (« genericcloud », amd64)</td>
-<td><a href="https://cloud.debian.org/images/cloud/">cloud.debian.org/images/cloud</a></td>
-<td>350 Mo</td>
+<td>Debian 13, image d'installation réseau (<code>netinst</code>, amd64)</td>
+<td><a href="https://www.debian.org/distrib/netinst">Téléchargements Debian</a></td>
+<td>selon la version</td>
 <td>non</td>
 </tr>
 <tr>
@@ -4813,6 +4870,12 @@
 <td>VirtualBox</td>
 <td><a href="https://www.virtualbox.org/">virtualbox.org</a></td>
 <td>120 Mo</td>
+<td>non</td>
+</tr>
+<tr>
+<td>KVM / virt-manager</td>
+<td><a href="https://virt-manager.org/">virt-manager.org</a></td>
+<td>selon la distribution</td>
 <td>non</td>
 </tr>
 <tr>

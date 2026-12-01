@@ -2306,10 +2306,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#la-mise-en-situation" class="md-nav__link">
+  <a href="#1-la-mise-en-situation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        La mise en situation
+        1. La mise en situation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ressources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ressources
       
     </span>
   </a>
@@ -4161,10 +4172,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#la-mise-en-situation" class="md-nav__link">
+  <a href="#1-la-mise-en-situation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        La mise en situation
+        1. La mise en situation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ressources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ressources
       
     </span>
   </a>
@@ -4322,31 +4344,36 @@
 </tr>
 <tr>
 <td>Dernière mise à jour</td>
-<td>2026-11-30</td>
+<td>2026-12-01</td>
 </tr>
 </tbody>
 </table>
-<h2 id="la-mise-en-situation">La mise en situation<a class="headerlink" href="#la-mise-en-situation" title="Permanent link">&para;</a></h2>
-<p>Depuis l'instantané <code>01-attaque-simulee</code> (ou en rejouant vous-même l'attaque de la partie 3), le compte <code>support</code> d'<code>incidents-cible</code> est de nouveau compromis, avec sa tâche cron de persistance. À vous de mener tout le cycle de traitement, sans relire les parties 6 à 8 pour l'instant :</p>
+<h2 id="1-la-mise-en-situation">1. La mise en situation<a class="headerlink" href="#1-la-mise-en-situation" title="Permanent link">&para;</a></h2>
+<p>Depuis l'état préparé <code>01-attaque-simulee</code>, le compte <code>support</code> d'<code>incidents-cible</code> est de nouveau compromis, avec sa tâche cron de persistance. À vous de mener tout le cycle de traitement, sans relire les parties 6 à 8 pour l'instant :</p>
 <ol>
 <li><strong>Confiner</strong> : arrêter la progression sans encore rien éradiquer.</li>
 <li><strong>Préserver les preuves</strong> : collecter, horodater, calculer une empreinte, sortir les preuves de la machine, vérifier leur intégrité après transfert.</li>
-<li><strong>Éradiquer</strong> : retirer la persistance, vérifier qu'aucun autre foothold n'a été laissé.</li>
+<li><strong>Éradiquer</strong> : retirer la persistance, chercher d'autres mécanismes de persistance sur les emplacements vérifiés en partie 7.</li>
 <li><strong>Restaurer</strong> : remettre le service en état normal sans reproduire la faille d'origine.</li>
-<li><strong>Surveiller</strong> : mettre en place une détection qui aurait permis de repérer l'attaque plus tôt, et la tester réellement.</li>
+<li><strong>Surveiller</strong> : mettre en place une détection qui aurait permis de repérer l'attaque plus tôt, et vérifier son filtre sur les journaux collectés.</li>
 </ol>
-<p>Rédiger, pour chaque étape, une ligne qui dit ce qui a été fait et pourquoi — ce sera la matière du rapport post-incident de la partie 12.</p>
+<p>Sur dossier, décrire les gestes à effectuer et les résultats attendus à l'aide des sorties des parties 6 à 8. Pour chaque étape, rédiger une ligne qui explique le geste et sa raison — ce sera la matière du rapport post-incident de la partie 12.</p>
 <details class="success">
 <summary>Corrigé : déroulé attendu et points de contrôle</summary>
 <ol>
-<li><strong>Confinement</strong> : <code>passwd -l support</code> (vérifier d'abord qu'aucune session n'est active), puis bloquer l'adresse de <code>incidents-attaquante</code> (<code>nftables</code> ou équivalent). La tâche cron n'est <strong>pas</strong> encore touchée.</li>
-<li><strong>Preuves</strong> : copier la crontab, l'extrait d'<code>auth.log</code>, la sortie <code>ausearch --input /var/log/audit/audit.log -k cron_modif -i</code>, et la sortie <code>ausearch --input /var/log/audit/audit.log -k lecture_donnees_clients -i</code> (si le fichier de données a aussi été consulté) ; horodater ; <code>sha256sum</code> sur <strong>tous</strong> les fichiers collectés ; transférer hors de la machine (<code>scp</code>) ; vérifier avec <code>sha256sum -c</code>. Un oubli fréquent : vérifier l'intégrité <strong>après</strong> le transfert, pas seulement la calculer avant — et oublier l'un des fichiers dans le <code>sha256sum</code>, ce qui laisse une preuve sans empreinte vérifiable.</li>
-<li><strong>Éradication</strong> : retirer <strong>seulement</strong> la ligne de l'attaquant (<code>crontab -l -u support | grep -v beacon | crontab -u support -</code>), jamais <code>crontab -r</code> qui effacerait toute la table ; vérifier <code>/home/support/.ssh/authorized_keys</code>, <code>/etc/cron.d/</code>, et les clés d'audit <code>comptes_modif</code>/<code>ssh_conf</code> pour écarter d'autres footholds.</li>
+<li><strong>Confinement</strong> : <code>passwd -l support</code> (vérifier d'abord qu'aucune session n'est active), puis bloquer le trafic entrant et sortant associé à l'adresse d'<code>incidents-attaquante</code> et vérifier les compteurs (partie 6). La tâche cron n'est <strong>pas</strong> encore touchée.</li>
+<li><strong>Preuves</strong> : copier la crontab, l'extrait d'<code>auth.log</code>, la sortie <code>ausearch --input /var/log/audit/audit.log -k cron_modif -i</code>, et la sortie <code>ausearch --input /var/log/audit/audit.log -k lecture_donnees_clients -i</code> (si le fichier de données a aussi été consulté) ; horodater ; <code>sha256sum</code> sur les extraits et l'horodatage ; transférer hors de la machine (<code>scp</code>) ; vérifier avec <code>sha256sum -c</code>. Un oubli fréquent : vérifier l'intégrité <strong>après</strong> le transfert, pas seulement la calculer avant — et oublier l'un des fichiers dans le <code>sha256sum</code>, ce qui laisse une preuve sans empreinte vérifiable.</li>
+<li><strong>Éradication</strong> : retirer <strong>seulement</strong> la ligne de l'attaquant (en vérifiant la ligne exacte avant de l'éditer, voir la partie 7) ; vérifier <code>/home/support/.ssh/authorized_keys</code>, <code>/etc/cron.d/</code>, et les clés d'audit <code>comptes_modif</code>/<code>ssh_conf</code> pour écarter d'autres traces de persistance.</li>
 <li><strong>Restauration</strong> : déverrouiller le compte avec un <strong>nouveau</strong> mot de passe conforme à la politique du lab (jamais le même qu'avant) ; vérifier que les services utiles (<code>nginx</code>, <code>ssh</code>, <code>auditd</code>) sont actifs.</li>
-<li><strong>Surveillance</strong> : installer <code>fail2ban</code> (jail <code>sshd</code>, <code>maxretry</code> et <code>findtime</code> raisonnables) ; le tester réellement avec une adresse qui n'est pas déjà bloquée par le pare-feu, puis lever le bannissement de test.</li>
+<li><strong>Surveillance</strong> : installer <code>fail2ban</code> (jail <code>sshd</code>, <code>maxretry</code> et <code>findtime</code> raisonnables) ; contrôler le filtre sur les extraits et distinguer son résultat des événements de bannissement consignés par le service.</li>
 </ol>
 <p>Un point souvent manqué : l'ordre <strong>confiner → preuves → éradiquer</strong>, pas l'inverse. Une réponse qui supprime la tâche cron dès la première étape perd la possibilité de la documenter proprement et doit être reprise.</p>
 </details>
+<h2 id="ressources">Ressources<a class="headerlink" href="#ressources" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://netfilter.org/projects/nftables/manpage.html">Manuel nftables</a> — syntaxe et fonctions de filtrage.</li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/86/final">NIST SP 800-86</a> — collecte et analyse des preuves dans la réponse à incident.</li>
+</ul>
 <p>Partie précédente : <a href="../08-restaurer-et-surveiller/">8. Restaurer et surveiller</a> · Partie suivante : <a href="../10-gerer-une-crise/">10. Gérer une crise</a></p>
 
 
