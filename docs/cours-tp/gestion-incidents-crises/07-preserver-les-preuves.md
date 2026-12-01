@@ -50,77 +50,48 @@ Trois principes la soutiennent :
 - **Horodater et documenter** : noter qui a collecté quoi, quand, et où la copie a été mise en sécurité.
 
 !!! question "Pourquoi une empreinte SHA-256 et pas juste une sauvegarde ?"
-    `sha256sum` calcule une valeur à partir du contenu du fichier. À la réception, le calcul est refait et comparé à la valeur de référence. Une différence signale que le contenu a changé. Conserver le manifeste des empreintes dans un lieu de confiance et consigner qui a collecté chaque fichier. La comparaison renseigne sur l'intégrité depuis la collecte, tandis que le journal de collecte renseigne sur la provenance.
+    Une sauvegarde garantit qu'on a *une* copie du fichier ; elle ne prouve rien sur le fait que cette copie n'a pas été modifiée après coup, volontairement ou non. Une empreinte cryptographique, calculée à la collecte et vérifiée plus tard, détecte la moindre modification : changer un seul caractère du fichier change complètement son empreinte. C'est cette propriété qui permet d'affirmer, des mois plus tard, qu'une preuve est restée intacte.
 
 ## 3. Collecter les preuves de l'incident
 
-🖥️ Si la copie a été éteinte pour prendre l'instantané `02-confinement`, redémarrer cette copie depuis l'hôte.
-
-1️⃣ Depuis sa console dans l'état de fin de la partie 6, ouvrir un terminal administrateur avec `sudo -i` et rassembler dans un nouveau dossier les éléments qui prouvent l'intrusion : la tâche cron elle-même, l'extrait d'`auth.log`, l'extrait d'`auditd` qui relie `support` à la tâche posée, et — grâce à la règle posée en partie 2 — la preuve que ce même compte a lu le fichier `clients.csv`.
+1️⃣ Sur `incidents-cible`, rassembler dans un dossier dédié les éléments qui prouvent l'intrusion : la tâche cron elle-même, l'extrait d'`auth.log`, l'extrait d'`auditd` qui relie `support` à la tâche posée, et — grâce à la règle posée en partie 2 — la preuve que ce même compte a lu le fichier `clients.csv`.
 
 ```text
-root@incidents-cible:~# mkdir -m 700 /root/preuves-INC-2026-11-30-001
+root@incidents-cible:~# mkdir /root/preuves-INC-2026-11-30-001
 root@incidents-cible:~# cd /root/preuves-INC-2026-11-30-001
 root@incidents-cible:~# crontab -l -u support > crontab-support.txt
 root@incidents-cible:~# grep "support" /var/log/auth.log > auth-support.log
 root@incidents-cible:~# ausearch --input /var/log/audit/audit.log -k cron_modif -i > audit-cron_modif.log
 root@incidents-cible:~# ausearch --input /var/log/audit/audit.log -k lecture_donnees_clients -i > audit-lecture_donnees_clients.log
 root@incidents-cible:~# date -u +"%Y-%m-%dT%H:%M:%SZ" > horodatage-collecte-utc.txt
-```
-
-Vérifier que les extractions attendues contiennent des événements avec `wc -l *.log`. Si le dossier de collecte existe déjà, choisir un nom distinct et le reporter dans la suite. Relier `auid=support` au chemin `clients.csv` à l'aide de l'identifiant d'événement de la [partie 4](04-analyser-qualifier-incident.md#34-verifier-lacces-aux-donnees). L'horodatage de collecte est en UTC : le `Z` final indique ce fuseau.
-
-Calculer ensuite les empreintes des fichiers.
-
-```text
 root@incidents-cible:~# sha256sum crontab-support.txt auth-support.log audit-cron_modif.log audit-lecture_donnees_clients.log horodatage-collecte-utc.txt > SHA256SUMS
 root@incidents-cible:~# chmod 600 *
 ```
 
+Le fichier `audit-lecture_donnees_clients.log` montre un événement avec `comm=cat`, `exe=/usr/bin/cat` et **`auid=support`** : la preuve que c'est bien le compte compromis, et non un processus système, qui a consulté `clients.csv`. C'est cette preuve précise qui alimentera la partie 10 (obligations réglementaires).
+
 !!! question "Pourquoi utiliser `ausearch --input` plutôt que la commande sans option ?"
-    C'est le piège rencontré à la partie 4 : sur cette image, `ausearch` sans `--input` ne trouve rien, même quand l'événement existe. L'habitude à garder : préciser toujours le fichier avec `--input /var/log/audit/audit.log`.
+    C'est l'habitude prise à la partie 4 : préciser toujours le fichier avec `--input /var/log/audit/audit.log`, pour que `ausearch` lise exactement ce journal sans dépendre de la configuration de la machine. Une recherche sans `--input` qui ne renvoie rien ne prouve pas l'absence d'événement : vérifier le fichier avant de conclure.
 
 ### 3.1 Sortir les preuves de la machine compromise
 
-1️⃣ Sur la cible, déposer une archive lisible par `adminlab` uniquement. La commande `mktemp` choisit un nom encore libre. Noter le chemin affiché par `printf`.
-
-```bash
-archive=$(mktemp /home/adminlab/preuves-XXXXXX.tar.gz)
-tar -czf "$archive" -C /root preuves-INC-2026-11-30-001
-chown adminlab "$archive"
-printf '%s\n' "$archive"
-```
-
-🖥️ Depuis un poste de confiance qui peut joindre le réseau du lab, ouvrir un terminal et créer un dossier de réception privé. Utiliser un shell Bash sur ce poste. Les commandes de réception ci-dessous utilisent la syntaxe de Bash. SCP transfère des fichiers via SSH.
-
-```bash
-reception=$(mktemp -d)
-cd "$reception"
-```
-
-Exécuter `read -r archive`, coller le chemin affiché par la VM et valider. Sur une première connexion, vérifier l'empreinte de la clé présentée par SSH. Sur la console de la cible, `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` affiche l'empreinte de sa clé hôte Ed25519. Comparer les empreintes du même type de clé avant d'accepter.
-
-```bash
-scp "adminlab@192.168.8.100:$archive" preuves.tar.gz
-```
-
-Avec la redirection VirtualBox, utiliser `scp -P 2222 "adminlab@127.0.0.1:$archive" preuves.tar.gz` à la dernière ligne. L'option `-P`, en majuscule, indique le port de connexion. Saisir le mot de passe d'`adminlab` si SCP le demande. Si le dossier de collecte a été renommé, utiliser le même nom lors de l'extraction et du test du filtre en partie 8.
-
-```bash
-tar -xzf preuves.tar.gz
-cd preuves-INC-2026-11-30-001
-LC_ALL=C sha256sum -c SHA256SUMS
-```
+Une règle simple de la chaîne de conservation : **ne jamais laisser l'unique copie d'une preuve sur le système qui a été compromis**. 🖥️ Depuis le PC hôte (ou le poste d'analyse), transférer l'archive puis vérifier qu'elle est arrivée intacte :
 
 ```text
-crontab-support.txt: OK
-auth-support.log: OK
-audit-cron_modif.log: OK
-audit-lecture_donnees_clients.log: OK
-horodatage-collecte-utc.txt: OK
+root@incidents-cible:~# tar -czf /tmp/preuves.tar.gz -C /root preuves-INC-2026-11-30-001
+root@incidents-cible:~# chmod 644 /tmp/preuves.tar.gz
+
+user@pc-hote:~$ scp adminlab@192.168.8.100:/tmp/preuves.tar.gz ./
+user@pc-hote:~$ tar -xzf preuves.tar.gz
+user@pc-hote:~$ cd preuves-INC-2026-11-30-001 && sha256sum -c SHA256SUMS
+crontab-support.txt: Réussi
+auth-support.log: Réussi
+audit-cron_modif.log: Réussi
+audit-lecture_donnees_clients.log: Réussi
+horodatage-collecte-utc.txt: Réussi
 ```
 
-Les cinq résultats indiquent que les fichiers reçus concordent avec le manifeste qui les accompagne. Conserver une référence du manifeste dans le dossier d'incident du poste de confiance et inscrire l'identité de la personne qui a reçu l'archive. En cas d'erreur, vérifier l'archive et le transfert avant l'éradication.
+Les cinq « Réussi » confirment que les fichiers reçus ont exactement la même empreinte qu'au moment de la collecte : la chaîne de conservation tient. (Sous VirtualBox, passer par la redirection de port du [plan d'adressage](index.md#plan-dadressage) : `scp -P 2222 adminlab@127.0.0.1:/tmp/preuves.tar.gz ./`.)
 
 ### 3.2 La fiche de chaîne de conservation
 
@@ -132,33 +103,33 @@ Un document accompagne les preuves : qui les a collectées, quand, comment, où 
     | Identifiant | INC-2026-11-30-001 |
     | Système source | incidents-cible (192.168.8.100) |
     | Collecté par | analyste |
-    | Date de collecte | 2026-11-30T22:44:32Z dans l'exemple |
-    | Remis à, à quelle heure et où | à compléter à réception : personne, horodatage et emplacement protégé |
     | Méthode | copie directe + `sha256sum`, puis `scp` vers une machine de confiance |
-    | Vérification après transfert | `sha256sum -c SHA256SUMS` → OK (5/5) |
+    | Vérification après transfert | `sha256sum -c SHA256SUMS` → Réussi (5/5) |
     | Éléments | `crontab-support.txt`, `auth-support.log`, `audit-cron_modif.log`, `audit-lecture_donnees_clients.log`, `horodatage-collecte-utc.txt` |
 
 ## 4. Éradiquer, preuves en main
 
 Les preuves sont en sécurité et leur intégrité est vérifiée : l'éradication, réservée depuis la partie 6, peut maintenant avoir lieu.
 
-1️⃣ Afficher d'abord la table avec `crontab -l -u support`. Comparer la ligne inconnue à celle conservée dans `crontab-support.txt`. Ouvrir ensuite la table avec `crontab -e -u support` et retirer uniquement cette ligne. Si le système demande un éditeur, choisir celui dont on connaît les commandes d'enregistrement et de fermeture.
+1️⃣ Retirer **uniquement** la tâche ajoutée par l'attaquant, puis vérifier qu'aucun autre foothold n'a été laissé :
 
-Examiner quelques autres emplacements où une persistance pourrait subsister.
-
-```bash
-ls -ld /home/support/.ssh /home/support/.ssh/authorized_keys
-ls /etc/cron.d/
-ausearch --input /var/log/audit/audit.log -k comptes_modif -i
-ausearch --input /var/log/audit/audit.log -k ssh_conf -i
+```text
+root@incidents-cible:~# crontab -l -u support
+*/5 * * * * curl -s http://192.168.8.200:4444/beacon >/dev/null 2>&1
+root@incidents-cible:~# crontab -l -u support | grep -v "beacon" | crontab -u support -
+root@incidents-cible:~# crontab -l -u support
+root@incidents-cible:~# ls -la /home/support/.ssh/ 2>/dev/null || echo "pas de dossier .ssh"
+pas de dossier .ssh
+root@incidents-cible:~# ls /etc/cron.d/
+e2scrub_all
+root@incidents-cible:~# ausearch --input /var/log/audit/audit.log -k comptes_modif -i | tail -3
+root@incidents-cible:~# ausearch --input /var/log/audit/audit.log -k ssh_conf -i | tail -3
 ```
 
-Sur dossier, utiliser les extraits de la partie 4 pour indiquer les éléments à conserver et la fiche ci-dessus pour consigner la collecte qui serait nécessaire.
+Pas de dossier `~/.ssh` pour `support` (ou, s'il existe, un `authorized_keys` vide) : l'attaquant n'a pas laissé de clé SSH. Aucune entrée inattendue dans `/etc/cron.d/`, et aucun événement de modification de `/etc/passwd` ou de `sshd_config` (en dehors de la mise en place des règles elles-mêmes, à la partie 2) : l'investigation ne trouve pas d'autre foothold que la tâche cron déjà retirée.
 
-Le fichier `authorized_keys` liste les clés publiques autorisées pour accéder au compte par SSH. Sur une installation neuve, il peut être absent. Dans l'état fourni, il est vide. Comparer les autres résultats à l'état attendu de la machine. Une recherche ciblée renseigne sur ces emplacements et les règles configurées.
-
-!!! question "Pourquoi retirer une seule ligne ?"
-    Sur un système qui exécute aussi des tâches légitimes, supprimer la table entière avec `crontab -r` interromprait ces tâches. La comparaison avec la copie conservée permet de choisir précisément la ligne à supprimer.
+!!! question "Pourquoi `crontab -l | grep -v … | crontab -` plutôt que `crontab -r` ?"
+    `crontab -r` supprime **toute** la table cron de l'utilisateur. Ici, l'unique tâche de `support` est celle de l'attaquant, donc le résultat serait identique — mais retirer précisément la ligne litigieuse, plutôt que tout effacer, reste la bonne habitude à prendre : un compte réel aurait pu avoir ses propres tâches légitimes à côté de celle de l'attaquant, qu'un `crontab -r` aurait supprimées par erreur.
 
 !!! success "Vérifier son lab"
     ```text
@@ -166,17 +137,13 @@ Le fichier `authorized_keys` liste les clés publiques autorisées pour accéder
     code=0
     ```
 
-    Un code de sortie `0` avec une sortie vide indique que la table est présente et vide. Si elle contenait aussi des tâches légitimes, les vérifier à l'aide de la copie collectée. Avant de poursuivre, vérifier les cinq lignes `OK` sur le poste de réception.
+    Un code de sortie `0` avec une sortie vide confirme que la table cron existe toujours (contrairement à « no crontab for support », qui signalerait qu'elle a été entièrement supprimée) mais ne contient plus aucune tâche.
 
 !!! success "Prendre l'instantané `03-preuves-et-eradication`"
-    🛟 Preuves collectées et vérifiées, persistance supprimée, aucun autre mécanisme de persistance trouvé :
-
-    Sous KVM, lancer la commande depuis le terminal hôte qui identifie la copie. Avec un autre hyperviseur, prendre un instantané de la copie dans son interface.
+    🛟 Preuves collectées et vérifiées, persistance supprimée, aucun autre foothold trouvé :
 
     ```bash
-    virsh -c qemu:///system snapshot-create-as \
-        "${vm_cible:?Renseigner le nom libvirt de la copie}" 03-preuves-et-eradication \
-        --disk-only --atomic "preuves collectées, persistance supprimée"
+    virsh snapshot-create-as incidents-cible 03-preuves-et-eradication "preuves collectées, persistance supprimée"
     ```
 
 ## 5. Questions de révision
@@ -190,7 +157,7 @@ Le fichier `authorized_keys` liste les clés publiques autorisées pour accéder
     1. Parce que toute manipulation risque de modifier accidentellement la preuve (changer une date d'accès, écraser un fichier) et parce qu'une preuve altérée, même involontairement, perd sa valeur : elle ne peut plus garantir qu'elle reflète l'état exact du système au moment des faits.
     2. Elle permet de vérifier, à tout moment après la collecte, qu'un fichier n'a pas été modifié d'un seul octet depuis que son empreinte a été calculée : il suffit de recalculer l'empreinte et de la comparer à celle enregistrée au moment de la collecte.
     3. Parce que la machine compromise reste un système sur lequel l'attaquant a eu un accès : tant que les preuves n'existent qu'à cet endroit, un attaquant encore présent (ou revenu) pourrait les altérer ou les supprimer.
-    4. Non, cela ne garantit rien de façon absolue : ces deux vérifications ciblent des mécanismes de persistance précis et connus (clé SSH, comptes). Une compromission plus profonde (par exemple avec un accès root) pourrait avoir laissé d'autres traces non couvertes par ces seules vérifications — d'où l'intérêt, en cas de doute, d'envisager une réinstallation complète (partie 6, section 3).
+    4. Non, cela ne garantit rien de façon absolue : ces deux vérifications ciblent des footholds précis et connus (clé SSH, comptes). Une compromission plus profonde (par exemple avec un accès root) pourrait avoir laissé d'autres traces non couvertes par ces seules vérifications — d'où l'intérêt, en cas de doute, d'envisager une réinstallation complète (partie 6, section 3).
 
 ## Ressources
 

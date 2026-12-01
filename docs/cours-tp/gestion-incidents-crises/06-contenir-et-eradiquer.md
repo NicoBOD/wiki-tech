@@ -44,9 +44,9 @@ status: publié
 
 ## 2. Confiner `incidents-cible`
 
-🛟 Partir de la copie de travail dans l'état `01-attaque-simulee`. Si cet état est indisponible, utiliser les sorties ci-dessous pour expliquer ce que chaque contrôle vérifie.
+🛟 Partir de l'instantané `01-attaque-simulee` (fin de la partie 3).
 
-1️⃣ Ouvrir la **console de la VM cible** et exécuter `sudo -i` depuis `adminlab`. Garder la console ouverte pendant le réglage du pare-feu. C'est l'accès de secours si la configuration coupe le réseau.
+1️⃣ Ouvrir la **console de `incidents-cible`** (dans l'interface de l'hyperviseur) et passer administrateur avec `sudo -i` depuis `adminlab`. Garder cette console ouverte pendant tout le réglage du pare-feu : c'est l'accès de secours si une règle coupe le réseau par erreur.
 
 ### 2.1 Verrouiller le compte compromis
 
@@ -115,7 +115,7 @@ Effectuer ce retour arrière uniquement en cas de problème. Il retire le blocag
 
 ![Sorties de nftables montrant un paquet bloqué en entrée et un en sortie pour l'adresse 192.168.8.200](images/06-001-nftables.png){ loading=lazy }
 /// caption
-Le test dans un espace réseau isolé de la VM montre un paquet rejeté dans chaque sens, avec un accès maintenu vers une autre adresse.
+Les compteurs de `incidents-cible` : un paquet bloqué en entrée (`ip saddr`) et un en sortie (`ip daddr`) vers 192.168.8.200. Le trafic vers une autre adresse n'est pas affecté.
 ///
 
 !!! question "Pourquoi filtrer dans les deux sens ?"
@@ -142,13 +142,13 @@ Le test dans un espace réseau isolé de la VM montre un paquet rejeté dans cha
     Le ping ne reçoit pas de réponse. Une augmentation du compteur `ip daddr 192.168.8.200` montre que le pare-feu de la cible a rejeté le paquet en sortie. Pour le contrôle entrant, vérifier aussi le compteur `ip saddr 192.168.8.200` après la tentative SSH.
 
 !!! success "Prendre l'instantané `02-confinement`"
-    🛟 Compte verrouillé, trafic filtré dans les deux sens et tâche cron toujours présente. Dans la console de la cible, exécuter `sync` pour écrire les modifications en attente sur le disque. Si la VM peut être arrêtée, l'éteindre proprement avant la prise de l'instantané. Sous KVM, lancer ensuite la commande depuis le [terminal hôte où la copie est identifiée](index.md#instantanes-conseilles). Avec un autre hyperviseur, prendre l'instantané de la copie dans son interface.
+    🛟 Compte verrouillé, trafic filtré dans les deux sens et tâche cron toujours présente (volontairement, pour la collecte de la partie 7).
 
     ```bash
-    virsh -c qemu:///system snapshot-create-as \
-        "${vm_cible:?Renseigner le nom libvirt de la copie}" 02-confinement \
-        --disk-only --atomic "compte support verrouillé, trafic vers et depuis 192.168.8.200 bloqué"
+    virsh snapshot-create-as incidents-cible 02-confinement "compte support verrouillé, trafic vers et depuis 192.168.8.200 bloqué"
     ```
+
+    Sous VMware Workstation, VirtualBox ou Proxmox VE, prendre l'instantané équivalent depuis l'interface.
 
 ## 3. Les stratégies d'éradication
 

@@ -100,8 +100,8 @@ L'article 23 prévoit aussi un rapport intermédiaire sur demande. Pour un prest
 Les deux délais partent de constats différents. Dans le régime général de NIS2, le délai du rapport final part de l'envoi de la notification d'incident.
 ///
 
-!!! note "État de la transposition en France au 1er décembre 2026"
-    L'Assemblée nationale a adopté le projet de loi avec modifications le 17 novembre 2026. Le texte modifié a été [déposé au Sénat le 24 novembre](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055138096). Le [dossier du Sénat](https://www.senat.fr/dossier-legislatif/pjl24-033.html) indique une procédure en cours. Les échéances du schéma sont celles de la directive et la transposition française reste en cours. Pour un incident réel, vérifier les obligations françaises et sectorielles en vigueur à la date des faits.
+!!! danger "Ces délais ne sont pas encore applicables en France"
+    À la date de rédaction de ce parcours, la loi française qui transpose NIS2 — le projet de loi **relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité** (dit « loi Résilience », qui transpose aussi les directives CER et DORA) — n'est **pas encore promulguée**. Déposé au Sénat le 15 octobre 2024 en procédure accélérée, le texte a été adopté par le Sénat en première lecture le 12 mars 2025, puis adopté avec modifications par l'Assemblée nationale le 17 novembre 2026 ; la procédure parlementaire se poursuit (une commission mixte paritaire doit encore établir un texte commun). **Les délais 24 h / 72 h / 1 mois ci-dessus ne sont donc pas, à ce jour, des obligations légales en vigueur en France** : ils décrivent ce que prévoit la directive européenne, que la loi française reprendra une fois promulguée. Avant d'affirmer qu'une obligation est en vigueur, vérifier l'état de la transposition dans le [dossier législatif du Sénat](https://www.senat.fr/dossier-legislatif/pjl24-033.html), sur Légifrance ou sur [cyber.gouv.fr](https://cyber.gouv.fr/). Le projet de loi désigne l'ANSSI comme autorité nationale compétente.
 
 ### 4.3 Qui prévenir
 

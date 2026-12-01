@@ -25,7 +25,7 @@ status: publié
 # Gestion des incidents et des crises de cybersécurité : cours et travaux pratiques en 3 jours
 
 !!! abstract "Résumé"
-    Ce parcours de **trois jours** apprend à **détecter, analyser et traiter un incident de cybersécurité**, puis à **coordonner une crise** quand l'incident dépasse les capacités habituelles d'une organisation. Les deux premiers jours suivent le cycle de réponse à incident (préparation, détection, analyse, confinement, éradication, reprise, préservation des preuves) sur un **scénario d'intrusion dans un laboratoire virtuel**. Le scénario commence avec un compte compromis et une tâche planifiée inconnue. Les parties d'analyse utilisent l'état préparé du lab ou les extraits de journaux fournis. Le troisième jour aborde la **gestion de crise** : cellule de crise, communication, obligations réglementaires (RGPD, NIS2), exercice sur table et rapport post-incident.
+    Ce parcours de **trois jours** apprend à **détecter, analyser et traiter un incident de cybersécurité**, puis à **coordonner une crise** quand l'incident dépasse les capacités habituelles d'une organisation. Les deux premiers jours suivent le cycle de réponse à incident (préparation, détection, analyse, confinement, éradication, reprise, préservation des preuves) sur un **scénario d'intrusion mis en scène dans un laboratoire virtuel** : un compte à mot de passe faible est deviné par force brute, puis utilisé pour poser une tâche de persistance et lire un fichier de données. Chaque étape — l'attaque comme l'investigation — se mène soi-même, sur ses propres machines. Le troisième jour aborde la **gestion de crise** : cellule de crise, communication, obligations réglementaires (RGPD, NIS2), exercice sur table et rapport post-incident.
 
     Tout se passe dans deux machines virtuelles **Debian 13** en ligne de commande, créées avec **VMware Workstation**, **VirtualBox**, **Proxmox VE** ou **KVM/virt-manager**. Cette page rassemble ce qu'il faut garder sous la main pendant tout le parcours : le plan, le schéma du lab, les accès, le dimensionnement des machines virtuelles et les instantanés conseillés.
 
@@ -36,7 +36,7 @@ status: publié
 | Version décrite | Debian **13.7** « trixie », NIST SP 800-61 révision 3 (avril 2025), ISO/IEC 27035-1/-2:2023, MITRE ATT&CK v20.1, fail2ban 1.1, nftables 1.1.3 |
 | Dernière mise à jour | 2026-12-01 |
 
-<!-- NOTE DE RÉDACTION (non affichée) : Parcours construit en novembre 2026 à partir d'une fiche de programme (Ycode A2627_0247, Mastère 2 Cybersécurité) qui ne contenait ni cours ni TP, seulement des objectifs pédagogiques et des volumes horaires (28 h dont 7 h d'e-learning hors parcours, 21 h en classe réparties ici sur 3 jours). Contenu et scénario construits de toutes pièces, vérifiés contre les sources officielles (NIST, ISO, CNIL, EUR-Lex, ANSSI, FIRST, MITRE) le 30 novembre 2026 - voir le résumé des écarts livré avec la PR. Jours 1 et 2 rejoués intégralement dans un lab KVM (Debian 13.7, image cloud) le 30 novembre 2026 : scan nmap, force brute hydra, persistance par tâche cron, analyse auth.log/audit, confinement (verrouillage de compte, nftables), préservation de preuves (sha256sum, export, vérification), éradication, restauration, surveillance (fail2ban, testé en conditions réelles). Le défi final (partie 13) introduit une variante de persistance (clé SSH autorisée, T1098.004) elle aussi rejouée et vérifiée, y compris l'angle mort des règles d'audit de la partie 2 et sa correction. Jour 3 (parties 10 à 12) : contenu de cours/exercice, pas de lab (pas de VM à l'appui) ; faits réglementaires (RGPD, NIS2) vérifiés par agent dédié, état de la transposition française de NIS2 à vérifier de nouveau avant le cours si la date a changé. Public déduit des seuls prérequis du document source, jamais la classe ou le niveau. -->
+<!-- NOTE DE RÉDACTION (non affichée) : Parcours construit en novembre 2026 à partir d'une fiche de programme (Ycode A2627_0247, Mastère 2 Cybersécurité) qui ne contenait ni cours ni TP, seulement des objectifs pédagogiques et des volumes horaires (28 h dont 7 h d'e-learning hors parcours, 21 h en classe réparties ici sur 3 jours). Contenu et scénario construits de toutes pièces, vérifiés contre les sources officielles (NIST, ISO, CNIL, EUR-Lex, ANSSI, FIRST, MITRE). Jours 1 et 2 vérifiés commande par commande dans un lab KVM (Debian 13.7) le 1er décembre 2026 : scan nmap, force brute hydra, persistance par tâche cron, lecture du fichier clients.csv, analyse auth.log/audit (dont le piège ausearch sans --input et le champ auid en minuscules en format RAW), confinement (verrouillage de compte, nftables bidirectionnel, compteurs), préservation de preuves (sha256sum 5/5, export scp, vérification), éradication ciblée, restauration, surveillance (fail2ban testé réellement : bannissement puis débannissement d'une adresse de test). Le défi final (partie 13) introduit une variante de persistance (clé SSH autorisée, T1098.004), vérifiée elle aussi, y compris l'angle mort des règles d'audit de la partie 2 (cmd_utilisateur journalise la commande mais pas le fichier) et sa correction (règle ssh_cles_modif). Instantanés internes (virsh snapshot-create-as sans --disk-only) pour que snapshot-revert fonctionne de façon fiable. Jour 3 (parties 10 à 12) : contenu de cours/exercice, pas de lab ; faits réglementaires (RGPD, NIS2) vérifiés sur sources officielles, état de la transposition française de NIS2 (loi Résilience, projet pjl24-033 au Sénat) à revérifier avant le cours si la date a changé. Public déduit des seuls prérequis du document source, jamais la classe ou le niveau. -->
 
 ---
 
@@ -54,7 +54,7 @@ status: publié
 
 ## Plan du parcours
 
-Les durées sont indicatives. Le lab préparé sert aux manipulations. Les extraits des parties 3 et 4 permettent de mener l'analyse du jour 1 sur dossier. Au jour 2, ils permettent de préparer les décisions et de lire les résultats attendus. Pour intervenir sur l'état compromis, utiliser la copie de travail décrite à la section [Instantanés conseillés](#instantanes-conseilles).
+Chaque partie mêle explications et pratique ; les durées sont indicatives. « TP » utilise les VM du lab, « cours » n'en a pas besoin, « mixte » alterne les deux. Les instantanés conseillés permettent de revenir à un point précis du scénario entre les parties (voir [Instantanés conseillés](#instantanes-conseilles)).
 
 ### Jour 1 — Comprendre et détecter
 
@@ -62,9 +62,9 @@ Les durées sont indicatives. Le lab préparé sert aux manipulations. Les extra
 |---|--------|------|-------|---------|--------------------|
 | 1 | [Comprendre incident, crise et cadres de référence](01-comprendre-incident-crise-cadres.md) | cours | 1 h 30 | Seuils, NIST, ISO et partage d'information | aucune |
 | 2 | [Se préparer : équipe, rôles, procédures, montage du lab](02-se-preparer-equipe-lab.md) | mixte | 1 h 30 | Rôles, réseau, services et règles d'audit | incidents-cible, incidents-attaquante |
-| 3 | [Détecter : journaux, indicateurs, MITRE ATT&CK](03-detecter-journaux-indicateurs.md) | TP | 1 h 45 | Journaux et techniques ATT&CK | incidents-cible, ou extraits |
-| 4 | [Analyser et qualifier un incident](04-analyser-qualifier-incident.md) | TP | 1 h 30 | Qualification et chronologie | incidents-cible, ou extraits |
-| 5 | [Défi du jour 1](05-defi-jour-1.md) | mise en situation | 45 min | Fiche d’incident | incidents-cible, ou extraits |
+| 3 | [Détecter : journaux, indicateurs, MITRE ATT&CK](03-detecter-journaux-indicateurs.md) | TP | 1 h 45 | Attaque menée puis observée, journaux et techniques ATT&CK | incidents-cible, incidents-attaquante |
+| 4 | [Analyser et qualifier un incident](04-analyser-qualifier-incident.md) | TP | 1 h 30 | Qualification et chronologie | incidents-cible |
+| 5 | [Défi du jour 1](05-defi-jour-1.md) | mise en situation | 45 min | Attaque et fiche d'incident, en autonomie | incidents-cible, incidents-attaquante |
 
 ### Jour 2 — Traiter l'incident
 
@@ -82,15 +82,15 @@ Les durées sont indicatives. Le lab préparé sert aux manipulations. Les extra
 | 10 | [Gérer une crise : cellule de crise, communication, obligations réglementaires](10-gerer-une-crise.md) | cours | 2 h | Rôles, communication et notifications | aucune |
 | 11 | [Exercice de crise sur table](11-exercice-de-crise-sur-table.md) | exercice | 2 h | Décisions sur événements simulés | aucune |
 | 12 | [Retour d'expérience et rapport post-incident](12-retour-experience-rapport.md) | exercice | 1 h 30 | Rapport et suivi des actions | aucune |
-| 13 | [Défi final](13-defi-final.md) | mise en situation | 1 h 30 | Investigation et décisions sur dossier | aucune |
+| 13 | [Défi final](13-defi-final.md) | mise en situation | 1 h 30 | Variante de persistance (clé SSH) + volet crise | incidents-cible, incidents-attaquante |
 
-Le jour 3 se joue sur table ou par écrit. Le défi final comporte une analyse technique sur dossier.
+Les parties 10 à 12 du jour 3 se jouent sans VM (cours, exercice sur table, rapport écrit). Le défi final (partie 13) revient aux VM du lab pour une variante technique à traiter de bout en bout, avant son volet crise.
 
 ## Schéma du lab
 
 ![Schéma du lab : deux VM Debian reliées par un réseau NAT 192.168.8.0/24](images/schema-lab.svg){ loading=lazy }
 /// caption
-La VM incidents-cible héberge l'intranet et les journaux à analyser. La seconde VM représente la source réseau du scénario.
+incidents-attaquante mène le scénario (scan, force brute, persistance) ; incidents-cible héberge l'intranet et les journaux à surveiller et à investiguer.
 ///
 
 ## Plan d'adressage
@@ -98,7 +98,7 @@ La VM incidents-cible héberge l'intranet et les journaux à analyser. La second
 Brancher les machines sur un même **réseau virtuel privé**. Le **NAT** permet aux VM de joindre Internet pour installer les paquets en passant par l'hôte. La **passerelle** est l'adresse utilisée par les VM pour atteindre les autres réseaux. Dans `192.168.8.100/24`, le suffixe `/24` correspond au masque `255.255.255.0`.
 
 !!! note "Choisir un réseau qui ne chevauche pas un réseau existant"
-    Les adresses du tableau correspondent au réseau utilisé dans ce parcours. Si l'hyperviseur utilise un autre sous-réseau ou si `192.168.8.0/24` est déjà utilisé par le réseau du PC, choisir un sous-réseau privé libre. Choisir les adresses fixes hors de la plage DHCP ou les réserver. Reporter les adresses choisies dans les vérifications, les redirections, les commandes de transfert et la règle de confinement. Les extraits historiques gardent leurs propres adresses.
+    Les adresses du tableau correspondent au réseau utilisé dans ce parcours. Si l'hyperviseur utilise un autre sous-réseau ou si `192.168.8.0/24` est déjà utilisé par le réseau du PC, choisir un sous-réseau privé libre. Choisir les adresses fixes hors de la plage DHCP ou les réserver, puis reporter les adresses choisies dans les vérifications, les redirections, les commandes de transfert et la règle de confinement.
 
 === "KVM / virt-manager (ce lab)"
 
@@ -150,7 +150,7 @@ Brancher les machines sur un même **réseau virtuel privé**. Le **NAT** permet
 
 | Machine | Compte | Mot de passe | Droits |
 |---|---|---|---|
-| Lab préparé | `root` | `TutoIncidents-Lab1!` | console locale. Avec l'installation manuelle de la partie 2, utiliser `sudo -i` depuis `adminlab` |
+| incidents-cible, incidents-attaquante | `root` | `TutoIncidents-Lab1!` | superutilisateur (ou `sudo -i` depuis `adminlab`) |
 | incidents-cible, incidents-attaquante | `adminlab` | `TutoIncidents-Lab1!` | `sudo` |
 | incidents-cible | `support` | `soleil123` jusqu'à la partie 7, puis `Sup-P0rt-Secur!se` à partir de la partie 8 | utilisateur standard (**mot de passe faible, volontaire**, puis corrigé une fois l'incident traité) |
 
@@ -159,35 +159,26 @@ Brancher les machines sur un même **réseau virtuel privé**. Le **NAT** permet
 | Configuration | vCPU | RAM | Disque | Remarque |
 |---|---|---|---|---|
 | Recommandée | 2 | 2 Go | 10 Go | marge pour l'installation et les services du lab |
-| Minimale (testée) | 1 | 1 Go | 10 Go | 1 Go de RAM par VM |
+| Minimale (testée) | 1 | 1 Go | 10 Go | tient sur un PC de 16 Go avec les deux VM démarrées en même temps et l'hyperviseur ouvert |
+
+Avec la configuration minimale (1 vCPU / 1 Go par VM), le scan nmap et la force brute Hydra (15 mots de passe) s'exécutent sans ralentissement perceptible ; seule l'installation initiale des paquets est un peu plus lente.
 
 ## Instantanés conseillés
 
-!!! info "Un instantané n'est pas une sauvegarde"
-    Un **instantané** conserve un point de reprise lié aux disques de la VM. Pour récupérer d'une perte des disques, il faut une sauvegarde indépendante. Prendre les instantanés depuis le PC hôte. Sur les hyperviseurs à interface graphique, utiliser la commande d'instantané de la VM concernée et reprendre les mêmes noms.
+Prendre un instantané à chaque jalon du TP permet de revenir en arrière sans tout refaire, et de reprendre un défi depuis le bon point de départ.
 
-!!! warning "Reprendre le lab KVM préparé"
-    L'instantané `00-systemes-prets` est interne et les suivants sont des instantanés disque externes. Utiliser une copie de travail préparée dans l'état voulu. Éviter la restauration directe de `00` depuis la chaîne externe : la cohérence des fichiers de la chaîne dépend de la procédure de reprise. Un instantané disque seul conserve les données du disque, sans le contenu de la mémoire vive.
+!!! info "Un instantané n'est pas une sauvegarde"
+    Un instantané dépend du disque de la VM au moment où il a été pris : il ne protège pas d'une panne de disque et ne remplace pas une sauvegarde externe. Il sert ici à revenir rapidement à un point précis du scénario.
 
 | Machine | Instantané | Permet de reprendre |
 |---|---|---|
 | incidents-cible, incidents-attaquante | `00-systemes-prets` | avant toute attaque (fin de la partie 2) |
-| incidents-cible, incidents-attaquante | `01-attaque-simulee` | scénario déjà en place, avant l'analyse et le confinement (parties 3 à 6) |
+| incidents-cible, incidents-attaquante | `01-attaque-simulee` | juste après l'attaque, avant l'analyse et le confinement (fin de la partie 3) |
 | incidents-cible | `02-confinement` | compte verrouillé, trafic bloqué en entrée et en sortie, tâche cron encore présente (fin de la partie 6) |
 | incidents-cible | `03-preuves-et-eradication` | preuves collectées et vérifiées, persistance supprimée (fin de la partie 7) |
 | incidents-cible | `04-restaure-surveille` | compte restauré avec un mot de passe conforme, fail2ban vérifié (fin de la partie 8) |
 
-!!! note "Démarrer la copie de travail KVM"
-    Dans le dossier local du lab préparé, le disque privé `reprise/01-attaque-simulee-cible.qcow2` contient l'état de départ. Conserver ce fichier comme référence. En faire une copie distincte et, dans virt-manager, créer une VM avec **Importer une image disque existante**. Choisir la copie du disque, Debian 13, 2 Go de RAM et 2 vCPU. Attacher la VM au réseau NAT du lab. Laisser la cible d'origine éteinte pendant l'utilisation de cette copie : elles ont la même adresse. Ouvrir la console de la VM de travail avec `adminlab`, puis vérifier les traces de la [partie 3](03-detecter-journaux-indicateurs.md).
-
-    Dans un terminal Bash sur l'hôte, renseigner le **nom libvirt de la copie**. Il peut différer du nom affiché dans la console Debian. Remplacer le nom d'exemple par celui indiqué dans virt-manager.
-
-    ```bash
-    vm_cible='incidents-cible-travail'
-    virsh -c qemu:///system domblklist "$vm_cible"
-    ```
-
-    Lire la colonne `Source` pour `vda`. Elle doit désigner le disque de la copie ou le fichier d'instantané externe devenu actif pour cette copie. Utiliser ce terminal hôte pour les instantanés des parties 6 à 8. Si un autre terminal est ouvert, y redéfinir `vm_cible` et vérifier son disque.
+Sous **KVM / virt-manager**, chaque instantané se prend avec `virsh snapshot-create-as <vm> <nom> "<description>"` et se restaure avec `virsh snapshot-revert <vm> <nom>`. Sous **VMware Workstation**, **VirtualBox** ou **Proxmox VE**, utiliser la fonction d'instantané (*snapshot*) de l'interface, en reprenant les mêmes noms.
 
 ## Logiciels à télécharger
 

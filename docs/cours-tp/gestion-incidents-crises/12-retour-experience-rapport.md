@@ -58,13 +58,13 @@ Le rapport post-incident est le document qui survit à l'incident : il sert à i
 À partir de la fiche d'incident (partie 4), de la chronologie établie avec `auditd` (partie 4) et des preuves collectées (partie 7), rédiger le rapport post-incident complet de **INC-2026-11-30-001**.
 
 ??? success "Proposition de rapport"
-    **Résumé** : le scénario indique que le mot de passe de `support` a été deviné. Sur `incidents-cible`, les journaux montrent des refus SSH, des connexions réussies et des actions du compte : ouverture du fichier clients en lecture et modification de la table cron. Le traitement a compris le confinement, la collecte des preuves et le retrait de la tâche.
+    **Résumé** : le mot de passe du compte `support`, volontairement faible, a été deviné par force brute SSH depuis 192.168.8.200. Sur `incidents-cible`, les journaux montrent la rafale d'échecs, la connexion réussie, puis les actions du compte : ouverture du fichier clients en lecture et pose d'une tâche cron de persistance. L'incident a été confiné, documenté puis éradiqué ; le compte a ensuite été réactivé avec un mot de passe conforme et une surveillance mise en place.
 
     **Chronologie** : voir la [chronologie de la partie 4](04-analyser-qualifier-incident.md#35-construire-la-chronologie). Ajouter les actions des parties 6 à 8 et leur source. Le fichier d'horodatage de la collecte indique `2026-11-30T22:44:32Z`, soit 23 h 44 min 32 s dans le fuseau UTC+1 de l'exemple.
 
     **Cause profonde** : un compte disposant d'un mot de passe ne respectant pas la politique de complexité du reste du parc, et une absence de détection automatique des échecs d'authentification répétés au moment des faits.
 
-    **Impact** : un compte compromis, une tâche de persistance active pendant la durée de l'incident, ouverture en lecture d'un fichier de 5 fiches fictives. Le dossier situe les faits sur `incidents-cible`. Aucun transfert de données hors de la VM n'est établi par les extraits.
+    **Impact** : un compte compromis, une tâche de persistance active pendant la durée de l'incident, lecture confirmée (preuve `auditd`) d'un fichier de 5 fiches clients fictives sur `incidents-cible`. Aucune exfiltration (transfert des données hors de la VM) n'est établie par les preuves collectées ; seule la lecture du fichier est prouvée.
 
     **Actions prises** : compte verrouillé puis réactivé avec un mot de passe conforme ; adresse de l'attaquant bloquée au pare-feu ; preuves collectées et vérifiées (chaîne de conservation) ; tâche de persistance supprimée ; recherche de traces de persistance complémentaires dans les emplacements vérifiés en partie 7.
 
