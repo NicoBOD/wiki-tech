@@ -15,7 +15,7 @@ status: publié
 # 13. Défi final
 
 !!! abstract "Résumé"
-    Le défi de synthèse du parcours : une variante technique inédite à détecter et traiter de bout en bout, puis son volet crise à documenter — sans pas-à-pas, en mobilisant les trois jours.
+    Le défi de synthèse s'appuie sur le dossier d'une nouvelle intrusion. Il faut apprécier ce que les traces permettent d'établir, proposer un confinement et une surveillance, puis documenter les décisions de crise.
 
 | Propriété | Valeur |
 |-----------|--------|
@@ -23,59 +23,51 @@ status: publié
 | Durée estimée | 1 h 30 |
 | Version décrite | MITRE ATT&CK T1098.004 (SSH Authorized Keys) |
 | Place dans le parcours | Partie 13 sur 13 du parcours [Gestion des incidents et des crises](index.md) — jour 3 |
-| Dernière mise à jour | 2026-11-30 |
+| Dernière mise à jour | 2026-12-01 |
 
-## La mise en situation
+## 1. La mise en situation
 
-🛟 Repartir de l'instantané `00-systemes-prets`. Cette fois, une fois le compte `support` compromis (partie 3), l'attaquant **n'utilise pas de tâche cron** : il ajoute sa propre clé publique au fichier `~/.ssh/authorized_keys` du compte `support` — une autre façon, parmi d'autres, de poser une persistance.
+Le dossier prolonge l'[incident des parties 3 et 4](04-analyser-qualifier-incident.md). Dans cette variante fictive, le dossier d'enquête indique une entrée inconnue dans `/home/support/.ssh/authorized_keys` et une authentification par clé du compte `support`. Pour l'exercice, retenir aussi l'accès en lecture au fichier clients établi dans le [journal de la partie 4](04-analyser-qualifier-incident.md#34-verifier-lacces-aux-donnees).
 
-**Partie technique**
+Une **clé publique autorisée** est une entrée qu'OpenSSH peut accepter pour authentifier un compte lorsque le client prouve qu'il détient la clé privée correspondante. Une entrée ajoutée sans autorisation relève de la sous-technique MITRE ATT&CK **T1098.004**.
 
-1. Rejouer la reconnaissance et la force brute (partie 3) jusqu'à obtenir l'accès à `support`.
-2. Depuis ce compte, générer une paire de clés sur `incidents-attaquante` et ajouter la clé publique au fichier `authorized_keys` de `support` sur `incidents-cible`.
-3. Vérifier que cette clé permet bien de se reconnecter sans mot de passe.
-4. Avec les règles d'audit telles que configurées en partie 2, cette action est-elle détectée ? Vérifier, puis conclure.
-5. Si elle ne l'est pas : proposer et mettre en place une règle qui la détecterait, et la vérifier réellement.
-6. Mener le reste du cycle (confinement, preuves, éradication, restauration, surveillance) comme aux parties 6 à 8, adapté à cette persistance.
+### Dossier technique
 
-**Partie crise**
+Extrait des règles actives de la cible. La commande `sudo auditctl -l` permet de consulter ces règles si la VM est disponible.
 
-7. Le fichier `/srv/donnees/clients.csv` a été lu par le compte compromis pendant l'intrusion. Rédiger les éléments d'une notification à la CNIL (contenu minimal de l'article 33(3), voir la partie 10), **sans** l'envoyer réellement.
-8. Décider, en le justifiant, si la cellule de crise doit être activée pour cet incident précis.
-9. Rédiger le rapport post-incident complet (partie 12).
+```text
+-a always,exit -F arch=b64 -S execve -F auid>=1000 -F auid!=-1 -F key=cmd_utilisateur
+-w /var/spool/cron/crontabs -p wa -k cron_modif
+-w /etc/passwd -p wa -k comptes_modif
+-w /etc/ssh/sshd_config -p wa -k ssh_conf
+-w /srv/donnees/clients.csv -p r -k lecture_donnees_clients
+```
+
+1. Indiquer ce que ces règles peuvent établir à propos de l'exécution d'un programme et de la modification du fichier de clés.
+2. Proposer une surveillance qui permette d'attribuer une future modification du fichier. Indiquer comment vérifier le dispositif avec une modification bénigne.
+3. Proposer des actions de confinement, collecte, éradication, restauration et surveillance. Pour chacune, préciser le résultat attendu ou la trace à garder.
+
+### Décisions de crise
+
+4. Rédiger un projet de notification à la CNIL en appliquant l'article 33, paragraphe 3 du RGPD au scénario fictif.
+5. Justifier la décision d'activer la cellule de crise ou de poursuivre avec les procédures habituelles. Indiquer quel fait nouveau pourrait changer cette décision.
+6. Rédiger un rapport post-incident qui distingue les faits établis, les risques et les questions ouvertes.
 
 ??? success "Corrigé : déroulé attendu et points de contrôle"
-    **Partie technique**
+    1. La règle `cmd_utilisateur` journalise les exécutions qui correspondent à ses critères. Le dossier indique qu'une session SSH par clé a abouti et qu'une entrée inconnue est présente. Les règles affichées surveillent la configuration du serveur SSH (`sshd_config`). Aucune ne surveille les modifications du fichier de clés du compte. Conserver séparément les constats provenant de l'authentification, de l'examen du fichier et de l'audit.
+    2. Une règle de surveillance possible est `-w /home/support/.ssh/authorized_keys -p wa -k ssh_cles_modif` si le fichier existe. L'option `-p wa` vise les écritures et les changements d'attributs. Après chargement de la règle, une modification bénigne des attributs à ce chemin dans une copie de travail de la VM permet de contrôler le résultat avec `ausearch --input /var/log/audit/audit.log -k ssh_cles_modif -i`. Rapprocher le chemin du fichier, l'heure et l'identité de session pour le même événement. La nouvelle règle renseigne sur les événements ultérieurs à son activation.
+    3. Limiter l'accès réseau en gardant la console d'administration. Documenter les sessions ouvertes et, si nécessaire, les interrompre. Conserver le fichier de clés et les journaux, horodater la collecte et vérifier les empreintes après le transfert. Retirer l'entrée inconnue en préservant les entrées légitimes. Contrôler les accès et surveiller les changements ultérieurs. Le verrouillage du mot de passe seul laisse possible l'authentification avec une clé autorisée.
+    4. Décrire la nature de la violation simulée, les catégories de données et le nombre approximatif de personnes et d'enregistrements, le point de contact, les conséquences probables et les mesures prises. Dans un cas réel, l'[évaluation du risque](10-gerer-une-crise.md) détermine s'il faut transmettre la notification.
+       Exemple de notification fictive. « L'équipe a établi qu'un compte compromis a ouvert un fichier de coordonnées. Le dossier concerne cinq personnes et cinq fiches. Nous étudions un risque de messages frauduleux ciblés. La source est bloquée et les preuves sont conservées. Nous compléterons l'évaluation après examen des transferts. Le point de contact est le DPO de l'organisation fictive. »
 
-    1-3. Même déroulé que la partie 3, puis :
-    ```text
-    root@incidents-attaquante:~# ssh support@192.168.8.100
-    support@incidents-cible:~$ exit
-    root@incidents-attaquante:~# ssh-keygen -t ed25519 -N "" -f /root/.ssh/id_persistance -q
-    root@incidents-attaquante:~# ssh support@192.168.8.100 "cat >> ~/.ssh/authorized_keys" < /root/.ssh/id_persistance.pub
-    root@incidents-attaquante:~# ssh -i /root/.ssh/id_persistance -o IdentitiesOnly=yes support@192.168.8.100 whoami
-    support
-    ```
-    Cette technique correspond à **T1098.004 — SSH Authorized Keys** (sous-technique de T1098 Account Manipulation), tactiques Persistence et Privilege Escalation.
+    5. Motiver la décision selon les critères d'escalade de l'organisation. Par exemple, une divulgation confirmée et une sollicitation de la presse peuvent justifier la coordination par une cellule de crise. Le responsable de traitement suit les échéances réglementaires même si la situation relève encore des procédures habituelles.
+    6. Reprendre la structure du [rapport post-incident](12-retour-experience-rapport.md). Préciser la limite des journaux disponibles et prévoir un contrôle régulier de la couverture d'audit.
 
-    4. Vérifié dans ce lab : la règle `cmd_utilisateur` (qui journalise l'exécution de toute commande par un compte `auid>=1000`) capture bien le `cat` qui écrit dans `authorized_keys` — mais seulement comme « le compte `support` a exécuté `cat` », sans dire *quel fichier* a été modifié. Aucune des quatre règles ne surveille **spécifiquement** `~/.ssh/authorized_keys` comme `cron_modif` surveille `/var/spool/cron/crontabs` : la modification du fichier lui-même reste invisible, seule l'exécution de la commande l'est. C'est un **angle mort volontaire** de ce parcours, pour illustrer qu'une préparation (partie 2) n'est jamais exhaustive — et que « une commande a été exécutée » n'est pas la même preuve que « ce fichier précis a été modifié ».
+## Ressources
 
-    5. Une règle supplémentaire comble ce blanc, vérifiée dans ce lab :
-    ```text
-    root@incidents-cible:~# echo '-w /home/support/.ssh/authorized_keys -p wa -k ssh_cles_modif' >> /etc/audit/rules.d/50-lab-incident.rules
-    root@incidents-cible:~# augenrules --load && systemctl restart auditd
-    ```
-    Une nouvelle tentative d'écriture sur ce fichier apparaît alors avec `ausearch --input /var/log/audit/audit.log -k ssh_cles_modif -i`.
-
-    6. Confinement : verrouiller `support`, bloquer l'adresse de l'attaquant. Preuves : copier `authorized_keys`, l'extrait d'`auth.log`, et l'événement `ssh_cles_modif` une fois la règle ajoutée. Éradication : retirer la ligne ajoutée dans `authorized_keys` (pas tout le fichier). Restauration : nouveau mot de passe conforme. Surveillance : conserver la nouvelle règle d'audit en plus de `fail2ban`.
-
-    **Partie crise**
-
-    7. Contenu minimal attendu (RGPD art. 33(3)) : nature de la violation (accès à un fichier de données clients via un compte compromis), catégories et nombre approximatif de personnes concernées (5 clients fictifs), point de contact, conséquences probables, mesures prises.
-    8. Une activation de la cellule de crise se justifie si des données personnelles sont confirmées lues par un tiers non autorisé et que les délais réglementaires commencent à courir — ce qui est le cas ici dès que la lecture du fichier est confirmée (comme à l'inject 2 de la partie 11).
-    9. Même structure qu'à la partie 12, avec cette fois une section « Impact » qui mentionne l'exposition potentielle de données personnelles, et des recommandations qui incluent la couverture des règles d'audit (point 5 ci-dessus).
-
-    Un point qui distingue une bonne réponse d'une réponse excellente : avoir **cherché soi-même** la limite des règles d'audit de la partie 2 (point 4), plutôt que de supposer qu'elles couvraient tout parce qu'elles avaient suffi aux parties précédentes.
+- [MITRE ATT&CK, T1098.004](https://attack.mitre.org/techniques/T1098/004/) — référence pour identifier le comportement.
+- [Manuel d'`auditctl` sous Debian 13](https://manpages.debian.org/trixie/auditd/auditctl.8.en.html) — liste des règles et signification des permissions de surveillance.
+- [Manuel de `sshd` sous Debian 13](https://manpages.debian.org/trixie/openssh-server/sshd.8.en.html) — format du fichier de clés autorisées.
 
 Partie précédente : [12. Retour d'expérience et rapport post-incident](12-retour-experience-rapport.md) · [Retour à l'accueil du parcours](index.md)
 
