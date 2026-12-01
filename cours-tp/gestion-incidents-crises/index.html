@@ -4842,6 +4842,11 @@
 <div class="admonition note">
 <p class="admonition-title">Démarrer la copie de travail KVM</p>
 <p>Dans le dossier local du lab préparé, le disque privé <code>reprise/01-attaque-simulee-cible.qcow2</code> contient l'état de départ. Conserver ce fichier comme référence. En faire une copie distincte et, dans virt-manager, créer une VM avec <strong>Importer une image disque existante</strong>. Choisir la copie du disque, Debian 13, 2 Go de RAM et 2 vCPU. Attacher la VM au réseau NAT du lab. Laisser la cible d'origine éteinte pendant l'utilisation de cette copie : elles ont la même adresse. Ouvrir la console de la VM de travail avec <code>adminlab</code>, puis vérifier les traces de la <a href="03-detecter-journaux-indicateurs/">partie 3</a>.</p>
+<p>Dans un terminal Bash sur l'hôte, renseigner le <strong>nom libvirt de la copie</strong>. Il peut différer du nom affiché dans la console Debian. Remplacer le nom d'exemple par celui indiqué dans virt-manager.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">vm_cible</span><span class="o">=</span><span class="s1">'incidents-cible-travail'</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>virsh<span class="w"> </span>-c<span class="w"> </span>qemu:///system<span class="w"> </span>domblklist<span class="w"> </span><span class="s2">"</span><span class="nv">$vm_cible</span><span class="s2">"</span>
+</code></pre></div>
+<p>Lire la colonne <code>Source</code> pour <code>vda</code>. Elle doit désigner le disque de la copie ou le fichier d'instantané externe devenu actif pour cette copie. Utiliser ce terminal hôte pour les instantanés des parties 6 à 8. Si un autre terminal est ouvert, y redéfinir <code>vm_cible</code> et vérifier son disque.</p>
 </div>
 <h2 id="logiciels-a-telecharger">Logiciels à télécharger<a class="headerlink" href="#logiciels-a-telecharger" title="Permanent link">&para;</a></h2>
 <table>

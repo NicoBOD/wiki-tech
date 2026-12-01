@@ -4531,7 +4531,10 @@
 <div class="admonition success">
 <p class="admonition-title">Prendre l'instantané <code>04-restaure-surveille</code></p>
 <p>🛟 Compte <code>support</code> réactivé avec un mot de passe conforme, <code>fail2ban</code> installé et vérifié, règle de confinement conservée :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>virsh<span class="w"> </span>-c<span class="w"> </span>qemu:///system<span class="w"> </span>snapshot-create-as<span class="w"> </span>incidents-cible<span class="w"> </span><span class="m">04</span>-restaure-surveille<span class="w"> </span>--disk-only<span class="w"> </span>--atomic<span class="w"> </span><span class="s2">"support réactivé, fail2ban vérifié"</span>
+<p>Sous KVM, lancer la commande depuis le terminal hôte qui identifie la copie. Avec un autre hyperviseur, prendre un instantané de la copie dans son interface.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>virsh<span class="w"> </span>-c<span class="w"> </span>qemu:///system<span class="w"> </span>snapshot-create-as<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="s2">"</span><span class="si">${</span><span class="nv">vm_cible</span><span class="p">:?Renseigner le nom libvirt de la copie</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="m">04</span>-restaure-surveille<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span>--disk-only<span class="w"> </span>--atomic<span class="w"> </span><span class="s2">"support réactivé, fail2ban vérifié"</span>
 </code></pre></div>
 </div>
 <h2 id="4-questions-de-revision">4. Questions de révision<a class="headerlink" href="#4-questions-de-revision" title="Permanent link">&para;</a></h2>
