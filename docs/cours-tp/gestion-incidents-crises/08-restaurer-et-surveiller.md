@@ -114,8 +114,12 @@ L'état de la jail affiche zéro adresse bannie. Les lignes datées `Ban` et `Un
 !!! success "Prendre l'instantané `04-restaure-surveille`"
     🛟 Compte `support` réactivé avec un mot de passe conforme, `fail2ban` installé et vérifié, règle de confinement conservée :
 
+    Sous KVM, lancer la commande depuis le terminal hôte qui identifie la copie. Avec un autre hyperviseur, prendre un instantané de la copie dans son interface.
+
     ```bash
-    virsh -c qemu:///system snapshot-create-as incidents-cible 04-restaure-surveille --disk-only --atomic "support réactivé, fail2ban vérifié"
+    virsh -c qemu:///system snapshot-create-as \
+        "${vm_cible:?Renseigner le nom libvirt de la copie}" 04-restaure-surveille \
+        --disk-only --atomic "support réactivé, fail2ban vérifié"
     ```
 
 ## 4. Questions de révision

@@ -54,7 +54,9 @@ Trois principes la soutiennent :
 
 ## 3. Collecter les preuves de l'incident
 
-1️⃣ Depuis la console d'`incidents-cible` dans l'état de fin de la partie 6, ouvrir un terminal administrateur avec `sudo -i` et rassembler dans un nouveau dossier les éléments qui prouvent l'intrusion : la tâche cron elle-même, l'extrait d'`auth.log`, l'extrait d'`auditd` qui relie `support` à la tâche posée, et — grâce à la règle posée en partie 2 — la preuve que ce même compte a lu le fichier `clients.csv`.
+🖥️ Si la copie a été éteinte pour prendre l'instantané `02-confinement`, redémarrer cette copie depuis l'hôte.
+
+1️⃣ Depuis sa console dans l'état de fin de la partie 6, ouvrir un terminal administrateur avec `sudo -i` et rassembler dans un nouveau dossier les éléments qui prouvent l'intrusion : la tâche cron elle-même, l'extrait d'`auth.log`, l'extrait d'`auditd` qui relie `support` à la tâche posée, et — grâce à la règle posée en partie 2 — la preuve que ce même compte a lu le fichier `clients.csv`.
 
 ```text
 root@incidents-cible:~# mkdir -m 700 /root/preuves-INC-2026-11-30-001
@@ -169,8 +171,12 @@ Le fichier `authorized_keys` liste les clés publiques autorisées pour accéder
 !!! success "Prendre l'instantané `03-preuves-et-eradication`"
     🛟 Preuves collectées et vérifiées, persistance supprimée, aucun autre mécanisme de persistance trouvé :
 
+    Sous KVM, lancer la commande depuis le terminal hôte qui identifie la copie. Avec un autre hyperviseur, prendre un instantané de la copie dans son interface.
+
     ```bash
-    virsh -c qemu:///system snapshot-create-as incidents-cible 03-preuves-et-eradication --disk-only --atomic "preuves collectées, persistance supprimée"
+    virsh -c qemu:///system snapshot-create-as \
+        "${vm_cible:?Renseigner le nom libvirt de la copie}" 03-preuves-et-eradication \
+        --disk-only --atomic "preuves collectées, persistance supprimée"
     ```
 
 ## 5. Questions de révision
