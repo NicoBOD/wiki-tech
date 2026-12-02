@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Arial, sans-serif">
   <title id="t">Architecture de Veeam ONE 13.2</title>
-  <desc id="d">Schéma d'architecture de Veeam ONE 13.2 montrant le poste administrateur (navigateur sur le port 1239 et Veeam ONE Client), le serveur Veeam ONE All-in-One (Web Services, Monitoring Service, Reporting Service, Veeam Analytics Service), les deux bases de données (Microsoft SQL Server et PostgreSQL), et les infrastructures supervisées : VMware vSphere (HTTPS 443), Microsoft Hyper-V (WMI/RPC 135, 445) et Veeam Backup &amp; Replication (port 2805).</desc>
+  <desc id="d">Schéma d'architecture de Veeam ONE 13.2 montrant le poste administrateur (navigateur sur le port 1239 et Veeam ONE Client), le serveur Veeam ONE All-in-One (Web Services, Monitoring Service, Reporting Service, Agent Service), les deux bases de données (Microsoft SQL Server et PostgreSQL), et les infrastructures supervisées : VMware vSphere (HTTPS 443), Microsoft Hyper-V (WMI/RPC 135, 445) et Veeam Backup &amp; Replication (avec Veeam Analytics Service déployé côté VBR sur le port 2805).</desc>
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
     <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
@@ -45,9 +45,9 @@
   <text x="425" y="246" text-anchor="middle" font-size="10.5" fill="#475569">Port TCP 2742</text>
 
   <rect x="535" y="188" width="180" height="70" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
-  <text x="625" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">Veeam Analytics Service</text>
-  <text x="625" y="230" text-anchor="middle" font-size="11" fill="#475569">Collecte serveur VBR (v13+)</text>
-  <text x="625" y="246" text-anchor="middle" font-size="10.5" fill="#475569">Port TCP 2805</text>
+  <text x="625" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">Agent Service</text>
+  <text x="625" y="230" text-anchor="middle" font-size="11" fill="#475569">Collecte VBR &amp; agents</text>
+  <text x="625" y="246" text-anchor="middle" font-size="10.5" fill="#475569">Interroge Analytics (2805)</text>
 
   <!-- Bases de données -->
   <rect x="335" y="276" width="180" height="72" rx="8" fill="#fff7ed" stroke="#d97706" stroke-width="1.5"/>
@@ -98,7 +98,7 @@
   <rect x="710" y="438" width="290" height="128" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
   <text x="855" y="466" text-anchor="middle" font-size="14.5" font-weight="800" fill="#166534">Veeam Backup &amp; Replication</text>
   <text x="855" y="486" text-anchor="middle" font-size="11.5" fill="#475569">Appliance Linux 13.1 ou Windows</text>
-  <text x="855" y="508" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">Veeam Analytics : TCP 2805</text>
+  <text x="855" y="508" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16a34a">Veeam Analytics Service (TCP 2805)</text>
   <text x="855" y="528" text-anchor="middle" font-size="11" fill="#0f172a">Jobs, dépôts, agents, RPO, immuabilité</text>
   <text x="855" y="548" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Pratiqué dans le lab (vbr .55)</text>
 

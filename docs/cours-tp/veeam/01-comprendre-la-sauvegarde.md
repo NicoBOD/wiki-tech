@@ -165,7 +165,7 @@ Il existe d'autres niveaux (RAID 2, 3, 4, rarement utilisés) et des combinaison
 | Lecture | Très rapide | Rapide | Rapide | Rapide | Très rapide |
 | Coût par To utile | Faible | Élevé | Modéré | Modéré | Élevé |
 
-Des calculateurs en ligne donnent la capacité utile selon le nombre de disques et le niveau, par exemple <https://www.raid-calculator.com/>.
+Des calculateurs en ligne donnent la capacité utile selon le nombre de disques et le niveau, par exemple le [calculateur de RAID Synology](https://www.synology.com/fr-fr/support/RAID_calculator).
 
 !!! danger "Le RAID n'est pas une sauvegarde"
     Le RAID protège contre **une panne matérielle de disque**, rien d'autre. Un fichier supprimé, écrasé ou chiffré par un rançongiciel l'est **instantanément sur tous les disques** de l'ensemble. Une panne de contrôleur, un vol ou un incendie emportent tout l'ensemble d'un coup.
