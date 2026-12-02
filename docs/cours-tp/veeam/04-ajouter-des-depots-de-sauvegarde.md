@@ -37,7 +37,7 @@ status: publié
 | Difficulté | Intermédiaire |
 | Durée estimée | 1 h 30 (la lecture de la section 3, facultative, ajoute 10 min) |
 | Version décrite | Veeam Backup & Replication 13.1.2.57 (appliance Linux), Windows Server 2025 |
-| Place dans le parcours | Partie 4 sur 7 du parcours [Veeam Backup & Replication](index.md) |
+| Place dans le parcours | Partie 4 sur 12 du parcours [Veeam Backup & Replication et Veeam ONE](index.md) |
 | Dernière mise à jour | 2026-11-02 |
 
 <!-- NOTE DE RÉDACTION (non affichée) : Ce qui a changé par rapport à la version 1.5 du support (juin 2024)

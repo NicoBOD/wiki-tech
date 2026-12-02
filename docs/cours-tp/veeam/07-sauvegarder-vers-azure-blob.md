@@ -33,7 +33,7 @@ status: publié
 | Difficulté | Intermédiaire |
 | Durée estimée | 1 h de lecture ; 1 h 30 pour qui dispose d'un abonnement Azure et veut la réaliser |
 | Prérequis | Parties [1](01-comprendre-la-sauvegarde.md) à [6](06-sauvegarder-restaurer-serveur-linux.md) ; pour la pratique, un abonnement Azure (Azure for Students convient) |
-| Place dans le parcours | Partie 7 sur 7 du parcours [Veeam Backup & Replication](index.md) |
+| Place dans le parcours | Partie 7 sur 12 du parcours [Veeam Backup & Replication et Veeam ONE](index.md) |
 | Dernière mise à jour | 2026-11-02 |
 
 !!! warning "Partie illustrée"
@@ -481,4 +481,4 @@ Pour arrêter toute facturation après l'exercice :
 - [Immuabilité au niveau des versions dans Azure Blob Storage](https://learn.microsoft.com/fr-fr/azure/storage/blobs/immutable-version-level-worm-policies) — documentation Microsoft.
 - [Niveaux d'accès d'Azure Blob Storage](https://learn.microsoft.com/fr-fr/azure/storage/blobs/access-tiers-overview) — chaud, froid, archive.
 - [Stocker et partager des fichiers dans Azure Blob Storage](../../cloud/stocker-partager-fichiers-azure-blob-storage.md) — article du wiki sur le service.
-- Partie précédente : [Sauvegarder et restaurer un serveur Linux](06-sauvegarder-restaurer-serveur-linux.md) · Retour au [sommaire du parcours](index.md).
+- Partie précédente : [Sauvegarder et restaurer un serveur Linux](06-sauvegarder-restaurer-serveur-linux.md) · Partie suivante : [Découvrir Veeam ONE 13.2](08-decouvrir-veeam-one.md) · Retour au [sommaire du parcours](index.md).

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="350" viewBox="0 0 1020 350" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Chaîne de production et de planification des rapports dans Veeam ONE 13.2</title>
+  <desc id="d">Schéma montrant comment Veeam ONE 13.2 produit et planifie les rapports : collecte des données Hyper-V, VMware et VBR vers les bases SQL Server et PostgreSQL (VeeamONEWarehouse), sélection d'un modèle dans le catalogue HTML5 du Web Client, filtrage de la portée et de la période, puis exécution interactive ou livraison automatique (PDF, DOCX, XLSX) vers un dossier partagé ou par e-mail SMTP.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="arrp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1020" height="350" rx="16" fill="#ffffff"/>
+  <text x="510" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">Création et planification des rapports dans Veeam ONE 13.2</text>
+
+  <!-- 1. Collecte et bases -->
+  <rect x="28" y="72" width="210" height="170" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="133" y="98" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">1. Collecte &amp; bases</text>
+  <text x="133" y="122" text-anchor="middle" font-size="11.5" fill="#0f172a">Hyper-V · VMware · VBR</text>
+  <rect x="46" y="138" width="174" height="38" rx="6" fill="#fff7ed" stroke="#d97706" stroke-width="1"/>
+  <text x="133" y="161" text-anchor="middle" font-size="11" font-weight="700" fill="#7c2d12">SQL Server (VeeamONE)</text>
+  <rect x="46" y="186" width="174" height="38" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+  <text x="133" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">PostgreSQL (Warehouse)</text>
+  <line x1="238" y1="157" x2="278" y2="157" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- 2. Catalogue HTML5 -->
+  <rect x="280" y="72" width="220" height="170" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="390" y="98" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5b21b6">2. Web Client (Reports)</text>
+  <text x="390" y="122" text-anchor="middle" font-size="11.5" fill="#0f172a">Moteur HTML5 sans SSRS</text>
+  <text x="390" y="148" text-anchor="middle" font-size="11" fill="#475569">• Choisir un modèle standard</text>
+  <text x="390" y="168" text-anchor="middle" font-size="11" fill="#475569">• Définir la portée (Scope)</text>
+  <text x="390" y="188" text-anchor="middle" font-size="11" fill="#475569">• Régler la période &amp; filtres</text>
+  <text x="390" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">Enregistrer dans My Reports</text>
+
+  <!-- Branches vers 3A et 3B -->
+  <path d="M500,125 L546,125 L546,112 L586,112" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#arrg)"/>
+  <path d="M500,190 L546,190 L546,210 L586,210" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrp)"/>
+
+  <!-- 3A. À la demande -->
+  <rect x="588" y="64" width="404" height="92" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="608" y="90" font-size="13.5" font-weight="800" fill="#166534">3A. Exécution à la demande (Preview)</text>
+  <text x="608" y="112" font-size="11.5" fill="#0f172a">Affichage interactif dans le navigateur (tri, filtres, graphiques)</text>
+  <text x="608" y="134" font-size="11.5" font-weight="700" fill="#166534">Export immédiat : PDF · DOCX (Word) · XLSX (Excel, v13.2)</text>
+
+  <!-- 3B. Planification -->
+  <rect x="588" y="172" width="404" height="98" rx="12" fill="#ecfeff" stroke="#11948e" stroke-width="2"/>
+  <text x="608" y="198" font-size="13.5" font-weight="800" fill="#134e4a">3B. Planification automatique (Schedule)</text>
+  <text x="608" y="220" font-size="11.5" fill="#0f172a">Calendrier quotidien, hebdomadaire ou mensuel (rapport ou dossier)</text>
+  <text x="608" y="240" font-size="11.5" fill="#134e4a">Livraison : dossier local / partage réseau (SMB) ou e-mail (SMTP)</text>
+  <text x="608" y="258" font-size="10.5" fill="#475569">File de téléchargement en arrière-plan (Download Queue)</text>
+
+  <text x="510" y="316" text-anchor="middle" font-size="11.5" fill="#475569">En Community Edition, les rapports à la demande et leurs exports (PDF, Word, Excel) fonctionnent ; la livraison planifiée requiert une licence payante ou d'évaluation.</text>
+</svg>

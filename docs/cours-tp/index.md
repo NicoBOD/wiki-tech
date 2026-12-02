@@ -13,11 +13,11 @@ Tous les TP se déroulent dans un **laboratoire virtuel** : les captures d'écra
 
 <div class="grid cards" markdown>
 
-- :material-backup-restore:{ .lg .middle } __Veeam Backup & Replication 13.1__
+- :material-backup-restore:{ .lg .middle } __Veeam Backup & Replication 13.1 et Veeam ONE 13.2__
 
     ---
 
-    Comprendre la sauvegarde (RAID, 3-2-1-1-0, PCA/PRA), installer l'appliance Linux de Veeam, créer des dépôts, sauvegarder un serveur de fichiers Windows et restaurer un serveur Linux complet après une panne.
+    Comprendre la sauvegarde (RAID, 3-2-1-1-0, PCA/PRA), installer l'appliance Linux de Veeam, créer des dépôts, sauvegarder un serveur Windows et restaurer un serveur Linux complet, puis déployer **Veeam ONE 13.2** pour superviser Hyper-V/VMware et VBR, suivre les performances, gérer les alarmes et planifier des rapports.
 
     [:octicons-arrow-right-24: Commencer le parcours](veeam/index.md)
 
