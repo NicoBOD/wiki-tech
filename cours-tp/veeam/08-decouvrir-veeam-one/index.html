@@ -1,0 +1,5503 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Wiki technique personnel — systèmes, réseaux, cloud, cybersécurité, IA, automatisation, cours et travaux pratiques">
+      
+      
+        <meta name="author" content="Nicolas BODAINE">
+      
+      
+        <link rel="canonical" href="https://wiki.bodaine.fr/cours-tp/veeam/08-decouvrir-veeam-one/">
+      
+      
+        <link rel="prev" href="../07-sauvegarder-vers-azure-blob/">
+      
+      
+        <link rel="next" href="../09-installer-configurer-veeam-one/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Découvrir Veeam ONE 13.2 : supervision, architecture et licences - Wiki Tech — NicoBOD</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        
+        <link rel="stylesheet" href="../../../assets/external/fonts.googleapis.com/css.56f7ac64.css">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+    
+    
+      
+    
+    
+
+    <!-- SEO -->
+    <meta name="author" content="Nicolas BODAINE">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph : compléments non gérés par le plugin social.     -->
+    <!-- og:type/title/description/image/url sont posés par social.   -->
+    <meta property="og:site_name" content="Wiki Tech — NicoBOD">
+    <meta property="og:locale" content="fr_FR">
+
+    <!-- Twitter Card : la grande image et l'image elle-même sont      -->
+    <!-- héritées des balises og:image générées par le plugin social.  -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Découvrir Veeam ONE 13.2 : supervision, architecture et licences — Wiki Tech — NicoBOD">
+    <meta name="twitter:description" content="Wiki technique personnel — systèmes, réseaux, cloud, cybersécurité, IA, automatisation, cours et travaux pratiques">
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#decouvrir-veeam-one-132" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../.." title="Wiki Tech — NicoBOD" class="md-header__button md-logo" aria-label="Wiki Tech — NicoBOD" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Wiki Tech — NicoBOD
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Découvrir Veeam ONE 13.2 : supervision, architecture et licences
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Passer en mode clair"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passer en mode clair" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Passer en mode sombre"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passer en mode sombre" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Revenir au thème système"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Revenir au thème système" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Partager" aria-label="Partager" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Onglets" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    
+  
+  Accueil
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../systemes/" class="md-tabs__link">
+          
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 6h16v10H4m16 2a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4c-1.11 0-2 .89-2 2v10a2 2 0 0 0 2 2H0v2h24v-2z"/></svg>
+    
+  
+  Systèmes
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reseaux/" class="md-tabs__link">
+          
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4v2h1a1 1 0 0 1 1 1h7v2h-7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1H2v-2h7a1 1 0 0 1 1-1h1v-2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
+    
+  
+  Réseaux
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../cloud/" class="md-tabs__link">
+          
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.5 20q-2.28 0-3.89-1.57Q1 16.85 1 14.58q0-1.95 1.17-3.48 1.18-1.53 3.08-1.95.63-2.3 2.5-3.72Q9.63 4 12 4q2.93 0 4.96 2.04Q19 8.07 19 11q1.73.2 2.86 1.5 1.14 1.28 1.14 3 0 1.88-1.31 3.19T18.5 20Z"/></svg>
+    
+  
+  Cloud
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../cybersecurite/" class="md-tabs__link">
+          
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12h7c-.53 4.11-3.28 7.78-7 8.92zH5V6.3l7-3.11M12 1 3 5v6c0 5.55 3.84 10.73 9 12 5.16-1.27 9-6.45 9-12V5z"/></svg>
+    
+  
+  Cybersécurité
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../ia/" class="md-tabs__link">
+          
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7.5 13A2.5 2.5 0 0 0 5 15.5 2.5 2.5 0 0 0 7.5 18a2.5 2.5 0 0 0 2.5-2.5A2.5 2.5 0 0 0 7.5 13m9 0a2.5 2.5 0 0 0-2.5 2.5 2.5 2.5 0 0 0 2.5 2.5 2.5 2.5 0 0 0 2.5-2.5 2.5 2.5 0 0 0-2.5-2.5"/></svg>
+    
+  
+  IA
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../automatisation/" class="md-tabs__link">
+          
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64z"/></svg>
+    
+  
+  Automatisation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../logiciels/" class="md-tabs__link">
+          
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 2H3c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 5H3V4h18z"/></svg>
+    
+  
+  Logiciels
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../debug/" class="md-tabs__link">
+          
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 12h-4v-2h4m0 6h-4v-2h4m6-6h-2.81a6 6 0 0 0-1.82-1.96L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20z"/></svg>
+    
+  
+  Debug
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../astuces/" class="md-tabs__link">
+          
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"/></svg>
+    
+  
+  Astuces
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg>
+    
+  
+  Cours et TP
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tags/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Wiki Tech — NicoBOD" class="md-nav__button md-logo" aria-label="Wiki Tech — NicoBOD" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Wiki Tech — NicoBOD
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../systemes/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Systèmes
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../reseaux/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../cloud/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cloud
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../cybersecurite/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cybersécurité
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../ia/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IA
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../automatisation/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automatisation
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../logiciels/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logiciels
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../debug/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debug
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../../astuces/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Astuces
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Cours et TP
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cours et TP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Veeam Backup & Replication et Veeam ONE
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11_2" id="__nav_11_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_11_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Veeam Backup & Replication et Veeam ONE
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-comprendre-la-sauvegarde/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Comprendre la sauvegarde
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-decouvrir-veeam-data-platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Découvrir Veeam Data Platform 13
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-preparer-le-lab-installer-appliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Préparer le lab et installer l'appliance
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-ajouter-des-depots-de-sauvegarde/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Ajouter des dépôts de sauvegarde
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-sauvegarder-configuration-et-serveur-de-fichiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Sauvegarder la configuration et un serveur de fichiers
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-sauvegarder-restaurer-serveur-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Sauvegarder et restaurer un serveur Linux
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-sauvegarder-vers-azure-blob/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Sauvegarder vers Azure Blob Storage
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Découvrir Veeam ONE 13.2
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Découvrir Veeam ONE 13.2
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-presentation-de-veeam-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Présentation de Veeam ONE
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Présentation de Veeam ONE">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-pourquoi-ne-pas-se-contenter-de-la-console-vbr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Pourquoi ne pas se contenter de la console VBR ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-les-avantages-de-veeam-one-pour-la-supervision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Les avantages de Veeam ONE pour la supervision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-architecture-et-composants-de-veeam-one-132" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Architecture et composants de Veeam ONE 13.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Architecture et composants de Veeam ONE 13.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-les-composants-logiciels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Les composants logiciels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-deux-scenarios-de-deploiement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Deux scénarios de déploiement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-nouveautes-cles-des-versions-130-131-et-132" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Nouveautés clés des versions 13.0, 13.1 et 13.2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-ports-reseau-essentiels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Ports réseau essentiels
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-editions-licences-et-regle-de-compatibilite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Éditions, licences et règle de compatibilité
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-superviser-une-infrastructure-virtualisee-vmware-vsphere-vs-microsoft-hyper-v" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Superviser une infrastructure virtualisée : VMware vSphere vs Microsoft Hyper-V
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Superviser une infrastructure virtualisée : VMware vSphere vs Microsoft Hyper-V">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-comparatif-technique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Comparatif technique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-les-5-indicateurs-a-surveiller-en-priorite-sur-un-hyperviseur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Les 5 indicateurs à surveiller en priorité sur un hyperviseur
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-mise-en-pratique-etude-de-cas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Mise en pratique : étude de cas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Mise en pratique : étude de cas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exercice-1-choisir-ledition-et-lordre-de-mise-a-jour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 1 — Choisir l'édition et l'ordre de mise à jour
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exercice-2-diagnostiquer-le-bon-niveau-de-supervision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 2 — Diagnostiquer le bon niveau de supervision
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-questions-de-revision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Questions de révision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ressources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ressources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-installer-configurer-veeam-one/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Installer et configurer Veeam ONE 13.2
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-superviser-performances-et-alertes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Superviser l'infrastructure, les performances et les alertes
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-creer-et-planifier-des-rapports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Créer et planifier des rapports
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-defi-final-veeam-one/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Défi final Veeam ONE
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../gestion-incidents-crises/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestion des incidents et des crises
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11_3" id="__nav_11_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestion des incidents et des crises
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gestion-incidents-crises/01-comprendre-incident-crise-cadres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Comprendre incident, crise et cadres de référence
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gestion-incidents-crises/02-se-preparer-equipe-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Se préparer : équipe, rôles, procédures, montage du lab
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gestion-incidents-crises/03-detecter-journaux-indicateurs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Détecter : journaux, indicateurs, MITRE ATT&CK
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gestion-incidents-crises/04-analyser-qualifier-incident/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Analyser et qualifier un incident
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gestion-incidents-crises/05-defi-jour-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Défi du jour 1
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gestion-incidents-crises/06-contenir-et-eradiquer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Contenir et éradiquer
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gestion-incidents-crises/07-preserver-les-preuves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Préserver les preuves
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gestion-incidents-crises/08-restaurer-et-surveiller/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Restaurer et surveiller
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gestion-incidents-crises/09-defi-jour-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Défi du jour 2
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gestion-incidents-crises/10-gerer-une-crise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Gérer une crise
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gestion-incidents-crises/11-exercice-de-crise-sur-table/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Exercice de crise sur table
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gestion-incidents-crises/12-retour-experience-rapport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Retour d'expérience et rapport post-incident
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gestion-incidents-crises/13-defi-final/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Défi final
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../pfsense-ha/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster pfSense en haute disponibilité
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11_4" id="__nav_11_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cluster pfSense en haute disponibilité
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pfsense-ha/01-comprendre-haute-disponibilite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Comprendre la haute disponibilité
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pfsense-ha/02-preparer-lab-installer-pfsense/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Préparer le lab et installer pfSense
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pfsense-ha/03-configuration-initiale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Configuration initiale
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pfsense-ha/04-synchroniser-le-cluster/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Synchroniser le cluster
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pfsense-ha/05-vip-carp-nat-sortant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. VIP CARP et NAT sortant
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pfsense-ha/06-tester-la-bascule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Tester la bascule
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pfsense-ha/07-agregation-lacp-troisieme-noeud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Agrégation LACP et troisième nœud
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pfsense-ha/08-mettre-a-jour-le-cluster/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Mettre à jour le cluster
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pfsense-ha/annexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annexes
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../virtualisation/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Virtualisation (5 jours)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11_5" id="__nav_11_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Virtualisation (5 jours)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../virtualisation/01-comprendre-la-virtualisation/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 1 — Comprendre et créer ses VM
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../virtualisation/05-virtualiser-des-serveurs/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 2 — Serveurs, réseau, stockage
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../virtualisation/09-panorama-des-technologies/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 3 — Technologies du système
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../virtualisation/12-stockage-sds-hyperconvergence/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 4 — Stockage, réseau, applications
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../virtualisation/15-le-cloud/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 5 — Cloud, tendances, défi final
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../virtualisation/annexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annexes
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../docker/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker (5 jours)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11_6" id="__nav_11_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Docker (5 jours)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../docker/01-decouvrir-et-installer-docker/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 1 — Installer Docker et lancer ses premiers conteneurs
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../docker/05-volumes-et-dossiers-montes/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 2 — Données, réseaux et Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../docker/09-reverse-proxy-nginx-proxy-manager/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 3 — Publier des services
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../docker/12-exploiter-docker-au-quotidien/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 4 — Exploiter et s'amuser
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../docker/14-construire-ses-images-dockerfile/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 5 — Construire, distribuer, orchestrer
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../docker/annexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annexes
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tests/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les tests en informatique
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11_7" id="__nav_11_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Les tests en informatique
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tests/01-comprendre-les-tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Comprendre les tests
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tests/02-tests-unitaires/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Les tests unitaires
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tests/03-tests-de-performance-et-de-charge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Tests de performance et de charge
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tests/04-tests-de-securite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Tests de sécurité
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tests/05-tests-integration-et-ci-cd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Tests d'intégration et CI/CD
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tests/annexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annexes : cas de synthèse et glossaire
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--publié"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tags/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5.5 7A1.5 1.5 0 0 1 4 5.5 1.5 1.5 0 0 1 5.5 4 1.5 1.5 0 0 1 7 5.5 1.5 1.5 0 0 1 5.5 7m15.91 4.58-9-9C12.05 2.22 11.55 2 11 2H4c-1.11 0-2 .89-2 2v7c0 .55.22 1.05.59 1.41l8.99 9c.37.36.87.59 1.42.59s1.05-.23 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.56-.23-1.06-.59-1.42"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Tags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-presentation-de-veeam-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Présentation de Veeam ONE
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Présentation de Veeam ONE">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-pourquoi-ne-pas-se-contenter-de-la-console-vbr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Pourquoi ne pas se contenter de la console VBR ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-les-avantages-de-veeam-one-pour-la-supervision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Les avantages de Veeam ONE pour la supervision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-architecture-et-composants-de-veeam-one-132" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Architecture et composants de Veeam ONE 13.2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Architecture et composants de Veeam ONE 13.2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-les-composants-logiciels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Les composants logiciels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-deux-scenarios-de-deploiement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Deux scénarios de déploiement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-nouveautes-cles-des-versions-130-131-et-132" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Nouveautés clés des versions 13.0, 13.1 et 13.2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-ports-reseau-essentiels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Ports réseau essentiels
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-editions-licences-et-regle-de-compatibilite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Éditions, licences et règle de compatibilité
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-superviser-une-infrastructure-virtualisee-vmware-vsphere-vs-microsoft-hyper-v" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Superviser une infrastructure virtualisée : VMware vSphere vs Microsoft Hyper-V
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Superviser une infrastructure virtualisée : VMware vSphere vs Microsoft Hyper-V">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-comparatif-technique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Comparatif technique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-les-5-indicateurs-a-surveiller-en-priorite-sur-un-hyperviseur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Les 5 indicateurs à surveiller en priorité sur un hyperviseur
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-mise-en-pratique-etude-de-cas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Mise en pratique : étude de cas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Mise en pratique : étude de cas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exercice-1-choisir-ledition-et-lordre-de-mise-a-jour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 1 — Choisir l'édition et l'ordre de mise à jour
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exercice-2-diagnostiquer-le-bon-niveau-de-supervision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 2 — Diagnostiquer le bon niveau de supervision
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-questions-de-revision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Questions de révision
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ressources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ressources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Accueil
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Cours et TP
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Veeam Backup & Replication et Veeam ONE
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:cours" class="md-tag">cours</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:sauvegarde" class="md-tag">sauvegarde</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:supervision" class="md-tag">supervision</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:veeam" class="md-tag">veeam</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:veeam-one" class="md-tag">veeam-one</a>
+      
+    
+  </nav>
+
+
+  
+    <a href="https://github.com/NicoBOD/wiki-tech/edit/main/docs/cours-tp/veeam/08-decouvrir-veeam-one.md" title="Editer cette page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/NicoBOD/wiki-tech/raw/main/docs/cours-tp/veeam/08-decouvrir-veeam-one.md" title="Consulter la source de cette page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="decouvrir-veeam-one-132">Découvrir Veeam ONE 13.2<a class="headerlink" href="#decouvrir-veeam-one-132" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">Résumé</p>
+<p>Avoir des sauvegardes qui tournent ne suffit pas : encore faut-il savoir <strong>en temps réel</strong> si un dépôt se remplit trop vite, si un hyperviseur sature en mémoire, si un instantané oublié menace un disque ou si un job a échoué pendant la nuit.</p>
+<p>Ce cours présente <strong>Veeam ONE 13.2</strong>, l'outil de supervision, d'alerte et de rapports de la suite <strong>Veeam Data Platform</strong>. Il explique ses avantages face à un suivi manuel, détaille son architecture à deux bases (SQL Server et PostgreSQL), précise les limites de la <strong>Community Edition</strong>, et compare la supervision d'un environnement <strong>VMware vSphere</strong>, d'un environnement <strong>Microsoft Hyper-V</strong> et d'un serveur <strong>Veeam Backup &amp; Replication</strong>.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Propriété</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Difficulté</td>
+<td>Débutant</td>
+</tr>
+<tr>
+<td>Durée estimée</td>
+<td>1 h 15</td>
+</tr>
+<tr>
+<td>Version décrite</td>
+<td>Veeam ONE <strong>13.2</strong> (build 13.2.0.8221)</td>
+</tr>
+<tr>
+<td>Place dans le parcours</td>
+<td>Partie 8 sur 12 du parcours <a href="../">Veeam Backup &amp; Replication et Veeam ONE</a></td>
+</tr>
+<tr>
+<td>Dernière mise à jour</td>
+<td>2026-12-02</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-presentation-de-veeam-one">1. Présentation de Veeam ONE<a class="headerlink" href="#1-presentation-de-veeam-one" title="Permanent link">&para;</a></h2>
+<p><strong>Veeam ONE</strong> est le module de <strong>supervision</strong> (<em>monitoring</em>), d'<strong>alerte</strong> (<em>alerting</em>) et de <strong>rapports</strong> (<em>reporting</em>) de la suite <strong>Veeam Data Platform</strong>. Là où <strong>Veeam Backup &amp; Replication</strong> (<abbr title="Veeam Backup &amp; Replication">VBR</abbr>) exécute les sauvegardes et les restaurations, Veeam ONE joue le rôle du <strong>tableau de bord et de la tour de contrôle</strong> de toute l'infrastructure.</p>
+<figure>
+<p><img alt="Carte mentale des six piliers de Veeam ONE 13.2 : infrastructure supervisée, performances, alertes, rapports, sécurité et licences" loading="lazy" src="../images/08-veeam-one/carte-mentale-veeam-one.svg" /></p>
+<figcaption>
+<p>Vue d'ensemble des six domaines couverts par Veeam ONE 13.2.</p>
+</figcaption>
+</figure>
+<p>Concrètement, Veeam ONE observe en continu deux mondes complémentaires :</p>
+<ol>
+<li><strong>L'infrastructure de protection des données</strong> : serveurs Veeam Backup &amp; Replication (Windows ou Veeam Software Appliance Linux), dépôts de sauvegarde, proxies, agents Windows et Linux, sauvegardes immuables, respect des objectifs <strong><abbr title="Recovery Point Objective (perte maximale de données admissible)">RPO</abbr></strong> (<em>Recovery Point Objective</em>).</li>
+<li><strong>L'infrastructure virtualisée</strong> : hyperviseurs <strong>VMware vSphere</strong> (vCenter Server et hôtes ESXi) et <strong>Microsoft Hyper-V</strong> (hôtes autonomes, clusters et <abbr title="System Center Virtual Machine Manager">SCVMM</abbr>), ainsi que les plateformes ajoutées depuis les versions 13.1 et 13.2 (Citrix XenServer / XCP-ng, Scale Computing HyperCore, HPE Morpheus VM Essentials, Sangfor aSV, Red Hat OpenShift Virtualization, Red Hat OpenStack Services on OpenShift, VergeOS et Virtuozzo Infrastructure System).</li>
+</ol>
+<div class="admonition question">
+<p class="admonition-title">Quelle différence entre <abbr title="Veeam Backup &amp; Replication">VBR</abbr> et Veeam ONE ?</p>
+<p>Une analogie simple : <strong>Veeam Backup &amp; Replication</strong> est le moteur qui sauvegarde les serveurs chaque nuit ; <strong>Veeam ONE</strong> est le tableau de bord d'avion qui affiche la température moteur, le niveau de carburant restant, allume un voyant rouge avant la panne et imprime le carnet de vol pour les audits.</p>
+</div>
+<h3 id="11-pourquoi-ne-pas-se-contenter-de-la-console-vbr">1.1 Pourquoi ne pas se contenter de la console <abbr title="Veeam Backup &amp; Replication">VBR</abbr> ?<a class="headerlink" href="#11-pourquoi-ne-pas-se-contenter-de-la-console-vbr" title="Permanent link">&para;</a></h3>
+<p>La console de Veeam Backup &amp; Replication affiche bien l'état des jobs (vert, jaune, rouge) et envoie des e-mails de fin de tâche. Mais dès qu'une infrastructure dépasse quelques serveurs, ce suivi manuel montre vite ses limites :</p>
+<table>
+<thead>
+<tr>
+<th>Besoin quotidien</th>
+<th>Console <abbr title="Veeam Backup &amp; Replication">VBR</abbr> seule</th>
+<th>Avec Veeam ONE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Savoir si une VM n'est protégée par <strong>aucun</strong> job</td>
+<td>Vérification manuelle longue et source d'oubli</td>
+<td>Rapport <em>Protected VMs</em> et alarme automatique sur les machines non sauvegardées</td>
+</tr>
+<tr>
+<td>Voir qu'un dépôt sera plein dans 12 jours</td>
+<td>On découvre l'erreur quand le job échoue</td>
+<td>Suivi de tendance et alarme préventive avant la saturation</td>
+</tr>
+<tr>
+<td>Repérer un instantané (<em>snapshot</em> / <em>checkpoint</em>) oublié depuis 15 jours</td>
+<td>Invisible dans <abbr title="Veeam Backup &amp; Replication">VBR</abbr></td>
+<td>Alarme dédiée (<em>VM snapshot size / age</em>) et rapport de nettoyage</td>
+</tr>
+<tr>
+<td>Diagnostiquer un ralentissement CPU ou RAM sur un hyperviseur</td>
+<td>Hors périmètre de <abbr title="Veeam Backup &amp; Replication">VBR</abbr></td>
+<td>Graphiques temps réel et historiques sur les hôtes, VM et stockages</td>
+</tr>
+<tr>
+<td>Prouver à un auditeur ou à la direction que toutes les sauvegardes respectent le <abbr title="Recovery Point Objective (perte maximale de données admissible)">RPO</abbr></td>
+<td>Captures manuelles laborieuses</td>
+<td>Rapports standards PDF, Word ou <strong>XLSX</strong> planifiés automatiquement chaque semaine</td>
+</tr>
+<tr>
+<td>Superviser plusieurs serveurs <abbr title="Veeam Backup &amp; Replication">VBR</abbr> et plusieurs sites</td>
+<td>Connexion séparée sur chaque serveur</td>
+<td>Console unique qui agrège tous les serveurs</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-les-avantages-de-veeam-one-pour-la-supervision">2. Les avantages de Veeam ONE pour la supervision<a class="headerlink" href="#2-les-avantages-de-veeam-one-pour-la-supervision" title="Permanent link">&para;</a></h2>
+<p>Déployer Veeam ONE apporte cinq bénéfices directs à une équipe d'exploitation :</p>
+<ol>
+<li><strong>Passer du mode réactif au mode proactif.</strong> Plutôt que d'apprendre une panne par un appel utilisateur ou un échec de sauvegarde à 3 h du matin, plus de <strong>300 alarmes prédéfinies</strong> (issues des bonnes pratiques VMware, Microsoft et Veeam) préviennent dès qu'un seuil critique approche (espace disque, mémoire hôte, latence stockage, échec de job, expiration de licence).</li>
+<li><strong>Corréler virtualisation et sauvegarde dans un seul outil.</strong> Lorsqu'une sauvegarde ralentit brutalement, Veeam ONE permet de voir immédiatement si la cause est côté dépôt, côté réseau ou côté hyperviseur (par exemple un hôte saturé en CPU ou en entrées/sorties disque).</li>
+<li><strong>Optimiser les ressources et éviter le gaspillage.</strong> Les rapports d'évaluation (<em>Undersized VMs</em>, <em>Oversized VMs</em>, <em>Idle VMs</em>) repèrent les machines virtuelles surdimensionnées qui immobilisent de la RAM inutilement et celles qui manquent de ressources.</li>
+<li><strong>Renforcer la détection face aux rançongiciels.</strong> Le <strong>Threat Center</strong> surveille les comportements anormaux (explosion soudaine de la taille d'une sauvegarde incrémentielle, activité suspecte, état de l'immuabilité) et s'appuie sur <em>Veeam Intelligent Diagnostics</em> (<abbr title="Veeam Intelligent Diagnostics">VID</abbr>) pour détecter des erreurs connues dans les journaux avant qu'elles ne bloquent les restaurations.</li>
+<li><strong>Automatiser le reporting vers les métiers et la direction.</strong> Les rapports standards s'exécutent à la demande ou selon un calendrier récurrent (quotidien, hebdomadaire, mensuel) et se livrent automatiquement par e-mail ou dans un dossier partagé.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Supervision sans agent sur les hyperviseurs</p>
+<p>Veeam ONE n'installe <strong>aucun agent</strong> sur les hôtes VMware ESXi ni sur les machines virtuelles invitées : il interroge les API officielles (vCenter/ESXi en HTTPS, Hyper-V en <abbr title="Windows Management Instrumentation">WMI</abbr>/<abbr title="Remote Procedure Call">RPC</abbr>). Sur les serveurs Veeam Backup &amp; Replication 13+, la collecte passe par le service dédié <strong>Veeam Analytics Service</strong>.</p>
+</div>
+<hr />
+<h2 id="3-architecture-et-composants-de-veeam-one-132">3. Architecture et composants de Veeam ONE 13.2<a class="headerlink" href="#3-architecture-et-composants-de-veeam-one-132" title="Permanent link">&para;</a></h2>
+<p>Contrairement à Veeam Backup &amp; Replication 13 qui existe désormais sous forme d'appliance Linux, <strong>Veeam ONE 13.2 s'installe exclusivement sur Windows</strong> (Windows Server 2019, 2022 ou 2025, ou Windows 10/11 64 bits pour un poste de test).</p>
+<figure>
+<p><img alt="Schéma d'architecture de Veeam ONE 13.2 en déploiement All-in-One : clients, services Windows, bases SQL Server et PostgreSQL, et cibles supervisées" loading="lazy" src="../images/08-veeam-one/schema-architecture-veeam-one.svg" /></p>
+<figcaption>
+<p>Architecture All-in-One de Veeam ONE 13.2 et flux réseau vers les cibles supervisées.</p>
+</figcaption>
+</figure>
+<h3 id="31-les-composants-logiciels">3.1 Les composants logiciels<a class="headerlink" href="#31-les-composants-logiciels" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Composant</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Veeam ONE Server</strong></td>
+<td>Cœur de la plateforme : héberge le service de collecte (<em>Monitoring Service</em>), le moteur d'alarmes et le service de rapports (<em>Reporting Service</em>).</td>
+</tr>
+<tr>
+<td><strong>Veeam ONE Web Services</strong></td>
+<td>Site web hébergé sous <abbr title="Internet Information Services">IIS</abbr> (port HTTPS <strong>1239</strong> par défaut) qui sert le <strong>Veeam ONE Web Client</strong> (tableaux de bord, Threat Center, catalogue de rapports et planification).</td>
+</tr>
+<tr>
+<td><strong>Veeam ONE Client</strong></td>
+<td>Application Windows dédiée à la supervision temps réel, aux courbes de performance détaillées, à l'inventaire (<em>Virtual Infrastructure</em>, <em>Data Protection</em>, <em>Business View</em>) et à la gestion fine des alarmes (<em>Alarm Management</em>).</td>
+</tr>
+<tr>
+<td><strong>Veeam Analytics Service</strong></td>
+<td>Introduit en version 13, ce service remplace les anciens agents de collecte sur les serveurs Veeam Backup &amp; Replication (port TCP <strong>2805</strong>).</td>
+</tr>
+<tr>
+<td><strong>Microsoft SQL Server</strong></td>
+<td>Base principale stockant la configuration, les objets supervisés, les alarmes et les métriques. L'installeur inclut <strong>SQL Server Express</strong> (limité à 10 Go par base, suffisant pour un lab ou une petite infrastructure).</td>
+</tr>
+<tr>
+<td><strong>PostgreSQL</strong></td>
+<td><strong>Nouveauté majeure de la génération 13</strong> : une seconde base de données, dédiée au moteur de rapports HTML5 (qui remplace définitivement l'ancien SQL Server Reporting Services / <abbr title="SQL Server Reporting Services">SSRS</abbr>). Elle accélère la génération des rapports lourds et s'installe automatiquement avec l'assistant.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-deux-scenarios-de-deploiement">3.2 Deux scénarios de déploiement<a class="headerlink" href="#32-deux-scenarios-de-deploiement" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Déploiement <em>All-in-One</em> (tout-en-un)</strong> : tous les composants (Server, Web Services, Client, SQL Express et PostgreSQL) sont installés sur <strong>une seule machine</strong>. C'est le mode recommandé pour les petites et moyennes infrastructures, les démonstrations et la Community Edition.</li>
+<li><strong>Déploiement <em>Custom</em> (distribué)</strong> : les rôles sont répartis sur plusieurs serveurs dédiés (un serveur Veeam ONE Server, un serveur Web Services, une instance SQL Server Standard/Enterprise externe et un serveur PostgreSQL dédié). Ce mode est réservé aux grandes infrastructures (et nécessite une licence payante ou d'évaluation).</li>
+</ul>
+<h3 id="33-nouveautes-cles-des-versions-130-131-et-132">3.3 Nouveautés clés des versions 13.0, 13.1 et 13.2<a class="headerlink" href="#33-nouveautes-cles-des-versions-130-131-et-132" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Principales évolutions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>13.0</strong></td>
+<td>Nouveau moteur de rapports <strong>HTML5</strong> (fin de <abbr title="SQL Server Reporting Services">SSRS</abbr>), base dédiée <strong>PostgreSQL</strong>, remplacement des anciens agents de collecte par le <strong>Veeam Analytics Service</strong>, file de téléchargement des rapports en arrière-plan.</td>
+</tr>
+<tr>
+<td><strong>13.1</strong></td>
+<td>Authentification <strong><abbr title="Multi-Factor Authentication (authentification multifacteur)">MFA</abbr></strong> (Web Client et Client Windows), <strong><abbr title="Single Sign-On (authentification unique)">SSO</abbr> <abbr title="Security Assertion Markup Language">SAML</abbr></strong>, rôles <strong><abbr title="Role-Based Access Control (contrôle d'accès basé sur les rôles)">RBAC</abbr></strong> (<em>Backup Administrator</em> par périmètre), tableau de bord <em>Veeam Intelligent Diagnostics</em>, affichage des alarmes Veeam ONE directement dans la console <abbr title="Veeam Backup &amp; Replication">VBR</abbr>.</td>
+</tr>
+<tr>
+<td><strong>13.2</strong></td>
+<td><strong>Export natif au format Excel (<code>.xlsx</code>)</strong> dans les rapports, nouveaux widgets de tableau de bord, support élargi (Red Hat OpenShift Virtualization, OpenStack RHOSO, VergeOS, Virtuozzo) et suivi des <em>Application Backup Repositories</em>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-ports-reseau-essentiels">3.4 Ports réseau essentiels<a class="headerlink" href="#34-ports-reseau-essentiels" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Protocole</th>
+<th>Source → Destination</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1239</strong></td>
+<td>TCP (HTTPS)</td>
+<td>Navigateur → Veeam ONE Web Services</td>
+<td>Accès au <strong>Veeam ONE Web Client</strong></td>
+</tr>
+<tr>
+<td><strong>2714</strong></td>
+<td>TCP</td>
+<td>Veeam ONE Client → Veeam ONE Server</td>
+<td>Supervision temps réel (Monitoring Service)</td>
+</tr>
+<tr>
+<td><strong>2741</strong></td>
+<td>TCP</td>
+<td>Web Services ↔ Veeam ONE Server</td>
+<td>API web interne</td>
+</tr>
+<tr>
+<td><strong>2742</strong></td>
+<td>TCP</td>
+<td>Web Services ↔ Reporting Service</td>
+<td>Exécution des rapports</td>
+</tr>
+<tr>
+<td><strong>2743</strong></td>
+<td>TCP</td>
+<td>Veeam ONE Caching Service</td>
+<td>Mise en cache des données de performance</td>
+</tr>
+<tr>
+<td><strong>2805</strong></td>
+<td>TCP</td>
+<td>Veeam ONE ↔ Serveur <abbr title="Veeam Backup &amp; Replication">VBR</abbr></td>
+<td>Collecte <em>Veeam Analytics Service</em></td>
+</tr>
+<tr>
+<td><strong>443</strong></td>
+<td>TCP (HTTPS)</td>
+<td>Veeam ONE → Appliance <abbr title="Veeam Backup &amp; Replication">VBR</abbr> 13+</td>
+<td>Enregistrement initial du serveur <abbr title="Veeam Backup &amp; Replication">VBR</abbr></td>
+</tr>
+<tr>
+<td><strong>1433</strong></td>
+<td>TCP</td>
+<td>Veeam ONE Server → SQL Server</td>
+<td>Base de données principale (si distante)</td>
+</tr>
+<tr>
+<td><strong>5432</strong></td>
+<td>TCP</td>
+<td>Veeam ONE Server → PostgreSQL</td>
+<td>Base de rapports (si distante)</td>
+</tr>
+<tr>
+<td><strong>443 / 5989</strong></td>
+<td>TCP</td>
+<td>Veeam ONE → vCenter / ESXi</td>
+<td>Collecte VMware vSphere (HTTPS et <abbr title="Common Information Model">CIM</abbr>)</td>
+</tr>
+<tr>
+<td><strong>135, 445 + <abbr title="Remote Procedure Call">RPC</abbr> dyn.</strong></td>
+<td>TCP</td>
+<td>Veeam ONE → Hôte Hyper-V</td>
+<td>Collecte Microsoft Hyper-V (<abbr title="Windows Management Instrumentation">WMI</abbr> et registre distant)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-editions-licences-et-regle-de-compatibilite">4. Éditions, licences et règle de compatibilité<a class="headerlink" href="#4-editions-licences-et-regle-de-compatibilite" title="Permanent link">&para;</a></h2>
+<p>Veeam ONE utilise <strong>la même image ISO</strong> quelle que soit l'édition. Sans fichier de licence (<code>.lic</code>), le logiciel démarre automatiquement en <strong>Veeam ONE Community Edition</strong>, gratuite et sans date d'expiration.</p>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Community Edition (gratuite)</th>
+<th>Éditions payantes (<abbr title="Veeam Data Platform">VDP</abbr> Advanced / Premium) ou Évaluation 30 j</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Coût et durée</strong></td>
+<td>Gratuit, illimité dans le temps</td>
+<td>Licence par charge de travail (<em>Veeam Universal License</em>)</td>
+</tr>
+<tr>
+<td><strong>Nombre de workloads <abbr title="Veeam Backup &amp; Replication">VBR</abbr></strong></td>
+<td><strong>10 workloads maximum</strong> (VM, agents Windows/Linux, partages NAS)</td>
+<td>Selon le volume de licence</td>
+</tr>
+<tr>
+<td><strong>Supervision hyperviseur &amp; <abbr title="Veeam Backup &amp; Replication">VBR</abbr></strong></td>
+<td>Incluse (Hyper-V, VMware, <abbr title="Veeam Backup &amp; Replication">VBR</abbr>)</td>
+<td>Incluse sans restriction</td>
+</tr>
+<tr>
+<td><strong>Alarmes prédéfinies &amp; personnalisées</strong></td>
+<td>Incluses (300+ alarmes)</td>
+<td>Incluses + actions de remédiation avancées</td>
+</tr>
+<tr>
+<td><strong>Rapports standards &amp; exports manuels</strong></td>
+<td>Inclus (aperçu HTML5, export manuel PDF, Word, Excel)</td>
+<td>Inclus</td>
+</tr>
+<tr>
+<td><strong>Planification automatique des rapports</strong></td>
+<td>Assistant visible mais <strong>exécution bloquée</strong> (licence d'évaluation ou payante requise)</td>
+<td>Incluse (livraison dossier, partage ou e-mail SMTP)</td>
+</tr>
+<tr>
+<td><strong>Historique des performances</strong></td>
+<td><strong>7 jours</strong> dans la console, <strong>24 heures</strong> dans les rapports</td>
+<td>Historique complet (mois / années)</td>
+</tr>
+<tr>
+<td><strong>Planification de capacité (<em>Deployment Projects</em>)</strong></td>
+<td>Indisponible</td>
+<td>Disponible</td>
+</tr>
+<tr>
+<td><strong>Déploiement distribué (<em>Custom</em>)</strong></td>
+<td>Indisponible (<em>All-in-One</em> uniquement)</td>
+<td>Disponible</td>
+</tr>
+<tr>
+<td><strong>Support officiel Veeam</strong></td>
+<td>Communautaire uniquement</td>
+<td>Support technique 24/7</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Règle d'or de compatibilité des versions : Veeam ONE ≥ <abbr title="Veeam Backup &amp; Replication">VBR</abbr></p>
+<p>La version de <strong>Veeam ONE</strong> doit <strong>toujours être supérieure ou égale</strong> à la version de <strong>Veeam Backup &amp; Replication</strong> supervisée.</p>
+<ul>
+<li><strong>Veeam ONE 13.2</strong> supervise sans difficulté un serveur <strong><abbr title="Veeam Backup &amp; Replication">VBR</abbr> 13.1</strong> (c'est le cas dans les TP suivants) ou <strong><abbr title="Veeam Backup &amp; Replication">VBR</abbr> 12</strong>.</li>
+<li>À l'inverse, un serveur <strong>Veeam ONE 12</strong> ne peut <strong>pas</strong> superviser un serveur <strong><abbr title="Veeam Backup &amp; Replication">VBR</abbr> 13</strong>. Lors d'une mise à jour en entreprise, on met donc <strong>toujours à jour Veeam ONE avant Veeam Backup &amp; Replication</strong>.</li>
+</ul>
+</div>
+<hr />
+<h2 id="5-superviser-une-infrastructure-virtualisee-vmware-vsphere-vs-microsoft-hyper-v">5. Superviser une infrastructure virtualisée : VMware vSphere vs Microsoft Hyper-V<a class="headerlink" href="#5-superviser-une-infrastructure-virtualisee-vmware-vsphere-vs-microsoft-hyper-v" title="Permanent link">&para;</a></h2>
+<p>Le cœur de Veeam ONE est sa capacité à superviser en profondeur les deux grands hyperviseurs d'entreprise : <strong>VMware vSphere</strong> et <strong>Microsoft Hyper-V</strong>. Même si les concepts restent proches (hôtes physiques, machines virtuelles, CPU, RAM, stockage, réseau), la manière de s'y connecter et certains indicateurs diffèrent.</p>
+<h3 id="51-comparatif-technique">5.1 Comparatif technique<a class="headerlink" href="#51-comparatif-technique" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>VMware vSphere</th>
+<th>Microsoft Hyper-V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Point de connexion recommandé</strong></td>
+<td><strong>vCenter Server</strong> (ou un hôte ESXi autonome pour un petit site)</td>
+<td><strong>Hôte Hyper-V</strong> autonome, <strong>cluster de basculement</strong> (<em>Failover Cluster</em>) ou <strong><abbr title="System Center Virtual Machine Manager">SCVMM</abbr></strong></td>
+</tr>
+<tr>
+<td><strong>Protocole de collecte</strong></td>
+<td>API <strong>HTTPS (TCP 443)</strong> + <abbr title="Common Information Model">CIM</abbr> XML (TCP 5989 pour le matériel ESXi)</td>
+<td><strong><abbr title="Windows Management Instrumentation">WMI</abbr></strong> (<em>Windows Management Instrumentation</em>) et registre distant (TCP 135, 445 et ports <abbr title="Remote Procedure Call">RPC</abbr> dynamiques 49152–65535)</td>
+</tr>
+<tr>
+<td><strong>Compte nécessaire</strong></td>
+<td>Compte vCenter/ESXi avec privilèges de lecture (<code>Datastore.Browse</code>, <code>Global.Licenses</code>, <code>Host.CIM</code>, <code>Virtual machine.Interaction</code>, tags vSphere)</td>
+<td>Membre des groupes locaux <strong>Hyper-V Administrators</strong>, <strong>Performance Monitor Users</strong> et <strong>Distributed COM Users</strong> (ou Administrateur local en lab / cluster) + droits <abbr title="Windows Management Instrumentation">WMI</abbr> distants</td>
+</tr>
+<tr>
+<td><strong>Unités de stockage</strong></td>
+<td><strong>Datastores</strong> (VMFS, NFS, vSAN)</td>
+<td><strong>Volumes locaux</strong>, partages <strong>SMB 3.0</strong> et <strong><abbr title="Cluster Shared Volume">CSV</abbr></strong> (<em>Cluster Shared Volumes</em>)</td>
+</tr>
+<tr>
+<td><strong>Instantanés à surveiller</strong></td>
+<td><strong>Snapshots</strong> (fichiers delta <code>.vmdk</code>)</td>
+<td><strong>Checkpoints</strong> (fichiers <code>.avhdx</code>)</td>
+</tr>
+<tr>
+<td><strong>Gestion avancée de la RAM</strong></td>
+<td><em>Ballooning</em>, <em>Swap</em> ESXi, <em>Transparent Page Sharing</em></td>
+<td><strong>Mémoire dynamique</strong> (<em>Dynamic Memory</em> : demande mémoire vs mémoire assignée)</td>
+</tr>
+<tr>
+<td><strong>Indicateur CPU clé</strong></td>
+<td><strong>CPU Ready</strong> (temps pendant lequel une VM prête à s'exécuter attend un cœur physique)</td>
+<td><strong>Hypervisor CPU Wait Time / Total Run Time</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-les-5-indicateurs-a-surveiller-en-priorite-sur-un-hyperviseur">5.2 Les 5 indicateurs à surveiller en priorité sur un hyperviseur<a class="headerlink" href="#52-les-5-indicateurs-a-surveiller-en-priorite-sur-un-hyperviseur" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Contention CPU</strong> : un pourcentage d'utilisation CPU élevé sur un hôte n'est pas forcément grave, mais si les VM attendent leur tour (<em>CPU Ready</em> &gt; 5 % sur VMware, ou <em>Wait Time</em> élevé sur Hyper-V), les applications deviennent visiblement lentes.</li>
+<li><strong>Pression mémoire</strong> : sur VMware, l'apparition de <em>ballooning</em> ou de <em>swap</em> indique que l'hôte manque de RAM physique. Sur Hyper-V, un ratio <em>Memory Demand &gt; Memory Assigned</em> sur la mémoire dynamique signale la même tension.</li>
+<li><strong>Saturation et latence du stockage</strong> : un datastore ou un volume <abbr title="Cluster Shared Volume">CSV</abbr> plein au-delà de <strong>85–90 %</strong> empêche la création de nouveaux <em>snapshots</em> lors des sauvegardes et peut figer les VM en écriture. Une latence disque durablement supérieure à <strong>20 ms</strong> dégrade toutes les VM hébergées.</li>
+<li><strong>Snapshots / Checkpoints anciens ou volumineux</strong> : un instantané oublié pendant plusieurs semaines grossit à chaque écriture, dégrade les performances disque et rend sa suppression ultérieure longue et risquée.</li>
+<li><strong>VM non protégées ou hors <abbr title="Recovery Point Objective (perte maximale de données admissible)">RPO</abbr></strong> : croiser l'inventaire hyperviseur avec celui de <abbr title="Veeam Backup &amp; Replication">VBR</abbr> permet de repérer en un clic une nouvelle VM mise en production qui n'a pas encore été ajoutée à un job de sauvegarde.</li>
+</ol>
+<hr />
+<h2 id="6-mise-en-pratique-etude-de-cas">6. Mise en pratique : étude de cas<a class="headerlink" href="#6-mise-en-pratique-etude-de-cas" title="Permanent link">&para;</a></h2>
+<p>Avant de passer à l'installation dans la partie suivante, voici deux situations courantes en entreprise.</p>
+<h3 id="exercice-1-choisir-ledition-et-lordre-de-mise-a-jour">Exercice 1 — Choisir l'édition et l'ordre de mise à jour<a class="headerlink" href="#exercice-1-choisir-ledition-et-lordre-de-mise-a-jour" title="Permanent link">&para;</a></h3>
+<p>Une PME exploite un serveur <strong>Veeam Backup &amp; Replication 13.1</strong> qui sauvegarde <strong>8 serveurs</strong> (5 VM Hyper-V et 3 serveurs physiques avec agents), ainsi qu'un hôte Hyper-V autonome. L'équipe souhaite superviser son infrastructure sans budget logiciel supplémentaire, recevoir des alertes en cas de saturation disque et envoyer chaque lundi matin un rapport PDF des sauvegardes à la direction. Elle prévoit aussi de passer <abbr title="Veeam Backup &amp; Replication">VBR</abbr> en version <strong>13.2</strong> le mois prochain.</p>
+<ol>
+<li>Quelle édition de Veeam ONE suffit pour ce besoin ? Quelle limite faudra-t-il garder en tête ?</li>
+<li>Quelle version de Veeam ONE installer dès aujourd'hui pour préparer le passage de <abbr title="Veeam Backup &amp; Replication">VBR</abbr> en 13.2 ?</li>
+<li>Quel scénario de déploiement choisir (<em>All-in-One</em> ou <em>Custom</em>) ?</li>
+</ol>
+<details class="success">
+<summary>Réponse</summary>
+<ol>
+<li><strong>Veeam ONE Community Edition</strong> couvre la supervision des <strong>8 workloads</strong> (sous le plafond gratuit de 10), les alertes et les <strong>rapports standards à la demande</strong> (exports PDF, Word, Excel). En revanche, <strong>l'exécution automatique d'un rapport planifié</strong> (envoi automatique chaque lundi matin) n'est pas autorisée en Community Edition : pour cette fonction précise, il faut soit une licence <strong>Veeam Data Platform Advanced</strong> (ou une clé d'évaluation 30 jours pour tester), soit générer et exporter le rapport manuellement. L'historique des performances en Community Edition est aussi limité à <strong>7 jours</strong> dans la console (et <strong>24 heures</strong> dans les rapports).</li>
+<li>Il faut installer <strong>Veeam ONE 13.2</strong> dès aujourd'hui : il supervise déjà <abbr title="Veeam Backup &amp; Replication">VBR</abbr> 13.1 sans problème, et respectera la règle <strong>Veeam ONE ≥ <abbr title="Veeam Backup &amp; Replication">VBR</abbr></strong> lorsque <abbr title="Veeam Backup &amp; Replication">VBR</abbr> passera en 13.2 (alors qu'un Veeam ONE 13.1 bloquerait la montée de version de <abbr title="Veeam Backup &amp; Replication">VBR</abbr>).</li>
+<li>Le déploiement <strong>All-in-One</strong> (seul autorisé en Community Edition, et largement dimensionné pour 8 workloads).</li>
+</ol>
+</details>
+<h3 id="exercice-2-diagnostiquer-le-bon-niveau-de-supervision">Exercice 2 — Diagnostiquer le bon niveau de supervision<a class="headerlink" href="#exercice-2-diagnostiquer-le-bon-niveau-de-supervision" title="Permanent link">&para;</a></h3>
+<p>Dans une entreprise équipée de VMware vSphere et de <abbr title="Veeam Backup &amp; Replication">VBR</abbr>, les utilisateurs signalent que l'ERP est très lent chaque matin entre 9 h et 11 h, alors que tous les jobs de sauvegarde de la nuit sont « verts ».</p>
+<ol>
+<li>Pourquoi la console <abbr title="Veeam Backup &amp; Replication">VBR</abbr> ne montre-t-elle aucune anomalie ?</li>
+<li>Quels trois indicateurs vérifier en premier dans Veeam ONE côté infrastructure virtualisée ?</li>
+</ol>
+<details class="success">
+<summary>Réponse</summary>
+<ol>
+<li>La console <abbr title="Veeam Backup &amp; Replication">VBR</abbr> ne supervise que les tâches de sauvegarde et de réplication : si les sauvegardes nocturnes ont réussi, tout est au vert côté <abbr title="Veeam Backup &amp; Replication">VBR</abbr>, même si l'hyperviseur souffre en journée.</li>
+<li>Dans Veeam ONE (vue <em>Virtual Infrastructure</em>), vérifier en priorité :<ul>
+<li>le <strong>CPU Ready</strong> et la charge CPU de la VM ERP et de son hôte ESXi ;</li>
+<li>la <strong>mémoire</strong> (présence de <em>ballooning</em> ou de <em>swap</em> sur l'hôte) ;</li>
+<li>la <strong>latence stockage</strong> du datastore et la présence éventuelle d'un <strong>snapshot oublié</strong> ou d'une tâche lourde sur une VM voisine.</li>
+</ul>
+</li>
+</ol>
+</details>
+<hr />
+<h2 id="7-questions-de-revision">7. Questions de révision<a class="headerlink" href="#7-questions-de-revision" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Quelle est la principale différence de rôle entre <strong>Veeam Backup &amp; Replication</strong> et <strong>Veeam ONE</strong> ?</li>
+<li>Pourquoi <strong>Veeam ONE 13.2</strong> installe-t-il désormais <strong>deux moteurs de base de données</strong> (Microsoft SQL Server et PostgreSQL) ?</li>
+<li>Sur quel port HTTPS accède-t-on par défaut au <strong>Veeam ONE Web Client</strong>, et quelle est la différence d'usage entre le <strong>Web Client</strong> et le <strong>Veeam ONE Client</strong> ?</li>
+<li>Citez deux limites précises de <strong>Veeam ONE Community Edition</strong> par rapport à une édition payante.</li>
+<li>Pourquoi doit-on toujours mettre à jour <strong>Veeam ONE avant Veeam Backup &amp; Replication</strong> ?</li>
+<li>Quel protocole principal utilise Veeam ONE pour collecter les métriques d'un hôte <strong>VMware ESXi/vCenter</strong>, et quel protocole utilise-t-il pour un hôte <strong>Microsoft Hyper-V</strong> ?</li>
+</ol>
+<details class="success">
+<summary>Corrigé</summary>
+<ol>
+<li><strong><abbr title="Veeam Backup &amp; Replication">VBR</abbr></strong> exécute les opérations de sauvegarde, réplication et restauration. <strong>Veeam ONE</strong> supervise en continu les performances, détecte les anomalies via des alarmes proactives et génère/planifie des rapports d'audit et de capacité.</li>
+<li><strong>SQL Server</strong> conserve la configuration, les objets supervisés, les alarmes et les métriques de monitoring, tandis que <strong>PostgreSQL</strong> alimente le nouveau moteur de rapports <strong>HTML5</strong> (qui remplace <abbr title="SQL Server Reporting Services">SSRS</abbr> depuis la version 13) pour accélérer la génération des rapports.</li>
+<li>Le <strong>Veeam ONE Web Client</strong> écoute par défaut sur le port <strong>TCP 1239 (HTTPS)</strong> ; il sert aux tableaux de bord, au Threat Center, à l'exécution et à la planification des rapports. Le <strong>Veeam ONE Client</strong> (application Windows, port 2714) sert à la supervision temps réel, aux graphiques détaillés et à la configuration des alarmes.</li>
+<li>Parmi les limites de la Community Edition : plafond de <strong>10 workloads</strong> <abbr title="Veeam Backup &amp; Replication">VBR</abbr> supervisés, historique de performance limité à <strong>7 jours</strong> dans la console (et <strong>24 h</strong> dans les rapports), <strong>livraison planifiée automatique des rapports bloquée</strong>, impossibilité d'utiliser les <em>Deployment Projects</em> (simulation de capacité) et déploiement limité au mode <em>All-in-One</em>.</li>
+<li>Parce que la matrice de compatibilité Veeam impose <strong>Veeam ONE ≥ <abbr title="Veeam Backup &amp; Replication">VBR</abbr></strong> : un Veeam ONE plus ancien refuse de collecter les données d'un serveur <abbr title="Veeam Backup &amp; Replication">VBR</abbr> plus récent.</li>
+<li><strong>HTTPS (port TCP 443)</strong> (plus <abbr title="Common Information Model">CIM</abbr> TCP 5989 pour le matériel) côté <strong>VMware vSphere</strong>, contre <strong><abbr title="Windows Management Instrumentation">WMI</abbr> / <abbr title="Remote Procedure Call">RPC</abbr> (ports TCP 135, 445 et ports dynamiques)</strong> côté <strong>Microsoft Hyper-V</strong>.</li>
+</ol>
+</details>
+<hr />
+<h2 id="ressources">Ressources<a class="headerlink" href="#ressources" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://helpcenter.veeam.com/docs/one/monitor/overview.html">Veeam ONE 13.2 Monitoring Guide</a> — documentation officielle complète (supervision, alarmes, vues temps réel).</li>
+<li><a href="https://helpcenter.veeam.com/docs/one/deployment/overview.html">Veeam ONE 13.2 Deployment Guide</a> — prérequis système, ports réseau et scénarios d'installation.</li>
+<li><a href="https://helpcenter.veeam.com/rn/veeam_one_13_2_release_notes.html">Veeam ONE 13.2 Release Notes</a> — nouveautés détaillées de la version 13.2.</li>
+</ul>
+<hr />
+<p>Partie précédente : <a href="../07-sauvegarder-vers-azure-blob/">7. Sauvegarder vers Azure Blob Storage</a> · Partie suivante : <a href="../09-installer-configurer-veeam-one/">9. Installer et configurer Veeam ONE 13.2</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pied de page" >
+        
+          
+          <a href="../07-sauvegarder-vers-azure-blob/" class="md-footer__link md-footer__link--prev" aria-label="Précédent: 7. Sauvegarder vers Azure Blob Storage">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Précédent
+              </span>
+              <div class="md-ellipsis">
+                7. Sauvegarder vers Azure Blob Storage
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../09-installer-configurer-veeam-one/" class="md-footer__link md-footer__link--next" aria-label="Suivant: 9. Installer et configurer Veeam ONE 13.2">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Suivant
+              </span>
+              <div class="md-ellipsis">
+                9. Installer et configurer Veeam ONE 13.2
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      <a href="/mentions-legales/">Mentions légales</a>
+
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://www.linkedin.com/in/bodaine" target="_blank" rel="noopener" title="Nicolas BODAINE sur LinkedIn" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/NicoBOD" target="_blank" rel="noopener" title="NicoBOD sur GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://nicolas.bodaine.fr" target="_blank" rel="noopener" title="Portfolio de Nicolas BODAINE" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="/feed_rss_created.xml" target="_blank" rel="noopener" title="Flux RSS des derniers articles" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M0 64c0-17.7 14.3-32 32-32 229.8 0 416 186.2 416 416 0 17.7-14.3 32-32 32s-32-14.3-32-32C384 253.6 226.4 96 32 96 14.3 96 0 81.7 0 64m0 352a64 64 0 1 1 128 0 64 64 0 1 1-128 0m32-256c159.1 0 288 128.9 288 288 0 17.7-14.3 32-32 32s-32-14.3-32-32c0-123.7-100.3-224-224-224-17.7 0-32-14.3-32-32s14.3-32 32-32"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.instant.prefetch", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.path", "navigation.indexes", "navigation.prune", "navigation.footer", "search.highlight", "search.suggest", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.action.edit", "content.action.view", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

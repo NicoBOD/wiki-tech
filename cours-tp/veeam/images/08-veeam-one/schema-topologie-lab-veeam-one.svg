@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Topologie du lab Veeam étendu avec Veeam ONE et Hyper-V</title>
+  <desc id="d">Sur le réseau LAN 192.168.19.0/24 derrière pfSense (VIP 192.168.19.21), le lab Veeam ONE ajoute deux VM Windows Server 2025 : veeam-one en 192.168.19.56 et srv-hyperv en 192.168.19.57 (hébergeant deux mini-VM Linux imbriquées vm-app et vm-web sur un commutateur interne vSwitch-LAN), aux côtés de l'appliance vbr en 192.168.19.55 déjà en place.</desc>
+  <defs>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="620" rx="16" fill="#ffffff"/>
+
+  <rect x="420" y="16" width="200" height="40" rx="20" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="520" y="41" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Internet / WAN (192.168.8.0/24)</text>
+  <line x1="520" y1="56" x2="520" y2="86" stroke="#475569" stroke-width="2"/>
+
+  <rect x="370" y="86" width="300" height="64" rx="10" fill="#ecfeff" stroke="#11948e" stroke-width="2"/>
+  <text x="520" y="110" text-anchor="middle" font-size="14" font-weight="800" fill="#134e4a">pfsense-19 (passerelle &amp; DNS)</text>
+  <text x="520" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">VIP LAN : 192.168.19.21</text>
+  <line x1="520" y1="150" x2="520" y2="184" stroke="#11948e" stroke-width="2"/>
+
+  <rect x="40" y="184" width="960" height="44" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="60" y="204" font-size="14" font-weight="800" fill="#1e3a8a">LAN — 192.168.19.0/24 (même réseau que les parties 3 à 6)</text>
+  <text x="60" y="220" font-size="11.5" fill="#1e3a8a">VMnet19 (VMware) · Host-only (VirtualBox) · vmbr19 (Proxmox) · PFSENSE-LAN-19 (KVM)</text>
+
+  <!-- PC Hôte -->
+  <line x1="120" y1="228" x2="120" y2="266" stroke="#2563eb" stroke-width="2"/>
+  <rect x="40" y="266" width="160" height="148" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="120" y="294" text-anchor="middle" font-size="14.5" font-weight="800" fill="#475569">PC hôte</text>
+  <text x="120" y="316" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">192.168.19.1</text>
+  <text x="120" y="340" text-anchor="middle" font-size="11" fill="#475569">Navigateur web</text>
+  <text x="120" y="358" text-anchor="middle" font-size="11" fill="#475569">https://.56:1239</text>
+  <text x="120" y="384" text-anchor="middle" font-size="10.5" fill="#475569">(facultatif)</text>
+
+  <!-- vbr existant -->
+  <line x1="330" y1="228" x2="330" y2="266" stroke="#2563eb" stroke-width="2"/>
+  <rect x="230" y="266" width="200" height="148" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="330" y="294" text-anchor="middle" font-size="15" font-weight="800" fill="#166534">vbr (existant)</text>
+  <text x="330" y="316" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">192.168.19.55</text>
+  <text x="330" y="338" text-anchor="middle" font-size="11" fill="#475569">Veeam Software Appliance 13.1</text>
+  <text x="330" y="362" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">4 à 6 vCPU · 8 Go min.</text>
+  <text x="330" y="386" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16a34a">Allumé lors des étapes VBR</text>
+
+  <!-- veeam-one (NOUVEAU) -->
+  <line x1="570" y1="228" x2="570" y2="266" stroke="#16a34a" stroke-width="2.5"/>
+  <rect x="460" y="266" width="220" height="148" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <text x="570" y="294" text-anchor="middle" font-size="15.5" font-weight="800" fill="#14532d">veeam-one (nouveau)</text>
+  <text x="570" y="316" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">192.168.19.56</text>
+  <text x="570" y="338" text-anchor="middle" font-size="11" fill="#14532d">Windows Server 2025 + Veeam ONE 13.2</text>
+  <text x="570" y="360" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">SQL Express + PostgreSQL</text>
+  <text x="570" y="382" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">4 vCPU · 8 Go (6 Go min.)</text>
+  <text x="570" y="400" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">Cœur de la supervision</text>
+
+  <!-- srv-hyperv (NOUVEAU) + vm-app -->
+  <line x1="850" y1="228" x2="850" y2="266" stroke="#2563eb" stroke-width="2.5"/>
+  <rect x="710" y="266" width="290" height="236" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="855" y="294" text-anchor="middle" font-size="15" font-weight="800" fill="#1e3a8a">srv-hyperv (nouveau)</text>
+  <text x="855" y="316" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">192.168.19.57</text>
+  <text x="855" y="338" text-anchor="middle" font-size="11" fill="#475569">Windows Server 2025 + rôle Hyper-V</text>
+  <text x="855" y="358" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">2 à 4 vCPU · 4 Go (3 Go min.)</text>
+  <text x="855" y="376" text-anchor="middle" font-size="10.5" fill="#1e3a8a">Virtualisation imbriquée activée</text>
+
+  <!-- VM imbriquées vm-app et vm-web -->
+  <rect x="735" y="394" width="240" height="90" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="855" y="418" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5b21b6">vm-app &amp; vm-web (imbriquées)</text>
+  <text x="855" y="438" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Commutateur interne vSwitch-LAN</text>
+  <text x="855" y="458" text-anchor="middle" font-size="11" fill="#475569">Alpine Linux Virt · 2 × (1 vCPU, 512 Mo)</text>
+  <text x="855" y="474" text-anchor="middle" font-size="10.5" fill="#5b21b6">Tests de charge, checkpoints, alertes</text>
+
+  <!-- Flux de supervision -->
+  <path d="M460,414 L460,456 L330,456 L330,416" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrg)"/>
+  <text x="395" y="474" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">Collecte VBR (TCP 2805)</text>
+
+  <path d="M635,414 L635,456 L708,456" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrb)"/>
+  <text x="640" y="474" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">WMI / RPC</text>
+
+  <!-- Note 16 Go -->
+  <rect x="40" y="528" width="960" height="66" rx="10" fill="#fff7ed" stroke="#d97706" stroke-width="1.5"/>
+  <text x="60" y="552" font-size="12.5" font-weight="800" fill="#92400e">Astuce pour les PC à 16 Go de RAM</text>
+  <text x="60" y="572" font-size="11.5" fill="#7c2d12">Inutile d'allumer toutes les machines en même temps : garder pfsense-19 (1 Go) + veeam-one (6 Go) + srv-hyperv (3 Go) = 10 Go pour Hyper-V,</text>
+  <text x="60" y="586" font-size="11.5" fill="#7c2d12">puis éteindre temporairement srv-hyperv au moment de connecter vbr (les autres VM du lab VBR restent éteintes).</text>
+</svg>
