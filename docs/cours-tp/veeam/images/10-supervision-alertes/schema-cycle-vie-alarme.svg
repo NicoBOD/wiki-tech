@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="360" viewBox="0 0 1020 360" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Cycle de vie d'une alarme dans Veeam ONE 13.2</title>
+  <desc id="d">Diagramme en cinq étapes illustrant le cycle de vie d'une alarme Veeam ONE : 1. Mesure continue et règle de seuil, 2. Déclenchement en Warning ou Error, 3. Notification (e-mail, SNMP, script), 4. Prise en charge et acquittement (Acknowledge), 5. Correction de la cause et résolution (Resolved).</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1020" height="360" rx="16" fill="#ffffff"/>
+  <text x="510" y="34" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">Cycle de vie d'une alarme dans Veeam ONE 13.2</text>
+
+  <!-- Étape 1 -->
+  <rect x="24" y="70" width="170" height="150" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="109" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">1. Collecte &amp; règle</text>
+  <text x="109" y="122" text-anchor="middle" font-size="11.5" fill="#0f172a">Mesure continue :</text>
+  <text x="109" y="140" text-anchor="middle" font-size="11" fill="#475569">CPU, RAM, disque,</text>
+  <text x="109" y="156" text-anchor="middle" font-size="11" fill="#475569">état VM, jobs VBR</text>
+  <text x="109" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">Seuil franchi</text>
+  <text x="109" y="198" text-anchor="middle" font-size="10.5" fill="#475569">ou événement détecté</text>
+  <line x1="194" y1="145" x2="224" y2="145" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Étape 2 -->
+  <rect x="226" y="70" width="170" height="150" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="311" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b">2. Déclenchement</text>
+  <rect x="246" y="112" width="130" height="24" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="311" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Warning (avert.)</text>
+  <rect x="246" y="144" width="130" height="24" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="311" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">Error (critique)</text>
+  <text x="311" y="192" text-anchor="middle" font-size="10.5" fill="#475569">Cause + lien KB</text>
+  <text x="311" y="206" text-anchor="middle" font-size="10.5" fill="#475569">affichés dans la console</text>
+  <line x1="396" y1="145" x2="426" y2="145" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Étape 3 -->
+  <rect x="428" y="70" width="170" height="150" rx="12" fill="#fff7ed" stroke="#d97706" stroke-width="2"/>
+  <text x="513" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">3. Notification</text>
+  <text x="513" y="124" text-anchor="middle" font-size="11.5" fill="#0f172a">Alerte automatique :</text>
+  <text x="513" y="144" text-anchor="middle" font-size="11" fill="#475569">• E-mail (SMTP)</text>
+  <text x="513" y="162" text-anchor="middle" font-size="11" fill="#475569">• Trap SNMP</text>
+  <text x="513" y="180" text-anchor="middle" font-size="11" fill="#475569">• Script / remédiation</text>
+  <text x="513" y="202" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Prévenir avant la panne</text>
+  <line x1="598" y1="145" x2="628" y2="145" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Étape 4 -->
+  <rect x="630" y="70" width="170" height="150" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="715" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">4. Acquittement</text>
+  <text x="715" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">Acknowledge</text>
+  <text x="715" y="142" text-anchor="middle" font-size="11" fill="#0f172a">Un admin prend</text>
+  <text x="715" y="158" text-anchor="middle" font-size="11" fill="#0f172a">l'incident en charge</text>
+  <text x="715" y="180" text-anchor="middle" font-size="10.5" fill="#475569">Évite les doublons</text>
+  <text x="715" y="196" text-anchor="middle" font-size="10.5" fill="#475569">dans l'équipe d'astreinte</text>
+  <line x1="800" y1="145" x2="830" y2="145" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Étape 5 -->
+  <rect x="832" y="70" width="164" height="150" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="914" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">5. Résolution</text>
+  <text x="914" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16a34a">Resolved</text>
+  <text x="914" y="142" text-anchor="middle" font-size="11" fill="#0f172a">Cause corrigée et</text>
+  <text x="914" y="158" text-anchor="middle" font-size="11" fill="#0f172a">métrique revenue</text>
+  <text x="914" y="174" text-anchor="middle" font-size="11" fill="#0f172a">sous le seuil</text>
+  <text x="914" y="198" text-anchor="middle" font-size="10.5" fill="#475569">Historisée en base</text>
+
+  <!-- Encadré bas -->
+  <rect x="24" y="252" width="972" height="80" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="278" font-size="12.5" font-weight="800" fill="#0f172a">Ne pas confondre Acknowledge et Resolve</text>
+  <text x="44" y="298" font-size="11.5" fill="#475569">• Acknowledge indique « je m'en occupe » : l'alarme reste active mais ne génère plus d'escalade tant que la situation n'empire pas.</text>
+  <text x="44" y="316" font-size="11.5" fill="#475569">• Resolve clôt l'alarme une fois le problème traité (ou automatiquement si la métrique repasse sous le seuil configuré).</text>
+</svg>

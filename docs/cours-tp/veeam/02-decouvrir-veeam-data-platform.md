@@ -31,7 +31,7 @@ status: publié
 | Difficulté | Débutant |
 | Durée estimée | 1 h 30, dont 30 min de formation en ligne facultative |
 | Version décrite | Veeam Backup & Replication 13.1.2 (octobre 2026) |
-| Place dans le parcours | Partie 2 sur 7 du parcours [Veeam Backup & Replication](index.md) |
+| Place dans le parcours | Partie 2 sur 12 du parcours [Veeam Backup & Replication et Veeam ONE](index.md) |
 | Dernière mise à jour | 2026-11-02 |
 
 <!-- NOTE DE RÉDACTION (non affichée) : Ce qui a changé par rapport à la version 1.5 du support (juin 2024)

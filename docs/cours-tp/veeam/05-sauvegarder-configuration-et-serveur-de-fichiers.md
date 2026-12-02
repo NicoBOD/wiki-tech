@@ -35,7 +35,7 @@ status: publié
 | Durée estimée | 2 h 30 (dont environ 10 minutes d'attente des traitements) |
 | Version décrite | Veeam Backup & Replication **13.1.2.57** (Veeam Software Appliance), agent Veeam pour Windows installé par l'appliance |
 | Prérequis | Parties [3](03-preparer-le-lab-installer-appliance.md) et [4](04-ajouter-des-depots-de-sauvegarde.md) terminées ; instantané `02-depots` |
-| Place dans le parcours | Partie 5 sur 7 du parcours [Veeam Backup & Replication](index.md) |
+| Place dans le parcours | Partie 5 sur 12 du parcours [Veeam Backup & Replication et Veeam ONE](index.md) |
 | Dernière mise à jour | 2026-11-02 |
 
 <!-- NOTE DE RÉDACTION (non affichée) : Ce qui a changé par rapport à la version 1.5 du support (juin 2024)

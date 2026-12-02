@@ -34,7 +34,7 @@ status: publié
 | Difficulté | Débutant à intermédiaire |
 | Durée estimée | 4 h, dont environ 1 h d'attente (installation de l'appliance, téléchargements, mises à jour) |
 | Version décrite | Veeam Software Appliance 13.1.2.57 (octobre 2026), Windows Server 2025, Debian 13 |
-| Place dans le parcours | Partie 3 sur 7 du parcours [Veeam Backup & Replication](index.md) |
+| Place dans le parcours | Partie 3 sur 12 du parcours [Veeam Backup & Replication et Veeam ONE](index.md) |
 | Dernière mise à jour | 2026-11-02 |
 
 <!-- NOTE DE RÉDACTION (non affichée) : Ce qui a changé par rapport à la version 1.5 du support (juin 2024)

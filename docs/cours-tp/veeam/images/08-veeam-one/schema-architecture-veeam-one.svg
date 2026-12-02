@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Architecture de Veeam ONE 13.2</title>
+  <desc id="d">Schéma d'architecture de Veeam ONE 13.2 montrant le poste administrateur (navigateur sur le port 1239 et Veeam ONE Client), le serveur Veeam ONE All-in-One (Web Services, Monitoring Service, Reporting Service, Veeam Analytics Service), les deux bases de données (Microsoft SQL Server et PostgreSQL), et les infrastructures supervisées : VMware vSphere (HTTPS 443), Microsoft Hyper-V (WMI/RPC 135, 445) et Veeam Backup &amp; Replication (port 2805).</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="arrp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="620" rx="16" fill="#ffffff"/>
+
+  <!-- Titre -->
+  <text x="520" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">Architecture de Veeam ONE 13.2 (déploiement All-in-One)</text>
+
+  <!-- Poste administrateur -->
+  <rect x="30" y="60" width="215" height="230" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="137" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Poste administrateur</text>
+  <rect x="46" y="104" width="183" height="72" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="137" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Veeam ONE Web Client</text>
+  <text x="137" y="146" text-anchor="middle" font-size="11" fill="#475569">Navigateur (HTTPS)</text>
+  <text x="137" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">Tableaux de bord &amp; Rapports</text>
+  <rect x="46" y="192" width="183" height="80" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="137" y="216" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">Veeam ONE Client</text>
+  <text x="137" y="234" text-anchor="middle" font-size="11" fill="#475569">Application Windows</text>
+  <text x="137" y="252" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">Supervision temps réel</text>
+  <text x="137" y="266" text-anchor="middle" font-size="10.5" fill="#475569">&amp; gestion des alarmes</text>
+
+  <!-- Serveur Veeam ONE -->
+  <rect x="315" y="56" width="420" height="310" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="525" y="84" text-anchor="middle" font-size="15" font-weight="800" fill="#166534">Serveur Veeam ONE 13.2 (Windows Server 2025)</text>
+
+  <rect x="335" y="102" width="180" height="70" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="425" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Web Services (IIS)</text>
+  <text x="425" y="144" text-anchor="middle" font-size="11" fill="#475569">Port TCP 1239 (HTTPS)</text>
+  <text x="425" y="160" text-anchor="middle" font-size="10.5" fill="#475569">API interne : TCP 2741</text>
+
+  <rect x="535" y="102" width="180" height="70" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="625" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">Monitoring Service</text>
+  <text x="625" y="144" text-anchor="middle" font-size="11" fill="#475569">Collecte, métriques, alarmes</text>
+  <text x="625" y="160" text-anchor="middle" font-size="10.5" fill="#475569">Port TCP 2714</text>
+
+  <rect x="335" y="188" width="180" height="70" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="425" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">Reporting Service</text>
+  <text x="425" y="230" text-anchor="middle" font-size="11" fill="#475569">Moteur HTML5, PDF, XLSX</text>
+  <text x="425" y="246" text-anchor="middle" font-size="10.5" fill="#475569">Port TCP 2742</text>
+
+  <rect x="535" y="188" width="180" height="70" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <text x="625" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">Veeam Analytics Service</text>
+  <text x="625" y="230" text-anchor="middle" font-size="11" fill="#475569">Collecte serveur VBR (v13+)</text>
+  <text x="625" y="246" text-anchor="middle" font-size="10.5" fill="#475569">Port TCP 2805</text>
+
+  <!-- Bases de données -->
+  <rect x="335" y="276" width="180" height="72" rx="8" fill="#fff7ed" stroke="#d97706" stroke-width="1.5"/>
+  <text x="425" y="300" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c2d12">Microsoft SQL Server</text>
+  <text x="425" y="318" text-anchor="middle" font-size="11" fill="#475569">Configuration, alarmes, états</text>
+  <text x="425" y="334" text-anchor="middle" font-size="10.5" fill="#7c2d12">SQL Express inclus (TCP 1433)</text>
+
+  <rect x="535" y="276" width="180" height="72" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="625" y="300" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">PostgreSQL (v13+)</text>
+  <text x="625" y="318" text-anchor="middle" font-size="11" fill="#475569">Base de rapports accélérée</text>
+  <text x="625" y="334" text-anchor="middle" font-size="10.5" fill="#5b21b6">Inclus (TCP 5432)</text>
+
+  <!-- Notifications et Exports -->
+  <rect x="805" y="60" width="205" height="230" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="907" y="88" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Sorties &amp; livraisons</text>
+  <rect x="821" y="106" width="173" height="50" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="907" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">Alertes e-mail / SNMP</text>
+  <text x="907" y="145" text-anchor="middle" font-size="10.5" fill="#475569">SMTP, trap SNMP, script</text>
+  <rect x="821" y="168" width="173" height="50" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="907" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">Rapports planifiés</text>
+  <text x="907" y="207" text-anchor="middle" font-size="10.5" fill="#475569">Dossier / partage / e-mail</text>
+  <rect x="821" y="230" width="173" height="46" rx="8" fill="#ecfeff" stroke="#11948e" stroke-width="1.5"/>
+  <text x="907" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">Formats d'export</text>
+  <text x="907" y="266" text-anchor="middle" font-size="10.5" fill="#475569">PDF · DOCX · XLSX (v13.2)</text>
+
+  <!-- Flèches horizontales -->
+  <line x1="229" y1="140" x2="333" y2="140" stroke="#2563eb" stroke-width="2" marker-end="url(#arrb)"/>
+  <text x="281" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">HTTPS 1239</text>
+  <line x1="229" y1="232" x2="313" y2="232" stroke="#16a34a" stroke-width="2" marker-end="url(#arrg)"/>
+  <text x="272" y="224" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16a34a">TCP 2714</text>
+  <line x1="735" y1="175" x2="803" y2="175" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrp)"/>
+
+  <!-- Infrastructures supervisées -->
+  <rect x="40" y="438" width="290" height="128" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="185" y="466" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1e3a8a">Microsoft Hyper-V</text>
+  <text x="185" y="486" text-anchor="middle" font-size="11.5" fill="#475569">Hôtes autonomes, clusters, SCVMM</text>
+  <text x="185" y="508" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">WMI / RPC : TCP 135, 445, ports dyn.</text>
+  <text x="185" y="528" text-anchor="middle" font-size="11" fill="#0f172a">CPU, RAM, disques, checkpoints, VM</text>
+  <text x="185" y="548" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Pratiqué dans le lab (srv-hyperv .57)</text>
+
+  <rect x="375" y="438" width="290" height="128" rx="12" fill="#ecfeff" stroke="#11948e" stroke-width="2"/>
+  <text x="520" y="466" text-anchor="middle" font-size="14.5" font-weight="800" fill="#134e4a">VMware vSphere</text>
+  <text x="520" y="486" text-anchor="middle" font-size="11.5" fill="#475569">vCenter Server et hôtes ESXi</text>
+  <text x="520" y="508" text-anchor="middle" font-size="11" font-weight="700" fill="#11948e">HTTPS : TCP 443 · CIM : TCP 5989</text>
+  <text x="520" y="528" text-anchor="middle" font-size="11" fill="#0f172a">Datastores, snapshots orphelins, vMotion</text>
+  <text x="520" y="548" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Détaillé en cours et comparatifs</text>
+
+  <rect x="710" y="438" width="290" height="128" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="855" y="466" text-anchor="middle" font-size="14.5" font-weight="800" fill="#166534">Veeam Backup &amp; Replication</text>
+  <text x="855" y="486" text-anchor="middle" font-size="11.5" fill="#475569">Appliance Linux 13.1 ou Windows</text>
+  <text x="855" y="508" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">Veeam Analytics : TCP 2805</text>
+  <text x="855" y="528" text-anchor="middle" font-size="11" fill="#0f172a">Jobs, dépôts, agents, RPO, immuabilité</text>
+  <text x="855" y="548" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Pratiqué dans le lab (vbr .55)</text>
+
+  <!-- Flèches verticales vers les cibles -->
+  <path d="M430,366 L430,400 L185,400 L185,436" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrb)"/>
+  <line x1="520" y1="366" x2="520" y2="436" stroke="#11948e" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M625,366 L625,400 L855,400 L855,436" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#arrg)"/>
+
+  <text x="520" y="598" text-anchor="middle" font-size="11.5" fill="#475569">Dans un déploiement distribué (grandes entreprises), le serveur, les services web et les bases SQL/PostgreSQL peuvent être séparés sur plusieurs machines.</text>
+</svg>
