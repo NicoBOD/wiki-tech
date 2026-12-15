@@ -7,6 +7,10 @@ description: Outils d'IA générative, LLMs locaux, agents autonomes et assistan
 
 Outils d'IA générative, LLMs locaux, agents autonomes et assistants.
 
+## Formation pour débuter
+
+- [Formation agents IA : des chatbots aux équipes d'agents autonomes](../cours-tp/formation-agents-ia/index.md) — Parcours complet pour débutants : chatbots, agents avec harness, agents proactifs, équipes d'agents, skills, mémoire, connexions MCP/API/OAuth, secrets et sécurité.
+
 ## Outils & Déploiements Locaux
 
 - [Accélérer Ollama avec le GPU NVIDIA dans Docker (NVIDIA Container Toolkit)](accelerer-ollama-gpu-nvidia-docker-container-toolkit.md) — Donner accès au GPU aux conteneurs et vérifier qu'Ollama l'utilise.

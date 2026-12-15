@@ -13,6 +13,14 @@ Tous les TP se déroulent dans un **laboratoire virtuel** : les captures d'écra
 
 <div class="grid cards" markdown>
 
+- :material-robot:{ .lg .middle } __Formation agents IA : des chatbots aux équipes d'agents autonomes__
+
+    ---
+
+    Comprendre, sans aucun prérequis, la différence entre un chatbot (ChatGPT, Claude, Gemini), un agent avec harness (Claude Code, Codex, Antigravity), un agent autonome et proactif (Hermes, Claude Duet, ChatGPT Dots) et une équipe d'agents (Multica, Paperclip). Où ils tournent, ce qu'ils coûtent, comment leur donner des skills, une mémoire partagée, l'accès à vos applications et à vos secrets, et comment les utiliser en toute sécurité.
+
+    [:octicons-arrow-right-24: Commencer le parcours](formation-agents-ia/index.md)
+
 - :material-backup-restore:{ .lg .middle } __Veeam Backup & Replication 13.1 et Veeam ONE 13.2__
 
     ---
