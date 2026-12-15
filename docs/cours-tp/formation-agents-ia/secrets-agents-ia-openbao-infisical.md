@@ -43,7 +43,7 @@ status: publié
 - Créer une identité « agent » à droits limités (écriture sans lecture) et une identité « application » (lecture seule)
 - Connecter Claude Code / Codex à OpenBao : faire générer un mot de passe et le ranger sans l'afficher
 - Créer un compte Infisical (cloud ou auto-hébergé), un projet, et lancer une appli avec `infisical run`
-- Faire passer Claude Code par l'Agent Proxy d'Infisical pour appeler une API sans voir la clé
+- Faire passer Claude Code par Agent Vault d'Infisical pour appeler une API sans voir la clé
 - Configurer les règles de permission de l'agent pour lui interdire de lire les fichiers .env
 -->
 
@@ -65,7 +65,7 @@ Dès qu'un agent fait de vraies tâches, il a besoin d'**entrer quelque part** :
 - utiliser une clé API pour envoyer des SMS, générer des images ou facturer un client ;
 - accéder à un serveur, à un compte cloud, à un logiciel métier.
 
-La réaction naturelle d'un débutant : copier le mot de passe et le **coller dans la conversation**. « Voici le mot de passe de la base : `Soleil2026!` ». C'est exactement ce qu'il ne faut pas faire.
+La réaction naturelle d'un débutant : copier le mot de passe et le **coller dans la conversation**. « Voici le mot de passe de la base : `<le vrai mot de passe>` ». C'est exactement ce qu'il ne faut pas faire.
 
 L'autre réflexe, tout aussi courant : l'agent vous dit « Créez un mot de passe et collez-le dans le fichier de configuration », et c'est **vous** qui faites le travail à sa place.
 
@@ -162,9 +162,9 @@ Message clé : Infisical est un gestionnaire de secrets open source avec un serv
 
 **Infisical** est un gestionnaire de secrets **open source**, utilisable dans le **cloud d'Infisical** ou **auto-hébergé**. Il a une interface web agréable, ce qui le rend plus accessible aux débutants, et plusieurs fonctions pensées pour les agents IA :
 
-- **`infisical run -- <commande>`** : lance un programme en lui donnant les secrets sous forme de **variables d'environnement** (des valeurs que le programme lit au démarrage). Les secrets ne sont écrits dans aucun fichier.
+- **`infisical run -- <commande>`** : lance un programme en lui donnant les secrets sous forme de **variables d'environnement** (des valeurs que le programme lit au démarrage). Les secrets ne sont écrits dans aucun fichier. On s'en sert pour lancer **l'application** (le site, le script), **jamais l'agent lui-même** : un programme lancé ainsi peut lire ses variables d'environnement, donc un agent démarré avec `infisical run` pourrait voir et divulguer les secrets.
 - **Un serveur MCP officiel** (`@infisical/mcp`) : l'agent peut créer, mettre à jour et lister des secrets comme des outils (voir [Connecter un agent à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md)).
-- **Le proxy pour agents** (*Agent Vault*, projet open source expérimental, puis *Agent Proxy*, intégré à la CLI d'Infisical) : l'agent envoie ses requêtes **sans clé**, un intermédiaire ajoute la vraie clé **au dernier moment**, sur le chemin vers le service. L'agent ne l'a jamais en mémoire.
+- **Agent Vault, le proxy pour agents** : l'agent envoie ses requêtes **sans clé**, un intermédiaire ajoute la vraie clé **au dernier moment**, sur le chemin vers le service. L'agent ne l'a jamais en mémoire. Agent Vault ajoute des accès regroupés par lots, des sessions limitées dans le temps et un journal des sessions. Il remplace l'ancien *Agent Proxy*, déprécié depuis (état en décembre 2026) : si vous lisez un tutoriel qui parle d'Agent Proxy, cherchez son équivalent Agent Vault dans la documentation officielle.
 
 ![Le proxy de secrets : l'agent IA envoie une requête vers une API sans clé ; un proxy placé entre l'agent et Internet récupère la vraie clé dans le coffre-fort et l'ajoute à la requête ; le service reçoit la requête avec la clé et répond ; l'agent n'a jamais vu la clé, il ne peut donc ni l'afficher ni la divulguer](images/secrets-agents-ia-openbao-infisical/schema-proxy-secrets.svg){ loading=lazy }
 /// caption
@@ -201,7 +201,7 @@ Trois techniques reviennent souvent :
 
 - **Le tuyau direct.** L'agent enchaîne deux commandes : la première génère un mot de passe, la seconde le range dans le coffre. La valeur passe de l'une à l'autre par un « tuyau » (*pipe*) sans jamais s'afficher à l'écran.
 - **L'injection au démarrage.** L'application est lancée par le coffre (`infisical run -- …`) ou par un petit programme compagnon (l'*agent OpenBao*) qui lui remet ses secrets au démarrage, en mémoire.
-- **Le proxy.** Pour les appels d'API, un intermédiaire ajoute la clé aux requêtes de l'agent (Agent Proxy d'Infisical).
+- **Le proxy.** Pour les appels d'API, un intermédiaire ajoute la clé aux requêtes de l'agent (Agent Vault d'Infisical). L'agent n'est pas lancé avec les secrets : il ne fait qu'envoyer ses requêtes à travers le proxy.
 
 !!! tip "Le meilleur verrou : écrire sans pouvoir lire"
     Avec OpenBao, on peut donner à l'identité de l'agent le droit de **créer et modifier** un secret, mais **pas de le lire**. L'application, elle, a une autre identité qui peut **seulement lire**. Même si l'agent était manipulé, le coffre refuserait de lui montrer la valeur.
