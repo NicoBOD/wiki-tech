@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="t d" font-family="'Work Sans', 'Segoe UI', Arial, sans-serif">
+  <title id="t">La boucle d'un agent IA dans le navigateur</title>
+  <desc id="d">Un cycle de quatre étapes autour de l'objectif « prendre rendez-vous chez le garage jeudi matin ». Regarder : l'agent prend une capture d'écran et lit la structure de la page. Réfléchir : il choisit la prochaine action en fonction de l'objectif. Agir : il clique, tape ou fait défiler. Vérifier : il regarde si l'action a marché, puis recommence. À droite, un encadré : avant une action sensible, comme payer, envoyer, saisir un mot de passe ou supprimer, l'agent s'arrête et rend la main à l'humain, qui valide.</desc>
+  <defs>
+    <marker id="fo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c9a05f"/></marker>
+    <marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e07a5f"/></marker>
+  </defs>
+  <rect width="960" height="540" rx="16" fill="#1a2332"/>
+  <text x="480" y="48" text-anchor="middle" font-family="'Cormorant Garamond', Cormorant, Georgia, serif" font-size="30" font-weight="700" fill="#c9a05f">Comment un agent navigue sur le web</text>
+  <text x="480" y="74" text-anchor="middle" font-size="14" fill="#aab4c3">une boucle répétée des dizaines de fois par tâche</text>
+
+  <!-- centre -->
+  <circle cx="340" cy="300" r="78" fill="#2a3a55" stroke="#c9a05f" stroke-width="2"/>
+  <text x="340" y="288" text-anchor="middle" font-size="13" font-weight="700" fill="#c9a05f">Objectif</text>
+  <text x="340" y="308" text-anchor="middle" font-size="12" fill="#ffffff">RDV au garage</text>
+  <text x="340" y="326" text-anchor="middle" font-size="12" fill="#ffffff">jeudi matin</text>
+
+  <g text-anchor="middle">
+    <rect x="250" y="110" width="180" height="76" rx="12" fill="#24324a" stroke="#3b4a63" stroke-width="1.5"/>
+    <text x="340" y="140" font-size="16" font-weight="700" fill="#ffffff">Regarder</text>
+    <text x="340" y="164" font-size="12" fill="#d7dde6">capture d'écran + structure</text>
+
+    <rect x="470" y="262" width="180" height="76" rx="12" fill="#24324a" stroke="#3b4a63" stroke-width="1.5"/>
+    <text x="560" y="292" font-size="16" font-weight="700" fill="#ffffff">Réfléchir</text>
+    <text x="560" y="316" font-size="12" fill="#d7dde6">quelle action ensuite ?</text>
+
+    <rect x="250" y="414" width="180" height="76" rx="12" fill="#24324a" stroke="#3b4a63" stroke-width="1.5"/>
+    <text x="340" y="444" font-size="16" font-weight="700" fill="#ffffff">Agir</text>
+    <text x="340" y="468" font-size="12" fill="#d7dde6">cliquer · taper · défiler</text>
+
+    <rect x="30" y="262" width="180" height="76" rx="12" fill="#24324a" stroke="#3b4a63" stroke-width="1.5"/>
+    <text x="120" y="292" font-size="16" font-weight="700" fill="#ffffff">Vérifier</text>
+    <text x="120" y="316" font-size="12" fill="#d7dde6">l'action a-t-elle marché ?</text>
+  </g>
+  <g stroke="#c9a05f" stroke-width="2.5" fill="none">
+    <path d="M434 160 Q 540 180 556 256" marker-end="url(#fo)"/>
+    <path d="M556 344 Q 540 420 436 444" marker-end="url(#fo)"/>
+    <path d="M246 444 Q 140 420 124 344" marker-end="url(#fo)"/>
+    <path d="M124 256 Q 140 180 244 160" marker-end="url(#fo)"/>
+  </g>
+
+  <!-- Stop -->
+  <rect x="700" y="170" width="230" height="260" rx="14" fill="#24324a" stroke="#e07a5f" stroke-width="2"/>
+  <text x="815" y="204" text-anchor="middle" font-size="16" font-weight="700" fill="#e07a5f">Action sensible ?</text>
+  <text x="815" y="228" text-anchor="middle" font-size="13" fill="#ffffff">l'agent s'arrête</text>
+  <g font-size="13" fill="#d7dde6">
+    <text x="730" y="262">• payer, commander</text>
+    <text x="730" y="286">• envoyer en votre nom</text>
+    <text x="730" y="310">• saisir un mot de passe</text>
+    <text x="730" y="334">• supprimer</text>
+  </g>
+  <rect x="722" y="356" width="186" height="50" rx="10" fill="#7fb685"/>
+  <text x="815" y="378" text-anchor="middle" font-size="13" font-weight="700" fill="#1a2332">Vous vérifiez</text>
+  <text x="815" y="396" text-anchor="middle" font-size="13" font-weight="700" fill="#1a2332">et vous validez</text>
+  <path d="M654 300 L694 300" stroke="#e07a5f" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#fr)"/>
+
+  <text x="930" y="528" text-anchor="end" font-size="11" fill="#6f7d92">ZamanIA</text>
+</svg>
