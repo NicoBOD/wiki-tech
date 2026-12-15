@@ -381,6 +381,6 @@ Retrouvez tous les termes du parcours dans [le glossaire complet](glossaire-ia.m
 - [Tarifs de Claude](https://claude.com/pricing) — Page officielle des offres Claude
 - [Abonnements Google AI](https://gemini.google/fr/subscriptions/) — Page officielle des offres Gemini et Google AI
 - [Tarifs de Mistral AI](https://mistral.ai/fr/pricing) — Offres Le Chat et prix de l'API Mistral
-- [Tarifs de l'API Anthropic](https://www.anthropic.com/pricing) — Prix par million de tokens des modèles Claude
+- [Tarifs de l'API Anthropic](https://claude.com/pricing) — Prix par million de tokens des modèles Claude
 - [Tarifs de l'API OpenAI](https://openai.com/api/pricing/) — Prix par million de tokens des modèles d'OpenAI
 - [OpenRouter](https://openrouter.ai/models) — Catalogue de modèles et prix comparés

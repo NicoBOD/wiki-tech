@@ -483,8 +483,8 @@ Retrouvez tous les termes du parcours dans [le glossaire complet](glossaire-ia.m
 
 ## Ressources
 
-- [Anthropic — Présentation des modèles Claude](https://docs.anthropic.com/fr/docs/about-claude/models/overview) — Les familles de modèles Claude et leurs fenêtres de contexte
-- [OpenAI — Qu'est-ce qu'un token ?](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) — Explication officielle des tokens (en anglais)
+- [Anthropic — Présentation des modèles Claude](https://platform.claude.com/docs/fr/models/overview) — Les familles de modèles Claude et leurs fenêtres de contexte
+- [OpenAI — Qu'est-ce qu'un token ?](https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens) — Explication officielle des tokens (en anglais)
 - [OpenAI Tokenizer](https://platform.openai.com/tokenizer) — Outil en ligne pour voir comment un texte est découpé en tokens
-- [Google — Prompt design strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies) — Conseils pour rédiger de bons prompts (en anglais)
+- [Google — Prompt design strategies](https://aistudio.google.com/docs/prompting-strategies) — Conseils pour rédiger de bons prompts (en anglais)
 - [CNIL — Intelligence artificielle](https://www.cnil.fr/fr/intelligence-artificielle) — Ressources de la CNIL sur l'IA et les données personnelles

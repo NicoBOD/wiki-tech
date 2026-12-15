@@ -215,7 +215,7 @@ Accroches :
 Message clé : de la création du mot de passe à la connexion du site, l'agent fait tout sans que personne ne voie le secret.
 -->
 
-Camille tient un gîte et veut un petit site de réservation. Elle utilise un agent avec harness (Claude Code ou Codex) sur son serveur, relié à un coffre OpenBao. Elle demande :
+Sophie tient un gîte et veut un petit site de réservation. Elle utilise un agent avec harness (Claude Code ou Codex) sur son serveur, relié à un coffre OpenBao. Elle demande :
 
 > « Mets en place la base de données PostgreSQL du site de réservation, avec un mot de passe solide que tu ranges dans le coffre. Je ne veux voir aucun mot de passe. »
 
@@ -240,9 +240,9 @@ Voici ce que fait l'agent, étape par étape.
 
 5. **Il vérifie** que le site se connecte bien à la base, en regardant le résultat (« connexion réussie »), pas le mot de passe.
 
-6. **Il rend compte à Camille** : « Base créée, mot de passe de 32 caractères rangé dans `secret/gite/base`, le site s'y connecte. Personne ne l'a vu. »
+6. **Il rend compte à Sophie** : « Base créée, mot de passe de 32 caractères rangé dans `secret/gite/base`, le site s'y connecte. Personne ne l'a vu. »
 
-!!! example "Et si Camille a besoin du mot de passe un jour ?"
+!!! example "Et si Sophie a besoin du mot de passe un jour ?"
     Elle peut l'afficher elle-même dans l'interface du coffre, avec son propre compte administrateur. L'accès sera noté dans le journal d'audit. Mais dans la plupart des cas, elle n'en aura **jamais** besoin : si le mot de passe doit changer, elle demande à l'agent de le **renouveler** dans le coffre, et le site récupère la nouvelle valeur.
 
 Avec Infisical, le scénario est le même : l'agent crée le secret via la CLI ou le serveur MCP d'Infisical, et le site est lancé avec `infisical run -- <commande de démarrage>`.

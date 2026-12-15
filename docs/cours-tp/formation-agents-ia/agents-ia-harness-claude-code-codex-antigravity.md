@@ -436,7 +436,7 @@ Tous les termes de la formation sont réunis dans [le glossaire complet](glossai
 
 ## Ressources
 
-- [Claude Code — documentation](https://code.claude.com/docs) — Documentation officielle d'Anthropic
+- [Claude Code — documentation](https://code.claude.com/docs/en/overview) — Documentation officielle d'Anthropic
 - [Codex — OpenAI](https://openai.com/codex/) — Présentation officielle de Codex
 - [Google Antigravity](https://antigravity.google/) — Site officiel
 - [Kilo Code](https://kilo.ai/) — Site officiel de l'extension open source

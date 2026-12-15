@@ -382,9 +382,9 @@ Retrouvez tous les termes de la formation dans [le glossaire complet](glossaire-
 ## Ressources
 
 - [Skillshare (GitHub)](https://github.com/runkids/skillshare) — Synchroniser ses skills entre Claude Code, Codex, Cursor, Gemini CLI, Antigravity…
-- [GitHub — gérer des skills avec GitHub CLI](https://github.blog/changelog/2026-04-17-manage-agent-skills-with-github-cli/) — La commande `gh skill`
+- [GitHub — gérer des skills avec GitHub CLI](https://blog.github.com/changelog/2026-04-17-manage-agent-skills-with-github-cli/) — La commande `gh skill`
 - [AGENTS.md](https://agents.md) — Le format standard des fichiers d'instructions pour agents
-- [Claude Code — gérer la mémoire](https://docs.claude.com/en/docs/claude-code/memory) — Les fichiers `CLAUDE.md`
+- [Claude Code — gérer la mémoire](https://code.claude.com/docs/en/memory) — Les fichiers `CLAUDE.md`
 - [Obsidian](https://obsidian.md) — Application de notes en Markdown
 - [Obsidian Git](https://github.com/Vinzent03/obsidian-git) — Module communautaire pour versionner un coffre avec Git
 - [Syncthing](https://syncthing.net) — Synchronisation de dossiers entre appareils, sans cloud

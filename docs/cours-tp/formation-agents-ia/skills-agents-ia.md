@@ -362,8 +362,8 @@ Retrouvez tous les termes de la formation dans [le glossaire complet](glossaire-
 ## Ressources
 
 - [Agent Skills — le standard ouvert](https://agentskills.io) — Spécification du format et liste des outils compatibles
-- [Anthropic — Agent Skills (documentation)](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) — Fonctionnement des skills dans Claude
+- [Anthropic — Agent Skills (documentation)](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) — Fonctionnement des skills dans Claude
 - [Anthropic — dépôt de skills d'exemple](https://github.com/anthropics/skills) — Skills officielles (documents Word, PowerPoint, Excel, PDF…) et exemples
 - [OpenAI — Skills dans Codex](https://developers.openai.com/codex/skills) — Utiliser des skills avec Codex
-- [GitHub — gérer des skills avec GitHub CLI](https://github.blog/changelog/2026-04-17-manage-agent-skills-with-github-cli/) — La commande `gh skill`
+- [GitHub — gérer des skills avec GitHub CLI](https://blog.github.com/changelog/2026-04-17-manage-agent-skills-with-github-cli/) — La commande `gh skill`
 - [Skillshare](https://github.com/runkids/skillshare) — Synchroniser ses skills entre plusieurs agents

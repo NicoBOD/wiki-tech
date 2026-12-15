@@ -419,4 +419,4 @@ Retrouvez tous les termes du parcours dans [le glossaire complet](glossaire-ia.m
 - [Hermes Agent — Documentation](https://hermes-agent.nousresearch.com/docs/) — Installer Hermes sur un ordinateur ou un serveur
 - [Microsoft — Qu'est-ce que WSL ?](https://learn.microsoft.com/fr-fr/windows/wsl/about) — Faire tourner Linux dans Windows
 - [Anthropic — Politique de confidentialité](https://www.anthropic.com/legal/privacy) — Traitement des données par Anthropic
-- [OpenAI — Contrôles des données dans ChatGPT](https://help.openai.com/fr-fr/articles/7730893-data-controls-faq) — Désactiver l'utilisation de vos conversations pour l'entraînement
+- [OpenAI — Contrôles des données dans ChatGPT](https://help.openai.com/fr-fr/articles/7730893-data-controls-in-chatgpt) — Désactiver l'utilisation de vos conversations pour l'entraînement

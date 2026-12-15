@@ -448,5 +448,5 @@ Tous les termes de la formation sont réunis dans [le glossaire complet](glossai
 - [Claude](https://claude.ai) — Le chatbot d'Anthropic
 - [Gemini](https://gemini.google.com) — Le chatbot de Google
 - [Le Chat](https://chat.mistral.ai) — Le chatbot de Mistral AI
-- [Microsoft Copilot](https://copilot.microsoft.com) — Le chatbot de Microsoft
+- [Microsoft Copilot](https://copilot.com) — Le chatbot de Microsoft
 - [CNIL — Intelligence artificielle](https://www.cnil.fr/fr/intelligence-artificielle) — Repères sur l'IA et la protection des données personnelles

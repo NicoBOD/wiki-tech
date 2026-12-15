@@ -338,7 +338,7 @@ Retrouvez tous les termes de la formation dans [le glossaire complet](glossaire-
 
 ## Ressources
 
-- [Claude dans Chrome](https://claude.com/chrome) — L'extension d'Anthropic
+- [Claude dans Chrome](https://claude.com/claude-in-chrome) — L'extension d'Anthropic
 - [ChatGPT Atlas](https://chatgpt.com/atlas) — Le navigateur d'OpenAI
 - [OpenAI — présentation des Dots](https://openai.com/fr-FR/index/introducing-dots/) — Les agents proactifs de ChatGPT
 - [Google Antigravity](https://antigravity.google) — Éditeur, navigateur et gestionnaire d'agents
