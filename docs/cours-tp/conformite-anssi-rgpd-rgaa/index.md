@@ -66,7 +66,7 @@ status: publié
 | [Annexes](annexes.md) | Référence | – | Aide-mémoire, glossaire, jeux pour s'entraîner |
 
 !!! tip "Organiser la journée"
-    Les parties 1 à 3 remplissent la matinée (2 h 35), avec le début de la partie 4. Les parties 5 à 8 occupent l'après-midi. Les pauses sont à ajouter aux durées indiquées.
+    Matin : parties 1 à 4 (3 h 25). Après-midi : parties 5 à 8 (3 h 35). Les pauses sont à ajouter aux durées indiquées.
 
 ## Carte mentale du parcours
 

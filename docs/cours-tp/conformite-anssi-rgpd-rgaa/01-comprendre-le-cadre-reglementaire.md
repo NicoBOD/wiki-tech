@@ -135,7 +135,7 @@ Elle prévoit notamment :
 | Service public délégué | Vélos en libre-service, confiés par la métropole (fictive) de **Valombre** |
 | Effectif et chiffre d'affaires | 45 salariés, 9 millions d'euros par an (bilan : 6 millions) |
 | Données | 8 400 clients, dont 1 150 abonnés avec leur IBAN |
-| Équipe informatique | Claire Morel (administratrice) et un technicien |
+| Équipe informatique | Claire Morel (administratrice) et un technicien ; un autre technicien, Jules Bastien, est parti le 30 avril 2026 |
 
 Son infrastructure, au départ, tient dans un seul réseau `192.168.50.0/24` :
 

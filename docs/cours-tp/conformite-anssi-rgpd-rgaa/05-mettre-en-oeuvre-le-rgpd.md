@@ -68,16 +68,26 @@ status: publié
     1. Adresses IP, adresse e-mail, nom, téléphone, numéro de commande, et le **comportement** (heures, pages vues).
     2. `motif=accident&certificat=medical_fontaine.pdf` : le nom du fichier révèle une information de **santé**, une donnée sensible.
     3. La **minimisation** (et la confidentialité) : ces valeurs n'ont rien à faire dans un journal technique. Les adresses de page passent aussi par l'historique du navigateur et d'éventuels serveurs intermédiaires.
-    4. - Côté application : ne plus mettre de données personnelles dans l'**adresse** ; utiliser le corps d'une requête POST ou un identifiant sans signification, et renommer les fichiers déposés.
-       - Côté serveur : enregistrer le chemin **sans ses paramètres**. Dans nginx, la variable `$uri` ne contient pas les paramètres, contrairement à `$request` :
+    4. Deux corrections, détaillées ci-dessous.
 
-        ```nginx
-        log_format sans_parametres '$remote_addr - $remote_user [$time_local] '
-                                   '"$request_method $uri $server_protocol" $status $body_bytes_sent';
-        access_log /var/log/nginx/access.log sans_parametres;
-        ```
+    **Côté application** : ne plus mettre de données personnelles dans l'**adresse** ; utiliser le corps d'une requête POST ou un identifiant sans signification, et renommer les fichiers déposés.
 
-        `log_format` se place dans le bloc `http`. Tester avec `sudo nginx -t` avant de recharger. Les journaux **déjà écrits** doivent aussi être traités.
+    **Côté serveur** : enregistrer le chemin **sans ses paramètres**. Dans nginx :
+
+    ```nginx
+    map $request_uri $chemin {
+        "~^(?<debut>[^?]*)" $debut;
+    }
+    log_format sans_parametres '$remote_addr [$time_local] '
+                               '"$request_method $chemin $server_protocol" $status $body_bytes_sent';
+    access_log /var/log/nginx/access.log sans_parametres;
+    ```
+
+    - `map` garde ce qui précède le `?`. La variable `$uri` semble plus simple, mais elle change lors des redirections internes : on lirait `/index.php` au lieu de la vraie page.
+    - `$remote_user` est retiré, car il contenait l'adresse e-mail. Pour relier une ligne à un compte, préférer un identifiant interne écrit par l'application.
+    - `error.log` n'est **pas** concerné par ce format : il garde l'adresse complète des requêtes en erreur. D'où l'importance de corriger d'abord l'application.
+
+    `map` et `log_format` se placent dans le bloc `http`. Tester avec `sudo nginx -t` avant de recharger. Les journaux **déjà écrits** doivent aussi être traités.
 
 ---
 
@@ -165,7 +175,7 @@ status: publié
 
 !!! warning "Avant de purger"
     - Vérifier qu'aucune **enquête** ni aucun litige n'impose de garder ces journaux. L'affaire du compte `j.bastien` (partie 3) en est un exemple : on met d'abord de côté la période utile.
-    - Les anciens fichiers dont le nom ne suit pas le format de rotation ne seront pas supprimés : les lister avec `find /var/log/nginx -type f -mtime +185` et les contrôler avant de les effacer.
+    - `logrotate` ne nettoie **pas** tout l'historique : les archives au-delà de la limite, ou nommées autrement, peuvent rester. Lister ce qui subsiste avec `sudo find /var/log/nginx -type f -mtime +185`, contrôler la liste, puis effacer ces fichiers **à la main**. Sans cette étape, les journaux de 2021 sont toujours là.
     - Penser aux **copies** : collecteur de journaux et sauvegardes.
 
 ---
@@ -199,7 +209,7 @@ status: publié
 
 ## 6. Exercice 5 : une violation de données (20 min)
 
-Lire la chronologie, puis répondre. L'exercice se fait bien à trois : administratrice, direction, DPO.
+Lire la chronologie, puis répondre. Se placer tour à tour du point de vue de l'administratrice, de la direction et du DPO.
 
 | Date et heure | Événement |
 |---|---|
@@ -219,7 +229,7 @@ Lire la chronologie, puis répondre. L'exercice se fait bien à trois : administ
 6. Proposer trois mesures pour que cela ne se reproduise pas.
 
 ??? tip "Indice"
-    Que peut faire un escroc qui connaît le nom, le téléphone, l'achat récent et l'IBAN d'une personne ?
+    Que peut faire un escroc qui connaît le nom, le téléphone, l'adresse et l'IBAN d'une personne ?
 
 ??? success "Corrigé"
     **1.** Oui : une perte de **confidentialité**. Le fichier était public et a été téléchargé.

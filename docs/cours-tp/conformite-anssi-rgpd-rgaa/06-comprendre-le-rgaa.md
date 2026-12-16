@@ -88,7 +88,7 @@ Deux régimes coexistent.
 | **Qui ?** | Secteur public, **délégataires** d'une mission de service public, entreprises de plus de **250 millions d'euros** de chiffre d'affaires en France | Entreprises qui vendent certains produits et services |
 | **Quoi ?** | Sites, **intranets**, **extranets**, **progiciels** utilisés dans un navigateur, applications mobiles | Commerce en ligne, banque, téléphonie, transports, livres numériques… |
 | **Depuis quand ?** | Progressivement depuis la loi de 2005 | **28 juin 2025**, avec des délais pour certains services et contrats antérieurs |
-| **Exception notable** | Contenus exemptés, **charge disproportionnée** à justifier | Services des très petites entreprises : moins de **10 salariés** et au plus **2 millions d'euros** |
+| **Exception notable** | Contenus exemptés, **charge disproportionnée** à justifier | Services des très petites entreprises : moins de **10 salariés** et au plus **2 millions d'euros** de chiffre d'affaires ou de bilan |
 | **Contrôle** | Arcom | DGCCRF, avec d'autres autorités selon le secteur |
 
 Pour un site web, appliquer le RGAA aide à répondre aux deux, mais la directive ajoute ses propres exigences, par exemple sur l'information des clients.

@@ -64,10 +64,10 @@ Voici le dossier remis par l'équipe projet :
 
 ## 2. Travail demandé (25 min)
 
-1. Trouver les **10 problèmes** du dossier.
+1. Le dossier contient **10 problèmes**. En trouver au moins **sept**.
 2. Pour chacun, indiquer le **sujet** (ANSSI, RGPD, RGAA), le **risque** et la **correction**.
 3. Classer : **bloquant** avant l'ouverture, ou **à corriger sous un mois**.
-4. Rédiger l'avis à la direction, en dix lignes au plus.
+4. Rédiger l'avis à la direction, en cinq lignes au plus.
 
 | N° | Problème | Sujet | Risque | Correction | Bloquant ? |
 |:---:|---|:---:|---|---|:---:|
@@ -89,7 +89,7 @@ Voici le dossier remis par l'équipe projet :
     | 4 | Numéro de sécurité sociale demandé | RGPD, minimisation | Usage très encadré, sans nécessité ici | Supprimer le champ et les données déjà saisies | **Oui** |
     | 5 | Question sur la santé | RGPD art. 9 | Donnée sensible sans justification | Supprimer le champ | **Oui** |
     | 6 | CAPTCHA visuel sans alternative | RGAA (thématique Images) | Des usagers ne peuvent pas se connecter | Protection invisible ou alternative non visuelle | **Oui** |
-    | 7 | Trajets nominatifs gardés sans limite | RGPD, conservation et minimisation | Reconstitution de la vie privée : domicile, travail, habitudes | Durée courte, puis anonymisation ; étudier une **AIPD** | **Oui** |
+    | 7 | Trajets nominatifs gardés sans limite | RGPD, conservation et minimisation | Reconstitution de la vie privée : domicile, travail, habitudes | Durée courte, puis anonymisation ; **AIPD avant l'ouverture** : la CNIL la demande pour la géolocalisation de mobilité urbaine à grande échelle | **Oui** |
     | 8 | Service de mails sans contrat | RGPD art. 28 | Aucune garantie, transfert possible hors UE | Contrat de sous-traitance, ou autre prestataire | **Oui** |
     | 9 | Sauvegarde sur le même serveur | ANSSI (mesure 37) | Tout perdre en une fois | Copie externe, chiffrée, puis test de restauration | **Oui** pour une première copie externe |
     | 10 | « Totalement conforme » sans audit | RGAA | Mention fausse | Afficher « **non conforme** » tant qu'aucun audit n'est valable, et planifier l'audit | Mention : **oui**. Audit : sous un mois |
@@ -99,11 +99,11 @@ Voici le dossier remis par l'équipe projet :
     >
     > Le portail expose les données de tous les abonnés : base de données ouverte sur Internet, compte administrateur partagé. Une fuite est possible dès le premier jour. Elle devrait être notifiée à la CNIL sous 72 heures si elle présente un risque pour les personnes.
     >
-    > Le formulaire demande des données que nous n'avons pas à collecter : numéro de sécurité sociale et santé. Le suivi des trajets doit être limité, et probablement précédé d'une analyse d'impact.
+    > Le formulaire demande des données que nous n'avons pas à collecter : numéro de sécurité sociale et santé. Le suivi des trajets doit être limité et faire l'objet d'une **analyse d'impact** avant l'ouverture.
     >
     > Enfin, une partie des usagers ne peut pas se connecter à ce service public à cause du CAPTCHA.
     >
-    > Nous proposons : fermeture de la base et changement des accès **aujourd'hui** ; correction du formulaire, du CAPTCHA et des sauvegardes **en une semaine** ; signature du contrat de messagerie et avis du DPO sur les trajets **avant l'ouverture** ; audit d'accessibilité **dans le mois**.
+    > Nous proposons : fermeture de la base et changement des accès **aujourd'hui** ; correction du formulaire, du CAPTCHA et des sauvegardes **en une semaine** ; signature du contrat de messagerie et analyse d'impact sur les trajets **avant l'ouverture** ; audit d'accessibilité **dans le mois**.
 
     « Ouvrir sous conditions » se défend si toutes les conditions bloquantes peuvent vraiment être levées et **vérifiées** avant lundi. En un jour ouvré, c'est peu réaliste, surtout pour le contrat et les trajets.
 

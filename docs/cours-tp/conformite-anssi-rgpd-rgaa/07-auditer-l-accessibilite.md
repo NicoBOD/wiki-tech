@@ -56,7 +56,7 @@ La page peut aussi s'ouvrir directement en cliquant sur le lien. Pour lire son c
 
 ---
 
-## 2. Exercice 1 : auditer sans outil (25 min)
+## 2. Exercice 1 : auditer la page (30 min)
 
 ### 2.1 Au clavier (5 min)
 
@@ -65,9 +65,9 @@ Recharger la page, **lâcher la souris**, puis parcourir la page avec ++tab++, +
 1. Sait-on toujours **où l'on est** dans la page ?
 2. Peut-on **envoyer** le formulaire ?
 
-### 2.2 À l'œil et dans le code (15 min)
+### 2.2 À l'œil et dans le code (20 min)
 
-La page contient **13 défauts**, un par critère. Remplir ce tableau :
+La page contient **13 défauts**, un par critère. En trouver **au moins huit**, puis lire le corrigé pour les autres :
 
 | N° | Ce qui ne va pas | Qui est gêné ? | Critère RGAA |
 |:---:|---|---|:---:|
@@ -101,7 +101,7 @@ Le détail de chaque critère est sur la [page officielle](https://accessibilite
 
     Certains défauts touchent plusieurs critères. Le n° 9 concerne aussi le 11.10 (indication des champs obligatoires), et le n° 11 le 7.1 (compatibilité des scripts).
 
-    **Sur l'absence de `alt` et le 5.6** : il n'est pas nécessaire de citer le numéro exact. Savoir **décrire** le problème et qui il touche compte davantage.
+    **Sur les numéros** : se tromper de critère n'est pas grave. Savoir **décrire** le problème et qui il touche compte davantage.
 
 ### 2.3 Comparer avec un outil automatique (5 min)
 
@@ -118,11 +118,24 @@ Le moteur libre **axe-core 4.14** signale **4 défauts** : langue absente, image
 
 Travailler sur `page-contact.html`, dans un éditeur de texte. Corriger dans cet ordre, en rechargeant la page (++f5++) après chaque étape.
 
-1. **Le bouton** : remplacer le `<div>` par un vrai `<button>`.
+1. **Le bouton** : remplacer le `<div>` par un vrai `<button>`, et brancher l'envoi (voir juste en dessous).
 2. **Le focus** : supprimer la règle `*:focus { outline: none; }`.
 3. **Les champs** : ajouter un `<label>` relié à chaque champ, la mention « (obligatoire) » et `autocomplete`.
 4. **La langue et le titre** de la page.
 5. Le reste : image, contraste, titres, lien, tableau, lien d'évitement.
+
+Pour l'étape 1, remplacer `<form>` par `<form id="contact">`, puis coller ce script juste avant `</body>` :
+
+```html
+<script>
+  document.getElementById('contact').addEventListener('submit', function (evenement) {
+    evenement.preventDefault();
+    document.getElementById('retour').textContent = "Message envoyé (exercice : rien n'a été transmis).";
+  });
+</script>
+```
+
+Sans lui, la page se recharge à l'envoi et n'affiche aucun message. Avec lui, « Message envoyé » apparaît sous le formulaire.
 
 ??? success "Corrigé : les corrections essentielles"
     **Bouton et message**
@@ -131,7 +144,7 @@ Travailler sur `page-contact.html`, dans un éditeur de texte. Corriger dans cet
     <button type="submit">Envoyer</button>
     ```
 
-    Un `<button>` reçoit le focus et réagit à ++enter++ et à ++space++ **sans aucun script**. Le script de la page corrigée intercepte seulement l'envoi du formulaire pour afficher le message.
+    Un `<button>` reçoit le focus et réagit à ++enter++ et à ++space++ **sans aucun script**. Le script fourni intercepte seulement l'envoi du formulaire pour afficher le message.
 
     **Étiquette, obligation et saisie automatique**
 
@@ -187,28 +200,28 @@ Travailler sur `page-contact.html`, dans un éditeur de texte. Corriger dans cet
 
 ---
 
-## 4. Exercice 3 : commencer un audit avec Ara (20 min)
+## 4. Exercice 3 : commencer un audit avec Ara (15 min)
 
-**Ara** est l'outil gratuit de la DINUM pour conduire un audit RGAA. Il guide critère par critère, calcule le taux et produit le rapport.
+**Ara** est l'outil gratuit de la DINUM pour conduire un audit RGAA. Il guide critère par critère et produit le rapport. Pour un audit complet, il calcule aussi le taux.
 
-1. 🌐 Ouvrir [ara.numerique.gouv.fr](https://ara.numerique.gouv.fr/) et démarrer un nouvel audit. Un compte n'est pas indispensable ; une adresse e-mail peut être demandée pour retrouver l'audit.
+1. 🌐 Ouvrir [ara.numerique.gouv.fr](https://ara.numerique.gouv.fr/) et démarrer un nouvel audit. Un compte n'est pas indispensable, mais une **adresse e-mail** est demandée : elle sert à retrouver l'audit.
 2. Dans les **audits partiels**, choisir celui de **25 critères**. Un audit partiel n'a **pas de valeur légale** ; seul l'audit complet de 106 critères permet de déclarer un taux.
 3. Nommer le site « CNIL - page de contact (exercice) ».
 4. Ajouter **une seule page** à l'échantillon : `https://www.cnil.fr/fr/saisir-la-cnil/nous-contacter`.
-5. Évaluer seulement les **10 critères** ci-dessous, en ouvrant l'aide de chaque test.
+5. Évaluer les **5 premiers critères** du tableau, en ouvrant l'aide de chaque test. Les cinq suivants sont pour ceux qui ont le temps.
 
-| Critère | Comment vérifier rapidement |
-|---|---|
-| 1.1 Images | Inspecter le logo et les images : `alt` présent ? |
-| 3.1 Couleur | Une information est-elle donnée **seulement** par une couleur ? |
-| 6.1 Liens | Chaque lien se comprend-il seul, ou avec la phrase autour ? |
-| 7.3 Clavier | Menu et recherche utilisables avec ++tab++, ++enter++ et ++esc++ ? |
-| 8.3 Langue | `<html lang="fr">` dans le code ? |
-| 8.5 Titre | Une balise `<title>` est-elle présente ? |
-| 9.1 Titres | Les niveaux `h1`, `h2`, `h3` se suivent-ils ? |
-| 10.7 Focus | Le focus est-il visible partout ? |
-| 11.1 Étiquettes | Chaque champ, dont la recherche, a-t-il une étiquette ? |
-| 11.10 Contrôle de saisie | Champs obligatoires indiqués, erreurs expliquées ? Sinon, « non applicable » |
+    | Critère | Comment vérifier rapidement |
+    |---|---|
+    | 1.1 Images | Inspecter le logo et les images : `alt` présent ? |
+    | 6.1 Liens | Chaque lien se comprend-il seul, ou avec la phrase autour ? |
+    | 7.3 Clavier | Menu et recherche utilisables avec ++tab++, ++enter++ et ++esc++ ? |
+    | 8.3 Langue | `<html lang="fr">` dans le code ? |
+    | 10.7 Focus | Le focus est-il visible partout ? |
+    | 3.1 Couleur | Une information est-elle donnée **seulement** par une couleur ? |
+    | 8.5 Titre | Une balise `<title>` est-elle présente ? |
+    | 9.1 Titres | Les niveaux `h1`, `h2`, `h3` se suivent-ils ? |
+    | 11.1 Étiquettes | Chaque champ, dont la recherche, a-t-il une étiquette ? |
+    | 11.10 Contrôle de saisie | Champs obligatoires indiqués, erreurs expliquées ? Sinon, « non applicable » |
 
 6. Pour chaque défaut trouvé, noter **l'endroit**, **l'impact** et **une recommandation**.
 7. Ouvrir le rapport et relever le lien de partage en lecture seule.
@@ -222,7 +235,7 @@ Travailler sur `page-contact.html`, dans un éditeur de texte. Corriger dans cet
     - un critère sans objet est « **non applicable** », pas « conforme » ;
     - chaque « non conforme » cite **un élément précis** ;
     - la recommandation dit **quoi faire** (« ajouter `alt="…"` »), pas seulement « à corriger » ;
-    - le taux affiché n'est pas repris comme un résultat officiel, car la plupart des critères ne sont pas évalués.
+    - aucun **taux** n'est annoncé : il n'a de sens que pour un audit complet des 106 critères.
 
     Exemple de formulation : « Critère 6.1, bloc Actualités : trois liens "Lire la suite" identiques. Une personne qui parcourt la liste des liens ne peut pas les distinguer. Ajouter le titre de l'article dans l'intitulé. »
 

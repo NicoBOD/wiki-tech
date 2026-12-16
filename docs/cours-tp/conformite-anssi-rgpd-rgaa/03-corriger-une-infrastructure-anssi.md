@@ -47,7 +47,7 @@ Aucune machine virtuelle n'est nécessaire : tout se lit et se corrige dans un �
 | [`comptes-privilegies.csv`](fichiers/comptes-privilegies.csv) | Export des comptes d'administration, daté du 16 septembre 2026 |
 
 !!! tip "Méthode"
-    Pour chaque cas : chercher seul 10 minutes, comparer à deux ou trois, puis ouvrir le corrigé. Un écart se décrit toujours en trois temps : **constat**, **risque**, **correction**.
+    Pour chaque cas : chercher 10 minutes, puis ouvrir le corrigé. Un écart se décrit toujours en trois temps : **constat**, **risque**, **correction**.
 
 ---
 
@@ -90,11 +90,11 @@ Subsystem sftp /usr/lib/openssh/sftp-server
     | `PermitRootLogin yes` | Attaque directe du compte le plus puissant, actions non imputables | `PermitRootLogin no` | R21 |
     | `PasswordAuthentication yes` | Force brute sur les mots de passe | `PasswordAuthentication no` et `KbdInteractiveAuthentication no`, avec des clés | R17 |
     | `PermitEmptyPasswords yes` | Connexion **sans** mot de passe si un compte n'en a pas | `PermitEmptyPasswords no` | – |
-    | `ListenAddress 0.0.0.0` | SSH joignable depuis tous les réseaux | `ListenAddress 10.20.99.10` (interface d'administration) | R25 |
+    | `ListenAddress 0.0.0.0` | SSH joignable depuis tous les réseaux | `ListenAddress 192.168.50.10` aujourd'hui, et un filtrage au pare-feu ; puis `10.20.99.10`, l'interface d'administration, après le cas 3 | R25 |
     | Aucune liste d'accès | Tout compte du système peut tenter SSH | `AllowGroups ssh-admins` | R22 |
     | `MaxAuthTries 20` | Vingt essais par connexion | `MaxAuthTries 2` | section 4.3 |
     | `LoginGraceTime 2m` | Connexions en attente qui occupent le service | `LoginGraceTime 30` | section 4.3 |
-    | `LogLevel ERROR` | Les connexions ne sont pas journalisées : aucune preuve | `LogLevel VERBOSE` (enregistre aussi l'empreinte de la clé utilisée) | – |
+    | `LogLevel ERROR` | Les connexions ne sont pas journalisées : aucune preuve | `LogLevel VERBOSE` (plus de détails que `INFO` sur les tentatives refusées) | – |
     | `StrictModes no` | Une clé modifiable par d'autres est acceptée | `StrictModes yes` | section 4.1 |
     | `X11Forwarding yes` | Fonction inutile sur un serveur web | `X11Forwarding no` | section 4.4 |
     | `AllowTcpForwarding yes` | Le serveur peut servir de **tunnel** vers le réseau interne | `AllowTcpForwarding no` | section 4.4 |
@@ -110,7 +110,7 @@ Subsystem sftp /usr/lib/openssh/sftp-server
     1. vérifier qu'une **clé** fonctionne déjà pour un compte membre de `ssh-admins` et autorisé à utiliser `sudo` ;
     2. prévoir un accès de secours (console de l'hyperviseur ou de l'hébergeur) ;
     3. copier le fichier : `sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.avant` ;
-    4. tester la syntaxe : `sudo sshd -t` (aucun message = syntaxe correcte) ;
+    4. tester la syntaxe : `sudo sshd -t` (aucun message = syntaxe correcte), puis vérifier avec `ip -br address` que l'adresse de `ListenAddress` **existe** sur le serveur : `sshd -t` ne le contrôle pas, et une adresse absente empêche SSH d'accepter de nouvelles connexions ;
     5. recharger **sans fermer la session en cours** : `sudo systemctl reload ssh` ;
     6. ouvrir une **deuxième** session pour vérifier, puis seulement fermer la première.
 
@@ -142,7 +142,7 @@ Subsystem sftp /usr/lib/openssh/sftp-server
 
 | Compte | Type | Titulaire | Droits | Dernière connexion | Mot de passe changé le | MFA |
 |---|---|---|---|---|---|:---:|
-| `administrateur` | Partagé | Équipe informatique (3 personnes) | Admins du domaine | 14/09/2026 | 12/03/2021 | Non |
+| `administrateur` | Partagé | Équipe informatique | Admins du domaine | 14/09/2026 | 12/03/2021 | Non |
 | `c.morel` | Nominatif | Claire Morel, usage quotidien **et** administration | Admins du domaine | 15/09/2026 | 02/06/2026 | Non |
 | `j.bastien` | Nominatif | Jules Bastien, technicien **parti le 30/04/2026** | Admins du domaine | 27/08/2026 | 11/01/2026 | Non |
 | `svc-sauvegarde` | Service | Logiciel de sauvegarde | Admins du domaine | 15/09/2026 | 19/05/2019 | Non |
@@ -193,7 +193,7 @@ Subsystem sftp /usr/lib/openssh/sftp-server
 Cloisonner, c'est décider quels flux ont une raison d'exister.
 ///
 
-Le réseau cible comporte six zones. La règle par défaut est : **tout ce qui n'est pas autorisé est interdit**.
+Le réseau cible comporte six zones. Chaque serveur a en plus une **interface d'administration** en `10.20.99.0/24` (par exemple `10.20.99.10` pour `srv-web`), non représentée pour garder un schéma lisible. Le collecteur de journaux se place dans cette même zone. La règle par défaut est : **tout ce qui n'est pas autorisé est interdit**.
 
 **Travail demandé**
 
@@ -212,6 +212,7 @@ Le réseau cible comporte six zones. La règle par défaut est : **tout ce qui n
 | 8 | Serveurs et DMZ | Sauvegarde (`srv-sauv`) | Tous |
 | 9 | Visiteurs | Internet | TCP 80, 443 |
 | 10 | Administration | Internet | Tous |
+| 11 | Serveurs et DMZ | Collecteur de journaux (administration) | TCP 6514 (syslog chiffré) |
 
 ??? success "Corrigé du cas 3"
     **1.** Toutes : `srv-bdd`, `srv-ad` et surtout `srv-sauv`. Un rançongiciel cherche les sauvegardes pour empêcher la restauration.
@@ -228,6 +229,7 @@ Le réseau cible comporte six zones. La règle par défaut est : **tout ce qui n
     | 8 | **Bloquer** | Un serveur compromis ne doit pas pouvoir effacer les sauvegardes |
     | 9 | Autoriser | Et rien d'autre : aucun accès aux zones internes (il faut aussi prévoir le DNS) |
     | 10 | **Bloquer** | Mesure 27. Les mises à jour passent par un serveur relais |
+    | 11 | Autoriser | Vers cette machine et ce port seulement : les journaux partent en temps réel |
 
 !!! question "Et la sauvegarde hors ligne ?"
     Le cloisonnement ralentit un attaquant, il ne l'arrête pas toujours. Il faut garder au moins une copie **hors ligne** ou **non modifiable**, et tester régulièrement la restauration. Voir [comprendre la sauvegarde](../veeam/01-comprendre-la-sauvegarde.md).
