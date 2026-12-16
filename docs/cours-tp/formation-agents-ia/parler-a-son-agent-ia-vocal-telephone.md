@@ -1,5 +1,5 @@
 ---
-title: "Parler à son agent IA : messages vocaux sur WhatsApp ou Telegram, mode vocal et appels téléphoniques"
+title: "Parler à son agent IA : messages vocaux sur WhatsApp ou Telegram, mode vocal et agents téléphoniques"
 date: 2026-12-15
 author: Nicolas BODAINE
 tags:
@@ -25,7 +25,7 @@ status: publié
 # Parler à son agent IA
 
 !!! abstract "Résumé"
-    Plus besoin de taper au clavier : on peut aujourd'hui **envoyer un message vocal** à son agent sur WhatsApp ou Telegram, **discuter de vive voix** avec une application d'IA en temps réel, et même laisser un agent **téléphoner à votre place** à un commerce. Ces trois usages sont souvent confondus. Cet article les distingue clairement, explique ce qui se passe techniquement (transcription, synthèse vocale), donne des exemples concrets et rappelle les règles de vie privée à respecter.
+    Plus besoin de taper au clavier : on peut aujourd'hui **envoyer un message vocal** à son agent sur WhatsApp ou Telegram, **discuter de vive voix** avec une application d'IA en temps réel, comme au téléphone, ou encore confier le **standard téléphonique** d'une entreprise à un agent vocal. Ces trois usages sont souvent confondus. Cet article les distingue clairement, explique ce qui se passe techniquement (transcription, synthèse vocale), donne des exemples concrets et rappelle les règles de vie privée à respecter.
 
 | Propriété | Valeur |
 |-----------|--------|
@@ -58,7 +58,7 @@ Nous parlons environ trois fois plus vite que nous ne tapons sur un téléphone.
 
 Les agents IA savent désormais **comprendre la voix** et, pour certains, **répondre à voix haute**. Mais derrière l'expression « parler à son IA », il y a **trois situations bien différentes**.
 
-![Trois colonnes. Message vocal sur WhatsApp ou Telegram : vous enregistrez un vocal, l'agent le transcrit, agit, puis répond par écrit ou en vocal ; exemples Hermes, OpenClaw ; en différé comme un SMS. Mode vocal en direct dans l'application : vous parlez, il répond à voix haute, vous pouvez l'interrompre ; exemples ChatGPT, Claude, Gemini Live ; en temps réel comme un appel. Appel sortant : l'agent appelle un commerce, s'annonce comme une IA et vous rapporte le résultat ; exemple ChatGPT Dots en test limité en décembre 2026 ; vous n'êtes pas au bout du fil.](images/parler-a-son-agent-ia-vocal-telephone/schema-trois-facons-parler-agent.svg){ loading=lazy }
+![Trois colonnes. Message vocal sur WhatsApp ou Telegram : vous enregistrez un vocal, l'agent le transcrit, agit, puis répond par écrit ou en vocal ; exemples Hermes, OpenClaw ; en différé comme un SMS. Mode vocal en direct dans l'application : vous parlez, il répond à voix haute, vous pouvez l'interrompre ; exemples ChatGPT (et ses Dots), Claude, Gemini Live ; en temps réel comme un appel, mais sans véritable appel téléphonique. Agent téléphonique pour une entreprise : un client appelle un vrai numéro, l'IA décroche, répond et peut prendre un rendez-vous ; exemples Vapi, Retell AI, ElevenLabs Agents ; un vrai appel téléphonique.](images/parler-a-son-agent-ia-vocal-telephone/schema-trois-facons-parler-agent.svg){ loading=lazy }
 /// caption
 Trois usages de la voix à ne pas confondre.
 ///
@@ -73,7 +73,7 @@ Accroches :
 Message clé : on peut envoyer un message vocal à son agent sur WhatsApp ou Telegram, exactement comme à un collègue ; il le comprend, agit, puis répond.
 -->
 
-Certains agents vivent **dans vos messageries**. C'est le cas de **Hermes Agent** (open source, à installer soi-même) : une fois relié à votre compte, il apparaît comme un contact dans **Telegram**, **WhatsApp**, Discord, Signal ou Slack. Vous lui écrivez… ou vous lui envoyez un **message vocal**, exactement comme à un ami.
+Certains agents vivent **dans vos messageries**. C'est le cas de **Hermes Agent** (open source, à installer soi-même) : une fois relié à votre messagerie, il apparaît comme un contact dans **Telegram**, **WhatsApp**, Discord, Signal ou Slack. Vous lui écrivez… ou vous lui envoyez un **message vocal**, exactement comme à un ami.
 
 C'est un échange **asynchrone** (en différé) : vous envoyez le vocal, vous rangez votre téléphone, et l'agent vous répond quand il a terminé, quelques secondes ou quelques minutes plus tard.
 
@@ -167,7 +167,14 @@ On le trouve notamment dans :
 - **Claude** (Anthropic) : le mode vocal de l'application ;
 - **Gemini Live** (Google) : la conversation vocale de Gemini sur téléphone ;
 - **Google Antigravity** : la plateforme de développement de Google a reçu un **mode vocal** en novembre 2026, pour piloter ses agents de code à la voix ;
-- **Le Chat** (Mistral AI) propose aussi la dictée vocale.
+- **Le Chat** (Mistral AI) permet aussi de lui parler au lieu de taper (dictée vocale), ce qui n'est pas tout à fait une conversation orale en temps réel.
+
+### Les « appels » avec un Dot de ChatGPT
+
+Avec les **ChatGPT Dots** (les agents proactifs d'OpenAI, présentés dans [Les agents autonomes et proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md)), on peut aussi **discuter de vive voix avec son Dot**, en temps réel, comme si on lui passait un coup de téléphone : on lui parle, il répond à voix haute, on peut lui couper la parole.
+
+!!! warning "Ce n'est pas un véritable appel téléphonique"
+    Malgré la ressemblance, aucun numéro n'est composé : la conversation se fait **dans l'application ChatGPT**, pas sur le réseau téléphonique. C'est donc une conversation vocale en temps réel, de la même famille que le mode vocal décrit ci-dessus, et non un appel passé par l'agent à quelqu'un d'autre.
 
 !!! info "Différence avec le message vocal"
     Le mode vocal est **synchrone** : vous restez dans l'application pendant toute la conversation, comme lors d'un appel. Le message vocal est **asynchrone** : vous l'envoyez et vous passez à autre chose. Le premier est idéal pour **réfléchir à voix haute**, s'entraîner à un entretien d'embauche ou pratiquer une langue étrangère ; le second pour **déléguer une tâche** rapidement.
@@ -177,31 +184,7 @@ On le trouve notamment dans :
     - Pratiquer l'anglais avant un voyage.
     - Faire le point sur une idée de projet en marchant, puis demander un résumé écrit à la fin.
 
-## Troisième cas : l'agent qui téléphone à votre place
-
-<!-- NOTE DE RÉDACTION — Vidéo
-Accroches :
-- « ChatGPT va bientôt passer vos coups de fil à votre place. »
-- « Vous détestez téléphoner ? Une IA peut appeler le restaurant pour vous. »
-- « Attention : ce n'est PAS vous qui appelez l'IA. C'est l'IA qui appelle. »
-Message clé : certains agents, comme ChatGPT Dots en test, peuvent appeler un commerce à votre place en s'annonçant comme une IA, puis vous rapporter le résultat.
--->
-
-C'est le cas le plus récent et le plus surprenant : **l'agent prend le téléphone à votre place** pour appeler une entreprise ou un commerce. Vous n'êtes pas au bout du fil : c'est l'IA qui parle avec la personne, puis qui vous rapporte le résultat.
-
-En décembre 2026, OpenAI **teste** cette capacité avec un petit groupe d'utilisateurs de ses **ChatGPT Dots** (ses agents proactifs). Ce qu'on en sait :
-
-- l'agent **s'annonce toujours comme un agent IA** qui appelle pour le compte de quelqu'un ;
-- l'accès est **limité à un petit groupe de testeurs** : OpenAI n'a pas encore dit quand ni pour quelles offres la fonction sera ouverte ;
-- plusieurs questions restent ouvertes : faudra-t-il approuver chaque appel ? Les conversations seront-elles enregistrées ? Depuis quel numéro ?
-
-!!! example "Ce que cela permettrait"
-    *« Appelle la pizzeria Da Marco et réserve une table pour 4 vendredi à 20 h. »* — *« Appelle mon opérateur et demande pourquoi ma facture a augmenté. »* — *« Appelle trois plombiers du quartier et demande s'ils peuvent passer cette semaine. »*
-
-!!! warning "À ne pas confondre"
-    Ici, **ce n'est pas vous qui appelez l'IA** pour lui parler : c'est l'IA qui **appelle quelqu'un d'autre**. Pour parler vous-même de vive voix à ChatGPT, c'est le **mode vocal** décrit plus haut. Meta propose déjà un service comparable (appels à des commerces aux États-Unis avec son assistant), et d'autres éditeurs suivront sans doute.
-
-## Les agents vocaux téléphoniques pour les entreprises
+## Troisième cas : les agents vocaux téléphoniques des entreprises
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
@@ -211,7 +194,7 @@ Accroches :
 Message clé : des plateformes permettent de créer des agents vocaux qui répondent ou appellent au téléphone pour une entreprise, à utiliser avec prudence et transparence.
 -->
 
-Côté entreprises, il existe des plateformes spécialisées pour créer des **agents vocaux téléphoniques** : un numéro de téléphone relié à une IA qui **répond aux appels** (prise de rendez-vous, questions fréquentes, horaires) ou qui **appelle** (rappel de rendez-vous, confirmation de commande).
+Ici, il s'agit cette fois de **vrais appels téléphoniques**. Côté entreprises, il existe des plateformes spécialisées pour créer des **agents vocaux téléphoniques** : un numéro de téléphone relié à une IA qui **répond aux appels** (prise de rendez-vous, questions fréquentes, horaires) ou qui **appelle** (rappel de rendez-vous, confirmation de commande).
 
 !!! tip "Outils similaires"
     Parmi les plateformes connues : **Vapi**, **Retell AI**, **ElevenLabs Agents**, ou encore les briques vocales des grands fournisseurs de cloud. Elles demandent un minimum de configuration technique et se paient généralement à la minute.
@@ -224,7 +207,7 @@ Côté entreprises, il existe des plateformes spécialisées pour créer des **a
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
 - « Vos vocaux envoyés à une IA : où vont-ils ? »
-- « Une IA qui appelle quelqu'un doit-elle le dire ? Oui. »
+- « Une IA qui parle à vos clients doit-elle le dire ? Oui. »
 - « 3 règles de vie privée avant de parler à votre agent IA. »
 Message clé : la voix est une donnée personnelle ; il faut savoir où elle est traitée, prévenir les personnes concernées et préférer les traitements locaux pour les sujets sensibles.
 -->
@@ -237,7 +220,9 @@ Quand vous envoyez un vocal à un agent, l'audio passe généralement par **plus
 
 ### Prévenir les personnes concernées
 
-Si votre agent **enregistre ou transcrit une conversation** avec d'autres personnes (une réunion, un appel), elles doivent en être **informées**. Le **RGPD** (le règlement européen sur la protection des données) impose de la transparence sur l'utilisation des données personnelles. Un agent qui téléphone doit **dire qu'il est une IA** : c'est d'ailleurs ce que prévoit OpenAI pour ses Dots, et les règles européennes sur l'IA vont dans le sens de cette transparence.
+Si votre agent **enregistre ou transcrit une conversation** avec d'autres personnes (une réunion, un appel), elles doivent en être **informées**, et il faut leur **demander leur accord**. Le **RGPD** (le règlement européen sur la protection des données) impose de la transparence sur l'utilisation des données personnelles, et en France, enregistrer les paroles d'une personne à son insu dans un cadre privé est même un **délit**.
+
+De même, un agent qui parle au téléphone avec des clients doit **dire qu'il est une IA** : le règlement européen sur l'IA (*AI Act*) impose d'informer une personne qu'elle échange avec une IA, sauf si c'est évident.
 
 ### Ne pas tout dicter à voix haute
 
@@ -247,18 +232,17 @@ Si votre agent **enregistre ou transcrit une conversation** avec d'autres person
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Vocal, mode vocal, appel : le tableau qui résume tout. »
+- « Vocal, mode vocal, agent téléphonique : le tableau qui résume tout. »
 - « Enregistrez ce récap avant de parler à votre IA. »
 - « Les 3 façons de parler à une IA en une image. »
-Message clé : message vocal (différé, pour déléguer), mode vocal (temps réel, pour échanger), appel sortant (l'agent appelle un tiers pour vous).
+Message clé : message vocal (différé, pour déléguer), mode vocal (temps réel, pour échanger, y compris les « appels » avec un Dot), agent téléphonique d'entreprise (un vrai numéro qui répond aux clients).
 -->
 
 | Usage | Qui parle à qui | Quand | Exemples d'outils | Idéal pour |
 |---|---|---|---|---|
 | **Message vocal** sur messagerie | Vous → l'agent | En différé | Hermes, OpenClaw (Telegram, WhatsApp…) | Déléguer une tâche en 10 secondes |
-| **Mode vocal** en direct | Vous ↔ l'IA | En temps réel | ChatGPT, Claude, Gemini Live, Antigravity | Réfléchir à voix haute, s'entraîner |
-| **Appel sortant** | L'agent → un commerce | Pendant que vous faites autre chose | ChatGPT Dots (test limité, déc. 2026) | Réserver, demander une information |
-| **Agent téléphonique d'entreprise** | Les clients ↔ l'agent | 24 h sur 24 | Vapi, Retell AI, ElevenLabs Agents | Standard, prise de rendez-vous |
+| **Mode vocal** en direct | Vous ↔ l'IA | En temps réel | ChatGPT (et ses Dots), Claude, Gemini Live, Antigravity | Réfléchir à voix haute, s'entraîner |
+| **Agent téléphonique d'entreprise** (vrai appel) | Les clients ↔ l'agent | 24 h sur 24 | Vapi, Retell AI, ElevenLabs Agents | Standard, prise de rendez-vous |
 
 ## Glossaire
 
@@ -272,7 +256,7 @@ Synthèse vocale (TTS)
 :   Transformation d'un texte en voix, pour que l'agent puisse répondre à l'oral.
 
 Mode vocal
-:   Conversation orale en temps réel avec une application d'IA, que l'on peut interrompre comme une personne.
+:   Conversation orale en temps réel avec une application d'IA, que l'on peut interrompre comme une personne. Les « appels » avec un Dot de ChatGPT en font partie : ce ne sont pas de vrais appels téléphoniques.
 
 Synchrone / asynchrone
 :   Synchrone : les deux interlocuteurs sont présents en même temps (un appel). Asynchrone : chacun répond quand il peut (un SMS, un vocal).
@@ -286,16 +270,16 @@ Tous les termes de la formation sont réunis dans [le glossaire complet](glossai
 
 1. Quelle est la différence entre envoyer un message vocal à Hermes sur Telegram et utiliser le mode vocal de ChatGPT ?
 2. Quelles sont les deux technologies qui permettent à un agent de comprendre un vocal puis de répondre à voix haute ?
-3. Une amie vous dit : « Avec Dot, j'appelle ChatGPT au téléphone pour lui parler. » Qu'est-ce qui est inexact dans cette phrase (état en décembre 2026) ?
+3. Une amie vous dit : « Avec mon Dot, je passe un vrai coup de téléphone à ChatGPT, comme à n'importe quel numéro. » Qu'est-ce qui est inexact dans cette phrase ?
 4. Pourquoi peut-il être intéressant de transcrire ses vocaux localement ?
 5. Votre agent enregistre une réunion avec deux clients. Que devez-vous faire ?
 
 ??? success "Corrigé"
     1. Le **message vocal** est **asynchrone** : vous l'envoyez, l'agent le traite et répond plus tard, idéal pour déléguer une tâche. Le **mode vocal** est une conversation **en temps réel** dans l'application, comme un appel.
     2. La **transcription** (reconnaissance vocale, par exemple Whisper) pour transformer la voix en texte, et la **synthèse vocale** pour transformer la réponse écrite en voix.
-    3. Avec la fonction testée par OpenAI, ce n'est pas vous qui appelez ChatGPT : c'est un **Dot qui appelle un commerce à votre place**, en s'annonçant comme une IA, et cette fonction n'est ouverte qu'à **un petit groupe de testeurs**. Pour parler de vive voix à ChatGPT, on utilise le **mode vocal** de l'application.
+    3. Ce n'est **pas un véritable appel téléphonique** : aucun numéro n'est composé. Votre amie discute avec son Dot **de vive voix et en temps réel, dans l'application ChatGPT**, ce qui ressemble à un appel, mais passe par l'application et non par le réseau téléphonique.
     4. Parce que l'audio ne quitte pas votre machine : c'est préférable pour les sujets sensibles (santé, juridique, données de clients), et cela ne dépend d'aucun service extérieur.
-    5. **Informer les participants** que la réunion est enregistrée et transcrite (et idéalement obtenir leur accord), conformément aux exigences de transparence du RGPD.
+    5. **Informer les participants** que la réunion est enregistrée et transcrite, et **obtenir leur accord** avant de commencer, conformément aux exigences de transparence du RGPD (en France, enregistrer quelqu'un à son insu peut même constituer un délit).
 
 ## Ressources
 
