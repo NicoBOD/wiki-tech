@@ -421,7 +421,7 @@ Terminal
 Moindre privilège
 :   Principe de sécurité : ne donner que les droits strictement nécessaires à une tâche.
 
-Retrouvez tous les termes de la formation dans [le glossaire complet](glossaire-ia.md).
+Retrouvez les principaux termes de la formation dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 

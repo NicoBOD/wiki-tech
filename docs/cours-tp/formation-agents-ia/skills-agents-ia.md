@@ -342,7 +342,7 @@ Plugin
 Injection de prompt
 :   Instructions malveillantes cachées dans un contenu (page web, document, skill) que l'agent lit et risque d'exécuter.
 
-Retrouvez tous les termes de la formation dans [le glossaire complet](glossaire-ia.md).
+Retrouvez les principaux termes de la formation dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 
