@@ -5785,7 +5785,7 @@
 </tr>
 <tr>
 <td><strong>Clé API</strong></td>
-<td>Un code secret qui identifie l'agent auprès d'un service</td>
+<td>Un code secret qui identifie votre compte (ou votre programme) auprès d'un service</td>
 <td>Un <strong>badge d'accès</strong></td>
 </tr>
 <tr>
@@ -5800,7 +5800,7 @@
 </tr>
 </tbody>
 </table>
-<p>Ces moyens se <strong>combinent</strong> souvent : un connecteur MCP utilise en coulisses une connexion OAuth ou une clé API ; une CLI se connecte avec OAuth.</p>
+<p>Ces moyens se <strong>combinent</strong> souvent : un connecteur MCP utilise en coulisses une connexion OAuth ou une clé API ; une CLI se connecte le plus souvent avec OAuth (parfois avec une clé).</p>
 <p>Et quand rien de tout cela n'existe, l'agent peut encore <strong>utiliser un navigateur</strong> comme un humain (voir <a href="../agents-ia-navigateur-web/">Les agents IA et le navigateur web</a>).</p>
 <figure>
 <p><img alt="L'agent IA au centre, relié à quatre types de connexion : MCP (prise universelle), clé API (badge), OAuth (autorisation sans mot de passe) et CLI (commandes dans un terminal) ; autour, les services qu'il peut atteindre : Gmail, Google Drive, Google Agenda, Canva, Notion, Slack, GitHub, Microsoft 365, Google Cloud, Azure, AWS et Stripe ; en bas, le navigateur en dernier recours" loading="lazy" src="../images/connecter-agent-ia-applications-mcp-api-oauth-cli/schema-agent-connexions-saas.svg" /></p>
@@ -5811,18 +5811,18 @@
 <h2 id="le-mcp-la-prise-universelle-des-ia">Le MCP : la prise universelle des IA<a class="headerlink" href="#le-mcp-la-prise-universelle-des-ia" title="Permanent link">&para;</a></h2>
 <p>Le <strong>MCP</strong> (<em>Model Context Protocol</em>, « protocole de contexte pour modèles ») est un <strong>standard ouvert</strong> lancé par Anthropic fin 2024. Fin 2025, il a été confié à une fondation neutre de la <strong>Linux Foundation</strong> (l'<em>Agentic AI Foundation</em>). Il est aujourd'hui adopté par OpenAI, Google, Microsoft, Mistral et la plupart des outils d'IA.</p>
 <h3 id="le-probleme-quil-resout">Le problème qu'il résout<a class="headerlink" href="#le-probleme-quil-resout" title="Permanent link">&para;</a></h3>
-<p>Avant le MCP, chaque outil d'IA devait développer <strong>sa propre</strong> connexion à Gmail, <strong>sa propre</strong> connexion à GitHub, etc. Avec le MCP, un service écrit <strong>un seul</strong> connecteur, appelé <strong>serveur MCP</strong>, et tous les agents compatibles peuvent l'utiliser.</p>
+<p>Avant le MCP, chaque outil d'IA devait développer <strong>sa propre</strong> connexion à Gmail, <strong>sa propre</strong> connexion à GitHub, etc. Avec le MCP, un service écrit <strong>un seul</strong> connecteur, appelé <strong>serveur MCP</strong>, et tous les agents compatibles peuvent l'utiliser. Côté agent, la partie qui se branche sur ces serveurs s'appelle le <strong>client MCP</strong> : il est intégré à Claude, ChatGPT, Vibe, Claude Code, Codex, etc.</p>
 <div class="admonition info">
 <p class="admonition-title">Analogie</p>
 <p>Avant l'USB-C, chaque téléphone avait son chargeur. Avec l'USB-C, un seul câble marche partout. Le MCP fait la même chose entre les IA et les services : <strong>un connecteur, tous les agents</strong>.</p>
 </div>
 <h3 id="comment-ca-marche-simplement">Comment ça marche, simplement<a class="headerlink" href="#comment-ca-marche-simplement" title="Permanent link">&para;</a></h3>
-<p>Un serveur MCP présente à l'agent une <strong>liste d'outils</strong>, avec une description pour chacun. Par exemple, pour un serveur MCP d'agenda :</p>
+<p>Un serveur MCP présente surtout à l'agent une <strong>liste d'outils</strong>, avec une description pour chacun (il peut aussi fournir des documents ou des modèles de consignes). Par exemple, pour un serveur MCP d'agenda :</p>
 <ul>
 <li><code>lister_evenements</code> — « Liste les événements entre deux dates » ;</li>
 <li><code>creer_evenement</code> — « Crée un événement avec un titre, une date et des invités ».</li>
 </ul>
-<p>Quand vous dites « Ajoute un rendez-vous jeudi 10 h », l'agent voit qu'il dispose de l'outil <code>creer_evenement</code>, l'appelle avec les bons paramètres, et vous montre le résultat. Selon les réglages, il vous <strong>demande confirmation</strong> avant.</p>
+<p>Quand vous dites « Ajoute un rendez-vous jeudi 10 h », l'agent voit qu'il dispose de l'outil <code>creer_evenement</code>, l'appelle avec les bons paramètres, et vous montre le résultat. Selon les réglages, il vous <strong>demande confirmation</strong> avant. C'est toujours le modèle qui décide d'appeler un outil : le MCP ne fait que lui présenter les outils disponibles et transmettre ses demandes.</p>
 <h3 id="mcp-local-ou-mcp-distant">MCP local ou MCP distant<a class="headerlink" href="#mcp-local-ou-mcp-distant" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -5845,10 +5845,11 @@
 </tr>
 </tbody>
 </table>
+<p>Techniquement, un MCP local dialogue avec l'agent directement sur votre machine, tandis qu'un MCP distant est joint par Internet, comme un site web (en HTTP).</p>
 <p>Les MCP distants se connectent le plus souvent avec <strong>OAuth</strong> : vous cliquez sur « Connecter », une page officielle du service s'ouvre, vous acceptez, et c'est fait.</p>
 <div class="admonition warning">
 <p class="admonition-title">Un MCP peut être dangereux</p>
-<p>Un serveur MCP local est un <strong>programme</strong> qui tourne sur votre machine. Comme pour les <a href="../skills-agents-ia/">skills</a>, on n'installe que des serveurs MCP <strong>officiels ou de confiance</strong>.</p>
+<p>Un serveur MCP local est un <strong>programme</strong> qui tourne sur votre machine. Un serveur MCP distant, lui, reçoit les données que l'agent lui transmet, et les descriptions de ses outils peuvent contenir des consignes piégées (injection de prompt). Comme pour les <a href="../skills-agents-ia/">skills</a>, on n'ajoute que des serveurs MCP <strong>officiels ou de confiance</strong>.</p>
 </div>
 <h2 id="la-cle-api-le-badge-dacces">La clé API : le badge d'accès<a class="headerlink" href="#la-cle-api-le-badge-dacces" title="Permanent link">&para;</a></h2>
 <h3 id="dabord-une-api">D'abord, une API<a class="headerlink" href="#dabord-une-api" title="Permanent link">&para;</a></h3>
@@ -5859,24 +5860,25 @@
 </div>
 <h3 id="puis-la-cle-api">Puis, la clé API<a class="headerlink" href="#puis-la-cle-api" title="Permanent link">&para;</a></h3>
 <p>Une <strong>clé API</strong> est un <strong>long code secret</strong> (par exemple <code>sk-…</code> suivi de dizaines de caractères) que le service vous donne et qui dit : « Celui qui présente ce code a le droit d'utiliser l'API au nom de ce compte ».</p>
-<p>On génère une clé API dans les <strong>paramètres développeur</strong> du service : console d'OpenAI, d'Anthropic, Google AI Studio, tableau de bord Stripe, paramètres d'un CRM… On peut souvent lui donner un <strong>nom</strong>, des <strong>droits limités</strong> (lecture seule par exemple) et une <strong>date d'expiration</strong>.</p>
+<p>On génère une clé API dans les <strong>paramètres développeur</strong> du service : console d'OpenAI, d'Anthropic, Google AI Studio, tableau de bord Stripe, paramètres d'un CRM… On peut souvent lui donner un <strong>nom</strong> et, selon les services, des <strong>droits limités</strong> (lecture seule par exemple) et une <strong>date d'expiration</strong>. La clé n'est souvent affichée <strong>qu'une seule fois</strong>, au moment de sa création.</p>
 <div class="admonition danger">
 <p class="admonition-title">Une clé API = un mot de passe</p>
 <ul>
 <li>Celui qui a la clé peut agir <strong>à votre place</strong>, et parfois <strong>dépenser votre argent</strong> (une clé d'API d'IA est facturée à l'usage).</li>
 <li>On ne la colle <strong>jamais</strong> dans une conversation, un e-mail, un document partagé ou un dépôt GitHub.</li>
 <li>On la range dans un <strong>coffre-fort de secrets</strong> que l'agent peut utiliser sans la voir : voir <a href="../secrets-agents-ia-openbao-infisical/">Les secrets et les agents IA</a>.</li>
+<li>Si une clé a fuité (ou au moindre doute), on la <strong>supprime</strong> immédiatement dans les paramètres du service et on en crée une nouvelle.</li>
 </ul>
 </div>
 <h2 id="loauth-autoriser-sans-donner-son-mot-de-passe">L'OAuth : autoriser sans donner son mot de passe<a class="headerlink" href="#loauth-autoriser-sans-donner-son-mot-de-passe" title="Permanent link">&para;</a></h2>
-<p>Vous connaissez déjà l'OAuth : c'est ce qui se passe quand vous cliquez sur <strong>« Se connecter avec Google »</strong> ou <strong>« Se connecter avec Microsoft »</strong>.</p>
+<p>Vous connaissez déjà l'OAuth : c'est le mécanisme utilisé quand vous cliquez sur <strong>« Se connecter avec Google »</strong> ou <strong>« Se connecter avec Microsoft »</strong> (techniquement, ces boutons de connexion utilisent une variante bâtie sur OAuth). Pour un agent, l'OAuth sert à <strong>autoriser</strong> un accès précis à votre compte.</p>
 <h3 id="comment-ca-se-passe">Comment ça se passe<a class="headerlink" href="#comment-ca-se-passe" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Dans votre agent, vous cliquez sur <strong>« Connecter Gmail »</strong>.</li>
-<li>Une page <strong>officielle de Google</strong> s'ouvre (vérifiez l'adresse : <code>accounts.google.com</code>). C'est <strong>à Google</strong> que vous donnez votre mot de passe, pas à l'agent.</li>
+<li>Une page <strong>officielle de Google</strong> s'ouvre (vérifiez l'adresse : <code>accounts.google.com</code>). C'est <strong>à Google</strong> que vous donnez votre mot de passe (si vous n'êtes pas déjà connecté), pas à l'agent.</li>
 <li>Google affiche la liste de ce que l'agent demande : « Lire vos e-mails », « Créer des brouillons »… Ce sont les <strong>portées</strong> (<em>scopes</em>) de l'autorisation.</li>
 <li>Vous acceptez (ou refusez).</li>
-<li>Google remet à l'agent un <strong>jeton d'accès</strong> (<em>token</em>) : un laissez-passer limité aux portées acceptées, souvent valable peu de temps et renouvelé automatiquement.</li>
+<li>Google remet à l'agent un <strong>jeton d'accès</strong> (<em>token</em>) : un laissez-passer limité aux portées acceptées, souvent valable peu de temps et renouvelé automatiquement tant que vous ne retirez pas l'autorisation.</li>
 </ol>
 <figure>
 <p><img alt="Le parcours OAuth : l'utilisateur clique sur Connecter dans l'agent ; la page officielle du service s'ouvre et l'utilisateur y saisit son mot de passe ; le service affiche les autorisations demandées (lire les e-mails, créer des brouillons) ; l'utilisateur accepte ; le service remet à l'agent un jeton limité à ces autorisations ; l'agent n'a jamais vu le mot de passe, et l'utilisateur peut révoquer le jeton à tout moment" loading="lazy" src="../images/connecter-agent-ia-applications-mcp-api-oauth-cli/schema-parcours-oauth.svg" /></p>
@@ -5913,7 +5915,7 @@
 <tr>
 <td><code>gh</code></td>
 <td>GitHub</td>
-<td><code>gh issue create --title "Bug sur la page contact"</code></td>
+<td><code>gh issue create --title "Bug sur la page contact" --body "…"</code></td>
 </tr>
 <tr>
 <td><code>gcloud</code></td>
@@ -5928,7 +5930,7 @@
 <tr>
 <td><code>aws</code></td>
 <td>Amazon Web Services</td>
-<td><code>aws s3 ls</code> (lister les espaces de stockage)</td>
+<td><code>aws s3 ls</code> (lister les espaces de stockage S3)</td>
 </tr>
 <tr>
 <td><code>m365</code></td>
@@ -5938,7 +5940,11 @@
 </tbody>
 </table>
 <p>Pourquoi c'est important pour les agents ? Les <strong>agents avec harness</strong> comme Claude Code, Codex ou Antigravity (voir <a href="../agents-ia-harness-claude-code-codex-antigravity/">Les agents IA avec harness</a>) savent utiliser un terminal. Pour eux, une CLI est un outil <strong>rapide, précis et bien documenté</strong>. Souvent, une seule ligne suffit là où il faudrait dix clics.</p>
-<p>La connexion d'une CLI au service se fait en général <strong>une fois</strong>, par OAuth : <code>gh auth login</code>, <code>gcloud auth login</code>, <code>az login</code> ouvrent la page de connexion officielle dans votre navigateur.</p>
+<p>La connexion d'une CLI au service se fait en général <strong>une fois</strong>, souvent par OAuth : <code>gh auth login</code>, <code>gcloud auth login</code>, <code>az login</code> ouvrent la page de connexion officielle dans votre navigateur. La CLI garde ensuite cette connexion sur votre ordinateur.</p>
+<div class="admonition warning">
+<p class="admonition-title">Une CLI connectée agit avec vos droits</p>
+<p>Un agent qui utilise une CLI connectée à <strong>votre</strong> compte peut faire tout ce que ce compte a le droit de faire : supprimer un dépôt, éteindre un serveur, créer des ressources payantes… Pour un agent, préférez un compte ou un rôle aux <strong>droits limités</strong>, et gardez la confirmation des commandes activée.</p>
+</div>
 <div class="admonition tip">
 <p class="admonition-title">Pour aller plus loin</p>
 <p>Sur le wiki : <a href="../../../cloud/installer-configurer-aws-cli/">Configurer et utiliser AWS CLI</a> et <a href="../../../cloud/deployer-application-docker-google-cloud-run/">Déployer une application avec Google Cloud Run</a>.</p>
@@ -5988,7 +5994,7 @@
 </tr>
 <tr>
 <td><strong>GitHub</strong></td>
-<td>Lire du code, ouvrir et commenter des tickets, créer des demandes de fusion</td>
+<td>Lire du code, ouvrir et commenter des tickets, créer des demandes de fusion (<em>pull requests</em>)</td>
 <td>Serveur MCP officiel, CLI <code>gh</code></td>
 </tr>
 <tr>
@@ -6025,19 +6031,19 @@
 </div>
 <h2 id="les-connecteurs-integres-des-chatbots">Les connecteurs intégrés des chatbots<a class="headerlink" href="#les-connecteurs-integres-des-chatbots" title="Permanent link">&para;</a></h2>
 <p>Pas besoin d'être technicien pour commencer : les grands chatbots proposent des <strong>connecteurs prêts à l'emploi</strong>, qui s'activent en quelques clics dans les paramètres.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Claude (Anthropic)</label><label for="__tabbed_1_2">ChatGPT (OpenAI)</label><label for="__tabbed_1_3">Gemini (Google)</label><label for="__tabbed_1_4">Le Chat (Mistral AI)</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Claude (Anthropic)</label><label for="__tabbed_1_2">ChatGPT (OpenAI)</label><label for="__tabbed_1_3">Gemini (Google)</label><label for="__tabbed_1_4">Vibe, ex-Le Chat (Mistral AI)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Rubrique <strong>Connecteurs</strong> : Gmail, Google Drive, Google Agenda, Microsoft 365, Canva, Notion, Slack, GitHub et bien d'autres, plus la possibilité d'ajouter un <strong>connecteur personnalisé</strong> en donnant l'adresse d'un serveur MCP distant.</p>
 </div>
 <div class="tabbed-block">
-<p>Rubrique <strong>Applications / connecteurs</strong> : Gmail, Google Drive, Google Agenda, Outlook, SharePoint, GitHub, Canva, Notion… Les offres professionnelles peuvent ajouter leurs propres connecteurs MCP.</p>
+<p>Rubrique <strong>Applications / connecteurs</strong> : Gmail, Google Drive, Google Agenda, Outlook, SharePoint, GitHub, Canva, Notion… Ajouter ses propres connecteurs MCP (un serveur MCP personnalisé) est réservé aux offres <strong>Business et Enterprise/Edu</strong>, sur la version web, et se fait par l'administrateur de l'espace.</p>
 </div>
 <div class="tabbed-block">
-<p>Connexion naturelle aux services Google (Gmail, Drive, Agenda, Docs, YouTube, Maps) via les <strong>applications</strong> de Gemini, et à d'autres services selon les offres.</p>
+<p>Connexion naturelle aux services Google (Gmail, Drive, Agenda, Docs, YouTube, Maps) via les <strong>applications connectées</strong> de Gemini. L'ajout d'un serveur MCP personnalisé existe, mais il est pour l'instant réservé aux États-Unis (en anglais).</p>
 </div>
 <div class="tabbed-block">
-<p>Plus de 20 connecteurs basés sur le MCP (GitHub, Notion, Stripe, Gmail, Google Drive…), et la possibilité pour une entreprise d'ajouter ses propres connecteurs MCP.</p>
+<p>Plus de 100 connecteurs basés sur le MCP (GitHub, Notion, Gmail, Google Drive, Outlook, SharePoint, Slack…), et la possibilité pour une entreprise d'ajouter ses propres connecteurs MCP.</p>
 </div>
 </div>
 </div>
@@ -6165,8 +6171,10 @@
 <dd>Standard ouvert qui permet à un agent IA d'utiliser les outils d'un service grâce à un connecteur appelé serveur MCP.</dd>
 <dt>Serveur MCP</dt>
 <dd>Programme, local ou distant, qui présente à l'agent une liste d'outils d'un service (créer un événement, lire un fichier…).</dd>
+<dt>Client MCP</dt>
+<dd>Partie de l'application d'IA (Claude, ChatGPT, Claude Code…) qui se branche sur les serveurs MCP et transmet les demandes de l'agent.</dd>
 <dt>API</dt>
-<dd>Porte d'entrée d'un service réservée aux programmes.</dd>
+<dd><em>Application Programming Interface</em> : porte d'entrée d'un service réservée aux programmes.</dd>
 <dt>Clé API</dt>
 <dd>Code secret qui permet à un programme d'utiliser une API au nom d'un compte.</dd>
 <dt>OAuth</dt>
@@ -6178,11 +6186,11 @@
 <dt>CLI</dt>
 <dd><em>Command Line Interface</em> : programme que l'on utilise en tapant des commandes dans un terminal.</dd>
 <dt>Terminal</dt>
-<dd>Fenêtre de texte où l'on tape des commandes (PowerShell sous Windows, Terminal sous macOS et Linux).</dd>
+<dd>Fenêtre de texte où l'on tape des commandes (Terminal Windows ou PowerShell sous Windows, application Terminal sous macOS et Linux).</dd>
 <dt>Moindre privilège</dt>
 <dd>Principe de sécurité : ne donner que les droits strictement nécessaires à une tâche.</dd>
 </dl>
-<p>Retrouvez tous les termes de la formation dans <a href="../glossaire-ia/">le glossaire complet</a>.</p>
+<p>Retrouvez les principaux termes de la formation dans <a href="../glossaire-ia/">le glossaire complet</a>.</p>
 <h2 id="questions-de-revision">Questions de révision<a class="headerlink" href="#questions-de-revision" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Qu'est-ce qu'un SaaS ? Donnez deux exemples.</li>
@@ -6196,8 +6204,8 @@
 <ol>
 <li>Un logiciel utilisé <strong>en ligne</strong>, sans installation, généralement par abonnement. Exemples : Gmail, Google Drive, Canva, Notion, Slack, Microsoft 365.</li>
 <li>Parce qu'il s'agit d'un <strong>standard universel</strong> : un service écrit un seul connecteur (serveur MCP) et tous les agents compatibles peuvent l'utiliser, comme un seul câble USB-C fonctionne avec tous les appareils.</li>
-<li><strong>Au service</strong> (par exemple à Google, sur <code>accounts.google.com</code>). L'agent ne voit jamais le mot de passe : il reçoit un <strong>jeton</strong> limité aux autorisations acceptées, et révocable.</li>
-<li>Parce que quiconque possède la clé peut utiliser le service <strong>à votre place</strong>, accéder à vos données et parfois <strong>dépenser votre argent</strong> (API facturées à l'usage).</li>
+<li><strong>Au service</strong> (par exemple à Google, sur <code>accounts.google.com</code>). L'agent ne voit jamais le mot de passe : il reçoit un <strong>jeton</strong> limité aux autorisations acceptées (les portées), et révocable.</li>
+<li>Parce que quiconque possède la clé peut utiliser le service <strong>à votre place</strong>, accéder à vos données et parfois <strong>dépenser votre argent</strong> (API facturées à l'usage). En cas de fuite, il faut la supprimer et en créer une nouvelle.</li>
 <li>Uniquement la <strong>lecture</strong> des e-mails (pas l'envoi, ni la suppression). Si vous voulez qu'il prépare des réponses, la création de <strong>brouillons</strong> au maximum, en gardant l'envoi pour vous.</li>
 </ol>
 </details>
@@ -6207,7 +6215,7 @@
 <li><a href="https://github.com/modelcontextprotocol/servers">Serveurs MCP de référence</a> — Liste de serveurs MCP officiels et communautaires</li>
 <li><a href="https://support.claude.com">Claude — utiliser les connecteurs</a> — Centre d'aide d'Anthropic</li>
 <li><a href="https://help.openai.com">ChatGPT — applications et connecteurs</a> — Centre d'aide d'OpenAI</li>
-<li><a href="https://mistral.ai/fr/news/le-chat-mcp-connectors-memories">Mistral — Le Chat, connecteurs MCP et mémoire</a> — Annonce de Mistral AI</li>
+<li><a href="https://mistral.ai/fr/news/le-chat-mcp-connectors-memories">Mistral — Vibe, connecteurs MCP et mémoire</a> — Annonce de Mistral AI</li>
 <li><a href="https://github.com/github/github-mcp-server">Serveur MCP officiel de GitHub</a> — Piloter GitHub depuis un agent</li>
 <li><a href="https://cli.github.com">GitHub CLI</a> — La CLI <code>gh</code></li>
 <li><a href="https://pnp.github.io/cli-microsoft365/">CLI for Microsoft 365</a> — La CLI <code>m365</code></li>

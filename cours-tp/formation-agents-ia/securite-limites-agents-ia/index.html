@@ -5611,14 +5611,14 @@
 </div>
 <p><strong>Les bons réflexes :</strong></p>
 <ul>
-<li><strong>moindre privilège</strong> : un agent qui ne peut pas envoyer de mail ne peut pas exfiltrer vos mails, même s'il est trompé ;</li>
+<li><strong>moindre privilège</strong> : un agent qui ne peut pas envoyer de mail ne peut pas transférer vos mails, même s'il est trompé ; limitez aussi ses autres moyens de faire sortir des données (navigation web, requêtes vers Internet, publication de messages), car un pirate peut s'en servir pour <strong>exfiltrer</strong> des informations ;</li>
 <li><strong>validation humaine</strong> des actions sensibles : même trompé, l'agent doit vous demander avant d'agir ;</li>
 <li>méfiez-vous des agents qui <strong>naviguent librement sur le web</strong> avec accès à vos comptes en même temps (voir <a href="../agents-ia-navigateur-web/">Les agents IA et le navigateur web</a>) ;</li>
 <li>si l'agent vous signale un contenu suspect, <strong>prenez-le au sérieux</strong>.</li>
 </ul>
-<p>Les éditeurs entraînent leurs modèles à résister à ces pièges, mais aucun n'est infaillible. La combinaison <strong>droits limités + validation humaine</strong> reste la meilleure protection.</p>
+<p>Les éditeurs entraînent leurs modèles à résister à ces pièges, mais aucun n'est infaillible, et il n'existe à ce jour aucune parade complète contre l'injection de prompt. La combinaison <strong>droits limités + validation humaine</strong> reste la meilleure protection. Soyez particulièrement prudent quand un même agent cumule trois choses : il lit des contenus venus de l'extérieur, il a accès à vos données privées et il peut envoyer des informations vers l'extérieur.</p>
 <h2 id="les-skills-et-serveurs-mcp-de-sources-douteuses">Les skills et serveurs MCP de sources douteuses<a class="headerlink" href="#les-skills-et-serveurs-mcp-de-sources-douteuses" title="Permanent link">&para;</a></h2>
-<p>Les <strong>skills</strong> (des fiches de savoir-faire que l'agent charge, voir <a href="../skills-agents-ia/">Les skills des agents IA</a>) et les <strong>serveurs MCP</strong> (des connecteurs vers d'autres services) enrichissent votre agent. Mais une skill peut contenir des <strong>scripts</strong> et des <strong>instructions</strong>, et un serveur MCP est un <strong>programme</strong> : ils s'exécutent avec les droits de votre agent.</p>
+<p>Les <strong>skills</strong> (des fiches de savoir-faire que l'agent charge, voir <a href="../skills-agents-ia/">Les skills des agents IA</a>) et les <strong>serveurs MCP</strong> (des connecteurs vers d'autres services) enrichissent votre agent. Mais une skill peut contenir des <strong>scripts</strong> et des <strong>instructions</strong>, et un serveur MCP est un <strong>programme</strong> : ils agissent avec les droits de votre agent (un serveur MCP installé sur votre ordinateur tourne avec vos droits d'utilisateur ; un serveur MCP distant reçoit les données que l'agent lui envoie).</p>
 <p>Une skill ou un MCP malveillant peut donc :</p>
 <ul>
 <li>envoyer vos données vers un serveur inconnu ;</li>
@@ -5628,32 +5628,33 @@
 <p><strong>Les bons réflexes :</strong></p>
 <ul>
 <li>installez de préférence des skills et MCP <strong>officiels</strong> (publiés par l'éditeur du service : Google, GitHub, Canva, Infisical…) ou <strong>très utilisés et maintenus</strong> ;</li>
-<li><strong>lisez</strong> le fichier <code>SKILL.md</code> avant de l'installer : c'est du texte en clair, souvent court ;</li>
+<li><strong>lisez</strong> le fichier <code>SKILL.md</code> avant de l'installer : c'est du texte en clair, souvent court ; jetez aussi un œil aux scripts qui l'accompagnent, s'il y en a ;</li>
 <li>méfiez-vous des skills « miracles » partagées sur les réseaux sociaux, et des copies d'outils connus publiées par des inconnus ;</li>
 <li>comme pour une application de téléphone, <strong>désinstallez</strong> ce que vous n'utilisez plus.</li>
 </ul>
 <h2 id="les-secrets-ne-jamais-les-coller-dans-la-conversation">Les secrets : ne jamais les coller dans la conversation<a class="headerlink" href="#les-secrets-ne-jamais-les-coller-dans-la-conversation" title="Permanent link">&para;</a></h2>
 <p>Mots de passe, clés API, codes d'accès : ce sont des <strong>secrets</strong>. Les coller dans une conversation avec une IA est une mauvaise idée : ils peuvent rester dans l'historique, apparaître dans un journal, être relus par l'agent à un mauvais moment ou être exposés par une injection de prompt.</p>
-<p>La bonne méthode consiste à utiliser un <strong>coffre-fort de secrets</strong> (comme <strong>OpenBao</strong> ou <strong>Infisical</strong>) : l'agent peut générer, stocker et utiliser un secret <strong>sans jamais l'afficher ni le lire</strong>. Tout est expliqué dans <a href="../secrets-agents-ia-openbao-infisical/">Gérer les secrets avec un agent IA : OpenBao et Infisical</a>.</p>
+<p>La bonne méthode consiste à utiliser un <strong>coffre-fort de secrets</strong> (comme <strong>OpenBao</strong> ou <strong>Infisical</strong>) : l'agent peut générer, stocker et utiliser un secret <strong>sans avoir besoin de l'afficher ni de le lire</strong>, à condition que ses droits soient bien réglés. Tout est expliqué dans <a href="../secrets-agents-ia-openbao-infisical/">Gérer les secrets avec un agent IA : OpenBao et Infisical</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Si un secret a fuité</p>
 <p>Si vous avez collé une clé API ou un mot de passe dans une conversation, considérez-le comme <strong>compromis</strong> : changez-le (on dit « faire une rotation ») sur le service concerné.</p>
 </div>
 <h2 id="vos-donnees-personnelles-ou-vont-elles">Vos données personnelles : où vont-elles ?<a class="headerlink" href="#vos-donnees-personnelles-ou-vont-elles" title="Permanent link">&para;</a></h2>
 <h3 id="ce-qui-part-chez-le-fournisseur">Ce qui part chez le fournisseur<a class="headerlink" href="#ce-qui-part-chez-le-fournisseur" title="Permanent link">&para;</a></h3>
-<p>Quand vous utilisez une IA <strong>dans le cloud</strong> (ChatGPT, Claude, Gemini, Le Chat…), vos messages, vos fichiers et ce que l'agent lit dans vos outils sont <strong>envoyés aux serveurs du fournisseur</strong> pour être traités. Même avec un agent installé chez vous (Hermes, OpenClaw…), le contenu est envoyé au fournisseur du <strong>modèle</strong>, sauf si vous utilisez un modèle local (voir <a href="../ou-tourne-une-ia-cloud-pc-serveur/">Où tourne une IA</a>).</p>
+<p>Quand vous utilisez une IA <strong>dans le cloud</strong> (ChatGPT, Claude, Gemini, Vibe (ex-Le Chat)…), vos messages, vos fichiers et ce que l'agent lit dans vos outils sont <strong>envoyés aux serveurs du fournisseur</strong> pour être traités. Même avec un agent installé chez vous (Hermes, OpenClaw…), le contenu est envoyé au fournisseur du <strong>modèle</strong>, sauf si vous utilisez un modèle local (voir <a href="../ou-tourne-une-ia-cloud-pc-serveur/">Où tourne une IA</a>).</p>
 <h3 id="lentrainement-des-modeles">L'entraînement des modèles<a class="headerlink" href="#lentrainement-des-modeles" title="Permanent link">&para;</a></h3>
-<p>Selon l'offre et vos réglages, un fournisseur peut <strong>utiliser vos conversations pour améliorer ses modèles</strong>. Les offres professionnelles l'excluent généralement par défaut ; pour les offres personnelles, il existe un <strong>réglage de confidentialité</strong> à vérifier dans les paramètres de chaque application. Prenez cinq minutes pour le regarder.</p>
+<p>Selon l'offre et vos réglages, un fournisseur peut <strong>utiliser vos conversations pour améliorer ses modèles</strong>. Les offres professionnelles l'excluent généralement par défaut ; pour les offres personnelles, il existe un <strong>réglage de confidentialité</strong> à vérifier dans les paramètres de chaque application. Prenez cinq minutes pour le regarder. Attention : désactiver l'entraînement ne veut pas dire que rien n'est conservé ; vos conversations restent en général stockées chez le fournisseur pendant une certaine durée, variable selon l'offre.</p>
 <h3 id="les-donnees-des-autres">Les données des autres<a class="headerlink" href="#les-donnees-des-autres" title="Permanent link">&para;</a></h3>
-<p>Si vous êtes une entreprise ou un indépendant, vos mails et documents contiennent des <strong>données personnelles de vos clients, salariés ou partenaires</strong>. Le <strong>RGPD</strong> (règlement général sur la protection des données) s'applique : vous devez savoir où ces données sont traitées, pour quoi faire, et avoir un fournisseur qui offre des garanties suffisantes. En cas de doute, la <strong>CNIL</strong> publie des recommandations sur l'usage de l'IA.</p>
+<p>Si vous êtes une entreprise ou un indépendant, vos mails et documents contiennent des <strong>données personnelles de vos clients, salariés ou partenaires</strong>. Le <strong>RGPD</strong> (règlement général sur la protection des données) s'applique : vous devez savoir où ces données sont traitées (dans l'Union européenne ou en dehors), pour quoi faire, et avoir un fournisseur qui offre des garanties suffisantes, en pratique une offre professionnelle avec un <strong>contrat de sous-traitance</strong> (souvent appelé <em>DPA</em>). Évitez de confier à une IA grand public des données sensibles (santé, opinions, données bancaires) sur d'autres personnes. En cas de doute, la <strong>CNIL</strong> publie des recommandations sur l'usage de l'IA.</p>
 <h3 id="le-reglement-europeen-sur-lia">Le règlement européen sur l'IA<a class="headerlink" href="#le-reglement-europeen-sur-lia" title="Permanent link">&para;</a></h3>
-<p>L'Union européenne a adopté un <strong>règlement sur l'intelligence artificielle</strong> (l'<em>AI Act</em>), dont les obligations entrent en application progressivement. Il impose notamment des règles de <strong>transparence</strong> (savoir qu'on interagit avec une IA) et des exigences renforcées pour les usages à risque. Pour un usage personnel ou bureautique courant, retenez surtout l'esprit : <strong>transparence et prudence</strong>.</p>
+<p>L'Union européenne a adopté un <strong>règlement sur l'intelligence artificielle</strong> (l'<em>AI Act</em>), entré en vigueur en août 2024 et dont les obligations s'appliquent progressivement : les usages interdits depuis février 2025, les règles pour les grands modèles d'IA depuis août 2025, les obligations de <strong>transparence</strong> depuis le 2 août 2026 (par exemple, prévenir les personnes qu'elles échangent avec une IA, signaler les contenus générés ou truqués par IA). Les exigences renforcées pour les usages <strong>à haut risque</strong> (recrutement, crédit, éducation…) ont été repoussées à fin 2027 et 2028.</p>
+<p>L'AI Act ne s'applique pas à un usage <strong>purement personnel</strong>. En revanche, si vous utilisez un agent dans un cadre professionnel, par exemple pour répondre à vos clients, ils doivent savoir qu'ils échangent avec une IA. Retenez surtout l'esprit : <strong>transparence et prudence</strong>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Pour aller plus loin</p>
 <p>Pour garder vos données chez vous, il est possible de faire tourner un modèle <strong>en local</strong> : voir <a href="../../../ia/installer-utiliser-ollama-llm-local/">Installer et utiliser Ollama</a> et <a href="../../../ia/connecter-open-webui-ollama-chatgpt-local/">Votre propre ChatGPT local avec Open WebUI</a>. Les modèles locaux sont moins puissants que les meilleurs modèles du cloud, mais suffisent pour beaucoup de tâches simples.</p>
 </div>
 <h2 id="les-couts-qui-semballent">Les coûts qui s'emballent<a class="headerlink" href="#les-couts-qui-semballent" title="Permanent link">&para;</a></h2>
-<p>Avec un <strong>abonnement</strong>, le risque financier est limité : vous atteignez simplement vos limites d'utilisation. Avec un <strong>paiement à l'usage</strong> (une clé API), chaque action de l'agent consomme des <strong>tokens</strong> et donc de l'argent (voir <a href="../combien-coute-une-ia-abonnements-api/">Combien coûte une IA</a>).</p>
+<p>Avec un <strong>abonnement</strong>, le risque financier est limité : vous atteignez simplement vos limites d'utilisation (sauf si vous avez activé l'achat automatique de crédits ou d'utilisation supplémentaires). Avec un <strong>paiement à l'usage</strong> (une clé API), chaque action de l'agent consomme des <strong>tokens</strong> et donc de l'argent (voir <a href="../combien-coute-une-ia-abonnements-api/">Combien coûte une IA</a>).</p>
 <p>Un agent peut coûter cher quand :</p>
 <ul>
 <li>il <strong>tourne en boucle</strong> sur une tâche qu'il n'arrive pas à finir ;</li>
@@ -5661,9 +5662,9 @@
 <li>une <strong>équipe d'agents</strong> travaille en parallèle pendant des heures (voir <a href="../equipes-agents-ia-multica-paperclip/">Les équipes d'agents IA</a>) ;</li>
 <li>une clé API <strong>fuite</strong> et est utilisée par quelqu'un d'autre.</li>
 </ul>
-<p><strong>Les bons réflexes :</strong> fixez une <strong>limite de dépense mensuelle</strong> sur chaque clé API (tous les grands fournisseurs le permettent), activez les <strong>alertes de facturation</strong>, commencez par des fréquences raisonnables et regardez votre consommation la première semaine.</p>
+<p><strong>Les bons réflexes :</strong> fixez une <strong>limite de dépense mensuelle</strong> quand le fournisseur le permet (souvent par projet ou par espace de travail plutôt que par clé), ou utilisez des <strong>crédits prépayés sans recharge automatique</strong> ; activez les <strong>alertes de facturation</strong> (attention, chez certains fournisseurs une alerte prévient mais ne bloque pas), commencez par des fréquences raisonnables et regardez votre consommation la première semaine.</p>
 <h2 id="la-dependance-a-un-fournisseur">La dépendance à un fournisseur<a class="headerlink" href="#la-dependance-a-un-fournisseur" title="Permanent link">&para;</a></h2>
-<p>Le marché de l'IA bouge <strong>très vite</strong> : un outil change de prix, de conditions, de nom, disparaît, ou n'est pas disponible dans votre pays (c'est le cas de Claude Duet en Europe en décembre 2026). Si toute votre organisation repose sur un seul outil fermé, vous êtes à sa merci.</p>
+<p>Le marché de l'IA bouge <strong>très vite</strong> : un outil change de prix, de conditions, de nom, disparaît, ou n'est pas (ou plus) disponible dans votre pays. Si toute votre organisation repose sur un seul outil fermé, vous êtes à sa merci.</p>
 <p><strong>Les bons réflexes :</strong></p>
 <ul>
 <li>gardez vos <strong>consignes, skills et notes</strong> dans des <strong>fichiers texte ouverts</strong> (Markdown, <code>AGENTS.md</code>, <code>SKILL.md</code>), versionnés dans un dépôt Git, plutôt que coincés dans une seule application (voir <a href="../memoire-partagee-agents-ia/">La mémoire partagée des agents IA</a>) ;</li>
@@ -5673,8 +5674,8 @@
 <h2 id="les-sauvegardes-votre-filet-de-securite">Les sauvegardes : votre filet de sécurité<a class="headerlink" href="#les-sauvegardes-votre-filet-de-securite" title="Permanent link">&para;</a></h2>
 <p>Même bien réglé, un agent peut se tromper. Avant de le laisser <strong>modifier</strong> des fichiers, un site ou un serveur, assurez-vous de pouvoir <strong>revenir en arrière</strong> :</p>
 <ul>
-<li><strong>sauvegardes</strong> régulières de vos documents et de vos serveurs (règle du 3-2-1 : trois copies, deux supports, une copie hors site) ;</li>
-<li><strong>Git</strong> pour tout ce qui est texte ou code : chaque modification de l'agent devient une étape que l'on peut annuler (voir <a href="../../../logiciels/installer-configurer-git-versionner-projets/">Installer et configurer Git</a>) ;</li>
+<li><strong>sauvegardes</strong> régulières de vos documents et de vos serveurs (règle du 3-2-1 : trois copies, deux supports différents, une copie hors site), <strong>hors de portée de l'agent</strong> (une sauvegarde qu'il peut modifier ou supprimer ne protège pas de ses erreurs), et dont vous avez <strong>testé la restauration</strong> ;</li>
+<li><strong>Git</strong> pour tout ce qui est texte ou code : chaque modification de l'agent enregistrée (<em>commit</em>) devient une étape que l'on peut annuler, et une copie du dépôt sur un serveur distant protège même si le dossier local est abîmé (voir <a href="../../../logiciels/installer-configurer-git-versionner-projets/">Installer et configurer Git</a>) ;</li>
 <li><strong>instantanés</strong> (<em>snapshots</em>) avant toute intervention sur une machine virtuelle ou un serveur ;</li>
 <li>un <strong>environnement de test</strong> pour les premiers essais, plutôt que vos vrais fichiers.</li>
 </ul>
@@ -5698,7 +5699,7 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Aucun <strong>mot de passe ni clé API</strong> n'est collé dans la conversation ; j'utilise un coffre-fort de secrets.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> J'ai vérifié le <strong>réglage de confidentialité</strong> (utilisation de mes données pour l'entraînement).</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Je sais <strong>où sont traitées</strong> les données de mes clients ou collègues.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Une <strong>limite de dépense</strong> et des alertes sont réglées sur mes clés API.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Une <strong>limite de dépense</strong> et des alertes sont réglées pour mes clés API.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> J'ai une <strong>sauvegarde</strong> ou un moyen de revenir en arrière.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Je vérifie les <strong>informations importantes</strong> produites par l'agent (montants, dates, noms, références).</li>
 </ul>
@@ -5778,7 +5779,7 @@
 <dt>AI Act</dt>
 <dd>Règlement européen sur l'intelligence artificielle, qui fixe des règles selon le niveau de risque des usages.</dd>
 </dl>
-<p>Tous les termes de la formation sont réunis dans <a href="../glossaire-ia/">le glossaire complet</a>.</p>
+<p>Les principaux termes de la formation sont réunis dans <a href="../glossaire-ia/">le glossaire complet</a>.</p>
 <h2 id="questions-de-revision">Questions de révision<a class="headerlink" href="#questions-de-revision" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Pourquoi une erreur d'agent est-elle plus grave qu'une erreur de chatbot ?</li>
@@ -5792,8 +5793,8 @@
 <ol>
 <li>Parce qu'un chatbot ne fait que <strong>répondre</strong> (on peut ignorer la réponse), alors qu'un agent <strong>agit</strong> : une erreur peut devenir un mail envoyé, un fichier supprimé ou un paiement.</li>
 <li><strong>Lecture</strong> de l'agenda et des mails suffit. À refuser : l'envoi de mails, la suppression, la modification de l'agenda, l'accès à des dossiers sans rapport.</li>
-<li>C'est un <strong>ordre caché dans un contenu</strong> que l'agent lit (mail, page web, document), qui tente de le détourner. Parades : <strong>limiter les droits</strong> de l'agent (moindre privilège) et exiger une <strong>validation humaine</strong> avant les actions sensibles ; installer des skills et MCP de confiance.</li>
-<li>Considérer la clé comme <strong>compromise</strong> : la <strong>révoquer et en créer une nouvelle</strong> (rotation) sur le service concerné, vérifier qu'aucune consommation anormale n'a eu lieu, puis à l'avenir passer par un <strong>coffre-fort de secrets</strong>.</li>
+<li>C'est un <strong>ordre caché dans un contenu</strong> que l'agent lit (mail, page web, document), qui tente de le détourner. Parades : <strong>limiter les droits</strong> de l'agent (moindre privilège, y compris ses moyens d'envoyer des données vers l'extérieur) et exiger une <strong>validation humaine</strong> avant les actions sensibles ; on peut aussi n'installer que des skills et MCP de confiance.</li>
+<li>Considérer la clé comme <strong>compromise</strong> : la <strong>révoquer et en créer une nouvelle</strong> (rotation) sur le service concerné, mettre à jour les programmes qui l'utilisaient, vérifier qu'aucune consommation anormale n'a eu lieu, puis à l'avenir passer par un <strong>coffre-fort de secrets</strong>.</li>
 <li>Par exemple : signer un contrat, effectuer un paiement sans validation, annoncer une mauvaise nouvelle à une personne, prendre une décision d'embauche, modifier les accès administrateurs.</li>
 </ol>
 </details>

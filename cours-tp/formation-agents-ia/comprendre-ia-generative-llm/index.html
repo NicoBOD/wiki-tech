@@ -5852,7 +5852,7 @@
 <tr>
 <td>Texte</td>
 <td>Réponses, mails, résumés, articles, code</td>
-<td>ChatGPT, Claude, Gemini, Le Chat</td>
+<td>ChatGPT, Claude, Gemini, Vibe</td>
 </tr>
 <tr>
 <td>Image</td>
@@ -5862,7 +5862,7 @@
 <tr>
 <td>Vidéo</td>
 <td>Clips, animations</td>
-<td>Veo (Google), Sora (OpenAI), Kling, Runway</td>
+<td>Veo (Google), Kling, Runway</td>
 </tr>
 <tr>
 <td>Voix et son</td>
@@ -5880,7 +5880,7 @@
 <li><strong>Grand</strong> : il a été entraîné sur une quantité gigantesque de textes (livres, sites web, code, articles…) et contient énormément de paramètres.</li>
 </ul>
 <h3 id="comment-un-llm-apprend">Comment un LLM apprend<a class="headerlink" href="#comment-un-llm-apprend" title="Permanent link">&para;</a></h3>
-<p>L'apprentissage d'un LLM se fait en plusieurs grandes étapes, réalisées par l'entreprise qui le fabrique, avant que vous ne l'utilisiez :</p>
+<p>L'apprentissage d'un LLM se fait en deux grandes étapes, réalisées par l'entreprise qui le fabrique, avant que vous ne l'utilisiez :</p>
 <ol>
 <li><strong>Le pré-entraînement</strong> : le modèle lit des milliards de pages et apprend, à force d'exercices, à deviner la suite d'un texte. C'est l'étape la plus longue et la plus coûteuse (des milliers de puces spécialisées pendant des semaines ou des mois).</li>
 <li><strong>L'ajustement</strong> : on lui apprend ensuite à se comporter en assistant utile, à suivre des instructions, à refuser les demandes dangereuses, souvent avec l'aide d'humains qui notent ses réponses.</li>
@@ -5980,6 +5980,10 @@
 <p class="admonition-title">Astuce</p>
 <p>N'hésitez pas à <strong>discuter</strong> : si la première réponse ne convient pas, dites ce qui ne va pas (« plus court », « moins formel », « ajoute le prix »). L'IA corrige en tenant compte de tout l'échange.</p>
 </div>
+<div class="admonition warning">
+<p class="admonition-title">Attention à ce que vous mettez dans un prompt</p>
+<p>Avec un chatbot en ligne, tout ce que vous écrivez ou joignez est envoyé chez le fournisseur. N'y collez pas de <strong>mots de passe</strong>, de <strong>codes bancaires</strong> ni de <strong>données personnelles sensibles</strong> (santé, documents d'identité) sur vous ou sur d'autres personnes. Les règles détaillées sont dans <a href="../securite-limites-agents-ia/">Sécurité et limites des agents IA</a>.</p>
+</div>
 <h3 id="le-prompt-systeme-les-consignes-que-vous-ne-voyez-pas">Le prompt système : les consignes que vous ne voyez pas<a class="headerlink" href="#le-prompt-systeme-les-consignes-que-vous-ne-voyez-pas" title="Permanent link">&para;</a></h3>
 <p>Avant même votre message, le produit envoie au modèle des <strong>instructions cachées</strong> : c'est le <strong>prompt système</strong>. Il explique au modèle qui il est (« Tu es Claude, un assistant… »), quelle date on est, quels outils il peut utiliser, quelles règles respecter. C'est l'une des raisons pour lesquelles un même modèle se comporte différemment selon le produit dans lequel il est utilisé.</p>
 <h2 id="le-token-lunite-de-mesure-des-ia">Le token : l'unité de mesure des IA<a class="headerlink" href="#le-token-lunite-de-mesure-des-ia" title="Permanent link">&para;</a></h2>
@@ -6008,8 +6012,8 @@
 </table>
 <p>Le découpage exact dépend de chaque modèle. Pour vous faire une idée :</p>
 <ul>
-<li><strong>1 token ≈ 3 à 4 caractères</strong> en français, soit environ <strong>¾ de mot</strong> ;</li>
-<li><strong>1 000 tokens ≈ 700 à 750 mots</strong> en anglais, un peu moins en français ;</li>
+<li><strong>1 token ≈ 4 caractères</strong> en anglais, soit environ <strong>¾ de mot</strong> ; en français, les tokens sont un peu plus courts (souvent 3 à 4 caractères) ;</li>
+<li><strong>1 000 tokens ≈ 700 à 750 mots</strong> en anglais, plutôt 600 à 700 mots en français ;</li>
 <li>une page de roman ≈ 400 à 500 tokens.</li>
 </ul>
 <h3 id="pourquoi-les-tokens-comptent-pour-vous">Pourquoi les tokens comptent pour vous<a class="headerlink" href="#pourquoi-les-tokens-comptent-pour-vous" title="Permanent link">&para;</a></h3>
@@ -6045,7 +6049,7 @@
 <h2 id="modele-produit-interface-ne-plus-confondre">Modèle, produit, interface : ne plus confondre<a class="headerlink" href="#modele-produit-interface-ne-plus-confondre" title="Permanent link">&para;</a></h2>
 <p>C'est <strong>la</strong> confusion la plus fréquente chez les débutants, et elle rend tout le reste incompréhensible. Le même nom peut désigner trois choses différentes.</p>
 <figure>
-<p><img alt="Schéma en trois étages. En haut, l'interface : là où vous tapez ou parlez (site web, appli mobile, appli de bureau, terminal, Telegram ou WhatsApp). Au milieu, le produit : le service construit autour du modèle, qui ajoute compte, historique, mémoire, fichiers, outils et connexions (appli Claude, ChatGPT, Gemini, Le Chat, Claude Code, Codex). En bas, le modèle (LLM) : le cerveau qui calcule la réponse (modèles Claude, GPT, Gemini, Mistral, Llama, Qwen). Votre question descend de l'interface vers le modèle, la réponse remonte." loading="lazy" src="../images/comprendre-ia-generative-llm/schema-modele-produit-interface.svg" /></p>
+<p><img alt="Schéma en trois étages. En haut, l'interface : là où vous tapez ou parlez (site web, appli mobile, appli de bureau, terminal, Telegram ou WhatsApp). Au milieu, le produit : le service construit autour du modèle, qui ajoute compte, historique, mémoire, fichiers, outils et connexions (appli Claude, ChatGPT, Gemini, Vibe, Claude Code, Codex). En bas, le modèle (LLM) : le cerveau qui calcule la réponse (modèles Claude, GPT, Gemini, Mistral, Llama, Qwen). Votre question descend de l'interface vers le modèle, la réponse remonte." loading="lazy" src="../images/comprendre-ia-generative-llm/schema-modele-produit-interface.svg" /></p>
 <figcaption>
 <p>Trois étages : le modèle calcule, le produit organise, l'interface affiche.</p>
 </figcaption>
@@ -6062,7 +6066,7 @@
 <li>la possibilité de <strong>joindre des fichiers</strong>, de <strong>chercher sur le web</strong>, de <strong>générer des images</strong> ;</li>
 <li>les <strong>outils</strong> et les <strong>connexions</strong> à vos applications (Gmail, Google Drive…).</li>
 </ul>
-<p>Exemples : l'application <strong>ChatGPT</strong> (qui utilise les modèles GPT), l'application <strong>Claude</strong> (modèles Claude), <strong>Gemini</strong> (modèles Gemini), <strong>Le Chat</strong> (modèles Mistral), mais aussi <strong>Claude Code</strong>, <strong>Codex</strong> ou <strong>Hermes</strong>, qui sont des produits d'un autre genre : des agents.</p>
+<p>Exemples : l'application <strong>ChatGPT</strong> (qui utilise les modèles GPT), l'application <strong>Claude</strong> (modèles Claude), <strong>Gemini</strong> (modèles Gemini), <strong>Vibe</strong> (modèles Mistral), mais aussi <strong>Claude Code</strong>, <strong>Codex</strong> ou <strong>Hermes</strong>, qui sont des produits d'un autre genre : des agents.</p>
 <h3 id="linterface">L'interface<a class="headerlink" href="#linterface" title="Permanent link">&para;</a></h3>
 <p>L'<strong>interface</strong> est l'endroit où vous utilisez le produit : un <strong>site web</strong>, une <strong>application mobile</strong>, une <strong>application de bureau</strong> (Windows, Mac), un <strong>terminal</strong> (une fenêtre noire où l'on tape des commandes), une <strong>extension</strong> dans un logiciel, ou même une <strong>messagerie</strong> comme Telegram ou WhatsApp.</p>
 <div class="admonition example">
@@ -6104,8 +6108,8 @@
 </tr>
 <tr>
 <td>Exemples</td>
-<td>Claude (Anthropic), GPT (OpenAI), Gemini (Google)</td>
-<td>Llama (Meta), Mistral, Qwen (Alibaba), DeepSeek, Gemma (Google), gpt-oss (OpenAI)</td>
+<td>Claude (Anthropic), GPT (OpenAI), Gemini (Google), certains modèles Mistral</td>
+<td>Llama (Meta), une partie des modèles Mistral, Qwen (Alibaba), DeepSeek, Gemma (Google), gpt-oss (OpenAI)</td>
 </tr>
 <tr>
 <td>Points forts</td>
@@ -6198,7 +6202,7 @@
 </tr>
 <tr>
 <td><strong>Token</strong></td>
-<td>Petit morceau de texte (≈ ¾ de mot) : l'unité de mesure des IA</td>
+<td>Petit morceau de texte (≈ ¾ de mot en anglais, un peu moins en français) : l'unité de mesure des IA</td>
 </tr>
 <tr>
 <td><strong>Fenêtre de contexte</strong></td>
@@ -6241,7 +6245,7 @@
 <dt>Modèle ouvert (<em>open weight</em>)</dt>
 <dd>Modèle dont le fichier peut être téléchargé et exécuté sur son propre matériel.</dd>
 </dl>
-<p>Retrouvez tous les termes du parcours dans <a href="../glossaire-ia/">le glossaire complet</a>.</p>
+<p>Retrouvez les principaux termes du parcours dans <a href="../glossaire-ia/">le glossaire complet</a>.</p>
 <h2 id="questions-de-revision">Questions de révision<a class="headerlink" href="#questions-de-revision" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Quelle est la différence entre l'IA « classique » d'un filtre anti-spam et l'IA générative ?</li>

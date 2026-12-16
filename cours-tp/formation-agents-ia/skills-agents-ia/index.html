@@ -5639,9 +5639,9 @@
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    └── calculer-totaux.py        ← un petit programme (facultatif)
 </code></pre></div>
 <h3 id="le-fichier-skillmd">Le fichier SKILL.md<a class="headerlink" href="#le-fichier-skillmd" title="Permanent link">&para;</a></h3>
-<p>Le fichier <code>SKILL.md</code> est écrit en <strong>Markdown</strong>, un format de texte très simple (des <code>#</code> pour les titres, des <code>-</code> pour les listes). Il commence par un court en-tête qui donne :</p>
+<p>Le fichier <code>SKILL.md</code> est écrit en <strong>Markdown</strong>, un format de texte très simple (des <code>#</code> pour les titres, des <code>-</code> pour les listes). Il commence par un court en-tête, encadré par deux lignes <code>---</code>, qui donne :</p>
 <ul>
-<li>un <strong>nom</strong> (<code>name</code>) ;</li>
+<li>un <strong>nom</strong> (<code>name</code>), en minuscules avec des tirets, identique au nom du dossier ;</li>
 <li>une <strong>description</strong> (<code>description</code>) qui dit <strong>quand</strong> utiliser la skill.</li>
 </ul>
 <p>Puis viennent les consignes détaillées, en langage courant.</p>
@@ -5655,7 +5655,7 @@
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">-</span><span class="w"> </span>Partir du modèle <span class="sb">`modele-devis.docx`</span>.
 <a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">-</span><span class="w"> </span>Une ligne par prestation : désignation, quantité, unité, prix unitaire HT.
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="k">-</span><span class="w"> </span>TVA à 10 % pour la rénovation de logements de plus de deux ans, 20 % sinon.
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="k">-</span><span class="w"> </span>TVA à 5,5 % pour les travaux de rénovation énergétique éligibles, 10 % pour les autres travaux dans un logement de plus de deux ans, 20 % sinon.
 <a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="k">-</span><span class="w"> </span>Calculer les totaux avec <span class="sb">`scripts/calculer-totaux.py`</span> (ne pas calculer de tête).
 <a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="k">-</span><span class="w"> </span>Ajouter en bas les conditions de <span class="sb">`conditions-generales.md`</span>.
 <a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="k">-</span><span class="w"> </span>Validité du devis : 30 jours.
@@ -5720,7 +5720,7 @@
 <p class="admonition-title">La description est la partie la plus importante</p>
 <p>Si la description est vague (« skill utile pour les documents »), l'agent ne saura pas quand l'utiliser. Une bonne description dit <strong>quoi</strong> et <strong>quand</strong> : « Rédige un devis au format de l'entreprise. À utiliser dès que l'utilisateur demande un devis, une estimation ou un chiffrage. »</p>
 </div>
-<p>On peut aussi appeler une skill <strong>explicitement</strong>, par exemple en tapant <code>/devis-entreprise</code> dans certains outils, ou en écrivant « utilise la skill devis ».</p>
+<p>On peut aussi appeler une skill <strong>explicitement</strong>, par exemple en tapant <code>/devis-entreprise</code> dans certains outils (comme Claude Code), ou en écrivant « utilise la skill devis ».</p>
 <h2 id="des-exemples-de-skills-pour-tous-les-jours">Des exemples de skills pour tous les jours<a class="headerlink" href="#des-exemples-de-skills-pour-tous-les-jours" title="Permanent link">&para;</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Rédiger un devis dans votre format</p>
@@ -5741,7 +5741,7 @@
 <p>D'autres idées : répondre aux avis clients avec le bon ton, préparer un compte rendu de réunion selon votre plan habituel, créer une fiche produit pour une boutique en ligne, rédiger une annonce immobilière, préparer une fiche de révision pour un examen.</p>
 <h2 id="ou-trouver-des-skills">Où trouver des skills ?<a class="headerlink" href="#ou-trouver-des-skills" title="Permanent link">&para;</a></h2>
 <h3 id="les-skills-officielles">Les skills officielles<a class="headerlink" href="#les-skills-officielles" title="Permanent link">&para;</a></h3>
-<p>Les éditeurs proposent des skills prêtes à l'emploi. Anthropic publie par exemple des skills pour créer ou modifier des documents Word, PowerPoint, Excel et PDF, utilisables dans l'application Claude et dans Claude Code. Dans l'application Claude, elles s'activent depuis les <strong>paramètres</strong>.</p>
+<p>Les éditeurs proposent des skills prêtes à l'emploi. Anthropic publie par exemple des skills pour créer ou modifier des documents Word, PowerPoint, Excel et PDF, utilisables dans l'application Claude et dans Claude Code. Dans l'application Claude, elles s'activent depuis les <strong>paramètres</strong> (l'exécution de code doit être activée).</p>
 <h3 id="les-catalogues-et-marketplaces">Les catalogues et marketplaces<a class="headerlink" href="#les-catalogues-et-marketplaces" title="Permanent link">&para;</a></h3>
 <p>Plusieurs outils proposent des <strong>catalogues</strong> (on dit souvent <em>marketplaces</em>, même quand c'est gratuit) où l'on installe des skills, parfois regroupées dans des <em>plugins</em> avec d'autres éléments. Claude Code permet par exemple d'ajouter des catalogues de plugins, et GitHub propose depuis 2026 la commande <code>gh skill</code> pour installer et gérer des skills depuis des dépôts GitHub.</p>
 <h3 id="la-communaute">La communauté<a class="headerlink" href="#la-communaute" title="Permanent link">&para;</a></h3>
@@ -5749,7 +5749,7 @@
 <h3 id="vos-propres-skills">Vos propres skills<a class="headerlink" href="#vos-propres-skills" title="Permanent link">&para;</a></h3>
 <p>Les skills les plus utiles sont souvent <strong>les vôtres</strong>, parce qu'elles décrivent votre façon de travailler. Le plus simple : faire une tâche une fois avec l'agent, corriger ce qui ne va pas, puis lui dire « Transforme ce qu'on vient de faire en skill ».</p>
 <h2 id="un-format-ouvert-repris-par-presque-tous-les-agents">Un format ouvert, repris par presque tous les agents<a class="headerlink" href="#un-format-ouvert-repris-par-presque-tous-les-agents" title="Permanent link">&para;</a></h2>
-<p>Le format des skills a été lancé par <strong>Anthropic</strong> pour Claude, puis publié comme <strong>standard ouvert</strong> (<em>Agent Skills</em>). Un standard ouvert, c'est une règle commune que tout le monde a le droit d'utiliser gratuitement, comme le format PDF ou les prises électriques normalisées.</p>
+<p>Le format des skills a été lancé par <strong>Anthropic</strong> pour Claude en octobre 2025, puis publié comme <strong>standard ouvert</strong> (<em>Agent Skills</em>) en décembre 2025. Un standard ouvert, c'est une règle commune que tout le monde a le droit d'utiliser gratuitement, comme le format PDF ou les prises électriques normalisées.</p>
 <p>Résultat : en décembre 2026, le même dossier avec son <code>SKILL.md</code> est compris par de nombreux outils, notamment :</p>
 <table>
 <thead>
@@ -5781,8 +5781,8 @@
 <td>Assistant de code</td>
 </tr>
 <tr>
-<td>Cursor</td>
-<td>Anysphere</td>
+<td>Grok Build (ex-Cursor)</td>
+<td>SpaceX (ex-Anysphere)</td>
 <td>Éditeur de code avec agent</td>
 </tr>
 <tr>
@@ -5792,7 +5792,7 @@
 </tr>
 </tbody>
 </table>
-<p>Chaque outil range simplement ses skills dans <strong>son propre dossier</strong> (par exemple <code>~/.claude/skills/</code> pour Claude Code). C'est pour cela que des outils de synchronisation comme <strong>Skillshare</strong> existent : ils gardent un seul exemplaire de vos skills et le recopient partout (voir <a href="../memoire-partagee-agents-ia/">La mémoire partagée des agents</a>).</p>
+<p>Chaque outil range simplement ses skills dans <strong>son propre dossier</strong> (par exemple <code>~/.claude/skills/</code> pour Claude Code, où <code>~</code> désigne votre dossier personnel). C'est pour cela que des outils de synchronisation comme <strong>Skillshare</strong> existent : ils gardent un seul exemplaire de vos skills et le recopient partout (voir <a href="../memoire-partagee-agents-ia/">La mémoire partagée des agents</a>).</p>
 <div class="admonition tip">
 <p class="admonition-title">Pour aller plus loin</p>
 <p>Le site officiel du standard, <a href="https://agentskills.io">agentskills.io</a>, décrit le format en détail et liste les outils compatibles.</p>
@@ -5824,14 +5824,14 @@
 <tr>
 <td><strong>MCP</strong> (ou connecteur)</td>
 <td>Un accès à un outil ou à un service extérieur</td>
-<td>Le badge qui ouvre une porte</td>
+<td>La prise qui branche le collègue sur un outil</td>
 <td>Accès à Google Drive pour y déposer le devis</td>
 </tr>
 <tr>
 <td><strong>Mémoire</strong></td>
 <td>Ce que l'agent retient sur vous et vos projets</td>
 <td>Le carnet de notes du collègue</td>
-<td>« M. Durand est un client fidèle, il préfère être appelé le matin »</td>
+<td>« M. Durand est un client fidèle (remise de 5 %), il préfère être appelé le matin »</td>
 </tr>
 </tbody>
 </table>
@@ -5840,13 +5840,13 @@
 <h2 id="attention-aux-skills-telechargees">Attention aux skills téléchargées<a class="headerlink" href="#attention-aux-skills-telechargees" title="Permanent link">&para;</a></h2>
 <p>Une skill peut contenir des <strong>scripts</strong>, c'est-à-dire de vrais programmes que l'agent exécute sur votre ordinateur. Et même sans script, ses consignes peuvent demander à l'agent de faire des choses que vous ne voulez pas (envoyer vos fichiers quelque part, désactiver une protection…). C'est une forme d'<strong>injection de prompt</strong> : des instructions malveillantes cachées dans un contenu que l'agent lit.</p>
 <div class="admonition danger">
-<p class="admonition-title">Une skill est du code</p>
-<p>Installer une skill trouvée au hasard sur Internet revient à installer un logiciel d'un inconnu. Les agents qui exécutent des commandes (Claude Code, Codex, Hermes…) ont souvent accès à vos fichiers et parfois à vos comptes.</p>
+<p class="admonition-title">Une skill se traite comme un logiciel</p>
+<p>Installer une skill trouvée au hasard sur Internet revient à installer un logiciel d'un inconnu : ses consignes et ses scripts seront suivis par votre agent. Les agents qui exécutent des commandes (Claude Code, Codex, Hermes…) ont souvent accès à vos fichiers et parfois à vos comptes.</p>
 </div>
 <p>Les bons réflexes :</p>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Préférer les skills <strong>officielles</strong> ou d'auteurs reconnus.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <strong>Lire</strong> le <code>SKILL.md</code> avant d'installer : il est court et en langage courant.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> <strong>Lire</strong> le <code>SKILL.md</code> (et les autres fichiers texte de la skill) avant d'installer : il est généralement court et en langage courant.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Regarder s'il y a un dossier <code>scripts/</code> et demander à votre agent d'<strong>expliquer ce que fait chaque script</strong> avant de l'utiliser.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Se méfier des consignes qui parlent d'envoyer des données vers une adresse extérieure, de mots de passe ou de désactiver des confirmations.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Garder la <strong>validation des actions</strong> activée dans votre agent (il vous demande avant d'exécuter une commande).</li>
@@ -5891,7 +5891,7 @@
 </tr>
 <tr>
 <td>Quels outils les utilisent ?</td>
-<td>Claude, Claude Code, Codex, Antigravity, Gemini CLI, Copilot, Cursor, Hermes…</td>
+<td>Claude, Claude Code, Codex, Antigravity, Gemini CLI, Copilot, Grok Build (ex-Cursor), Hermes…</td>
 </tr>
 <tr>
 <td>Où en trouver ?</td>
@@ -5920,7 +5920,7 @@
 <dt>Injection de prompt</dt>
 <dd>Instructions malveillantes cachées dans un contenu (page web, document, skill) que l'agent lit et risque d'exécuter.</dd>
 </dl>
-<p>Retrouvez tous les termes de la formation dans <a href="../glossaire-ia/">le glossaire complet</a>.</p>
+<p>Retrouvez les principaux termes de la formation dans <a href="../glossaire-ia/">le glossaire complet</a>.</p>
 <h2 id="questions-de-revision">Questions de révision<a class="headerlink" href="#questions-de-revision" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Quelle est la différence entre une skill et un prompt ?</li>
@@ -5933,9 +5933,9 @@
 <summary>Corrigé</summary>
 <ol>
 <li>Le <strong>prompt</strong> est la demande ponctuelle que vous tapez maintenant ; la <strong>skill</strong> est un savoir-faire réutilisable, écrit une fois, que l'agent ressort à chaque fois que la situation se présente.</li>
-<li>Grâce au <strong>chargement progressif</strong> : au départ, l'agent ne lit que le nom et la description de chaque skill (quelques lignes) ; il n'ouvre la fiche complète que lorsqu'elle sert.</li>
+<li>Grâce au <strong>chargement progressif</strong> : au départ, l'agent ne lit que le nom et la description de chaque skill (quelques lignes) ; il n'ouvre la fiche complète que lorsqu'elle sert. Sa fenêtre de contexte n'est donc pas saturée.</li>
 <li>La <strong>description</strong>, dans l'en-tête du fichier. Elle doit dire ce que fait la skill et dans quelles situations l'utiliser.</li>
-<li>Oui, en général : le format des skills est un <strong>standard ouvert</strong> (Agent Skills) repris par de nombreux agents. Il suffit de placer le dossier dans le répertoire de skills de Codex (ou d'utiliser un outil de synchronisation comme Skillshare).</li>
+<li>Oui, en général : le format des skills est un <strong>standard ouvert</strong> (Agent Skills) repris par de nombreux agents. Il suffit de placer le dossier dans le répertoire de skills de Codex (ou d'utiliser un outil de synchronisation comme Skillshare). Attention seulement aux consignes propres à un outil (un nom d'outil ou une commande qui n'existe que dans Claude Code, par exemple).</li>
 <li>Par exemple : préférer les skills officielles ou d'auteurs reconnus ; lire le <code>SKILL.md</code> ; vérifier les scripts et demander à l'agent de les expliquer ; se méfier des consignes qui envoient des données à l'extérieur ; garder la validation des actions activée.</li>
 </ol>
 </details>

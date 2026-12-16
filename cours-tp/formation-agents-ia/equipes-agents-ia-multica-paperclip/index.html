@@ -5526,7 +5526,7 @@
 <h1 id="les-equipes-dagents-ia">Les équipes d'agents IA<a class="headerlink" href="#les-equipes-dagents-ia" title="Permanent link">&para;</a></h1>
 <div class="admonition abstract">
 <p class="admonition-title">Résumé</p>
-<p>Un agent seul peut déjà beaucoup. Mais comme dans une entreprise, on obtient souvent de meilleurs résultats en <strong>répartissant le travail</strong> entre plusieurs spécialistes qui se relisent les uns les autres. Cet article explique pourquoi et comment faire travailler des <strong>équipes d'agents IA</strong>, quels rôles leur donner, comment les tickets et l'<strong>orchestration</strong> fonctionnent, et présente deux plateformes open source : <strong>Multica</strong> et <strong>Paperclip</strong>. Il montre aussi les usages concrets (développer une application, administrer des serveurs, tâches d'entreprise) et les limites à connaître.</p>
+<p>Un agent seul peut déjà beaucoup. Mais comme dans une entreprise, on obtient souvent de meilleurs résultats en <strong>répartissant le travail</strong> entre plusieurs spécialistes qui se relisent les uns les autres. Cet article explique pourquoi et comment faire travailler des <strong>équipes d'agents IA</strong>, quels rôles leur donner, comment les tickets et l'<strong>orchestration</strong> fonctionnent, et présente deux plateformes au code public : <strong>Multica</strong> (licence avec restrictions) et <strong>Paperclip</strong> (open source). Il montre aussi les usages concrets (développer une application, administrer des serveurs, tâches d'entreprise) et les limites à connaître.</p>
 </div>
 <table>
 <thead>
@@ -5689,7 +5689,7 @@
 <tbody>
 <tr>
 <td><strong>Type</strong></td>
-<td>Plateforme <strong>open source</strong></td>
+<td>Plateforme au <strong>code source public</strong> (licence dérivée d'Apache 2.0, avec des restrictions : on ne peut pas la proposer comme service en ligne à d'autres sans licence commerciale, ni retirer son nom et son logo). Gratuite en auto-hébergement pour votre propre organisation</td>
 </tr>
 <tr>
 <td><strong>Principe</strong></td>
@@ -5697,7 +5697,7 @@
 </tr>
 <tr>
 <td><strong>Agents compatibles</strong></td>
-<td>Claude Code, Codex, GitHub Copilot CLI, OpenCode, Hermes, Gemini, Cursor Agent, et d'autres</td>
+<td>Claude Code, Codex, GitHub Copilot CLI, OpenCode, Hermes, Gemini CLI, Grok Build (ex-Cursor), et d'autres</td>
 </tr>
 <tr>
 <td><strong>Hébergement</strong></td>
@@ -5714,7 +5714,7 @@
 <li>un <strong>tableau de tickets</strong> où chaque agent apparaît comme un membre de l'équipe ;</li>
 <li>le <strong>suivi de l'exécution</strong> : vous voyez ce que fait chaque agent en temps réel ;</li>
 <li>la <strong>réutilisation des <a href="../skills-agents-ia/">skills</a></strong> entre agents ;</li>
-<li>les <strong>Squads</strong> : un groupe d'agents dirigé par un <strong>agent chef</strong> qui distribue le travail au bon membre ;</li>
+<li>les <strong>Squads</strong> : un groupe d'agents (et éventuellement de personnes) dirigé par un <strong>agent chef</strong> qui distribue le travail au bon membre ;</li>
 <li>les <strong>Autopilots</strong> : du travail récurrent programmé (tous les jours, toutes les semaines) ou déclenché par un événement extérieur ;</li>
 <li>des <strong>espaces de travail</strong> séparés, chacun avec ses agents et ses tickets.</li>
 </ul>
@@ -5737,11 +5737,11 @@
 </tr>
 <tr>
 <td><strong>Agents compatibles</strong></td>
-<td>Des agents existants, comme Claude Code ou OpenClaw</td>
+<td>Des agents existants, comme Claude Code, Codex ou OpenClaw</td>
 </tr>
 <tr>
 <td><strong>Hébergement</strong></td>
-<td><strong>Auto-hébergé</strong> : un serveur et un tableau de bord web, chez vous ou sur votre serveur</td>
+<td><strong>Auto-hébergé</strong> : un programme serveur et un tableau de bord web, à installer sur votre ordinateur ou sur un serveur</td>
 </tr>
 </tbody>
 </table>
@@ -5752,7 +5752,7 @@
 <li>des <strong>budgets</strong> pour limiter les dépenses de chaque agent ;</li>
 <li>le <strong>suivi des tâches</strong> et un <strong>journal d'audit</strong> de toutes les actions.</li>
 </ul>
-<p>Les agents fonctionnent par <strong>heartbeats</strong> (« battements de cœur ») : ils se <strong>réveillent à intervalles réguliers</strong>, consultent leur liste de tâches, agissent, puis se rendorment. Ce mécanisme compense le fait qu'un agent ne garde aucun souvenir d'une session à l'autre.</p>
+<p>Les agents fonctionnent par <strong>heartbeats</strong> (« battements de cœur ») : ils se <strong>réveillent à intervalles réguliers</strong>, consultent leur liste de tâches, agissent, puis se rendorment. Comme un agent ne garde pas de souvenir d'une session à l'autre, c'est sa liste de tâches et l'historique conservés par Paperclip qui lui permettent, à chaque réveil, de reprendre là où il en était.</p>
 <div class="admonition warning">
 <p class="admonition-title">« Zéro humain » : à prendre avec recul</p>
 <p>Le slogan est ambitieux. En pratique, Paperclip prévoit des <strong>validations humaines aux points critiques</strong>, et il est fortement recommandé de les garder. Une entreprise sans aucun contrôle humain reste aujourd'hui un objectif, pas une réalité.</p>
@@ -5793,7 +5793,7 @@
 </tr>
 <tr>
 <td><strong>Open source</strong></td>
-<td>Oui</td>
+<td>Code public, licence avec restrictions</td>
 <td>Oui (MIT)</td>
 </tr>
 <tr>
@@ -5840,7 +5840,7 @@
 <h2 id="les-limites-cout-erreurs-en-cascade-garde-fous">Les limites : coût, erreurs en cascade, garde-fous<a class="headerlink" href="#les-limites-cout-erreurs-en-cascade-garde-fous" title="Permanent link">&para;</a></h2>
 <p>Plus d'agents, c'est aussi plus de risques :</p>
 <ul>
-<li><strong>Le coût</strong> : chaque agent consomme du modèle. Une équipe qui tourne en boucle peut faire grimper la facture, surtout en paiement à l'usage (voir <a href="../combien-coute-une-ia-abonnements-api/">Combien coûte une IA</a>).</li>
+<li><strong>Le coût</strong> : chaque agent consomme des tokens (l'unité de facturation des modèles). Une équipe qui tourne en boucle peut faire grimper la facture, surtout en paiement à l'usage (voir <a href="../combien-coute-une-ia-abonnements-api/">Combien coûte une IA</a>).</li>
 <li><strong>Les erreurs en cascade</strong> : si le chef de projet comprend mal la demande, toute l'équipe travaille dans la mauvaise direction, avec beaucoup d'assurance.</li>
 <li><strong>Les boucles</strong> : deux agents qui se renvoient indéfiniment un ticket (« corrige ça », « voilà », « non, corrige encore »).</li>
 <li><strong>La complexité</strong> : plus l'organisation est grande, plus il est difficile de comprendre ce qui s'est passé.</li>
@@ -5893,7 +5893,7 @@
 </tr>
 <tr>
 <td><strong>Sous-agents</strong></td>
-<td>Certains agents (Claude Code, Antigravity avec son Gestionnaire d'agents) savent lancer eux-mêmes plusieurs agents en parallèle</td>
+<td>Certains agents, comme Claude Code, savent lancer eux-mêmes des sous-agents en parallèle ; le Gestionnaire d'agents d'Antigravity permet de lancer et suivre plusieurs agents à la fois</td>
 <td>Utilisateurs de ces outils</td>
 </tr>
 </tbody>
@@ -5929,7 +5929,7 @@
 </tr>
 <tr>
 <td>Multica</td>
-<td>Open source, tickets assignés à des agents de code, hébergé ou auto-hébergé</td>
+<td>Code public (licence avec restrictions), tickets assignés à des agents de code, hébergé ou auto-hébergé</td>
 </tr>
 <tr>
 <td>Paperclip</td>
@@ -5958,7 +5958,7 @@
 <dt>Validation humaine</dt>
 <dd>Étape où une personne approuve (ou refuse) le travail ou l'action proposée par les agents.</dd>
 </dl>
-<p>Tous les termes de la formation sont réunis dans <a href="../glossaire-ia/">le glossaire complet</a>.</p>
+<p>Les principaux termes de la formation sont réunis dans <a href="../glossaire-ia/">le glossaire complet</a>.</p>
 <h2 id="questions-de-revision">Questions de révision<a class="headerlink" href="#questions-de-revision" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Citez les trois avantages d'une équipe d'agents par rapport à un agent seul.</li>
@@ -5972,7 +5972,7 @@
 <ol>
 <li>La <strong>spécialisation</strong> (chaque agent a un rôle adapté), la <strong>relecture croisée</strong> (un agent vérifie le travail d'un autre) et le <strong>parallélisme</strong> (plusieurs agents travaillent en même temps).</li>
 <li>À décrire une tâche, désigner son responsable, suivre son statut (à faire, en cours, en revue, bloqué, terminé) et garder l'historique de tout ce qui a été fait.</li>
-<li>Non. Ce sont des plateformes d'<strong>orchestration</strong> : elles pilotent des agents existants comme Claude Code, Codex, OpenCode, Hermes ou OpenClaw.</li>
+<li>Non. Ce sont des plateformes d'<strong>orchestration</strong> : elles pilotent des agents existants comme Claude Code, Codex, OpenCode, Hermes ou OpenClaw. Elles fournissent les tickets, les rôles, les règles et le suivi.</li>
 <li>Le ticket repart vers l'agent réalisateur avec les remarques. Après un nombre d'essais limité, il est déclaré <strong>bloqué</strong> et revient à l'humain avec une explication.</li>
 <li>Par exemple : un budget par agent, un nombre maximal d'essais, une relecture systématique, une validation humaine avant livraison ou action risquée, un historique complet.</li>
 </ol>

@@ -5788,18 +5788,18 @@
 <h3 id="le-homelab-un-serveur-a-la-maison">Le homelab : un serveur à la maison<a class="headerlink" href="#le-homelab-un-serveur-a-la-maison" title="Permanent link">&para;</a></h3>
 <p>Un <strong>homelab</strong> (« laboratoire à la maison ») est un ou plusieurs ordinateurs installés <strong>chez vous</strong> et utilisés comme serveurs : un vieux PC, un mini-PC, un Raspberry Pi, ou une machine équipée d'une bonne carte graphique pour faire tourner des modèles en local.</p>
 <ul>
-<li><strong>Avantages</strong> : pas de loyer mensuel, vos données ne sortent pas de chez vous, possibilité d'ajouter une carte graphique.</li>
-<li><strong>Limites</strong> : achat du matériel, consommation électrique, panne de courant ou de box = service arrêté.</li>
+<li><strong>Avantages</strong> : pas de loyer mensuel, vos données restent chez vous (sauf les extraits envoyés à un modèle du cloud, si vous en utilisez un), possibilité d'ajouter une carte graphique.</li>
+<li><strong>Limites</strong> : achat du matériel, consommation électrique, sécurité à gérer vous-même, panne de courant ou de box = service arrêté.</li>
 </ul>
 <h3 id="lauto-hebergement">L'auto-hébergement<a class="headerlink" href="#lauto-hebergement" title="Permanent link">&para;</a></h3>
-<p>L'<strong>auto-hébergement</strong> (<em>self-hosting</em>) consiste à <strong>installer et faire tourner soi-même</strong> un logiciel, sur un VPS ou un homelab, au lieu d'utiliser la version « clé en main » proposée par une entreprise. C'est possible avec les logiciels <strong>open source</strong> comme Hermes Agent, OpenClaw, Multica ou Paperclip (voir <a href="../qui-fait-quoi-anthropic-openai-google-open-source/">Qui fait quoi en IA</a>).</p>
+<p>L'<strong>auto-hébergement</strong> (<em>self-hosting</em>) consiste à <strong>installer et faire tourner soi-même</strong> un logiciel, sur un VPS ou un homelab, au lieu d'utiliser la version « clé en main » proposée par une entreprise. C'est possible avec les logiciels <strong>open source</strong> ou au code public comme Hermes Agent, OpenClaw, Multica ou Paperclip (voir <a href="../qui-fait-quoi-anthropic-openai-google-open-source/">Qui fait quoi en IA</a>).</p>
 <div class="admonition tip">
 <p class="admonition-title">Pour aller plus loin</p>
 <p>Le wiki contient de nombreux tutoriels d'auto-hébergement, par exemple <a href="../../../ia/deployer-rag-local-anythingllm-docker/">Déployer une solution RAG locale avec AnythingLLM et Docker</a> ou <a href="../../../ia/deployer-dify-local-docker/">Déployer Dify en local avec Docker</a>.</p>
 </div>
 <h2 id="les-trois-endroits-ou-une-ia-peut-tourner">Les trois endroits où une IA peut tourner<a class="headerlink" href="#les-trois-endroits-ou-une-ia-peut-tourner" title="Permanent link">&para;</a></h2>
 <figure>
-<p><img alt="Trois zones. Le cloud du fournisseur (chez Anthropic, OpenAI, Google) : application Claude, ChatGPT, Gemini, Le Chat, Claude Duet, ChatGPT Dots, Codex Cloud ; rien à installer et utilisable sur tous vos appareils, mais vos données partent chez eux et vous dépendez de leurs règles. Votre ordinateur (Windows, Mac, Linux) : Claude Code, Codex, Antigravity, VS Code avec Kilo Code, Ollama ; l'agent agit sur vos fichiers et vous voyez tout, mais il s'arrête quand le PC s'éteint et un modèle local demande un PC puissant. Votre serveur (VPS loué ou homelab) : Hermes, OpenClaw, Multica, Paperclip, Ollama, Open WebUI ; tourne 24 heures sur 24 et vous gardez le contrôle, mais il faut l'installer, l'entretenir et le sécuriser. Votre PC et votre serveur peuvent appeler les modèles du cloud avec une clé API." loading="lazy" src="../images/ou-tourne-une-ia-cloud-pc-serveur/schema-trois-lieux.svg" /></p>
+<p><img alt="Trois zones. Le cloud du fournisseur (chez Anthropic, OpenAI, Google) : application Claude, ChatGPT, Gemini, Vibe (ex-Le Chat), Claude Duet, ChatGPT Dots, Codex Cloud ; rien à installer et utilisable sur tous vos appareils, mais vos données partent chez eux et vous dépendez de leurs règles. Votre ordinateur (Windows, Mac, Linux) : Claude Code, Codex, Antigravity, VS Code avec Kilo Code, Ollama ; l'agent agit sur vos fichiers et vous voyez tout, mais il s'arrête quand le PC s'éteint et un modèle local demande un PC puissant. Votre serveur (VPS loué ou homelab) : Hermes, OpenClaw, Multica, Paperclip, Ollama, Open WebUI ; tourne 24 heures sur 24 et vous gardez le contrôle, mais il faut l'installer, l'entretenir et le sécuriser. Votre PC et votre serveur peuvent appeler les modèles du cloud avec une clé API." loading="lazy" src="../images/ou-tourne-une-ia-cloud-pc-serveur/schema-trois-lieux.svg" /></p>
 <figcaption>
 <p>Les trois lieux d'exécution, souvent combinés entre eux.</p>
 </figcaption>
@@ -6036,7 +6036,7 @@
 <h2 id="comment-choisir-pour-debuter">Comment choisir pour débuter<a class="headerlink" href="#comment-choisir-pour-debuter" title="Permanent link">&para;</a></h2>
 <p>Une progression simple, qui suit d'ailleurs l'ordre de ce parcours :</p>
 <ol>
-<li><strong>Commencez dans le cloud</strong> avec un chatbot (Claude, ChatGPT, Gemini ou Le Chat). Zéro installation, vous apprenez à formuler vos demandes.</li>
+<li><strong>Commencez dans le cloud</strong> avec un chatbot (Claude, ChatGPT, Gemini ou Vibe). Zéro installation, vous apprenez à formuler vos demandes.</li>
 <li><strong>Installez un agent sur votre PC</strong> (Claude Code, Codex, Antigravity, ou VS Code + Kilo Code) quand vous voulez que l'IA <strong>agisse</strong> sur vos fichiers.</li>
 <li><strong>Passez à un serveur</strong> (un petit VPS suffit) quand vous voulez un <strong>assistant permanent</strong> qui travaille même quand vous dormez, comme Hermes ou OpenClaw.</li>
 <li><strong>Explorez le 100 % local</strong> (Ollama) si la confidentialité est prioritaire et que vous avez le matériel.</li>
@@ -6146,7 +6146,7 @@
 <dt>RGPD</dt>
 <dd>Règlement européen qui encadre la collecte et le traitement des données personnelles.</dd>
 </dl>
-<p>Retrouvez tous les termes du parcours dans <a href="../glossaire-ia/">le glossaire complet</a>.</p>
+<p>Retrouvez les principaux termes du parcours dans <a href="../glossaire-ia/">le glossaire complet</a>.</p>
 <h2 id="questions-de-revision">Questions de révision<a class="headerlink" href="#questions-de-revision" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Expliquez avec vos mots la différence entre un VPS et un homelab.</li>

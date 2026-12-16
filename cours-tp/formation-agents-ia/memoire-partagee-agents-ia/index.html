@@ -5550,7 +5550,7 @@
 <h1 id="la-memoire-partagee-des-agents-ia">La mémoire partagée des agents IA<a class="headerlink" href="#la-memoire-partagee-des-agents-ia" title="Permanent link">&para;</a></h1>
 <div class="admonition abstract">
 <p class="admonition-title">Résumé</p>
-<p>Un agent IA oublie tout d'une conversation à l'autre, et ce qu'il apprend sur votre ordinateur ne suit pas sur votre téléphone ni dans un autre agent. Cet article explique <strong>pourquoi</strong> les agents oublient, ce que proposent les mémoires intégrées de ChatGPT, Claude, Gemini et Le Chat, à quoi servent les fichiers d'instructions comme <code>AGENTS.md</code>, puis présente deux façons de construire une <strong>mémoire commune</strong> à tous vos appareils et à tous vos agents : <strong>Skillshare + GitHub</strong> et <strong>Obsidian + GitHub</strong>.</p>
+<p>Un agent IA oublie tout d'une conversation à l'autre, et ce qu'il apprend sur votre ordinateur ne suit pas sur votre téléphone ni dans un autre agent. Cet article explique <strong>pourquoi</strong> les agents oublient, ce que proposent les mémoires intégrées de ChatGPT, Claude, Gemini et Vibe (ex-Le Chat), à quoi servent les fichiers d'instructions comme <code>AGENTS.md</code>, puis présente deux façons de construire une <strong>mémoire commune</strong> à tous vos appareils et à tous vos agents : <strong>Skillshare + GitHub</strong> et <strong>Obsidian + GitHub</strong>.</p>
 </div>
 <table>
 <thead>
@@ -5589,14 +5589,14 @@
 <ul>
 <li><strong>Nouvelle conversation = page blanche.</strong> L'agent ne sait plus ce que vous lui avez dit hier.</li>
 <li><strong>Conversation trop longue = début oublié.</strong> Quand la fenêtre de contexte est pleine, les premiers échanges sont résumés ou effacés.</li>
-<li><strong>Autre appareil, autre agent = autre mémoire.</strong> Ce que Claude Code a appris sur votre PC, Codex sur votre portable ne le sait pas.</li>
+<li><strong>Autre appareil, autre agent = autre mémoire.</strong> Ce que Claude Code a appris sur votre PC, Codex sur votre portable ne le sait pas. (Les applications de chatbot, elles, retrouvent leur mémoire sur tous vos appareils grâce à votre compte, mais elle reste propre à chaque fournisseur.)</li>
 </ul>
 <div class="admonition info">
 <p class="admonition-title">Analogie</p>
 <p>Un agent IA ressemble à un consultant brillant qu'on appelle chaque matin… mais qui ne se souvient jamais de la veille. Pour qu'il soit efficace, il faut lui laisser un <strong>carnet de bord</strong> à lire en arrivant. Toute la question de la mémoire, c'est : où ranger ce carnet, et comment faire pour que tous vos consultants lisent le même ?</p>
 </div>
 <h2 id="la-memoire-integree-des-chatbots">La mémoire intégrée des chatbots<a class="headerlink" href="#la-memoire-integree-des-chatbots" title="Permanent link">&para;</a></h2>
-<p>Les grands chatbots (voir <a href="../chatbots-ia-chatgpt-claude-gemini/">Les chatbots IA</a>) ont ajouté une <strong>mémoire</strong> : ils notent automatiquement ce qui semble important (votre métier, vos préférences, vos projets) et le relisent au début des conversations suivantes.</p>
+<p>Les grands chatbots (voir <a href="../chatbots-ia-chatgpt-claude-gemini/">Les chatbots IA</a>) ont ajouté une <strong>mémoire</strong> : ils notent automatiquement ce qui semble important (votre métier, vos préférences, vos projets) et le relisent au début des conversations suivantes. Le modèle, lui, n'apprend toujours rien : l'application lui remet simplement ces notes dans sa fenêtre de contexte.</p>
 <table>
 <thead>
 <tr>
@@ -5622,7 +5622,7 @@
 <td>Informations enregistrées et contexte personnel</td>
 </tr>
 <tr>
-<td>Le Chat</td>
+<td>Vibe</td>
 <td>Mistral AI</td>
 <td>Fonction « Souvenirs » (<em>Memories</em>), consultable et modifiable</td>
 </tr>
@@ -5650,7 +5650,7 @@
 <tbody>
 <tr>
 <td><code>AGENTS.md</code></td>
-<td>Standard ouvert lu par Codex, GitHub Copilot, Cursor, Antigravity et de nombreux autres agents</td>
+<td>Standard ouvert lu par Codex, GitHub Copilot, Grok Build (ex-Cursor), Antigravity et de nombreux autres agents</td>
 </tr>
 <tr>
 <td><code>CLAUDE.md</code></td>
@@ -5658,7 +5658,7 @@
 </tr>
 <tr>
 <td><code>GEMINI.md</code></td>
-<td>Gemini CLI</td>
+<td>Antigravity, Gemini CLI</td>
 </tr>
 </tbody>
 </table>
@@ -5693,8 +5693,8 @@
 </figcaption>
 </figure>
 <h2 id="git-et-github-expliques-simplement">Git et GitHub expliqués simplement<a class="headerlink" href="#git-et-github-expliques-simplement" title="Permanent link">&para;</a></h2>
-<p><strong>Git</strong> est un logiciel qui garde l'<strong>historique complet</strong> d'un dossier : chaque modification est enregistrée avec sa date, son auteur et un petit message. On peut revenir à n'importe quelle version passée. Voir <a href="../../../logiciels/installer-configurer-git-versionner-projets/">Installer et configurer Git</a>.</p>
-<p><strong>GitHub</strong> est un site (appartenant à Microsoft) qui <strong>héberge</strong> ces dossiers suivis par Git, qu'on appelle des <strong>dépôts</strong> (<em>repositories</em>). Un dépôt peut être <strong>public</strong> (visible par tous) ou <strong>privé</strong> (visible par vous seul). Pour une mémoire, on choisit <strong>toujours un dépôt privé</strong>.</p>
+<p><strong>Git</strong> est un logiciel qui garde l'<strong>historique complet</strong> d'un dossier : chaque modification que l'on enregistre (un <em>commit</em>) est conservée avec sa date, son auteur et un petit message. On peut revenir à n'importe quelle version passée. Voir <a href="../../../logiciels/installer-configurer-git-versionner-projets/">Installer et configurer Git</a>.</p>
+<p><strong>GitHub</strong> est un site (appartenant à Microsoft) qui <strong>héberge</strong> ces dossiers suivis par Git, qu'on appelle des <strong>dépôts</strong> (<em>repositories</em>). Un dépôt peut être <strong>public</strong> (visible par tous) ou <strong>privé</strong> (visible seulement par vous et les personnes que vous invitez). Pour une mémoire, on choisit <strong>toujours un dépôt privé</strong>.</p>
 <p>Le vocabulaire minimal :</p>
 <table>
 <thead>
@@ -5732,7 +5732,7 @@
 </tr>
 </tbody>
 </table>
-<p>Pourquoi GitHub plutôt qu'un simple Google Drive ? Parce que les agents IA <strong>savent parfaitement utiliser Git</strong> (c'est leur outil quotidien), que chaque modification est <strong>tracée</strong> (on sait quel agent a changé quoi) et qu'on peut <strong>annuler</strong> une modification malheureuse.</p>
+<p>Pourquoi GitHub plutôt qu'un simple Google Drive ? Parce que les agents IA <strong>savent parfaitement utiliser Git</strong> (c'est leur outil quotidien), que chaque modification est <strong>tracée</strong> (on sait quel agent a changé quoi, si chacun signe ses commits avec son nom) et qu'on peut <strong>annuler</strong> une modification malheureuse.</p>
 <div class="admonition tip">
 <p class="admonition-title">Outils similaires</p>
 <p>GitLab (qui peut être auto-hébergé, voir <a href="../../../logiciels/deployer-gitlab-ce-auto-hebergee-docker-compose-ubuntu-server/">Déployer GitLab CE</a>), Codeberg ou Gitea/Forgejo font la même chose que GitHub.</p>
@@ -5742,7 +5742,7 @@
 <p><strong>Skillshare</strong> est un petit outil gratuit et open source, utilisé en <strong>ligne de commande</strong> (on tape des commandes dans un terminal). Son principe :</p>
 <ol>
 <li>Vous gardez <strong>un seul dossier central</strong> de skills.</li>
-<li>Skillshare <strong>relie</strong> ce dossier aux dossiers de skills de chaque agent installé (Claude Code, Codex, Cursor, Gemini CLI, Antigravity…), le plus souvent par des <em>liens symboliques</em> (des raccourcis que les logiciels voient comme de vrais dossiers).</li>
+<li>Skillshare <strong>relie</strong> ce dossier aux dossiers de skills de chaque agent installé (Claude Code, Codex, Grok Build (ex-Cursor), Gemini CLI, Antigravity…), le plus souvent par des <em>liens symboliques</em> (des raccourcis que les logiciels voient comme de vrais dossiers), ou par une simple copie si besoin.</li>
 <li>Vous modifiez une skill <strong>à un seul endroit</strong> : tous les agents voient la nouvelle version.</li>
 </ol>
 <figure>
@@ -5788,12 +5788,13 @@
 <li>sur le PC : vous modifiez une skill, puis vous faites un <em>commit</em> et un <em>push</em> ;</li>
 <li>sur le portable : vous faites un <em>pull</em>, puis <code>skillshare sync</code>.</li>
 </ul>
+<p>Skillshare sait aussi le faire en une commande : <code>skillshare push</code> (commit et push) et <code>skillshare pull</code> (pull puis synchronisation).</p>
 <p>Vous pouvez demander à votre agent de faire ces opérations pour vous : « Enregistre mes skills sur GitHub », « Récupère mes dernières skills et synchronise-les ».</p>
 <div class="admonition tip">
 <p class="admonition-title">Pour aller plus loin</p>
 <ul>
-<li><strong><code>gh skill</code></strong> : depuis avril 2026, l'outil officiel en ligne de commande de GitHub sait installer et mettre à jour des skills pour plusieurs agents (Copilot, Claude Code, Cursor, Codex, Gemini CLI…).</li>
-<li>D'autres outils de synchronisation de skills existent, comme <em>skillsync</em> sur macOS. Le principe reste le même : une source unique, des copies partout.</li>
+<li><strong><code>gh skill</code></strong> : depuis avril 2026, l'outil officiel en ligne de commande de GitHub sait installer et mettre à jour des skills pour plusieurs agents (Copilot, Claude Code, Grok Build (ex-Cursor), Codex, Gemini CLI…).</li>
+<li>D'autres outils de synchronisation de skills existent, souvent de petits projets publiés sur GitHub : vérifiez leur sérieux avant de les installer. Le principe reste le même : une source unique, des copies partout.</li>
 </ul>
 </div>
 <h2 id="solution-2-un-coffre-obsidian-sur-github-comme-memoire-commune">Solution 2 : un coffre Obsidian sur GitHub comme mémoire commune<a class="headerlink" href="#solution-2-un-coffre-obsidian-sur-github-comme-memoire-commune" title="Permanent link">&para;</a></h2>
@@ -5827,7 +5828,7 @@
 <p>Et vous, vous pouvez tout relire dans Obsidian, avec l'historique complet sur GitHub.</p>
 </div>
 <h2 id="memoire-partagee-ce-quil-ne-faut-jamais-y-mettre">Mémoire partagée : ce qu'il ne faut JAMAIS y mettre<a class="headerlink" href="#memoire-partagee-ce-quil-ne-faut-jamais-y-mettre" title="Permanent link">&para;</a></h2>
-<p>Tout ce qui est dans la mémoire est <strong>relu par les agents</strong>, recopié sur plusieurs appareils et conservé dans l'historique Git <strong>pour toujours</strong> (même si vous l'effacez ensuite, l'ancienne version reste dans l'historique).</p>
+<p>Tout ce qui est dans la mémoire est <strong>relu par les agents</strong>, recopié sur plusieurs appareils et conservé dans l'historique Git <strong>pour toujours</strong> (même si vous l'effacez ensuite, l'ancienne version reste dans l'historique). Si un mot de passe ou une clé y est passé par erreur, considérez-le comme <strong>compromis</strong> : changez-le ou supprimez la clé, puis créez-en une nouvelle.</p>
 <div class="admonition danger">
 <p class="admonition-title">À ne jamais mettre dans une mémoire, un AGENTS.md ou un coffre de notes</p>
 <ul>
@@ -5856,7 +5857,7 @@
 <tbody>
 <tr>
 <td><strong>Obsidian Sync</strong></td>
-<td>Service payant d'Obsidian qui synchronise le coffre entre vos appareils, chiffré</td>
+<td>Service payant d'Obsidian qui synchronise le coffre entre vos appareils, avec chiffrement</td>
 <td>Ceux qui veulent synchroniser leurs notes sans Git</td>
 </tr>
 <tr>
@@ -5893,7 +5894,7 @@
 <tbody>
 <tr>
 <td>Que le chatbot se souvienne de mes préférences</td>
-<td>Mémoire intégrée (ChatGPT, Claude, Gemini, Le Chat)</td>
+<td>Mémoire intégrée (ChatGPT, Claude, Gemini, Vibe)</td>
 </tr>
 <tr>
 <td>Que l'agent connaisse les règles d'un projet</td>
@@ -5940,7 +5941,7 @@
 <dt>Lien symbolique</dt>
 <dd>Raccourci vers un dossier ou un fichier, que les logiciels utilisent comme s'il s'agissait de l'original.</dd>
 </dl>
-<p>Retrouvez tous les termes de la formation dans <a href="../glossaire-ia/">le glossaire complet</a>.</p>
+<p>Retrouvez les principaux termes de la formation dans <a href="../glossaire-ia/">le glossaire complet</a>.</p>
 <h2 id="questions-de-revision">Questions de révision<a class="headerlink" href="#questions-de-revision" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Pourquoi un agent IA ne se souvient-il pas d'une conversation à l'autre ?</li>
@@ -5952,16 +5953,16 @@
 <details class="success">
 <summary>Corrigé</summary>
 <ol>
-<li>Le modèle est <strong>figé</strong> après son entraînement : il n'apprend rien en discutant. Il ne voit que ce qui est dans sa <strong>fenêtre de contexte</strong>, c'est-à-dire la conversation en cours.</li>
+<li>Le modèle est <strong>figé</strong> après son entraînement : il n'apprend rien en discutant. Il ne voit que ce qui est dans sa <strong>fenêtre de contexte</strong>, c'est-à-dire la conversation en cours (plus, éventuellement, les notes de mémoire que l'application y ajoute).</li>
 <li>Elles sont <strong>enfermées chez chaque fournisseur</strong> (ce que sait ChatGPT, Claude ne le sait pas), souvent floues et pas toujours disponibles dans les agents de code.</li>
 <li>C'est un fichier d'instructions posé dans un dossier, <strong>lu automatiquement</strong> par l'agent à chaque session : il y trouve le but du projet, son organisation et les règles à respecter.</li>
 <li><strong>Skillshare</strong> recopie (ou relie) un dossier central de skills vers les dossiers de <strong>tous les agents d'un même appareil</strong>. <strong>GitHub</strong> transporte ce dossier central <strong>d'un appareil à l'autre</strong>.</li>
-<li>Parce que le contenu est relu par les agents, copié sur plusieurs appareils et conservé <strong>dans l'historique Git pour toujours</strong>. Une fuite (compte piraté, dépôt rendu public par erreur, agent manipulé) exposerait le secret. Les secrets vont dans un <strong>coffre-fort de secrets</strong>.</li>
+<li>Parce que le contenu est relu par les agents, copié sur plusieurs appareils et conservé <strong>dans l'historique Git pour toujours</strong>. Une fuite (compte piraté, dépôt rendu public par erreur, agent manipulé) exposerait le secret. Les secrets vont dans un <strong>coffre-fort de secrets</strong> ; un secret publié par erreur doit être changé.</li>
 </ol>
 </details>
 <h2 id="ressources">Ressources<a class="headerlink" href="#ressources" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="https://github.com/runkids/skillshare">Skillshare (GitHub)</a> — Synchroniser ses skills entre Claude Code, Codex, Cursor, Gemini CLI, Antigravity…</li>
+<li><a href="https://github.com/runkids/skillshare">Skillshare (GitHub)</a> — Synchroniser ses skills entre Claude Code, Codex, Grok Build (ex-Cursor), Gemini CLI, Antigravity…</li>
 <li><a href="https://blog.github.com/changelog/2026-04-17-manage-agent-skills-with-github-cli/">GitHub — gérer des skills avec GitHub CLI</a> — La commande <code>gh skill</code></li>
 <li><a href="https://agents.md">AGENTS.md</a> — Le format standard des fichiers d'instructions pour agents</li>
 <li><a href="https://code.claude.com/docs/en/memory">Claude Code — gérer la mémoire</a> — Les fichiers <code>CLAUDE.md</code></li>

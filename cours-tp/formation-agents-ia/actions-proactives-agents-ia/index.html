@@ -5687,7 +5687,7 @@
 <p><em>« Je vous propose pour ce matin :</em>
 <em>1. Répondre au client qui attend un devis (brouillon prêt, 2 minutes).</em>
 <em>2. Envoyer les relevés au comptable (je peux les retrouver dans votre Drive).</em>
-<em>3. Reporter la réunion de 14 h, qui chevauche votre rendez-vous chez le médecin.</em>
+<em>3. Valider la commande de matériel (brouillon prêt, à relire).</em>
 <em>Répondez « 1 », « 2 », « 3 » ou « tout » pour que je m'en occupe. »</em></p>
 </div>
 <p>Vous gardez la décision : il suffit de répondre en un mot. C'est le principe central de cet article, détaillé plus bas : <strong>il propose, vous disposez</strong>.</p>
@@ -5710,7 +5710,7 @@
 <li>repérer chaque jour les factures <strong>arrivées à échéance</strong> et non réglées ;</li>
 <li>préparer une <strong>relance adaptée</strong> : courtoise à J+7, plus ferme à J+30 ;</li>
 <li>vous la <strong>présenter pour validation</strong>, puis l'envoyer quand vous dites oui ;</li>
-<li>noter la date de relance pour ne pas relancer deux fois le même jour.</li>
+<li>noter la date de chaque relance pour ne pas relancer le même client trop souvent.</li>
 </ol>
 <div class="admonition example">
 <p class="admonition-title">Exemple concret</p>
@@ -5765,7 +5765,7 @@
 <p>L'agent doit savoir <strong>quand</strong> se réveiller. Il existe deux grands types de déclencheurs :</p>
 <ul>
 <li><strong>l'heure</strong> : <em>« tous les jours de semaine à 7 h »</em>, <em>« chaque vendredi à 17 h »</em>, <em>« toutes les 15 minutes »</em>. On parle de <strong>tâche planifiée</strong>. Dans le monde informatique, l'outil historique qui fait cela s'appelle <strong>cron</strong> (voir <a href="../../../automatisation/planifier-taches-recurrentes-linux-cron-crontab/">Planifier des tâches récurrentes avec cron</a>) ;</li>
-<li><strong>un événement</strong> : <em>« quand un nouveau mail arrive »</em>, <em>« quand une facture passe en retard »</em>, <em>« quand le site ne répond plus »</em>. L'événement est souvent signalé par un <strong>webhook</strong>, une sorte de sonnette qu'un service tire pour prévenir un autre service.</li>
+<li><strong>un événement</strong> : <em>« quand un nouveau mail arrive »</em>, <em>« quand une facture passe en retard »</em>, <em>« quand le site ne répond plus »</em>. L'événement est souvent signalé par un <strong>webhook</strong>, une sorte de sonnette qu'un service actionne pour prévenir un autre service.</li>
 </ul>
 <div class="admonition info">
 <p class="admonition-title">Analogie</p>
@@ -5790,7 +5790,7 @@
 <div class="tabbed-block">
 <ul>
 <li>Des agents <strong>« toujours actifs »</strong> qui continuent à travailler en arrière-plan une fois lancés.</li>
-<li><strong>Disponibles en France depuis le 2 décembre 2026</strong>, avec les offres Plus, Pro et Business (certaines sources signalent des restrictions pour l'offre Pro en Europe : vérifiez sur le site d'OpenAI).</li>
+<li>Lancés le 29 septembre 2026, <strong>disponibles en France</strong> depuis le 2 décembre 2026 (vérifiez les offres concernées sur le site d'OpenAI).</li>
 <li>Exemple typique : chaque matin de semaine, parcourir l'agenda et la boîte mail, puis signaler les décisions qui demandent votre attention.</li>
 <li>Les étapes sensibles (virement, mot de passe) vous <strong>rendent la main</strong>. Le paiement automatisé n'est pas disponible en France pour l'instant.</li>
 </ul>
@@ -5799,14 +5799,14 @@
 <ul>
 <li>Un agent proactif <strong>pour le travail</strong> : il consulte les outils connectés (mail, agenda, documents) et prend des tâches <strong>sans attendre qu'on lui demande</strong>.</li>
 <li>Il travaille dans <strong>son propre ordinateur dans le cloud</strong> et vous rend le travail pour relecture ; il demande votre accord avant les actions importantes (message sensible, paiement).</li>
-<li>Sorti de préversion le 10 décembre 2026 dans plus de 150 pays (offres Pro, Max, Ultra, Team)… <strong>mais pas encore dans l'Espace économique européen, au Royaume-Uni ni en Suisse</strong>. Depuis la France, il n'est donc <strong>pas disponible</strong> pour le moment, et un VPN n'y change rien : c'est le pays de facturation qui compte.</li>
+<li>Sorti de préversion le 10 décembre 2026 et <strong>disponible en France</strong> (vérifiez les offres concernées sur le site d'Anthropic).</li>
 </ul>
 </div>
 </div>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">État en décembre 2026</p>
-<p>Ces produits sont très récents et évoluent chaque mois. Vérifiez la disponibilité dans votre pays et les offres concernées sur les pages officielles avant de vous abonner.</p>
+<p>Ces produits sont très récents et évoluent chaque mois. Vérifiez les offres concernées et les fonctions disponibles dans votre pays sur les pages officielles avant de vous abonner.</p>
 </div>
 <h2 id="il-propose-vous-disposez-les-niveaux-dautonomie">Il propose, vous disposez : les niveaux d'autonomie<a class="headerlink" href="#il-propose-vous-disposez-les-niveaux-dautonomie" title="Permanent link">&para;</a></h2>
 <p>Un agent proactif peut aller plus ou moins loin. Pour <strong>chaque tâche</strong>, il est utile de choisir un <strong>niveau d'autonomie</strong> :</p>
@@ -5865,7 +5865,7 @@
 <h3 id="lacces-a-vos-donnees">L'accès à vos données<a class="headerlink" href="#lacces-a-vos-donnees" title="Permanent link">&para;</a></h3>
 <p>Pour être proactif, l'agent doit lire vos mails, votre agenda, vos documents. Posez-vous la question : <strong>qui d'autre</strong> y accède ? Où sont traitées ces données ? Donnez-lui <strong>le minimum</strong> nécessaire (lecture seule de l'agenda plutôt que modification, par exemple) et préférez un compte ou une boîte mail dédiés pour les tests.</p>
 <h3 id="les-couts">Les coûts<a class="headerlink" href="#les-couts" title="Permanent link">&para;</a></h3>
-<p>Un agent qui se réveille toutes les 5 minutes consomme de l'IA à chaque réveil. Avec un abonnement, cela entame vos limites d'utilisation ; avec un paiement à l'usage (clé API), cela peut faire grimper la facture. Commencez par des fréquences raisonnables (une fois par jour, une fois par heure) et surveillez votre consommation. Voir <a href="../combien-coute-une-ia-abonnements-api/">Combien coûte une IA</a>.</p>
+<p>Un agent qui se réveille toutes les 5 minutes consomme de l'IA à chaque réveil. Avec un abonnement, cela entame vos limites d'utilisation ; avec un paiement à l'usage (clé API), cela peut faire grimper la facture. Commencez par des fréquences raisonnables (une fois par jour, une fois par heure) et surveillez votre consommation. Pour une surveillance très fréquente (toutes les 5 minutes), confiez le simple contrôle à un outil classique et ne faites intervenir l'agent qu'en cas d'anomalie. Voir <a href="../combien-coute-une-ia-abonnements-api/">Combien coûte une IA</a>.</p>
 <h2 id="aide-memoire">Aide-mémoire<a class="headerlink" href="#aide-memoire" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -5940,14 +5940,14 @@
 <dt>Niveau d'autonomie</dt>
 <dd>Degré de liberté laissé à l'agent pour une tâche : informer, proposer, préparer, agir après validation ou agir seul.</dd>
 </dl>
-<p>Tous les termes de la formation sont réunis dans <a href="../glossaire-ia/">le glossaire complet</a>.</p>
+<p>Les principaux termes de la formation sont réunis dans <a href="../glossaire-ia/">le glossaire complet</a>.</p>
 <h2 id="questions-de-revision">Questions de révision<a class="headerlink" href="#questions-de-revision" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Quelle est la différence entre un chatbot et un agent proactif ?</li>
 <li>Citez les trois ingrédients nécessaires pour qu'un agent soit proactif.</li>
 <li>Pourquoi est-il recommandé que l'agent prépare des <strong>brouillons</strong> de mails plutôt que de les envoyer lui-même ?</li>
 <li>Un artisan veut que son agent relance automatiquement les factures impayées. Quel niveau d'autonomie lui conseillez-vous, et pourquoi ?</li>
-<li>Vous habitez en France. Pouvez-vous utiliser ChatGPT Dots ? Et Claude Duet ? (état en décembre 2026)</li>
+<li>Vous habitez en France et ne voulez rien installer. Quels agents proactifs « clés en main » pouvez-vous utiliser, et que faut-il vérifier avant de vous abonner ? (état en décembre 2026)</li>
 </ol>
 <details class="success">
 <summary>Corrigé</summary>
@@ -5956,7 +5956,7 @@
 <li>Un <strong>déclencheur</strong> (une heure ou un événement), des <strong>consignes</strong> claires et l'<strong>accès aux outils</strong> (mail, agenda, documents) grâce à des connexions.</li>
 <li>Parce qu'un mail envoyé ne se rattrape pas : l'agent peut se tromper, inventer une information ou choisir un mauvais ton. Le brouillon vous laisse relire et décider.</li>
 <li><strong>Agir après validation</strong> : l'agent repère les retards et prépare la relance, mais l'envoi attend votre accord. Une relance touche directement la relation avec un client, une erreur (facture déjà payée, mauvais montant) serait gênante.</li>
-<li><strong>ChatGPT Dots</strong> : oui, disponibles en France depuis le 2 décembre 2026 avec les offres Plus, Pro et Business (à vérifier pour l'offre Pro). <strong>Claude Duet</strong> : non, il exclut pour l'instant l'Espace économique européen (donc la France), le Royaume-Uni et la Suisse.</li>
+<li><strong>ChatGPT Dots</strong> (OpenAI) et <strong>Claude Duet</strong> (Anthropic) : tous deux sont disponibles en France. Avant de vous abonner, vérifiez sur les sites officiels quelles offres y donnent accès et quelles fonctions sont proposées en France (par exemple, le paiement automatisé de ChatGPT n'y est pas disponible).</li>
 </ol>
 </details>
 <h2 id="ressources">Ressources<a class="headerlink" href="#ressources" title="Permanent link">&para;</a></h2>
