@@ -227,7 +227,7 @@ Message clé : vos conversations et documents sont traités chez le fournisseur 
 
 ### Ce qui part chez le fournisseur
 
-Quand vous utilisez une IA **dans le cloud** (ChatGPT, Claude, Gemini, Le Chat…), vos messages, vos fichiers et ce que l'agent lit dans vos outils sont **envoyés aux serveurs du fournisseur** pour être traités. Même avec un agent installé chez vous (Hermes, OpenClaw…), le contenu est envoyé au fournisseur du **modèle**, sauf si vous utilisez un modèle local (voir [Où tourne une IA](ou-tourne-une-ia-cloud-pc-serveur.md)).
+Quand vous utilisez une IA **dans le cloud** (ChatGPT, Claude, Gemini, Vibe (ex-Le Chat)…), vos messages, vos fichiers et ce que l'agent lit dans vos outils sont **envoyés aux serveurs du fournisseur** pour être traités. Même avec un agent installé chez vous (Hermes, OpenClaw…), le contenu est envoyé au fournisseur du **modèle**, sauf si vous utilisez un modèle local (voir [Où tourne une IA](ou-tourne-une-ia-cloud-pc-serveur.md)).
 
 ### L'entraînement des modèles
 

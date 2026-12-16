@@ -56,7 +56,7 @@ Agent avec harness
 :   Agent IA qui agit sur demande : vous lui confiez une tâche, il utilise des outils (fichiers, commandes, navigateur) jusqu'à la terminer. Exemples : Claude Code, Codex, Antigravity, Kilo Code. Voir **Harness**.
 
 Agent conversationnel (chatbot)
-:   Programme avec lequel on discute par écrit ou à l'oral, qui **répond** à des questions mais n'agit pas de lui-même sur vos outils. Exemples : ChatGPT, Claude, Gemini, Le Chat dans leur usage classique. Voir [Les chatbots IA](chatbots-ia-chatgpt-claude-gemini.md).
+:   Programme avec lequel on discute par écrit ou à l'oral, qui **répond** à des questions mais n'agit pas de lui-même sur vos outils. Exemples : ChatGPT, Claude, Gemini, Vibe (ex-Le Chat) dans leur usage classique. Voir [Les chatbots IA](chatbots-ia-chatgpt-claude-gemini.md).
 
 Agent IA
 :   Programme qui utilise un modèle d'IA pour **agir** : il reçoit un objectif, choisit des actions (lire un fichier, lancer une commande, ouvrir une page web, envoyer un message), observe le résultat et recommence jusqu'à ce que la tâche soit terminée. Voir [Les agents IA avec harness](agents-ia-harness-claude-code-codex-antigravity.md).
@@ -249,7 +249,7 @@ Proactif
 :   Qui agit par anticipation, sans attendre qu'on le lui demande. Voir **Agent proactif**.
 
 Produit
-:   Le service construit autour d'un modèle (application ChatGPT, Claude, Le Chat, Claude Code…) : il ajoute le compte, l'historique, la mémoire, les fichiers et les outils. À distinguer du **modèle** et de l'**interface**. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
+:   Le service construit autour d'un modèle (application ChatGPT, Claude, Vibe, Claude Code…) : il ajoute le compte, l'historique, la mémoire, les fichiers et les outils. À distinguer du **modèle** et de l'**interface**. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
 
 Prompt
 :   La demande ou la consigne que l'on écrit (ou dit) à une IA. « Bien écrire son prompt » signifie formuler une demande claire, précise et avec le bon contexte.

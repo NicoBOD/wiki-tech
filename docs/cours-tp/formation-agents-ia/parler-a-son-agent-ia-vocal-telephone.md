@@ -167,7 +167,7 @@ On le trouve notamment dans :
 - **Claude** (Anthropic) : le mode vocal de l'application ;
 - **Gemini Live** (Google) : la conversation vocale de Gemini sur téléphone ;
 - **Google Antigravity** : la plateforme de développement de Google a reçu un **mode vocal** en novembre 2026, pour piloter ses agents de code à la voix ;
-- **Le Chat** (Mistral AI) permet aussi de lui parler au lieu de taper (dictée vocale), ce qui n'est pas tout à fait une conversation orale en temps réel.
+- **Vibe (ex-Le Chat)** (Mistral AI) permet aussi de lui parler au lieu de taper (dictée vocale), ce qui n'est pas tout à fait une conversation orale en temps réel.
 
 ### Les « appels » avec un Dot de ChatGPT
 

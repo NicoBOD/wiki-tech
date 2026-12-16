@@ -136,7 +136,7 @@ Accroches :
 Message clé : Une IA peut tourner dans le cloud de son fournisseur, sur votre ordinateur ou sur votre propre serveur, chacun avec ses avantages et ses limites.
 -->
 
-![Trois zones. Le cloud du fournisseur (chez Anthropic, OpenAI, Google) : application Claude, ChatGPT, Gemini, Le Chat, Claude Duet, ChatGPT Dots, Codex Cloud ; rien à installer et utilisable sur tous vos appareils, mais vos données partent chez eux et vous dépendez de leurs règles. Votre ordinateur (Windows, Mac, Linux) : Claude Code, Codex, Antigravity, VS Code avec Kilo Code, Ollama ; l'agent agit sur vos fichiers et vous voyez tout, mais il s'arrête quand le PC s'éteint et un modèle local demande un PC puissant. Votre serveur (VPS loué ou homelab) : Hermes, OpenClaw, Multica, Paperclip, Ollama, Open WebUI ; tourne 24 heures sur 24 et vous gardez le contrôle, mais il faut l'installer, l'entretenir et le sécuriser. Votre PC et votre serveur peuvent appeler les modèles du cloud avec une clé API.](images/ou-tourne-une-ia-cloud-pc-serveur/schema-trois-lieux.svg){ loading=lazy }
+![Trois zones. Le cloud du fournisseur (chez Anthropic, OpenAI, Google) : application Claude, ChatGPT, Gemini, Vibe (ex-Le Chat), Claude Duet, ChatGPT Dots, Codex Cloud ; rien à installer et utilisable sur tous vos appareils, mais vos données partent chez eux et vous dépendez de leurs règles. Votre ordinateur (Windows, Mac, Linux) : Claude Code, Codex, Antigravity, VS Code avec Kilo Code, Ollama ; l'agent agit sur vos fichiers et vous voyez tout, mais il s'arrête quand le PC s'éteint et un modèle local demande un PC puissant. Votre serveur (VPS loué ou homelab) : Hermes, OpenClaw, Multica, Paperclip, Ollama, Open WebUI ; tourne 24 heures sur 24 et vous gardez le contrôle, mais il faut l'installer, l'entretenir et le sécuriser. Votre PC et votre serveur peuvent appeler les modèles du cloud avec une clé API.](images/ou-tourne-une-ia-cloud-pc-serveur/schema-trois-lieux.svg){ loading=lazy }
 /// caption
 Les trois lieux d'exécution, souvent combinés entre eux.
 ///
@@ -192,7 +192,7 @@ Le modèle, l'agent et les données : trois emplacements à vérifier séparéme
 Accroches :
 - « Quand vous tapez dans ChatGPT, voilà le voyage que fait votre message. »
 - « Le cas le plus simple : tout est chez eux. »
-Message clé : Avec l'application ChatGPT, Claude, Gemini ou Le Chat, le modèle, le produit et vos conversations sont chez le fournisseur.
+Message clé : Avec l'application ChatGPT, Claude, Gemini ou Vibe, le modèle, le produit et vos conversations sont chez le fournisseur.
 -->
 
 | Élément | Où est-il ? |
@@ -328,7 +328,7 @@ Message clé : Commencez dans le cloud, passez à un agent sur votre PC quand vo
 
 Une progression simple, qui suit d'ailleurs l'ordre de ce parcours :
 
-1. **Commencez dans le cloud** avec un chatbot (Claude, ChatGPT, Gemini ou Le Chat). Zéro installation, vous apprenez à formuler vos demandes.
+1. **Commencez dans le cloud** avec un chatbot (Claude, ChatGPT, Gemini ou Vibe). Zéro installation, vous apprenez à formuler vos demandes.
 2. **Installez un agent sur votre PC** (Claude Code, Codex, Antigravity, ou VS Code + Kilo Code) quand vous voulez que l'IA **agisse** sur vos fichiers.
 3. **Passez à un serveur** (un petit VPS suffit) quand vous voulez un **assistant permanent** qui travaille même quand vous dormez, comme Hermes ou OpenClaw.
 4. **Explorez le 100 % local** (Ollama) si la confidentialité est prioritaire et que vous avez le matériel.

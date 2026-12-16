@@ -26,7 +26,7 @@ status: publié
 # La mémoire partagée des agents IA
 
 !!! abstract "Résumé"
-    Un agent IA oublie tout d'une conversation à l'autre, et ce qu'il apprend sur votre ordinateur ne suit pas sur votre téléphone ni dans un autre agent. Cet article explique **pourquoi** les agents oublient, ce que proposent les mémoires intégrées de ChatGPT, Claude, Gemini et Le Chat, à quoi servent les fichiers d'instructions comme `AGENTS.md`, puis présente deux façons de construire une **mémoire commune** à tous vos appareils et à tous vos agents : **Skillshare + GitHub** et **Obsidian + GitHub**.
+    Un agent IA oublie tout d'une conversation à l'autre, et ce qu'il apprend sur votre ordinateur ne suit pas sur votre téléphone ni dans un autre agent. Cet article explique **pourquoi** les agents oublient, ce que proposent les mémoires intégrées de ChatGPT, Claude, Gemini et Vibe (ex-Le Chat), à quoi servent les fichiers d'instructions comme `AGENTS.md`, puis présente deux façons de construire une **mémoire commune** à tous vos appareils et à tous vos agents : **Skillshare + GitHub** et **Obsidian + GitHub**.
 
 | Propriété | Valeur |
 |-----------|--------|
@@ -37,7 +37,7 @@ status: publié
 | Dernière mise à jour | 2026-12-15 |
 
 <!-- NOTE DE RÉDACTION — TP à intégrer plus tard
-- Activer, consulter et nettoyer la mémoire de ChatGPT, Claude, Gemini et Le Chat
+- Activer, consulter et nettoyer la mémoire de ChatGPT, Claude, Gemini et Vibe
 - Écrire un premier fichier AGENTS.md / CLAUDE.md pour un projet
 - Créer un compte GitHub et un dépôt privé « memoire-agents »
 - Installer Skillshare, y ranger ses skills et les synchroniser vers Claude Code, Codex et Antigravity
@@ -74,7 +74,7 @@ Conséquences :
 Accroches :
 - « ChatGPT se souvient de vous. Savez-vous ce qu'il a retenu ? »
 - « Allez voir ce que votre IA sait sur vous. Vous allez être surpris. »
-Message clé : ChatGPT, Claude, Gemini et Le Chat ont une mémoire intégrée, pratique mais enfermée chez chaque fournisseur.
+Message clé : ChatGPT, Claude, Gemini et Vibe ont une mémoire intégrée, pratique mais enfermée chez chaque fournisseur.
 -->
 
 Les grands chatbots (voir [Les chatbots IA](chatbots-ia-chatgpt-claude-gemini.md)) ont ajouté une **mémoire** : ils notent automatiquement ce qui semble important (votre métier, vos préférences, vos projets) et le relisent au début des conversations suivantes. Le modèle, lui, n'apprend toujours rien : l'application lui remet simplement ces notes dans sa fenêtre de contexte.
@@ -84,7 +84,7 @@ Les grands chatbots (voir [Les chatbots IA](chatbots-ia-chatgpt-claude-gemini.md
 | ChatGPT | OpenAI | Souvenirs enregistrés et prise en compte de l'historique des conversations |
 | Claude | Anthropic | Mémoire des conversations et des projets |
 | Gemini | Google | Informations enregistrées et contexte personnel |
-| Le Chat | Mistral AI | Fonction « Souvenirs » (*Memories*), consultable et modifiable |
+| Vibe | Mistral AI | Fonction « Souvenirs » (*Memories*), consultable et modifiable |
 
 Ces mémoires sont pratiques, mais elles ont trois limites :
 
@@ -110,7 +110,7 @@ Les agents avec harness (voir [Les agents IA avec harness](agents-ia-harness-cla
 |---|---|
 | `AGENTS.md` | Standard ouvert lu par Codex, GitHub Copilot, Grok Build (ex-Cursor), Antigravity et de nombreux autres agents |
 | `CLAUDE.md` | Claude Code |
-| `GEMINI.md` | Gemini CLI |
+| `GEMINI.md` | Antigravity, Gemini CLI |
 
 On y écrit ce que l'agent doit savoir **avant** de commencer : à quoi sert le projet, comment il est organisé, les règles à respecter, les erreurs à éviter.
 
@@ -325,7 +325,7 @@ Message clé : contexte = mémoire de travail, fichiers d'instructions = règles
 
 | Besoin | Solution |
 |---|---|
-| Que le chatbot se souvienne de mes préférences | Mémoire intégrée (ChatGPT, Claude, Gemini, Le Chat) |
+| Que le chatbot se souvienne de mes préférences | Mémoire intégrée (ChatGPT, Claude, Gemini, Vibe) |
 | Que l'agent connaisse les règles d'un projet | Fichier `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` dans le dossier |
 | Les mêmes skills dans tous mes agents | Skillshare (ou `gh skill`) |
 | Les mêmes skills sur tous mes appareils | Dossier de skills dans un dépôt GitHub privé |

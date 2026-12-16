@@ -183,16 +183,16 @@ Message clé : Antigravity est la plateforme de Google pensée pour les agents :
 |---|---|
 | **Entreprise** | Google |
 | **Modèles utilisés** | Gemini (d'autres modèles peuvent être proposés) |
-| **Interfaces** | Application de bureau Windows, macOS et Linux, avec trois espaces : Éditeur, Navigateur, Gestionnaire d'agents |
+| **Interfaces** | Application de bureau Windows, macOS et Linux pour lancer et suivre des agents, outil en ligne de commande (Antigravity CLI) et éditeur de code séparé (Antigravity IDE) |
 | **Accès** | Gratuit avec des limites hebdomadaires ; limites plus élevées avec Google AI Pro ou Ultra (état en décembre 2026) |
 
-**Google Antigravity** est une plateforme de développement dite *agent-first* : elle est pensée d'abord pour des agents, pas pour un humain qui tape du code. Elle réunit :
+**Google Antigravity** est une plateforme de développement dite *agent-first* : elle est pensée d'abord pour des agents, pas pour un humain qui tape du code. Elle réunit, entre son application et son éditeur :
 
 - un **Éditeur**, pour voir et modifier les fichiers ;
 - un **Navigateur** que l'agent pilote lui-même, par exemple pour tester le site qu'il vient de créer ;
 - un **Gestionnaire d'agents** (*Agent Manager*), une sorte de tableau de bord où l'on lance et surveille plusieurs agents qui travaillent en même temps.
 
-Lancée fin 2025, la plateforme a reçu en 2026 une version 2.0, puis des **agents distants** (qui tournent dans le cloud de Google) et un **mode vocal**.
+Lancée fin 2025, la plateforme est passée en version 2.0 en mai 2026 (une application de bureau dédiée aux agents, plus un outil en ligne de commande, **Antigravity CLI**), puis a reçu en novembre 2026 des **agents distants** (qui tournent dans le cloud de Google) et un **mode vocal**.
 
 ## Kilo Code, l'agent open source dans VS Code
 
@@ -230,14 +230,14 @@ Message clé : il existe de nombreux agents avec harness ; ils se distinguent pa
 
 | Agent | Fabricant | Type | À retenir |
 |---|---|---|---|
-| **Gemini CLI** | Google | Ligne de commande | Open source, l'équivalent de Claude Code chez Google |
+| **Gemini CLI** | Google | Ligne de commande | Open source ; remplacé pour les particuliers par Antigravity CLI depuis juin 2026 (reste proposé aux entreprises) |
 | **GitHub Copilot** | GitHub (Microsoft) | Extension d'éditeur, ligne de commande, cloud | Très répandu en entreprise, plusieurs modèles au choix |
 | **Grok Build** (ex-Cursor) | SpaceX (ex-Anysphere) | Éditeur complet (basé sur VS Code) | Éditeur pensé pour l'IA, très populaire ; s'appelait Cursor jusqu'à fin novembre 2026 |
 | **Windsurf** | Cognition | Éditeur complet | Concurrent direct de Grok Build (ex-Cursor) |
 | **Cline** | Projet open source | Extension VS Code | L'ancêtre de Roo Code et Kilo Code |
 | **Roo Code** | Projet open source | Extension VS Code | Modes spécialisés (architecte, codeur…) |
 | **OpenCode** | Projet open source | Ligne de commande | Fonctionne avec de nombreux fournisseurs |
-| **Mistral Vibe** | Mistral AI | Ligne de commande et agents distants | L'agent de code de l'entreprise française |
+| **Vibe** (mode Code) | Mistral AI | Ligne de commande, extension VS Code et agents distants dans le cloud | L'agent de code de l'entreprise française, intégré à Vibe (ex-Le Chat) |
 
 !!! tip "Pour aller plus loin"
     Pour une approche 100 % locale, le wiki explique comment brancher l'extension [Continue.dev sur un modèle Ollama](../../ia/integrer-continue-dev-vscode-ollama-local.md) ou installer [Tabby, une alternative auto-hébergée à GitHub Copilot](../../ia/deployer-tabby-local-alternative-github-copilot.md).
@@ -353,7 +353,7 @@ Chaque fois que vous lancez un agent, il démarre en général sans souvenir de 
 
 - `AGENTS.md` : standard ouvert, lu par Codex, Antigravity, Copilot, Grok Build (ex-Cursor), Kilo Code et bien d'autres ;
 - `CLAUDE.md` : l'équivalent pour Claude Code ;
-- `GEMINI.md` : l'équivalent pour Gemini CLI.
+- `GEMINI.md` : l'équivalent chez Google (Antigravity, Gemini CLI) ; Antigravity lit aussi `AGENTS.md`.
 
 On y écrit, en français, ce que l'agent doit savoir : « Ce dossier contient les factures de l'entreprise. Ne supprime jamais rien. Range toujours par année puis par fournisseur. »
 
@@ -372,9 +372,9 @@ Message clé : Claude Code, Codex, Antigravity et Kilo Code sont des harness qui
 |---|---|---|---|---|
 | **Fabricant** | Anthropic | OpenAI | Google | Open source |
 | **Modèles** | Claude | GPT | Gemini (principalement) | Au choix, y compris locaux |
-| **Interfaces** | Terminal, éditeur, application, web | Terminal, éditeur, application, cloud | Application (Éditeur, Navigateur, Gestionnaire d'agents) | Extension VS Code |
+| **Interfaces** | Terminal, éditeur, application, web | Terminal, éditeur, application, cloud | Application de bureau, CLI, éditeur (Antigravity IDE) | Extension VS Code |
 | **Compte nécessaire** | Abonnement Claude ou clé API | Compte ChatGPT ou clé API | Compte Google | Clé API du fournisseur choisi (ou modèle local) |
-| **Fichier de consignes** | `CLAUDE.md` | `AGENTS.md` | `AGENTS.md` | `AGENTS.md` et ses propres règles |
+| **Fichier de consignes** | `CLAUDE.md` | `AGENTS.md` | `AGENTS.md` ou `GEMINI.md` | `AGENTS.md` et ses propres règles |
 
 | À retenir | |
 |---|---|

@@ -205,7 +205,7 @@ Accroches :
 - « Les Dots de ChatGPT sont disponibles en France. Voici ce qu'ils font. »
 - « Un ChatGPT qui travaille pour vous 24 h sur 24. »
 - « Parlez à votre Dot à voix haute, comme au téléphone. »
-Message clé : les Dots sont les agents proactifs de ChatGPT, toujours actifs en arrière-plan ; lancés le 2 décembre 2026, ils sont disponibles en France.
+Message clé : les Dots sont les agents proactifs de ChatGPT, toujours actifs en arrière-plan ; lancés le 29 septembre 2026, ils sont disponibles en France depuis le 2 décembre 2026.
 -->
 
 | | |
@@ -213,7 +213,7 @@ Message clé : les Dots sont les agents proactifs de ChatGPT, toujours actifs en
 | **Entreprise** | OpenAI |
 | **Type** | Fonction de ChatGPT, dans le cloud |
 | **Où il tourne** | Dans le cloud d'OpenAI |
-| **Sortie** | 2 décembre 2026 |
+| **Sortie** | 29 septembre 2026 (en France : 2 décembre 2026) |
 | **Offres** | Plus, Pro et Business |
 | **France** | **Disponible** (voir le site officiel pour les offres concernées) |
 
@@ -242,7 +242,7 @@ Comme Hermes, il s'installe sur votre ordinateur ou un serveur, se connecte à v
 
 !!! tip "Outils similaires"
     - **Hermes Agent** et **OpenClaw** sont les deux grandes références open source.
-    - **Le Chat** de Mistral AI a ajouté en 2026 des agents et un mode « Work » orientés vers les tâches de travail.
+    - **Vibe** (le nouveau nom de Le Chat de Mistral AI depuis le 28 mai 2026) propose un mode « Work » qui enchaîne des tâches en plusieurs étapes dans vos applications (mails, agenda, documents).
     - **Microsoft** a présenté en juin 2026 un agent personnel toujours actif construit sur OpenClaw, Scout (renommé depuis Autopilot), destiné aux entreprises clientes de Microsoft 365.
     - Pour automatiser des tâches récurrentes sans agent « intelligent », un outil comme [n8n](../../automatisation/bases-n8n.md) reste une excellente option.
 
@@ -293,7 +293,7 @@ Message clé : les quatre agents proactifs, tous disponibles en France, se disti
 | **Open source** | Oui (MIT) | Non | Non | Oui (MIT) |
 | **Où il tourne** | Votre PC ou votre serveur | Cloud d'Anthropic | Cloud d'OpenAI | Votre PC ou votre serveur |
 | **Modèle** | Au choix | Claude | GPT | Au choix |
-| **Canaux** | Telegram, WhatsApp, Discord, Slack, Signal, e-mail, SMS… | Applications Claude (mobile, Mac, web) | Application ChatGPT, y compris en conversation vocale en temps réel (comme un appel) | Messageries (WhatsApp, Telegram…) |
+| **Canaux** | Telegram, WhatsApp, Discord, Slack, Signal, e-mail, SMS… | Application Claude Duet, distincte de l'application Claude (iPhone, Android, Mac, web) | Application ChatGPT, y compris en conversation vocale en temps réel (comme un appel) | Messageries (WhatsApp, Telegram…) |
 | **Prix** | Gratuit + serveur + usage du modèle | Inclus dans Pro, Max, Ultra, Team | Inclus dans Plus, Pro, Business | Gratuit + serveur + usage du modèle |
 | **Disponible en France** | Oui | Oui | Oui | Oui |
 | **Niveau technique** | Intermédiaire (installation) | Débutant | Débutant | Intermédiaire (installation) |
@@ -341,7 +341,7 @@ Message clé : un agent proactif travaille en continu, prend l'initiative, se co
 | Autonome | Avance seul, mais s'arrête avant les actions sensibles |
 | Hermes Agent | Open source, Nous Research, auto-hébergé, messageries, tâches planifiées |
 | Claude Duet | Anthropic, cloud, ordinateur virtuel dédié, disponible en France |
-| ChatGPT Dots | OpenAI, cloud, lancé le 2 décembre 2026, disponible en France, conversation vocale en temps réel |
+| ChatGPT Dots | OpenAI, cloud, lancé le 29 septembre 2026, disponible en France depuis le 2 décembre 2026, conversation vocale en temps réel |
 | OpenClaw | Open source, fondation, alternative à Hermes |
 | Règle d'or | Accès minimum, validation humaine, relecture régulière |
 

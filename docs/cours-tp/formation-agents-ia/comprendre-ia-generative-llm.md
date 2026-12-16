@@ -37,7 +37,7 @@ status: publié
 | Dernière mise à jour | 2026-12-15 |
 
 <!-- NOTE DE RÉDACTION — TP à intégrer plus tard
-- Créer un compte gratuit sur Claude, ChatGPT, Gemini et Le Chat, et poser la même question aux quatre
+- Créer un compte gratuit sur Claude, ChatGPT, Gemini et Vibe (ex-Le Chat), et poser la même question aux quatre
 - Installer l'application Claude et l'application ChatGPT sur Windows et sur son téléphone
 - Observer la limite de la fenêtre de contexte : coller un très long document et poser une question sur le début
 - Comparer deux formulations d'un même prompt (vague / précise) et noter la différence de résultat
@@ -94,7 +94,7 @@ L'**IA générative** est une famille d'IA qui **produit du contenu nouveau** : 
 
 | Type d'IA générative | Ce qu'elle produit | Exemples d'outils |
 |---|---|---|
-| Texte | Réponses, mails, résumés, articles, code | ChatGPT, Claude, Gemini, Le Chat |
+| Texte | Réponses, mails, résumés, articles, code | ChatGPT, Claude, Gemini, Vibe |
 | Image | Illustrations, photos réalistes, logos | Midjourney, Nano Banana (Google), FLUX, Ideogram |
 | Vidéo | Clips, animations | Veo (Google), Kling, Runway |
 | Voix et son | Voix off, musique | ElevenLabs, Suno |
@@ -302,7 +302,7 @@ Message clé : Le modèle est le cerveau, le produit est le service construit au
 
 C'est **la** confusion la plus fréquente chez les débutants, et elle rend tout le reste incompréhensible. Le même nom peut désigner trois choses différentes.
 
-![Schéma en trois étages. En haut, l'interface : là où vous tapez ou parlez (site web, appli mobile, appli de bureau, terminal, Telegram ou WhatsApp). Au milieu, le produit : le service construit autour du modèle, qui ajoute compte, historique, mémoire, fichiers, outils et connexions (appli Claude, ChatGPT, Gemini, Le Chat, Claude Code, Codex). En bas, le modèle (LLM) : le cerveau qui calcule la réponse (modèles Claude, GPT, Gemini, Mistral, Llama, Qwen). Votre question descend de l'interface vers le modèle, la réponse remonte.](images/comprendre-ia-generative-llm/schema-modele-produit-interface.svg){ loading=lazy }
+![Schéma en trois étages. En haut, l'interface : là où vous tapez ou parlez (site web, appli mobile, appli de bureau, terminal, Telegram ou WhatsApp). Au milieu, le produit : le service construit autour du modèle, qui ajoute compte, historique, mémoire, fichiers, outils et connexions (appli Claude, ChatGPT, Gemini, Vibe, Claude Code, Codex). En bas, le modèle (LLM) : le cerveau qui calcule la réponse (modèles Claude, GPT, Gemini, Mistral, Llama, Qwen). Votre question descend de l'interface vers le modèle, la réponse remonte.](images/comprendre-ia-generative-llm/schema-modele-produit-interface.svg){ loading=lazy }
 /// caption
 Trois étages : le modèle calcule, le produit organise, l'interface affiche.
 ///
@@ -323,7 +323,7 @@ Le **produit** est le service construit autour du modèle. C'est lui qui ajoute 
 - la possibilité de **joindre des fichiers**, de **chercher sur le web**, de **générer des images** ;
 - les **outils** et les **connexions** à vos applications (Gmail, Google Drive…).
 
-Exemples : l'application **ChatGPT** (qui utilise les modèles GPT), l'application **Claude** (modèles Claude), **Gemini** (modèles Gemini), **Le Chat** (modèles Mistral), mais aussi **Claude Code**, **Codex** ou **Hermes**, qui sont des produits d'un autre genre : des agents.
+Exemples : l'application **ChatGPT** (qui utilise les modèles GPT), l'application **Claude** (modèles Claude), **Gemini** (modèles Gemini), **Vibe** (modèles Mistral), mais aussi **Claude Code**, **Codex** ou **Hermes**, qui sont des produits d'un autre genre : des agents.
 
 ### L'interface
 

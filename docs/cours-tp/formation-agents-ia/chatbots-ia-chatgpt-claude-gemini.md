@@ -26,7 +26,7 @@ status: publié
 # Les chatbots IA
 
 !!! abstract "Résumé"
-    Le chatbot est la porte d'entrée de l'intelligence artificielle : une fenêtre de discussion dans laquelle vous posez une question et recevez une réponse rédigée. Cet article explique ce qu'est un chatbot (ou **agent conversationnel**), présente les principaux (ChatGPT, Claude, Gemini, Le Chat, Copilot), montre tout ce qu'il sait faire… et surtout ce qu'il ne fait pas. À la fin, vous saurez pourquoi on dit qu'un chatbot **répond** alors qu'un agent **agit**.
+    Le chatbot est la porte d'entrée de l'intelligence artificielle : une fenêtre de discussion dans laquelle vous posez une question et recevez une réponse rédigée. Cet article explique ce qu'est un chatbot (ou **agent conversationnel**), présente les principaux (ChatGPT, Claude, Gemini, Vibe (ex-Le Chat), Copilot), montre tout ce qu'il sait faire… et surtout ce qu'il ne fait pas. À la fin, vous saurez pourquoi on dit qu'un chatbot **répond** alors qu'un agent **agit**.
 
 | Propriété | Valeur |
 |-----------|--------|
@@ -40,7 +40,7 @@ status: publié
 - Installer l'application Claude sur Windows et sur téléphone, créer un compte
 - Installer l'application ChatGPT sur Windows et sur téléphone
 - Utiliser Gemini dans le navigateur avec un compte Google
-- Comparer la même question posée à ChatGPT, Claude, Gemini et Le Chat
+- Comparer la même question posée à ChatGPT, Claude, Gemini et Vibe
 - Créer un « projet » avec des documents et des instructions personnalisées
 - Activer, consulter et effacer la mémoire d'un chatbot
 -->
@@ -70,7 +70,7 @@ Derrière chaque chatbot se cache un **modèle de langage** (un *LLM*, pour *Lar
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « ChatGPT, Claude, Gemini, Le Chat : qui est derrière chacun ? »
+- « ChatGPT, Claude, Gemini, Vibe : qui est derrière chacun ? »
 - « Il existe un ChatGPT français. Vous le connaissez ? »
 - « 5 chatbots, 5 entreprises. Le récap en 40 secondes. »
 Message clé : chaque grand chatbot appartient à une entreprise différente, qui fabrique aussi le modèle qui le fait fonctionner.
@@ -83,8 +83,11 @@ Chaque chatbot est fabriqué par une entreprise, qui développe aussi le modèle
 | **ChatGPT** | OpenAI | États-Unis | modèles GPT |
 | **Claude** | Anthropic | États-Unis | modèles Claude |
 | **Gemini** | Google | États-Unis | modèles Gemini |
-| **Le Chat** | Mistral AI | **France** | modèles Mistral |
+| **Vibe** (ex-Le Chat) | Mistral AI | **France** | modèles Mistral |
 | **Copilot** | Microsoft | États-Unis | s'appuie notamment sur des modèles d'OpenAI |
+
+!!! info "Le Chat est devenu Vibe"
+    Le chatbot de Mistral AI s'appelait **Le Chat** jusqu'au 28 mai 2026. Il s'appelle désormais **Vibe** : votre compte, vos conversations et votre abonnement ont été conservés, et l'adresse reste chat.mistral.ai. Vous croiserez encore souvent l'ancien nom.
 
 !!! note "Le nom du chatbot et le nom du modèle"
     Chez Anthropic, **Claude** désigne à la fois l'application et la famille de modèles. Chez OpenAI, l'application s'appelle **ChatGPT** et les modèles **GPT**. Chez Google, **Gemini** désigne l'application, les modèles… et l'assistant intégré à Android. Ne vous inquiétez pas si cela semble confus : l'article [Qui fait quoi](qui-fait-quoi-anthropic-openai-google-open-source.md) remet tout à plat.
@@ -128,7 +131,7 @@ Accroches :
 Message clé : un chatbot tourne dans le cloud de l'entreprise qui le fournit ; votre appareil n'est qu'une fenêtre qui envoie la question et affiche la réponse.
 -->
 
-Les grands chatbots (ChatGPT, Claude, Gemini, Le Chat, Copilot) ne fonctionnent **pas** sur votre ordinateur ni sur votre téléphone. Ils tournent dans le **cloud** de l'entreprise qui les fournit, c'est-à-dire dans ses centres de données remplis de serveurs très puissants.
+Les grands chatbots (ChatGPT, Claude, Gemini, Vibe, Copilot) ne fonctionnent **pas** sur votre ordinateur ni sur votre téléphone. Ils tournent dans le **cloud** de l'entreprise qui les fournit, c'est-à-dire dans ses centres de données remplis de serveurs très puissants.
 
 ![Schéma : vous, sur une application web, mobile ou de bureau, envoyez votre question par Internet au cloud du fournisseur (OpenAI, Anthropic, Google, Mistral), où le modèle de langage rédige la réponse sur des serveurs équipés de puces spécialisées ; la réponse revient par Internet sur votre écran](images/chatbots-ia-chatgpt-claude-gemini/schema-fonctionnement-chatbot.svg){ loading=lazy }
 
@@ -255,7 +258,7 @@ Accroches :
 Message clé : les chatbots peuvent mémoriser des informations sur vous d'une conversation à l'autre ; vous pouvez consulter, modifier ou effacer cette mémoire.
 -->
 
-Au départ, chaque conversation repartait de zéro. Aujourd'hui, ChatGPT, Claude, Gemini et Le Chat proposent une **mémoire** : ils retiennent des informations utiles d'une conversation à l'autre (votre métier, vos préférences, vos projets en cours).
+Au départ, chaque conversation repartait de zéro. Aujourd'hui, ChatGPT, Claude, Gemini et Vibe proposent une **mémoire** : ils retiennent des informations utiles d'une conversation à l'autre (votre métier, vos préférences, vos projets en cours).
 
 !!! example "Exemple"
     Vous avez dit un jour : « Je suis végétarienne et je cuisine pour quatre. » Trois semaines plus tard, vous demandez une idée de repas : la recette proposée est végétarienne et pour quatre personnes, sans que vous ayez besoin de le rappeler.
@@ -376,7 +379,7 @@ Tous les grands chatbots proposent une **version gratuite**, suffisante pour dé
 - l'accès aux **modèles les plus performants** ;
 - des fonctions avancées (recherche approfondie, génération d'images, agents, projets, connecteurs).
 
-Il existe aussi des offres plus chères (de 100 à 250 € par mois environ) pour un usage intensif, et des offres pour les entreprises. Le détail est dans [Combien coûte une IA](combien-coute-une-ia-abonnements-api.md).
+Il existe aussi des offres plus chères (d'environ 100 à 220 € par mois, et jusqu'à 500 $ pour le palier le plus élevé de ChatGPT Pro) pour un usage intensif, et des offres pour les entreprises. Le détail est dans [Combien coûte une IA](combien-coute-une-ia-abonnements-api.md).
 
 !!! tip "Conseil de débutant"
     Testez plusieurs chatbots gratuitement pendant quelques semaines avec vos vraies tâches, puis payez **un seul** abonnement, celui qui vous convient le mieux.
@@ -394,7 +397,7 @@ Message clé : le chatbot répond, rédige, explique et analyse dans le cloud, m
 |---|---|
 | Qu'est-ce qu'un chatbot ? | Un programme avec lequel on discute en langage naturel |
 | Autres noms | Agent conversationnel, assistant conversationnel |
-| Exemples | ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Le Chat (Mistral AI), Copilot (Microsoft) |
+| Exemples | ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Vibe (Mistral AI), Copilot (Microsoft) |
 | Où il tourne | Dans le cloud de l'entreprise qui le fournit |
 | Où l'utiliser | Navigateur, application mobile, application de bureau |
 | Ce qu'il fait bien | Rédiger, expliquer, résumer, analyser des documents, créer des images, chercher sur le web |
@@ -436,7 +439,7 @@ Les principaux termes de la formation sont réunis dans [le glossaire complet](g
 5. À quoi sert un projet dans un chatbot ?
 
 ??? success "Corrigé"
-    1. Par exemple : ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Le Chat (Mistral AI, entreprise française), Copilot (Microsoft).
+    1. Par exemple : ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Vibe (Mistral AI, entreprise française), Copilot (Microsoft).
     2. Non. Le chatbot tourne dans le cloud de l'entreprise : sans connexion Internet, la question ne peut pas lui parvenir. (Seul un chatbot installé en local, par exemple avec Ollama, fonctionnerait hors ligne.)
     3. C'est une information fausse mais présentée comme vraie, inventée par le modèle. On s'en protège en demandant les sources, en les ouvrant, en recoupant avec des sites officiels, surtout pour la santé, l'argent ou le droit.
     4. Le chatbot va **expliquer** comment faire (ou proposer un script à lancer soi-même), mais il ne rangera rien lui-même. Pour que ce soit fait automatiquement, il faut un **agent IA** capable d'agir sur les fichiers, comme Claude Code, Codex ou Antigravity.
@@ -447,6 +450,6 @@ Les principaux termes de la formation sont réunis dans [le glossaire complet](g
 - [ChatGPT](https://chatgpt.com) — Le chatbot d'OpenAI
 - [Claude](https://claude.ai) — Le chatbot d'Anthropic
 - [Gemini](https://gemini.google.com) — Le chatbot de Google
-- [Le Chat](https://chat.mistral.ai) — Le chatbot de Mistral AI
+- [Vibe (ex-Le Chat)](https://chat.mistral.ai) — Le chatbot de Mistral AI
 - [Microsoft Copilot](https://copilot.microsoft.com) — Le chatbot de Microsoft
 - [CNIL — Intelligence artificielle](https://www.cnil.fr/fr/intelligence-artificielle) — Repères sur l'IA et la protection des données personnelles

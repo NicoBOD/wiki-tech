@@ -53,7 +53,7 @@ Message clé : chaque famille d'IA ajoute une capacité à la précédente : ré
 
 Les quatre familles d'IA de cette formation forment un **escalier** : chaque marche ajoute **une seule** capacité à la précédente.
 
-![Schéma en escalier des quatre familles d'IA : le chatbot répond (ChatGPT, Claude, Gemini, Le Chat) ; l'agent avec harness agit sur demande (Claude Code, Codex, Antigravity, Kilo Code) ; l'agent proactif prend l'initiative (Hermes, Claude Duet, ChatGPT Dots, OpenClaw) ; l'équipe d'agents se répartit le travail (Multica, Paperclip) ; une flèche indique l'autonomie croissante](images/accueil/schema-quatre-familles-ia.svg){ loading=lazy }
+![Schéma en escalier des quatre familles d'IA : le chatbot répond (ChatGPT, Claude, Gemini, Vibe (ex-Le Chat)) ; l'agent avec harness agit sur demande (Claude Code, Codex, Antigravity, Kilo Code) ; l'agent proactif prend l'initiative (Hermes, Claude Duet, ChatGPT Dots, OpenClaw) ; l'équipe d'agents se répartit le travail (Multica, Paperclip) ; une flèche indique l'autonomie croissante](images/accueil/schema-quatre-familles-ia.svg){ loading=lazy }
 
 /// caption
 Répondre, agir, prendre l'initiative, travailler en équipe.
@@ -83,7 +83,7 @@ Message clé : les quatre familles diffèrent par ce qu'elles font, le niveau d'
 | **Qui déclenche** | Vous, à chaque message | Vous, à chaque tâche | Lui-même (planning, événements) | Les tickets et la plateforme |
 | **Autonomie** | Aucune | Pendant la tâche | Permanente | Permanente et collective |
 | **Où il tourne** | Cloud du fournisseur | Votre PC (modèle dans le cloud) ou cloud | Cloud du fournisseur, ou votre PC ou serveur | Votre serveur ou hébergé |
-| **Exemples** | ChatGPT, Claude, Gemini, Le Chat, Copilot | Claude Code, Codex, Antigravity, Kilo Code | Hermes, ChatGPT Dots, OpenClaw, Claude Duet | Multica, Paperclip |
+| **Exemples** | ChatGPT, Claude, Gemini, Vibe, Copilot | Claude Code, Codex, Antigravity, Kilo Code | Hermes, ChatGPT Dots, OpenClaw, Claude Duet | Multica, Paperclip |
 | **Niveau technique** | Aucun | Faible à moyen | Faible (cloud) à moyen (auto-hébergé) | Moyen à élevé |
 | **Coût typique** | Gratuit à ~20 €/mois | Inclus dans un abonnement ou à l'usage | Abonnement ou serveur + usage | Usage de plusieurs agents (plus élevé) |
 | **Risque principal** | Hallucinations | Modification de fichiers | Accès à vos données personnelles | Erreurs en cascade, coût |
@@ -100,7 +100,7 @@ Message clé : quatre questions suffisent pour choisir : une réponse ? une tâc
 
 Pour chaque besoin, posez-vous ces questions **dans l'ordre**, et arrêtez-vous au premier « oui ». Une seule exception : si la tâche que vous lancez est en réalité un **gros projet** qui demande plusieurs rôles et des relectures, passez directement à la question 4.
 
-![Arbre de décision : si vous voulez seulement une réponse, un texte ou une explication, choisissez un chatbot (ChatGPT, Claude, Gemini, Le Chat) ; sinon, si vous voulez qu'une tâche soit faite quand vous la lancez, un agent avec harness (Claude Code, Codex, Antigravity, Kilo Code) ; sinon, si l'IA doit surveiller et agir en continu sans que vous la sollicitiez, un agent proactif (Hermes, ChatGPT Dots, OpenClaw, Claude Duet) ; si le travail demande plusieurs rôles, des relectures et du parallélisme, une équipe d'agents (Multica, Paperclip)](images/choisir-son-type-agent-ia/schema-arbre-decision.svg){ loading=lazy }
+![Arbre de décision : si vous voulez seulement une réponse, un texte ou une explication, choisissez un chatbot (ChatGPT, Claude, Gemini, Vibe) ; sinon, si vous voulez qu'une tâche soit faite quand vous la lancez, un agent avec harness (Claude Code, Codex, Antigravity, Kilo Code) ; sinon, si l'IA doit surveiller et agir en continu sans que vous la sollicitiez, un agent proactif (Hermes, ChatGPT Dots, OpenClaw, Claude Duet) ; si le travail demande plusieurs rôles, des relectures et du parallélisme, une équipe d'agents (Multica, Paperclip)](images/choisir-son-type-agent-ia/schema-arbre-decision.svg){ loading=lazy }
 
 /// caption
 Commencez toujours par la famille la plus simple qui répond à votre besoin.
@@ -274,7 +274,7 @@ Message clé : une réponse → chatbot ; une tâche → agent ; une routine →
 
 | Votre besoin | La famille | Pour commencer |
 |---|---|---|
-| Une **réponse** | Chatbot | ChatGPT, Claude, Gemini, Le Chat |
+| Une **réponse** | Chatbot | ChatGPT, Claude, Gemini, Vibe |
 | Une **tâche** à réaliser | Agent avec harness | Antigravity, Codex, Claude Code, Kilo Code |
 | Une **routine** ou une **surveillance** | Agent proactif | ChatGPT Dots, Claude Duet, Hermes, OpenClaw |
 | Un **projet** à plusieurs rôles | Équipe d'agents | Multica, Paperclip |

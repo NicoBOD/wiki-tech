@@ -314,7 +314,7 @@ Si vous ne voulez rien installer, les grands éditeurs proposent désormais des 
 === "ChatGPT Dots (OpenAI)"
 
     - Des agents **« toujours actifs »** qui continuent à travailler en arrière-plan une fois lancés.
-    - Lancés le 2 décembre 2026 et **disponibles en France** (vérifiez les offres concernées sur le site d'OpenAI).
+    - Lancés le 29 septembre 2026, **disponibles en France** depuis le 2 décembre 2026 (vérifiez les offres concernées sur le site d'OpenAI).
     - Exemple typique : chaque matin de semaine, parcourir l'agenda et la boîte mail, puis signaler les décisions qui demandent votre attention.
     - Les étapes sensibles (virement, mot de passe) vous **rendent la main**. Le paiement automatisé n'est pas disponible en France pour l'instant.
 

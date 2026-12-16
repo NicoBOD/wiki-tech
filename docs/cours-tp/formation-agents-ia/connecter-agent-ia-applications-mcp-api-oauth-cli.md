@@ -39,7 +39,7 @@ status: publié
 | Dernière mise à jour | 2026-12-15 |
 
 <!-- NOTE DE RÉDACTION — TP à intégrer plus tard
-- Activer les connecteurs Gmail, Google Drive et Google Agenda dans l'application Claude (et l'équivalent dans ChatGPT / Le Chat)
+- Activer les connecteurs Gmail, Google Drive et Google Agenda dans l'application Claude (et l'équivalent dans ChatGPT / Vibe (ex-Le Chat))
 - Connecter le MCP Canva et créer un visuel depuis une conversation
 - Ajouter un serveur MCP à Claude Code, Codex et Antigravity (MCP GitHub par exemple)
 - Générer une clé API (OpenAI, Anthropic ou Google AI Studio) et la ranger dans un coffre de secrets
@@ -127,7 +127,7 @@ Le **MCP** (*Model Context Protocol*, « protocole de contexte pour modèles »)
 
 ### Le problème qu'il résout
 
-Avant le MCP, chaque outil d'IA devait développer **sa propre** connexion à Gmail, **sa propre** connexion à GitHub, etc. Avec le MCP, un service écrit **un seul** connecteur, appelé **serveur MCP**, et tous les agents compatibles peuvent l'utiliser. Côté agent, la partie qui se branche sur ces serveurs s'appelle le **client MCP** : il est intégré à Claude, ChatGPT, Le Chat, Claude Code, Codex, etc.
+Avant le MCP, chaque outil d'IA devait développer **sa propre** connexion à Gmail, **sa propre** connexion à GitHub, etc. Avec le MCP, un service écrit **un seul** connecteur, appelé **serveur MCP**, et tous les agents compatibles peuvent l'utiliser. Côté agent, la partie qui se branche sur ces serveurs s'appelle le **client MCP** : il est intégré à Claude, ChatGPT, Vibe, Claude Code, Codex, etc.
 
 !!! info "Analogie"
     Avant l'USB-C, chaque téléphone avait son chargeur. Avec l'USB-C, un seul câble marche partout. Le MCP fait la même chose entre les IA et les services : **un connecteur, tous les agents**.
@@ -302,7 +302,7 @@ Message clé : presque tous les services du quotidien et du cloud sont pilotable
 Accroches :
 - « Vous avez déjà des connecteurs dans ChatGPT et Claude. Vous ne les avez juste jamais activés. »
 - « 2 clics pour que votre IA lise votre Google Drive. »
-Message clé : Claude, ChatGPT, Gemini et Le Chat proposent des connecteurs prêts à l'emploi qui s'activent en quelques clics.
+Message clé : Claude, ChatGPT, Gemini et Vibe proposent des connecteurs prêts à l'emploi qui s'activent en quelques clics.
 -->
 
 Pas besoin d'être technicien pour commencer : les grands chatbots proposent des **connecteurs prêts à l'emploi**, qui s'activent en quelques clics dans les paramètres.
@@ -313,15 +313,15 @@ Pas besoin d'être technicien pour commencer : les grands chatbots proposent des
 
 === "ChatGPT (OpenAI)"
 
-    Rubrique **Applications / connecteurs** : Gmail, Google Drive, Google Agenda, Outlook, SharePoint, GitHub, Canva, Notion… Il est aussi possible d'ajouter ses propres connecteurs MCP, selon l'offre (notamment les offres professionnelles).
+    Rubrique **Applications / connecteurs** : Gmail, Google Drive, Google Agenda, Outlook, SharePoint, GitHub, Canva, Notion… Ajouter ses propres connecteurs MCP (un serveur MCP personnalisé) est réservé aux offres **Business et Enterprise/Edu**, sur la version web, et se fait par l'administrateur de l'espace.
 
 === "Gemini (Google)"
 
-    Connexion naturelle aux services Google (Gmail, Drive, Agenda, Docs, YouTube, Maps) via les **applications** de Gemini, et à d'autres services selon les offres.
+    Connexion naturelle aux services Google (Gmail, Drive, Agenda, Docs, YouTube, Maps) via les **applications connectées** de Gemini. L'ajout d'un serveur MCP personnalisé existe, mais il est pour l'instant réservé aux États-Unis (en anglais).
 
-=== "Le Chat (Mistral AI)"
+=== "Vibe, ex-Le Chat (Mistral AI)"
 
-    Plus de 20 connecteurs basés sur le MCP (GitHub, Notion, Stripe, Gmail, Google Drive…), et la possibilité pour une entreprise d'ajouter ses propres connecteurs MCP.
+    Plus de 100 connecteurs basés sur le MCP (GitHub, Notion, Gmail, Google Drive, Outlook, SharePoint, Slack…), et la possibilité pour une entreprise d'ajouter ses propres connecteurs MCP.
 
 La liste exacte évolue chaque mois et dépend de votre offre (gratuite, payante, entreprise).
 
@@ -444,7 +444,7 @@ Retrouvez les principaux termes de la formation dans [le glossaire complet](glos
 - [Serveurs MCP de référence](https://github.com/modelcontextprotocol/servers) — Liste de serveurs MCP officiels et communautaires
 - [Claude — utiliser les connecteurs](https://support.claude.com) — Centre d'aide d'Anthropic
 - [ChatGPT — applications et connecteurs](https://help.openai.com) — Centre d'aide d'OpenAI
-- [Mistral — Le Chat, connecteurs MCP et mémoire](https://mistral.ai/fr/news/le-chat-mcp-connectors-memories) — Annonce de Mistral AI
+- [Mistral — Vibe, connecteurs MCP et mémoire](https://mistral.ai/fr/news/le-chat-mcp-connectors-memories) — Annonce de Mistral AI
 - [Serveur MCP officiel de GitHub](https://github.com/github/github-mcp-server) — Piloter GitHub depuis un agent
 - [GitHub CLI](https://cli.github.com) — La CLI `gh`
 - [CLI for Microsoft 365](https://pnp.github.io/cli-microsoft365/) — La CLI `m365`

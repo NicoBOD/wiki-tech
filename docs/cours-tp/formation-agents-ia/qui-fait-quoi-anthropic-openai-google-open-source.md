@@ -40,7 +40,7 @@ status: publié
 
 <!-- NOTE DE RÉDACTION — TP à intégrer plus tard
 - Installer l'application Claude, l'application ChatGPT et l'application Gemini sur Windows et sur téléphone
-- Installer Le Chat (Mistral) et comparer les réponses des quatre chatbots à une même question
+- Installer Vibe (ex-Le Chat, de Mistral AI) et comparer les réponses des quatre chatbots à une même question
 - Explorer un dépôt GitHub open source (Hermes Agent, OpenClaw, Kilo Code) : lire le README, la licence, les étoiles
 -->
 
@@ -58,15 +58,15 @@ Message clé : Quatre grandes entreprises (Anthropic, OpenAI, Google, Mistral AI
 
 Le monde de l'IA générative évolue chaque semaine, mais les grands acteurs sont assez stables. Le tableau ci-dessous range leurs produits phares selon les quatre familles d'IA présentées dans ce parcours.
 
-![Tableau croisé : en colonnes les quatre familles d'IA (chatbot, agent avec harness, agent proactif, équipe d'agents), en lignes les acteurs. Anthropic : Claude, Claude Code, Claude Duet. OpenAI : ChatGPT, Codex, ChatGPT Dots. Google : Gemini, Antigravity et Gemini CLI. Mistral AI : Le Chat, Mistral Vibe. Open source : Open WebUI et AnythingLLM, Kilo Code, Cline et OpenCode, Hermes et OpenClaw, Multica et Paperclip.](images/qui-fait-quoi-anthropic-openai-google-open-source/schema-carte-acteurs.svg){ loading=lazy }
+![Tableau croisé : en colonnes les quatre familles d'IA (chatbot, agent avec harness, agent proactif, équipe d'agents), en lignes les acteurs. Anthropic : Claude, Claude Code, Claude Duet. OpenAI : ChatGPT, Codex, ChatGPT Dots. Google : Gemini, Antigravity et Antigravity CLI. Mistral AI : Vibe (mode Chat), Vibe (mode Code). Open source : Open WebUI et AnythingLLM, Kilo Code, Cline et OpenCode, Hermes et OpenClaw, Multica et Paperclip.](images/qui-fait-quoi-anthropic-openai-google-open-source/schema-carte-acteurs.svg){ loading=lazy }
 /// caption
 Les principaux produits de chaque acteur, rangés par famille d'IA (décembre 2026).
 ///
 
 | Famille | Anthropic | OpenAI | Google | Mistral AI | Open source |
 |---|---|---|---|---|---|
-| **Chatbot** | Claude | ChatGPT | Gemini | Le Chat | Open WebUI, AnythingLLM |
-| **Agent avec harness** | Claude Code | Codex | Antigravity, Gemini CLI | Mistral Vibe | Kilo Code, Cline, OpenCode |
+| **Chatbot** | Claude | ChatGPT | Gemini | Vibe (mode Chat) | Open WebUI, AnythingLLM |
+| **Agent avec harness** | Claude Code | Codex | Antigravity (et Antigravity CLI) | Vibe (mode Code) | Kilo Code, Cline, OpenCode |
 | **Agent proactif** | Claude Duet | ChatGPT Dots | — | — | Hermes Agent, OpenClaw |
 | **Équipe d'agents** | — | — | — | — | Multica, Paperclip |
 
@@ -125,7 +125,7 @@ Message clé : OpenAI est l'entreprise américaine derrière les modèles GPT et
 | Les **agents proactifs** | ChatGPT Dots | [Agent proactif](agents-ia-autonomes-proactifs-hermes-duet-dots.md) |
 
 !!! note "Les Dots en France"
-    Les **ChatGPT Dots** ont été lancés le 2 décembre 2026 et sont **disponibles en France**. Vérifiez sur le [site officiel de ChatGPT](https://chatgpt.com/) quelles offres y donnent accès. Certaines fonctions restent pour l'instant réservées aux États-Unis, comme le paiement automatisé. Les « appels » avec un Dot sont des **conversations vocales en temps réel**, comme au téléphone, mais ce ne sont pas de vrais appels téléphoniques.
+    Les **ChatGPT Dots**, lancés le 29 septembre 2026, sont **disponibles en France** depuis le 2 décembre 2026. Vérifiez sur le [site officiel de ChatGPT](https://chatgpt.com/) quelles offres y donnent accès. Certaines fonctions restent pour l'instant réservées aux États-Unis, comme le paiement automatisé. Les « appels » avec un Dot sont des **conversations vocales en temps réel**, comme au téléphone, mais ce ne sont pas de vrais appels téléphoniques.
 
 ## Google : Gemini et Antigravity
 
@@ -143,7 +143,7 @@ Message clé : Google fabrique les modèles Gemini, le chatbot Gemini intégré 
 |---|---|---|
 | Les **modèles** | Gemini (et les modèles ouverts Gemma) | Le « cerveau » |
 | Le **chatbot** | Gemini (web, mobile, intégré à Android et Google Workspace) | [Chatbot](chatbots-ia-chatgpt-claude-gemini.md) |
-| Les **agents de code** | Google Antigravity (application de bureau), Gemini CLI (terminal) | [Agent avec harness](agents-ia-harness-claude-code-codex-antigravity.md) |
+| Les **agents de code** | Google Antigravity (application de bureau, et Antigravity CLI dans le terminal, qui remplace Gemini CLI pour les particuliers depuis juin 2026) | [Agent avec harness](agents-ia-harness-claude-code-codex-antigravity.md) |
 
 **Antigravity** est une plateforme de développement pensée « agents d'abord » : un éditeur de code, un navigateur que l'agent sait piloter, et un gestionnaire pour lancer et surveiller plusieurs agents en parallèle. Elle s'installe sur Windows, Mac et Linux.
 
@@ -154,10 +154,10 @@ Message clé : Google fabrique les modèles Gemini, le chatbot Gemini intégré 
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Il existe un ChatGPT français. Et il s'appelle… Le Chat. »
+- « Il existe un ChatGPT français. Et il s'appelle… Vibe. »
 - « Mistral AI : la start-up parisienne qui tient tête aux géants américains. »
 - « Vous cherchez une IA européenne ? Commencez par celle-ci. »
-Message clé : Mistral AI est une entreprise française qui propose le chatbot Le Chat et des modèles, dont beaucoup sont ouverts.
+Message clé : Mistral AI est une entreprise française qui propose le chatbot Vibe et des modèles, dont beaucoup sont ouverts.
 -->
 
 **Mistral AI** est une entreprise française fondée en 2023 à Paris. Elle est souvent mise en avant par les entreprises et administrations européennes qui veulent limiter leur dépendance aux acteurs américains.
@@ -165,10 +165,10 @@ Message clé : Mistral AI est une entreprise française qui propose le chatbot L
 | Ce qu'elle fabrique | Nom | Famille |
 |---|---|---|
 | Les **modèles** | Mistral (beaucoup sont ouverts et téléchargeables) | Le « cerveau » |
-| Le **chatbot** | Le Chat (web, mobile) avec mémoire, connecteurs et agents | [Chatbot](chatbots-ia-chatgpt-claude-gemini.md) |
-| L'**agent de code** | Mistral Vibe | [Agent avec harness](agents-ia-harness-claude-code-codex-antigravity.md) |
+| Le **chatbot** | Vibe (web, mobile), mode Chat, avec mémoire, connecteurs et un mode Work pour les tâches en plusieurs étapes | [Chatbot](chatbots-ia-chatgpt-claude-gemini.md) |
+| L'**agent de code** | Vibe (mode Code) | [Agent avec harness](agents-ia-harness-claude-code-codex-antigravity.md) |
 
-Le Chat a reçu en 2025 une **mémoire** et plus de vingt **connecteurs** vers des outils professionnels (basés sur le protocole MCP), puis en 2026 des agents capables de travailler à distance.
+Le chatbot de Mistral s'appelait **Le Chat** jusqu'au 28 mai 2026, date à laquelle il est devenu **Vibe** : une seule application avec trois modes, **Chat** (l'ancien Le Chat), **Work** (des tâches en plusieurs étapes dans vos applications) et **Code** (l'agent de code). Il dispose d'une **mémoire** et de plus d'une centaine de **connecteurs** vers des outils professionnels (basés sur le protocole MCP), et ses agents de code peuvent travailler **à distance**, dans le cloud de Mistral.
 
 ## Les autres grands noms à connaître
 
@@ -289,8 +289,8 @@ Message clé : Chaque grand acteur a son modèle, son chatbot et son agent de co
 |---|---|---|---|
 | Anthropic | Entreprise (États-Unis) | Claude | Claude, Claude Code, Claude Duet |
 | OpenAI | Entreprise (États-Unis) | GPT, gpt-oss | ChatGPT, Codex, ChatGPT Dots |
-| Google | Entreprise (États-Unis) | Gemini, Gemma | Gemini, Antigravity, Gemini CLI |
-| Mistral AI | Entreprise (France) | Mistral | Le Chat, Mistral Vibe |
+| Google | Entreprise (États-Unis) | Gemini, Gemma | Gemini, Antigravity |
+| Mistral AI | Entreprise (France) | Mistral | Vibe (ex-Le Chat), avec ses modes Chat, Work et Code |
 | Nous Research | Laboratoire de recherche | Hermes | Hermes Agent (open source) |
 | OpenClaw Foundation | Fondation à but non lucratif | — | OpenClaw (open source) |
 | Communautés | Open source | — | Kilo Code, Cline, OpenCode, Multica, Paperclip |
@@ -307,7 +307,7 @@ Google DeepMind
 :   Laboratoire d'IA de Google, qui développe les modèles Gemini.
 
 Mistral AI
-:   Entreprise française qui fabrique des modèles d'IA et le chatbot Le Chat.
+:   Entreprise française qui fabrique des modèles d'IA et le chatbot Vibe.
 
 Open source
 :   Se dit d'un logiciel dont le code est public et peut être lu, modifié, installé et redistribué selon sa licence.
