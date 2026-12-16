@@ -122,7 +122,7 @@ Un **homelab** (« laboratoire à la maison ») est un ou plusieurs ordinateurs 
 
 ### L'auto-hébergement
 
-L'**auto-hébergement** (*self-hosting*) consiste à **installer et faire tourner soi-même** un logiciel, sur un VPS ou un homelab, au lieu d'utiliser la version « clé en main » proposée par une entreprise. C'est possible avec les logiciels **open source** comme Hermes Agent, OpenClaw, Multica ou Paperclip (voir [Qui fait quoi en IA](qui-fait-quoi-anthropic-openai-google-open-source.md)).
+L'**auto-hébergement** (*self-hosting*) consiste à **installer et faire tourner soi-même** un logiciel, sur un VPS ou un homelab, au lieu d'utiliser la version « clé en main » proposée par une entreprise. C'est possible avec les logiciels **open source** ou au code public comme Hermes Agent, OpenClaw, Multica ou Paperclip (voir [Qui fait quoi en IA](qui-fait-quoi-anthropic-openai-google-open-source.md)).
 
 !!! tip "Pour aller plus loin"
     Le wiki contient de nombreux tutoriels d'auto-hébergement, par exemple [Déployer une solution RAG locale avec AnythingLLM et Docker](../../ia/deployer-rag-local-anythingllm-docker.md) ou [Déployer Dify en local avec Docker](../../ia/deployer-dify-local-docker.md).

@@ -70,6 +70,9 @@ Les principaux produits de chaque acteur, rangés par famille d'IA (décembre 20
 | **Agent proactif** | Claude Duet | ChatGPT Dots | — | — | Hermes Agent, OpenClaw |
 | **Équipe d'agents** | — | — | — | — | Multica, Paperclip |
 
+!!! info "« Open source » au sens large"
+    Dans ce tableau, la colonne « Open source » regroupe les logiciels dont le **code est public** et gratuit à installer. Deux d'entre eux ont toutefois une licence avec des restrictions : **Open WebUI** (au-delà de 50 utilisateurs, interdiction de retirer son nom et son logo sans licence entreprise) et **Multica** (interdiction de le proposer comme service en ligne à d'autres sans licence commerciale). Ce ne sont donc pas des logiciels open source au sens strict, même s'ils restent gratuits pour un usage personnel ou pour votre propre organisation.
+
 Les familles elles-mêmes sont expliquées dans [Les chatbots IA](chatbots-ia-chatgpt-claude-gemini.md), [Les agents IA avec harness](agents-ia-harness-claude-code-codex-antigravity.md), [Les agents autonomes et proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md) et [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).
 
 !!! note "Un tableau qui bouge"
@@ -240,7 +243,7 @@ La différence entre modèle ouvert et modèle fermé est détaillée dans [Comp
 
 Ce sont des **logiciels d'agents** que vous installez vous-même :
 
-- **Hermes Agent**, créé par **Nous Research** (un laboratoire de recherche en IA connu pour ses modèles ouverts « Hermes »), sous licence MIT depuis février 2026. Il s'installe sur votre PC ou sur un serveur, se pilote depuis Telegram, WhatsApp, Discord, etc., et travaille de façon proactive.
+- **Hermes Agent**, créé par **Nous Research** (un laboratoire de recherche en IA connu pour ses modèles ouverts « Hermes »), publié en février 2026 sous licence MIT. Il s'installe sur votre PC ou sur un serveur, se pilote depuis Telegram, WhatsApp, Discord, etc., et travaille de façon proactive.
 - **OpenClaw**, un agent personnel très populaire (licence MIT), géré par une fondation à but non lucratif, l'**OpenClaw Foundation**, soutenue entre autres par OpenAI, GitHub et Nvidia.
 - **Kilo Code**, **Cline**, **OpenCode** : des agents de code que l'on installe dans un éditeur comme VS Code ou dans un terminal, et qui acceptent des centaines de modèles différents.
 

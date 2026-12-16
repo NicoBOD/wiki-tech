@@ -222,7 +222,7 @@ Pour cela, il suffit souvent de lui donner une **clé API**, une sorte de mot de
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Cursor, Copilot, Windsurf, Gemini CLI… on s'y perd. Voici la carte. »
+- « Grok Build, Copilot, Windsurf, Gemini CLI… on s'y perd. Voici la carte. »
 - « 10 agents IA en 45 secondes. »
 - « Lequel choisir quand on débute ? »
 Message clé : il existe de nombreux agents avec harness ; ils se distinguent par leur interface (terminal ou éditeur), leur fabricant et les modèles qu'ils acceptent.
@@ -232,8 +232,8 @@ Message clé : il existe de nombreux agents avec harness ; ils se distinguent pa
 |---|---|---|---|
 | **Gemini CLI** | Google | Ligne de commande | Open source, l'équivalent de Claude Code chez Google |
 | **GitHub Copilot** | GitHub (Microsoft) | Extension d'éditeur, ligne de commande, cloud | Très répandu en entreprise, plusieurs modèles au choix |
-| **Cursor** | Anysphere | Éditeur complet (basé sur VS Code) | Éditeur pensé pour l'IA, très populaire |
-| **Windsurf** | Cognition | Éditeur complet | Concurrent direct de Cursor |
+| **Grok Build** (ex-Cursor) | SpaceX (ex-Anysphere) | Éditeur complet (basé sur VS Code) | Éditeur pensé pour l'IA, très populaire ; s'appelait Cursor jusqu'à fin novembre 2026 |
+| **Windsurf** | Cognition | Éditeur complet | Concurrent direct de Grok Build (ex-Cursor) |
 | **Cline** | Projet open source | Extension VS Code | L'ancêtre de Roo Code et Kilo Code |
 | **Roo Code** | Projet open source | Extension VS Code | Modes spécialisés (architecte, codeur…) |
 | **OpenCode** | Projet open source | Ligne de commande | Fonctionne avec de nombreux fournisseurs |
@@ -351,7 +351,7 @@ Message clé : un fichier de consignes placé dans le dossier (AGENTS.md, CLAUDE
 
 Chaque fois que vous lancez un agent, il démarre en général sans souvenir de la session précédente. Pour lui transmettre les règles d'un projet, on place dans le dossier un **fichier de consignes** qu'il lit automatiquement :
 
-- `AGENTS.md` : standard ouvert, lu par Codex, Antigravity, Copilot, Cursor, Kilo Code et bien d'autres ;
+- `AGENTS.md` : standard ouvert, lu par Codex, Antigravity, Copilot, Grok Build (ex-Cursor), Kilo Code et bien d'autres ;
 - `CLAUDE.md` : l'équivalent pour Claude Code ;
 - `GEMINI.md` : l'équivalent pour Gemini CLI.
 

@@ -108,7 +108,7 @@ Les agents avec harness (voir [Les agents IA avec harness](agents-ia-harness-cla
 
 | Fichier | Lu par |
 |---|---|
-| `AGENTS.md` | Standard ouvert lu par Codex, GitHub Copilot, Cursor, Antigravity et de nombreux autres agents |
+| `AGENTS.md` | Standard ouvert lu par Codex, GitHub Copilot, Grok Build (ex-Cursor), Antigravity et de nombreux autres agents |
 | `CLAUDE.md` | Claude Code |
 | `GEMINI.md` | Gemini CLI |
 
@@ -196,7 +196,7 @@ Chaque agent range ses [skills](skills-agents-ia.md) dans **son propre dossier**
 **Skillshare** est un petit outil gratuit et open source, utilisé en **ligne de commande** (on tape des commandes dans un terminal). Son principe :
 
 1. Vous gardez **un seul dossier central** de skills.
-2. Skillshare **relie** ce dossier aux dossiers de skills de chaque agent installé (Claude Code, Codex, Cursor, Gemini CLI, Antigravity…), le plus souvent par des *liens symboliques* (des raccourcis que les logiciels voient comme de vrais dossiers), ou par une simple copie si besoin.
+2. Skillshare **relie** ce dossier aux dossiers de skills de chaque agent installé (Claude Code, Codex, Grok Build (ex-Cursor), Gemini CLI, Antigravity…), le plus souvent par des *liens symboliques* (des raccourcis que les logiciels voient comme de vrais dossiers), ou par une simple copie si besoin.
 3. Vous modifiez une skill **à un seul endroit** : tous les agents voient la nouvelle version.
 
 ![Skillshare : un dossier central de skills, versionné dans un dépôt GitHub privé, relié aux dossiers de skills de Claude Code, Codex, Antigravity et Gemini CLI ; sur un deuxième ordinateur, on récupère le dépôt puis on lance la synchronisation pour retrouver les mêmes skills](images/memoire-partagee-agents-ia/schema-skillshare-github.svg){ loading=lazy }
@@ -226,8 +226,8 @@ Skillshare sait aussi le faire en une commande : `skillshare push` (commit et pu
 Vous pouvez demander à votre agent de faire ces opérations pour vous : « Enregistre mes skills sur GitHub », « Récupère mes dernières skills et synchronise-les ».
 
 !!! tip "Pour aller plus loin"
-    - **`gh skill`** : depuis avril 2026, l'outil officiel en ligne de commande de GitHub sait installer et mettre à jour des skills pour plusieurs agents (Copilot, Claude Code, Cursor, Codex, Gemini CLI…).
-    - D'autres outils de synchronisation de skills existent, comme *skillsync* sur macOS. Le principe reste le même : une source unique, des copies partout.
+    - **`gh skill`** : depuis avril 2026, l'outil officiel en ligne de commande de GitHub sait installer et mettre à jour des skills pour plusieurs agents (Copilot, Claude Code, Grok Build (ex-Cursor), Codex, Gemini CLI…).
+    - D'autres outils de synchronisation de skills existent, souvent de petits projets publiés sur GitHub : vérifiez leur sérieux avant de les installer. Le principe reste le même : une source unique, des copies partout.
 
 ## Solution 2 : un coffre Obsidian sur GitHub comme mémoire commune
 
@@ -383,7 +383,7 @@ Retrouvez les principaux termes de la formation dans [le glossaire complet](glos
 
 ## Ressources
 
-- [Skillshare (GitHub)](https://github.com/runkids/skillshare) — Synchroniser ses skills entre Claude Code, Codex, Cursor, Gemini CLI, Antigravity…
+- [Skillshare (GitHub)](https://github.com/runkids/skillshare) — Synchroniser ses skills entre Claude Code, Codex, Grok Build (ex-Cursor), Gemini CLI, Antigravity…
 - [GitHub — gérer des skills avec GitHub CLI](https://blog.github.com/changelog/2026-04-17-manage-agent-skills-with-github-cli/) — La commande `gh skill`
 - [AGENTS.md](https://agents.md) — Le format standard des fichiers d'instructions pour agents
 - [Claude Code — gérer la mémoire](https://code.claude.com/docs/en/memory) — Les fichiers `CLAUDE.md`

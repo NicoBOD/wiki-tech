@@ -228,7 +228,7 @@ Résultat : en décembre 2026, le même dossier avec son `SKILL.md` est compris 
 | Codex | OpenAI | Agent avec harness |
 | Google Antigravity, Gemini CLI | Google | Agents avec harness |
 | GitHub Copilot | GitHub (Microsoft) | Assistant de code |
-| Cursor | Anysphere | Éditeur de code avec agent |
+| Grok Build (ex-Cursor) | SpaceX (ex-Anysphere) | Éditeur de code avec agent |
 | Hermes Agent | Nous Research (open source) | Agent autonome |
 
 Chaque outil range simplement ses skills dans **son propre dossier** (par exemple `~/.claude/skills/` pour Claude Code, où `~` désigne votre dossier personnel). C'est pour cela que des outils de synchronisation comme **Skillshare** existent : ils gardent un seul exemplaire de vos skills et le recopient partout (voir [La mémoire partagée des agents](memoire-partagee-agents-ia.md)).
@@ -315,7 +315,7 @@ Message clé : une skill = un dossier + un SKILL.md, chargée seulement quand el
 | De quoi est-elle faite ? | Un dossier avec un fichier `SKILL.md`, et parfois des modèles et des scripts |
 | Quand l'agent la lit-il ? | Seulement quand votre demande correspond à sa description |
 | Faut-il savoir coder ? | Non, la plupart des skills ne sont que du texte |
-| Quels outils les utilisent ? | Claude, Claude Code, Codex, Antigravity, Gemini CLI, Copilot, Cursor, Hermes… |
+| Quels outils les utilisent ? | Claude, Claude Code, Codex, Antigravity, Gemini CLI, Copilot, Grok Build (ex-Cursor), Hermes… |
 | Où en trouver ? | Skills officielles, catalogues, GitHub, ou les créer soi-même |
 | Le piège à éviter ? | Installer une skill inconnue sans la lire |
 

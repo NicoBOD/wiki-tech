@@ -236,14 +236,14 @@ Accroches :
 Message clé : OpenClaw est un agent personnel open source très populaire, géré par une fondation indépendante ; c'est l'alternative la plus connue à Hermes.
 -->
 
-**OpenClaw** est un agent personnel **open source** (licence MIT), comme Hermes. Il fait partie des projets les plus suivis de l'histoire de GitHub et compte des milliers de contributeurs. Depuis 2026, il est géré par l'**OpenClaw Foundation**, une fondation à but non lucratif soutenue notamment par OpenAI, GitHub et Nvidia. Sa version 2.0, fin 2026, a beaucoup simplifié l'installation.
+**OpenClaw** est un agent personnel **open source** (licence MIT), comme Hermes. Il fait partie des projets les plus suivis de l'histoire de GitHub et compte des milliers de contributeurs. Depuis 2026, il est géré par l'**OpenClaw Foundation**, une fondation à but non lucratif soutenue notamment par OpenAI, GitHub et Nvidia. Sa version 2.0, sortie fin août 2026, a beaucoup simplifié l'installation.
 
 Comme Hermes, il s'installe sur votre ordinateur ou un serveur, se connecte à vos messageries et fonctionne avec le modèle de votre choix. Des entreprises construisent aussi leurs propres agents à partir d'OpenClaw.
 
 !!! tip "Outils similaires"
     - **Hermes Agent** et **OpenClaw** sont les deux grandes références open source.
     - **Le Chat** de Mistral AI a ajouté en 2026 des agents et un mode « Work » orientés vers les tâches de travail.
-    - **Microsoft** a présenté en 2026 un agent personnel toujours actif, Scout, construit sur OpenClaw.
+    - **Microsoft** a présenté en juin 2026 un agent personnel toujours actif construit sur OpenClaw, Scout (renommé depuis Autopilot), destiné aux entreprises clientes de Microsoft 365.
     - Pour automatiser des tâches récurrentes sans agent « intelligent », un outil comme [n8n](../../automatisation/bases-n8n.md) reste une excellente option.
 
 ## Clé en main ou auto-hébergé ?

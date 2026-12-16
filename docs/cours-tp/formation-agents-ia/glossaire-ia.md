@@ -65,7 +65,7 @@ Agent proactif
 :   Agent IA qui **prend l'initiative** : il vous informe, vous propose des actions ou prépare du travail sans attendre que vous lui posiez une question (briefing du matin, brouillons de mails, alertes). Exemples : Hermes, ChatGPT Dots, Claude Duet. Voir [Les actions proactives des agents IA](actions-proactives-agents-ia.md).
 
 AGENTS.md
-:   Fichier texte placé dans un dossier de projet, qui donne aux agents IA les consignes à suivre (règles, commandes, conventions). Standard ouvert lu par de nombreux agents (Codex, Copilot, Cursor, Antigravity…). Claude Code utilise l'équivalent `CLAUDE.md`. Voir [La mémoire partagée des agents IA](memoire-partagee-agents-ia.md).
+:   Fichier texte placé dans un dossier de projet, qui donne aux agents IA les consignes à suivre (règles, commandes, conventions). Standard ouvert lu par de nombreux agents (Codex, Copilot, Grok Build (ex-Cursor), Antigravity…). Claude Code utilise l'équivalent `CLAUDE.md`. Voir [La mémoire partagée des agents IA](memoire-partagee-agents-ia.md).
 
 AI Act
 :   Règlement européen sur l'intelligence artificielle, qui fixe des règles selon le niveau de risque des usages, notamment des obligations de transparence. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
@@ -229,7 +229,7 @@ Obsidian
 :   Application de prise de notes qui enregistre tout dans de simples fichiers texte (Markdown) sur votre ordinateur. Synchronisé avec GitHub, un dossier Obsidian peut servir de **mémoire commune** à plusieurs agents. Voir [Obsidian : créer sa base de connaissances](../../logiciels/obsidian-base-connaissances-technique-markdown.md).
 
 Open source
-:   Logiciel dont le **code source est public** : tout le monde peut le lire, le modifier et le redistribuer selon une licence (MIT, Apache, MPL…). Hermes, OpenClaw, Multica, Paperclip, Kilo Code, OpenBao et Infisical sont open source. Voir [Qui fait quoi](qui-fait-quoi-anthropic-openai-google-open-source.md).
+:   Logiciel dont le **code source est public** : tout le monde peut le lire, le modifier et le redistribuer selon une licence (MIT, Apache, MPL…). Hermes, OpenClaw, Paperclip, Kilo Code, OpenBao et Infisical sont open source. Certains logiciels au code public, comme Multica ou Open WebUI, ont une licence avec des restrictions : ils ne sont pas open source au sens strict. Voir [Qui fait quoi](qui-fait-quoi-anthropic-openai-google-open-source.md).
 
 Orchestration
 :   Coordination de plusieurs agents ou tâches : qui fait quoi, dans quel ordre, avec quelles validations. Multica et Paperclip sont des outils d'orchestration d'agents (des **orchestrateurs**) : ils ne contiennent pas d'agent eux-mêmes, mais pilotent des agents existants. Voir [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).

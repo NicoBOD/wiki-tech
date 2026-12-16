@@ -26,7 +26,7 @@ status: publié
 # Les équipes d'agents IA
 
 !!! abstract "Résumé"
-    Un agent seul peut déjà beaucoup. Mais comme dans une entreprise, on obtient souvent de meilleurs résultats en **répartissant le travail** entre plusieurs spécialistes qui se relisent les uns les autres. Cet article explique pourquoi et comment faire travailler des **équipes d'agents IA**, quels rôles leur donner, comment les tickets et l'**orchestration** fonctionnent, et présente deux plateformes open source : **Multica** et **Paperclip**. Il montre aussi les usages concrets (développer une application, administrer des serveurs, tâches d'entreprise) et les limites à connaître.
+    Un agent seul peut déjà beaucoup. Mais comme dans une entreprise, on obtient souvent de meilleurs résultats en **répartissant le travail** entre plusieurs spécialistes qui se relisent les uns les autres. Cet article explique pourquoi et comment faire travailler des **équipes d'agents IA**, quels rôles leur donner, comment les tickets et l'**orchestration** fonctionnent, et présente deux plateformes au code public : **Multica** (licence avec restrictions) et **Paperclip** (open source). Il montre aussi les usages concrets (développer une application, administrer des serveurs, tâches d'entreprise) et les limites à connaître.
 
 | Propriété | Valeur |
 |-----------|--------|
@@ -170,15 +170,15 @@ Spécification, réalisation, relecture, validation humaine, livraison.
 Accroches :
 - « Assignez un ticket à Claude Code comme à un collègue. »
 - « Multica : le tableau de bord pour diriger une équipe d'agents IA. »
-- « Open source, gratuit, et compatible avec presque tous les agents de code. »
-Message clé : Multica est une plateforme open source où l'on assigne des tickets à des agents de code comme à des collègues, en suivant leur travail dans un tableau de bord.
+- « Code public, gratuit en auto-hébergement, et compatible avec presque tous les agents de code. »
+Message clé : Multica est une plateforme au code public où l'on assigne des tickets à des agents de code comme à des collègues, en suivant leur travail dans un tableau de bord.
 -->
 
 | | |
 |---|---|
-| **Type** | Plateforme **open source** |
+| **Type** | Plateforme au **code source public** (licence dérivée d'Apache 2.0, avec des restrictions : on ne peut pas la proposer comme service en ligne à d'autres sans licence commerciale, ni retirer son nom et son logo). Gratuite en auto-hébergement pour votre propre organisation |
 | **Principe** | Assigner des tickets à des agents comme à des collègues |
-| **Agents compatibles** | Claude Code, Codex, GitHub Copilot CLI, OpenCode, Hermes, Gemini CLI, Cursor Agent, et d'autres |
+| **Agents compatibles** | Claude Code, Codex, GitHub Copilot CLI, OpenCode, Hermes, Gemini CLI, Grok Build (ex-Cursor), et d'autres |
 | **Hébergement** | Version hébergée en ligne, ou **auto-hébergée** (avec Docker) |
 | **Où tournent les agents** | Un petit programme (un *démon*) exécute les tâches sur votre machine ou sur un serveur cloud |
 
@@ -187,7 +187,7 @@ Ce que propose **Multica** :
 - un **tableau de tickets** où chaque agent apparaît comme un membre de l'équipe ;
 - le **suivi de l'exécution** : vous voyez ce que fait chaque agent en temps réel ;
 - la **réutilisation des [skills](skills-agents-ia.md)** entre agents ;
-- les **Squads** : un groupe d'agents dirigé par un **agent chef** qui distribue le travail au bon membre ;
+- les **Squads** : un groupe d'agents (et éventuellement de personnes) dirigé par un **agent chef** qui distribue le travail au bon membre ;
 - les **Autopilots** : du travail récurrent programmé (tous les jours, toutes les semaines) ou déclenché par un événement extérieur ;
 - des **espaces de travail** séparés, chacun avec ses agents et ses tickets.
 
@@ -238,7 +238,7 @@ Message clé : Multica est centré sur les tickets et les agents de code comme c
 | **Point fort** | Suivi précis des tickets, nombreux agents de code compatibles | Objectifs, budgets, postes, journal d'audit |
 | **Rythme de travail** | À chaque ticket, ou planifié (Autopilots) | Réveils réguliers (heartbeats) |
 | **Hébergement** | Hébergé en ligne ou auto-hébergé | Auto-hébergé |
-| **Open source** | Oui | Oui (MIT) |
+| **Open source** | Code public, licence avec restrictions | Oui (MIT) |
 | **Idéal pour** | Développement, maintenance, tâches techniques | Expérimenter une organisation complète d'agents |
 
 ## Usage concret : développer une application
@@ -358,7 +358,7 @@ Message clé : une équipe d'agents = des rôles spécialisés + des tickets + u
 | Ticket | Fiche qui décrit une tâche, son responsable, son statut et son historique |
 | Orchestration | Coordination : qui fait quoi, dans quel ordre, avec quelles règles |
 | Spécification | Description précise de ce qu'il faut faire et de comment vérifier le résultat |
-| Multica | Open source, tickets assignés à des agents de code, hébergé ou auto-hébergé |
+| Multica | Code public (licence avec restrictions), tickets assignés à des agents de code, hébergé ou auto-hébergé |
 | Paperclip | Open source, entreprise d'agents (organigramme, budgets, heartbeats), auto-hébergé |
 | Garde-fous | Budget, limite d'essais, relecture, validation humaine, historique |
 
