@@ -63,7 +63,7 @@ Conséquences :
 
 - **Nouvelle conversation = page blanche.** L'agent ne sait plus ce que vous lui avez dit hier.
 - **Conversation trop longue = début oublié.** Quand la fenêtre de contexte est pleine, les premiers échanges sont résumés ou effacés.
-- **Autre appareil, autre agent = autre mémoire.** Ce que Claude Code a appris sur votre PC, Codex sur votre portable ne le sait pas.
+- **Autre appareil, autre agent = autre mémoire.** Ce que Claude Code a appris sur votre PC, Codex sur votre portable ne le sait pas. (Les applications de chatbot, elles, retrouvent leur mémoire sur tous vos appareils grâce à votre compte, mais elle reste propre à chaque fournisseur.)
 
 !!! info "Analogie"
     Un agent IA ressemble à un consultant brillant qu'on appelle chaque matin… mais qui ne se souvient jamais de la veille. Pour qu'il soit efficace, il faut lui laisser un **carnet de bord** à lire en arrivant. Toute la question de la mémoire, c'est : où ranger ce carnet, et comment faire pour que tous vos consultants lisent le même ?
@@ -77,7 +77,7 @@ Accroches :
 Message clé : ChatGPT, Claude, Gemini et Le Chat ont une mémoire intégrée, pratique mais enfermée chez chaque fournisseur.
 -->
 
-Les grands chatbots (voir [Les chatbots IA](chatbots-ia-chatgpt-claude-gemini.md)) ont ajouté une **mémoire** : ils notent automatiquement ce qui semble important (votre métier, vos préférences, vos projets) et le relisent au début des conversations suivantes.
+Les grands chatbots (voir [Les chatbots IA](chatbots-ia-chatgpt-claude-gemini.md)) ont ajouté une **mémoire** : ils notent automatiquement ce qui semble important (votre métier, vos préférences, vos projets) et le relisent au début des conversations suivantes. Le modèle, lui, n'apprend toujours rien : l'application lui remet simplement ces notes dans sa fenêtre de contexte.
 
 | Chatbot | Éditeur | Mémoire |
 |---|---|---|
@@ -163,9 +163,9 @@ Accroches :
 Message clé : Git garde l'historique de chaque modification, GitHub stocke ce dossier en ligne pour le retrouver partout.
 -->
 
-**Git** est un logiciel qui garde l'**historique complet** d'un dossier : chaque modification est enregistrée avec sa date, son auteur et un petit message. On peut revenir à n'importe quelle version passée. Voir [Installer et configurer Git](../../logiciels/installer-configurer-git-versionner-projets.md).
+**Git** est un logiciel qui garde l'**historique complet** d'un dossier : chaque modification que l'on enregistre (un *commit*) est conservée avec sa date, son auteur et un petit message. On peut revenir à n'importe quelle version passée. Voir [Installer et configurer Git](../../logiciels/installer-configurer-git-versionner-projets.md).
 
-**GitHub** est un site (appartenant à Microsoft) qui **héberge** ces dossiers suivis par Git, qu'on appelle des **dépôts** (*repositories*). Un dépôt peut être **public** (visible par tous) ou **privé** (visible par vous seul). Pour une mémoire, on choisit **toujours un dépôt privé**.
+**GitHub** est un site (appartenant à Microsoft) qui **héberge** ces dossiers suivis par Git, qu'on appelle des **dépôts** (*repositories*). Un dépôt peut être **public** (visible par tous) ou **privé** (visible seulement par vous et les personnes que vous invitez). Pour une mémoire, on choisit **toujours un dépôt privé**.
 
 Le vocabulaire minimal :
 
@@ -177,7 +177,7 @@ Le vocabulaire minimal :
 | **Pull** | Récupérer les commits des autres depuis GitHub | Reprendre la dernière version du classeur |
 | **Clone** | Copier un dépôt GitHub sur un nouvel appareil | Faire une copie du classeur pour un nouveau bureau |
 
-Pourquoi GitHub plutôt qu'un simple Google Drive ? Parce que les agents IA **savent parfaitement utiliser Git** (c'est leur outil quotidien), que chaque modification est **tracée** (on sait quel agent a changé quoi) et qu'on peut **annuler** une modification malheureuse.
+Pourquoi GitHub plutôt qu'un simple Google Drive ? Parce que les agents IA **savent parfaitement utiliser Git** (c'est leur outil quotidien), que chaque modification est **tracée** (on sait quel agent a changé quoi, si chacun signe ses commits avec son nom) et qu'on peut **annuler** une modification malheureuse.
 
 !!! tip "Outils similaires"
     GitLab (qui peut être auto-hébergé, voir [Déployer GitLab CE](../../logiciels/deployer-gitlab-ce-auto-hebergee-docker-compose-ubuntu-server.md)), Codeberg ou Gitea/Forgejo font la même chose que GitHub.
@@ -196,7 +196,7 @@ Chaque agent range ses [skills](skills-agents-ia.md) dans **son propre dossier**
 **Skillshare** est un petit outil gratuit et open source, utilisé en **ligne de commande** (on tape des commandes dans un terminal). Son principe :
 
 1. Vous gardez **un seul dossier central** de skills.
-2. Skillshare **relie** ce dossier aux dossiers de skills de chaque agent installé (Claude Code, Codex, Cursor, Gemini CLI, Antigravity…), le plus souvent par des *liens symboliques* (des raccourcis que les logiciels voient comme de vrais dossiers).
+2. Skillshare **relie** ce dossier aux dossiers de skills de chaque agent installé (Claude Code, Codex, Cursor, Gemini CLI, Antigravity…), le plus souvent par des *liens symboliques* (des raccourcis que les logiciels voient comme de vrais dossiers), ou par une simple copie si besoin.
 3. Vous modifiez une skill **à un seul endroit** : tous les agents voient la nouvelle version.
 
 ![Skillshare : un dossier central de skills, versionné dans un dépôt GitHub privé, relié aux dossiers de skills de Claude Code, Codex, Antigravity et Gemini CLI ; sur un deuxième ordinateur, on récupère le dépôt puis on lance la synchronisation pour retrouver les mêmes skills](images/memoire-partagee-agents-ia/schema-skillshare-github.svg){ loading=lazy }
@@ -220,6 +220,8 @@ Skillshare synchronise les agents **d'un même appareil**. Pour retrouver les sk
 
 - sur le PC : vous modifiez une skill, puis vous faites un *commit* et un *push* ;
 - sur le portable : vous faites un *pull*, puis `skillshare sync`.
+
+Skillshare sait aussi le faire en une commande : `skillshare push` (commit et push) et `skillshare pull` (pull puis synchronisation).
 
 Vous pouvez demander à votre agent de faire ces opérations pour vous : « Enregistre mes skills sur GitHub », « Récupère mes dernières skills et synchronise-les ».
 
@@ -279,7 +281,7 @@ Accroches :
 Message clé : jamais de mot de passe, de clé API ni de donnée sensible dans la mémoire d'un agent ; on utilise un coffre-fort de secrets.
 -->
 
-Tout ce qui est dans la mémoire est **relu par les agents**, recopié sur plusieurs appareils et conservé dans l'historique Git **pour toujours** (même si vous l'effacez ensuite, l'ancienne version reste dans l'historique).
+Tout ce qui est dans la mémoire est **relu par les agents**, recopié sur plusieurs appareils et conservé dans l'historique Git **pour toujours** (même si vous l'effacez ensuite, l'ancienne version reste dans l'historique). Si un mot de passe ou une clé y est passé par erreur, considérez-le comme **compromis** : changez-le ou supprimez la clé, puis créez-en une nouvelle.
 
 !!! danger "À ne jamais mettre dans une mémoire, un AGENTS.md ou un coffre de notes"
     - Mots de passe, codes, clés API, jetons d'accès.
@@ -299,13 +301,13 @@ Autres bonnes pratiques :
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Pas fan de GitHub ? Voici 4 autres façons de donner de la mémoire à vos agents. »
-Message clé : Obsidian Sync, Syncthing, les serveurs MCP de mémoire et la mémoire intégrée de Hermes sont d'autres options.
+- « Pas fan de GitHub ? Voici 5 autres façons de donner de la mémoire à vos agents. »
+Message clé : Obsidian Sync, Syncthing, les serveurs MCP de mémoire, la mémoire intégrée de Hermes et les projets des chatbots sont d'autres options.
 -->
 
 | Solution | Principe | Pour qui |
 |---|---|---|
-| **Obsidian Sync** | Service payant d'Obsidian qui synchronise le coffre entre vos appareils, chiffré | Ceux qui veulent synchroniser leurs notes sans Git |
+| **Obsidian Sync** | Service payant d'Obsidian qui synchronise le coffre entre vos appareils, avec chiffrement | Ceux qui veulent synchroniser leurs notes sans Git |
 | **Syncthing** | Logiciel libre qui synchronise un dossier directement entre vos appareils, sans cloud | Ceux qui veulent garder tout chez eux |
 | **Serveurs MCP de mémoire** | Un connecteur MCP (voir [Connecter un agent à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md)) qui offre à n'importe quel agent des outils « retenir » et « rechercher un souvenir » : serveur *memory* de référence du projet MCP, Mem0 / OpenMemory, Basic Memory (qui écrit des notes Markdown compatibles Obsidian)… | Ceux qui veulent une mémoire commune à des agents de marques différentes |
 | **Mémoire intégrée de Hermes** | Hermes tient ses propres notes sur vous et vos projets et peut rechercher dans ses conversations passées (voir [Les agents autonomes et proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md)) | Ceux qui passent surtout par un agent personnel |
@@ -373,11 +375,11 @@ Retrouvez tous les termes de la formation dans [le glossaire complet](glossaire-
 5. Pourquoi ne faut-il jamais mettre un mot de passe dans un coffre Obsidian versionné sur GitHub, même si le dépôt est privé ?
 
 ??? success "Corrigé"
-    1. Le modèle est **figé** après son entraînement : il n'apprend rien en discutant. Il ne voit que ce qui est dans sa **fenêtre de contexte**, c'est-à-dire la conversation en cours.
+    1. Le modèle est **figé** après son entraînement : il n'apprend rien en discutant. Il ne voit que ce qui est dans sa **fenêtre de contexte**, c'est-à-dire la conversation en cours (plus, éventuellement, les notes de mémoire que l'application y ajoute).
     2. Elles sont **enfermées chez chaque fournisseur** (ce que sait ChatGPT, Claude ne le sait pas), souvent floues et pas toujours disponibles dans les agents de code.
     3. C'est un fichier d'instructions posé dans un dossier, **lu automatiquement** par l'agent à chaque session : il y trouve le but du projet, son organisation et les règles à respecter.
     4. **Skillshare** recopie (ou relie) un dossier central de skills vers les dossiers de **tous les agents d'un même appareil**. **GitHub** transporte ce dossier central **d'un appareil à l'autre**.
-    5. Parce que le contenu est relu par les agents, copié sur plusieurs appareils et conservé **dans l'historique Git pour toujours**. Une fuite (compte piraté, dépôt rendu public par erreur, agent manipulé) exposerait le secret. Les secrets vont dans un **coffre-fort de secrets**.
+    5. Parce que le contenu est relu par les agents, copié sur plusieurs appareils et conservé **dans l'historique Git pour toujours**. Une fuite (compte piraté, dépôt rendu public par erreur, agent manipulé) exposerait le secret. Les secrets vont dans un **coffre-fort de secrets** ; un secret publié par erreur doit être changé.
 
 ## Ressources
 

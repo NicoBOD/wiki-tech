@@ -100,11 +100,11 @@ Message clé : MCP, clé API, OAuth et CLI sont les quatre grands moyens de conn
 | Moyen | En une phrase | Analogie |
 |---|---|---|
 | **MCP** | Un connecteur standard qui présente à l'agent les outils d'un service | Une **prise USB-C** universelle |
-| **Clé API** | Un code secret qui identifie l'agent auprès d'un service | Un **badge d'accès** |
+| **Clé API** | Un code secret qui identifie votre compte (ou votre programme) auprès d'un service | Un **badge d'accès** |
 | **OAuth** | Vous autorisez l'agent via la page de connexion officielle, sans donner votre mot de passe | Le **double des clés** limité que l'on donne à un artisan |
 | **CLI** | Un programme en ligne de commande que l'agent tape dans un terminal | La **télécommande** du service |
 
-Ces moyens se **combinent** souvent : un connecteur MCP utilise en coulisses une connexion OAuth ou une clé API ; une CLI se connecte avec OAuth.
+Ces moyens se **combinent** souvent : un connecteur MCP utilise en coulisses une connexion OAuth ou une clé API ; une CLI se connecte le plus souvent avec OAuth (parfois avec une clé).
 
 Et quand rien de tout cela n'existe, l'agent peut encore **utiliser un navigateur** comme un humain (voir [Les agents IA et le navigateur web](agents-ia-navigateur-web.md)).
 
@@ -120,26 +120,26 @@ Accroches :
 - « MCP : le mot que toute la tech répète. Explication en 45 secondes. »
 - « Le MCP, c'est l'USB-C de l'intelligence artificielle. »
 - « Grâce au MCP, une même connexion marche avec Claude, ChatGPT et Gemini. »
-Message clé : le MCP est un standard ouvert qui permet à n'importe quel agent d'utiliser les outils de n'importe quel service.
+Message clé : le MCP est un standard ouvert qui permet à tout agent compatible d'utiliser les outils de tout service qui propose un serveur MCP.
 -->
 
 Le **MCP** (*Model Context Protocol*, « protocole de contexte pour modèles ») est un **standard ouvert** lancé par Anthropic fin 2024. Fin 2025, il a été confié à une fondation neutre de la **Linux Foundation** (l'*Agentic AI Foundation*). Il est aujourd'hui adopté par OpenAI, Google, Microsoft, Mistral et la plupart des outils d'IA.
 
 ### Le problème qu'il résout
 
-Avant le MCP, chaque outil d'IA devait développer **sa propre** connexion à Gmail, **sa propre** connexion à GitHub, etc. Avec le MCP, un service écrit **un seul** connecteur, appelé **serveur MCP**, et tous les agents compatibles peuvent l'utiliser.
+Avant le MCP, chaque outil d'IA devait développer **sa propre** connexion à Gmail, **sa propre** connexion à GitHub, etc. Avec le MCP, un service écrit **un seul** connecteur, appelé **serveur MCP**, et tous les agents compatibles peuvent l'utiliser. Côté agent, la partie qui se branche sur ces serveurs s'appelle le **client MCP** : il est intégré à Claude, ChatGPT, Le Chat, Claude Code, Codex, etc.
 
 !!! info "Analogie"
     Avant l'USB-C, chaque téléphone avait son chargeur. Avec l'USB-C, un seul câble marche partout. Le MCP fait la même chose entre les IA et les services : **un connecteur, tous les agents**.
 
 ### Comment ça marche, simplement
 
-Un serveur MCP présente à l'agent une **liste d'outils**, avec une description pour chacun. Par exemple, pour un serveur MCP d'agenda :
+Un serveur MCP présente surtout à l'agent une **liste d'outils**, avec une description pour chacun (il peut aussi fournir des documents ou des modèles de consignes). Par exemple, pour un serveur MCP d'agenda :
 
 - `lister_evenements` — « Liste les événements entre deux dates » ;
 - `creer_evenement` — « Crée un événement avec un titre, une date et des invités ».
 
-Quand vous dites « Ajoute un rendez-vous jeudi 10 h », l'agent voit qu'il dispose de l'outil `creer_evenement`, l'appelle avec les bons paramètres, et vous montre le résultat. Selon les réglages, il vous **demande confirmation** avant.
+Quand vous dites « Ajoute un rendez-vous jeudi 10 h », l'agent voit qu'il dispose de l'outil `creer_evenement`, l'appelle avec les bons paramètres, et vous montre le résultat. Selon les réglages, il vous **demande confirmation** avant. C'est toujours le modèle qui décide d'appeler un outil : le MCP ne fait que lui présenter les outils disponibles et transmettre ses demandes.
 
 ### MCP local ou MCP distant
 
@@ -148,10 +148,12 @@ Quand vous dites « Ajoute un rendez-vous jeudi 10 h », l'agent voit qu'il disp
 | **MCP local** | Sur votre ordinateur, lancé par l'agent | Un serveur MCP qui accède à vos fichiers ou à un navigateur |
 | **MCP distant** | Chez l'éditeur du service, accessible par Internet | Les serveurs MCP officiels de GitHub, Notion, Canva, Stripe… |
 
+Techniquement, un MCP local dialogue avec l'agent directement sur votre machine, tandis qu'un MCP distant est joint par Internet, comme un site web (en HTTP).
+
 Les MCP distants se connectent le plus souvent avec **OAuth** : vous cliquez sur « Connecter », une page officielle du service s'ouvre, vous acceptez, et c'est fait.
 
 !!! warning "Un MCP peut être dangereux"
-    Un serveur MCP local est un **programme** qui tourne sur votre machine. Comme pour les [skills](skills-agents-ia.md), on n'installe que des serveurs MCP **officiels ou de confiance**.
+    Un serveur MCP local est un **programme** qui tourne sur votre machine. Un serveur MCP distant, lui, reçoit les données que l'agent lui transmet, et les descriptions de ses outils peuvent contenir des consignes piégées (injection de prompt). Comme pour les [skills](skills-agents-ia.md), on n'ajoute que des serveurs MCP **officiels ou de confiance**.
 
 ## La clé API : le badge d'accès
 
@@ -173,12 +175,13 @@ Une **API** (*Application Programming Interface*, « interface de programmation 
 
 Une **clé API** est un **long code secret** (par exemple `sk-…` suivi de dizaines de caractères) que le service vous donne et qui dit : « Celui qui présente ce code a le droit d'utiliser l'API au nom de ce compte ».
 
-On génère une clé API dans les **paramètres développeur** du service : console d'OpenAI, d'Anthropic, Google AI Studio, tableau de bord Stripe, paramètres d'un CRM… On peut souvent lui donner un **nom**, des **droits limités** (lecture seule par exemple) et une **date d'expiration**.
+On génère une clé API dans les **paramètres développeur** du service : console d'OpenAI, d'Anthropic, Google AI Studio, tableau de bord Stripe, paramètres d'un CRM… On peut souvent lui donner un **nom** et, selon les services, des **droits limités** (lecture seule par exemple) et une **date d'expiration**. La clé n'est souvent affichée **qu'une seule fois**, au moment de sa création.
 
 !!! danger "Une clé API = un mot de passe"
     - Celui qui a la clé peut agir **à votre place**, et parfois **dépenser votre argent** (une clé d'API d'IA est facturée à l'usage).
     - On ne la colle **jamais** dans une conversation, un e-mail, un document partagé ou un dépôt GitHub.
     - On la range dans un **coffre-fort de secrets** que l'agent peut utiliser sans la voir : voir [Les secrets et les agents IA](secrets-agents-ia-openbao-infisical.md).
+    - Si une clé a fuité (ou au moindre doute), on la **supprime** immédiatement dans les paramètres du service et on en crée une nouvelle.
 
 ## L'OAuth : autoriser sans donner son mot de passe
 
@@ -190,15 +193,15 @@ Accroches :
 Message clé : avec OAuth, vous autorisez un agent sur la page officielle du service, avec des droits limités et révocables, sans jamais lui confier votre mot de passe.
 -->
 
-Vous connaissez déjà l'OAuth : c'est ce qui se passe quand vous cliquez sur **« Se connecter avec Google »** ou **« Se connecter avec Microsoft »**.
+Vous connaissez déjà l'OAuth : c'est le mécanisme utilisé quand vous cliquez sur **« Se connecter avec Google »** ou **« Se connecter avec Microsoft »** (techniquement, ces boutons de connexion utilisent une variante bâtie sur OAuth). Pour un agent, l'OAuth sert à **autoriser** un accès précis à votre compte.
 
 ### Comment ça se passe
 
 1. Dans votre agent, vous cliquez sur **« Connecter Gmail »**.
-2. Une page **officielle de Google** s'ouvre (vérifiez l'adresse : `accounts.google.com`). C'est **à Google** que vous donnez votre mot de passe, pas à l'agent.
+2. Une page **officielle de Google** s'ouvre (vérifiez l'adresse : `accounts.google.com`). C'est **à Google** que vous donnez votre mot de passe (si vous n'êtes pas déjà connecté), pas à l'agent.
 3. Google affiche la liste de ce que l'agent demande : « Lire vos e-mails », « Créer des brouillons »… Ce sont les **portées** (*scopes*) de l'autorisation.
 4. Vous acceptez (ou refusez).
-5. Google remet à l'agent un **jeton d'accès** (*token*) : un laissez-passer limité aux portées acceptées, souvent valable peu de temps et renouvelé automatiquement.
+5. Google remet à l'agent un **jeton d'accès** (*token*) : un laissez-passer limité aux portées acceptées, souvent valable peu de temps et renouvelé automatiquement tant que vous ne retirez pas l'autorisation.
 
 ![Le parcours OAuth : l'utilisateur clique sur Connecter dans l'agent ; la page officielle du service s'ouvre et l'utilisateur y saisit son mot de passe ; le service affiche les autorisations demandées (lire les e-mails, créer des brouillons) ; l'utilisateur accepte ; le service remet à l'agent un jeton limité à ces autorisations ; l'agent n'a jamais vu le mot de passe, et l'utilisateur peut révoquer le jeton à tout moment](images/connecter-agent-ia-applications-mcp-api-oauth-cli/schema-parcours-oauth.svg){ loading=lazy }
 /// caption
@@ -236,15 +239,18 @@ Les grands services proposent leur CLI officielle :
 
 | CLI | Service | Exemple de commande |
 |---|---|---|
-| `gh` | GitHub | `gh issue create --title "Bug sur la page contact"` |
+| `gh` | GitHub | `gh issue create --title "Bug sur la page contact" --body "…"` |
 | `gcloud` | Google Cloud | `gcloud run deploy` (mettre en ligne une application) |
 | `az` | Microsoft Azure | `az vm list` (lister les machines virtuelles) |
-| `aws` | Amazon Web Services | `aws s3 ls` (lister les espaces de stockage) |
+| `aws` | Amazon Web Services | `aws s3 ls` (lister les espaces de stockage S3) |
 | `m365` | Microsoft 365 (CLI for Microsoft 365, outil open source de la communauté Microsoft) | `m365 teams message send …` |
 
 Pourquoi c'est important pour les agents ? Les **agents avec harness** comme Claude Code, Codex ou Antigravity (voir [Les agents IA avec harness](agents-ia-harness-claude-code-codex-antigravity.md)) savent utiliser un terminal. Pour eux, une CLI est un outil **rapide, précis et bien documenté**. Souvent, une seule ligne suffit là où il faudrait dix clics.
 
-La connexion d'une CLI au service se fait en général **une fois**, par OAuth : `gh auth login`, `gcloud auth login`, `az login` ouvrent la page de connexion officielle dans votre navigateur.
+La connexion d'une CLI au service se fait en général **une fois**, souvent par OAuth : `gh auth login`, `gcloud auth login`, `az login` ouvrent la page de connexion officielle dans votre navigateur. La CLI garde ensuite cette connexion sur votre ordinateur.
+
+!!! warning "Une CLI connectée agit avec vos droits"
+    Un agent qui utilise une CLI connectée à **votre** compte peut faire tout ce que ce compte a le droit de faire : supprimer un dépôt, éteindre un serveur, créer des ressources payantes… Pour un agent, préférez un compte ou un rôle aux **droits limités**, et gardez la confirmation des commandes activée.
 
 !!! tip "Pour aller plus loin"
     Sur le wiki : [Configurer et utiliser AWS CLI](../../cloud/installer-configurer-aws-cli.md) et [Déployer une application avec Google Cloud Run](../../cloud/deployer-application-docker-google-cloud-run.md).
@@ -278,7 +284,7 @@ Message clé : presque tous les services du quotidien et du cloud sont pilotable
 | **Canva** | Créer un visuel ou une présentation à partir d'un modèle, l'exporter | Serveur MCP officiel de Canva (OAuth) |
 | **Notion** | Rechercher dans vos pages, créer une page de compte rendu, mettre à jour une base | Serveur MCP officiel (OAuth) |
 | **Slack** | Résumer un canal, retrouver une discussion, poster un message | Connecteur / serveur MCP (OAuth) |
-| **GitHub** | Lire du code, ouvrir et commenter des tickets, créer des demandes de fusion | Serveur MCP officiel, CLI `gh` |
+| **GitHub** | Lire du code, ouvrir et commenter des tickets, créer des demandes de fusion (*pull requests*) | Serveur MCP officiel, CLI `gh` |
 | **Microsoft 365** | Lire et rédiger des e-mails Outlook, résumer un fil Teams, chercher dans OneDrive et SharePoint | Connecteurs intégrés (OAuth avec compte Microsoft), CLI `m365` |
 | **Google Cloud** | Mettre en ligne une application, lire les journaux d'erreurs, créer une base de données | CLI `gcloud`, serveurs MCP |
 | **Microsoft Azure** | Créer une machine virtuelle, surveiller les coûts, gérer le stockage | CLI `az`, serveur MCP Azure de Microsoft |
@@ -307,7 +313,7 @@ Pas besoin d'être technicien pour commencer : les grands chatbots proposent des
 
 === "ChatGPT (OpenAI)"
 
-    Rubrique **Applications / connecteurs** : Gmail, Google Drive, Google Agenda, Outlook, SharePoint, GitHub, Canva, Notion… Les offres professionnelles peuvent ajouter leurs propres connecteurs MCP.
+    Rubrique **Applications / connecteurs** : Gmail, Google Drive, Google Agenda, Outlook, SharePoint, GitHub, Canva, Notion… Il est aussi possible d'ajouter ses propres connecteurs MCP, selon l'offre (notamment les offres professionnelles).
 
 === "Gemini (Google)"
 
@@ -388,8 +394,11 @@ MCP (Model Context Protocol)
 Serveur MCP
 :   Programme, local ou distant, qui présente à l'agent une liste d'outils d'un service (créer un événement, lire un fichier…).
 
+Client MCP
+:   Partie de l'application d'IA (Claude, ChatGPT, Claude Code…) qui se branche sur les serveurs MCP et transmet les demandes de l'agent.
+
 API
-:   Porte d'entrée d'un service réservée aux programmes.
+:   *Application Programming Interface* : porte d'entrée d'un service réservée aux programmes.
 
 Clé API
 :   Code secret qui permet à un programme d'utiliser une API au nom d'un compte.
@@ -407,7 +416,7 @@ CLI
 :   *Command Line Interface* : programme que l'on utilise en tapant des commandes dans un terminal.
 
 Terminal
-:   Fenêtre de texte où l'on tape des commandes (PowerShell sous Windows, Terminal sous macOS et Linux).
+:   Fenêtre de texte où l'on tape des commandes (Terminal Windows ou PowerShell sous Windows, application Terminal sous macOS et Linux).
 
 Moindre privilège
 :   Principe de sécurité : ne donner que les droits strictement nécessaires à une tâche.
@@ -425,8 +434,8 @@ Retrouvez tous les termes de la formation dans [le glossaire complet](glossaire-
 ??? success "Corrigé"
     1. Un logiciel utilisé **en ligne**, sans installation, généralement par abonnement. Exemples : Gmail, Google Drive, Canva, Notion, Slack, Microsoft 365.
     2. Parce qu'il s'agit d'un **standard universel** : un service écrit un seul connecteur (serveur MCP) et tous les agents compatibles peuvent l'utiliser, comme un seul câble USB-C fonctionne avec tous les appareils.
-    3. **Au service** (par exemple à Google, sur `accounts.google.com`). L'agent ne voit jamais le mot de passe : il reçoit un **jeton** limité aux autorisations acceptées, et révocable.
-    4. Parce que quiconque possède la clé peut utiliser le service **à votre place**, accéder à vos données et parfois **dépenser votre argent** (API facturées à l'usage).
+    3. **Au service** (par exemple à Google, sur `accounts.google.com`). L'agent ne voit jamais le mot de passe : il reçoit un **jeton** limité aux autorisations acceptées (les portées), et révocable.
+    4. Parce que quiconque possède la clé peut utiliser le service **à votre place**, accéder à vos données et parfois **dépenser votre argent** (API facturées à l'usage). En cas de fuite, il faut la supprimer et en créer une nouvelle.
     5. Uniquement la **lecture** des e-mails (pas l'envoi, ni la suppression). Si vous voulez qu'il prépare des réponses, la création de **brouillons** au maximum, en gardant l'envoi pour vous.
 
 ## Ressources
