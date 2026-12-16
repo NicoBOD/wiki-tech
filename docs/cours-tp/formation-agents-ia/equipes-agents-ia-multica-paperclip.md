@@ -26,7 +26,7 @@ status: publié
 # Les équipes d'agents IA
 
 !!! abstract "Résumé"
-    Un agent seul peut déjà beaucoup. Mais comme dans une entreprise, on obtient souvent de meilleurs résultats en **répartissant le travail** entre plusieurs spécialistes qui se relisent les uns les autres. Cet article explique pourquoi et comment faire travailler des **équipes d'agents IA**, quels rôles leur donner, comment les tickets et l'**orchestration** fonctionnent, et présente deux plateformes open source : **Multica** et **Paperclip**. Il montre aussi les usages concrets (développer une application, administrer des serveurs, tâches d'entreprise) et les limites à connaître.
+    Un agent seul peut déjà beaucoup. Mais comme dans une entreprise, on obtient souvent de meilleurs résultats en **répartissant le travail** entre plusieurs spécialistes qui se relisent les uns les autres. Cet article explique pourquoi et comment faire travailler des **équipes d'agents IA**, quels rôles leur donner, comment les tickets et l'**orchestration** fonctionnent, et présente deux plateformes au code public : **Multica** (licence avec restrictions) et **Paperclip** (open source). Il montre aussi les usages concrets (développer une application, administrer des serveurs, tâches d'entreprise) et les limites à connaître.
 
 | Propriété | Valeur |
 |-----------|--------|
@@ -170,15 +170,15 @@ Spécification, réalisation, relecture, validation humaine, livraison.
 Accroches :
 - « Assignez un ticket à Claude Code comme à un collègue. »
 - « Multica : le tableau de bord pour diriger une équipe d'agents IA. »
-- « Open source, gratuit, et compatible avec presque tous les agents de code. »
-Message clé : Multica est une plateforme open source où l'on assigne des tickets à des agents de code comme à des collègues, en suivant leur travail dans un tableau de bord.
+- « Code public, gratuit en auto-hébergement, et compatible avec presque tous les agents de code. »
+Message clé : Multica est une plateforme au code public où l'on assigne des tickets à des agents de code comme à des collègues, en suivant leur travail dans un tableau de bord.
 -->
 
 | | |
 |---|---|
-| **Type** | Plateforme **open source** |
+| **Type** | Plateforme au **code source public** (licence dérivée d'Apache 2.0, avec des restrictions : on ne peut pas la proposer comme service en ligne à d'autres sans licence commerciale, ni retirer son nom et son logo). Gratuite en auto-hébergement pour votre propre organisation |
 | **Principe** | Assigner des tickets à des agents comme à des collègues |
-| **Agents compatibles** | Claude Code, Codex, GitHub Copilot CLI, OpenCode, Hermes, Gemini, Cursor Agent, et d'autres |
+| **Agents compatibles** | Claude Code, Codex, GitHub Copilot CLI, OpenCode, Hermes, Gemini CLI, Grok Build (ex-Cursor), et d'autres |
 | **Hébergement** | Version hébergée en ligne, ou **auto-hébergée** (avec Docker) |
 | **Où tournent les agents** | Un petit programme (un *démon*) exécute les tâches sur votre machine ou sur un serveur cloud |
 
@@ -187,7 +187,7 @@ Ce que propose **Multica** :
 - un **tableau de tickets** où chaque agent apparaît comme un membre de l'équipe ;
 - le **suivi de l'exécution** : vous voyez ce que fait chaque agent en temps réel ;
 - la **réutilisation des [skills](skills-agents-ia.md)** entre agents ;
-- les **Squads** : un groupe d'agents dirigé par un **agent chef** qui distribue le travail au bon membre ;
+- les **Squads** : un groupe d'agents (et éventuellement de personnes) dirigé par un **agent chef** qui distribue le travail au bon membre ;
 - les **Autopilots** : du travail récurrent programmé (tous les jours, toutes les semaines) ou déclenché par un événement extérieur ;
 - des **espaces de travail** séparés, chacun avec ses agents et ses tickets.
 
@@ -205,8 +205,8 @@ Message clé : Paperclip est une plateforme open source qui organise des agents 
 |---|---|
 | **Type** | Plateforme **open source** (licence MIT), lancée en mars 2026 |
 | **Principe** | Organiser des agents comme une entreprise |
-| **Agents compatibles** | Des agents existants, comme Claude Code ou OpenClaw |
-| **Hébergement** | **Auto-hébergé** : un serveur et un tableau de bord web, chez vous ou sur votre serveur |
+| **Agents compatibles** | Des agents existants, comme Claude Code, Codex ou OpenClaw |
+| **Hébergement** | **Auto-hébergé** : un programme serveur et un tableau de bord web, à installer sur votre ordinateur ou sur un serveur |
 
 **Paperclip** se présente comme un outil d'« orchestration pour entreprises zéro humain ». Concrètement, il permet de définir :
 
@@ -215,7 +215,7 @@ Message clé : Paperclip est une plateforme open source qui organise des agents 
 - des **budgets** pour limiter les dépenses de chaque agent ;
 - le **suivi des tâches** et un **journal d'audit** de toutes les actions.
 
-Les agents fonctionnent par **heartbeats** (« battements de cœur ») : ils se **réveillent à intervalles réguliers**, consultent leur liste de tâches, agissent, puis se rendorment. Ce mécanisme compense le fait qu'un agent ne garde aucun souvenir d'une session à l'autre.
+Les agents fonctionnent par **heartbeats** (« battements de cœur ») : ils se **réveillent à intervalles réguliers**, consultent leur liste de tâches, agissent, puis se rendorment. Comme un agent ne garde pas de souvenir d'une session à l'autre, c'est sa liste de tâches et l'historique conservés par Paperclip qui lui permettent, à chaque réveil, de reprendre là où il en était.
 
 !!! warning "« Zéro humain » : à prendre avec recul"
     Le slogan est ambitieux. En pratique, Paperclip prévoit des **validations humaines aux points critiques**, et il est fortement recommandé de les garder. Une entreprise sans aucun contrôle humain reste aujourd'hui un objectif, pas une réalité.
@@ -238,7 +238,7 @@ Message clé : Multica est centré sur les tickets et les agents de code comme c
 | **Point fort** | Suivi précis des tickets, nombreux agents de code compatibles | Objectifs, budgets, postes, journal d'audit |
 | **Rythme de travail** | À chaque ticket, ou planifié (Autopilots) | Réveils réguliers (heartbeats) |
 | **Hébergement** | Hébergé en ligne ou auto-hébergé | Auto-hébergé |
-| **Open source** | Oui | Oui (MIT) |
+| **Open source** | Code public, licence avec restrictions | Oui (MIT) |
 | **Idéal pour** | Développement, maintenance, tâches techniques | Expérimenter une organisation complète d'agents |
 
 ## Usage concret : développer une application
@@ -310,7 +310,7 @@ Message clé : une équipe d'agents coûte plus cher qu'un agent seul et peut am
 
 Plus d'agents, c'est aussi plus de risques :
 
-- **Le coût** : chaque agent consomme du modèle. Une équipe qui tourne en boucle peut faire grimper la facture, surtout en paiement à l'usage (voir [Combien coûte une IA](combien-coute-une-ia-abonnements-api.md)).
+- **Le coût** : chaque agent consomme des tokens (l'unité de facturation des modèles). Une équipe qui tourne en boucle peut faire grimper la facture, surtout en paiement à l'usage (voir [Combien coûte une IA](combien-coute-une-ia-abonnements-api.md)).
 - **Les erreurs en cascade** : si le chef de projet comprend mal la demande, toute l'équipe travaille dans la mauvaise direction, avec beaucoup d'assurance.
 - **Les boucles** : deux agents qui se renvoient indéfiniment un ticket (« corrige ça », « voilà », « non, corrige encore »).
 - **La complexité** : plus l'organisation est grande, plus il est difficile de comprendre ce qui s'est passé.
@@ -340,7 +340,7 @@ Message clé : au-delà de Multica et Paperclip, d'autres outils permettent de c
 | **Microsoft Agent Framework** | Cadre de Microsoft pour les systèmes multi-agents, successeur d'AutoGen | Développeurs, entreprises |
 | **n8n** | Outil d'automatisation visuel, avec des blocs « agent IA » | Débutants et automaticiens — voir [Les bases de n8n](../../automatisation/bases-n8n.md) |
 | **Dify** | Plateforme visuelle pour créer des applications et agents IA | Débutants à intermédiaires — voir [Déployer Dify en local](../../ia/deployer-dify-local-docker.md) |
-| **Sous-agents** | Certains agents (Claude Code, Antigravity avec son Gestionnaire d'agents) savent lancer eux-mêmes plusieurs agents en parallèle | Utilisateurs de ces outils |
+| **Sous-agents** | Certains agents, comme Claude Code, savent lancer eux-mêmes des sous-agents en parallèle ; le Gestionnaire d'agents d'Antigravity permet de lancer et suivre plusieurs agents à la fois | Utilisateurs de ces outils |
 
 ## Aide-mémoire
 
@@ -358,7 +358,7 @@ Message clé : une équipe d'agents = des rôles spécialisés + des tickets + u
 | Ticket | Fiche qui décrit une tâche, son responsable, son statut et son historique |
 | Orchestration | Coordination : qui fait quoi, dans quel ordre, avec quelles règles |
 | Spécification | Description précise de ce qu'il faut faire et de comment vérifier le résultat |
-| Multica | Open source, tickets assignés à des agents de code, hébergé ou auto-hébergé |
+| Multica | Code public (licence avec restrictions), tickets assignés à des agents de code, hébergé ou auto-hébergé |
 | Paperclip | Open source, entreprise d'agents (organigramme, budgets, heartbeats), auto-hébergé |
 | Garde-fous | Budget, limite d'essais, relecture, validation humaine, historique |
 
@@ -385,7 +385,7 @@ Heartbeat
 Validation humaine
 :   Étape où une personne approuve (ou refuse) le travail ou l'action proposée par les agents.
 
-Tous les termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
+Les principaux termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 
@@ -398,7 +398,7 @@ Tous les termes de la formation sont réunis dans [le glossaire complet](glossai
 ??? success "Corrigé"
     1. La **spécialisation** (chaque agent a un rôle adapté), la **relecture croisée** (un agent vérifie le travail d'un autre) et le **parallélisme** (plusieurs agents travaillent en même temps).
     2. À décrire une tâche, désigner son responsable, suivre son statut (à faire, en cours, en revue, bloqué, terminé) et garder l'historique de tout ce qui a été fait.
-    3. Non. Ce sont des plateformes d'**orchestration** : elles pilotent des agents existants comme Claude Code, Codex, OpenCode, Hermes ou OpenClaw.
+    3. Non. Ce sont des plateformes d'**orchestration** : elles pilotent des agents existants comme Claude Code, Codex, OpenCode, Hermes ou OpenClaw. Elles fournissent les tickets, les rôles, les règles et le suivi.
     4. Le ticket repart vers l'agent réalisateur avec les remarques. Après un nombre d'essais limité, il est déclaré **bloqué** et revient à l'humain avec une explication.
     5. Par exemple : un budget par agent, un nombre maximal d'essais, une relecture systématique, une validation humaine avant livraison ou action risquée, un historique complet.
 

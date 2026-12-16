@@ -89,9 +89,9 @@ devis-entreprise/                 ← le dossier de la skill
 
 ### Le fichier SKILL.md
 
-Le fichier `SKILL.md` est écrit en **Markdown**, un format de texte très simple (des `#` pour les titres, des `-` pour les listes). Il commence par un court en-tête qui donne :
+Le fichier `SKILL.md` est écrit en **Markdown**, un format de texte très simple (des `#` pour les titres, des `-` pour les listes). Il commence par un court en-tête, encadré par deux lignes `---`, qui donne :
 
-- un **nom** (`name`) ;
+- un **nom** (`name`), en minuscules avec des tirets, identique au nom du dossier ;
 - une **description** (`description`) qui dit **quand** utiliser la skill.
 
 Puis viennent les consignes détaillées, en langage courant.
@@ -107,7 +107,7 @@ description: Rédige un devis au format de l'entreprise Durand Rénovation.
 
 - Partir du modèle `modele-devis.docx`.
 - Une ligne par prestation : désignation, quantité, unité, prix unitaire HT.
-- TVA à 10 % pour la rénovation de logements de plus de deux ans, 20 % sinon.
+- TVA à 5,5 % pour les travaux de rénovation énergétique éligibles, 10 % pour les autres travaux dans un logement de plus de deux ans, 20 % sinon.
 - Calculer les totaux avec `scripts/calculer-totaux.py` (ne pas calculer de tête).
 - Ajouter en bas les conditions de `conditions-generales.md`.
 - Validité du devis : 30 jours.
@@ -159,7 +159,7 @@ L'agent lit le sommaire de toutes ses skills, mais n'ouvre que la fiche utile.
 !!! tip "La description est la partie la plus importante"
     Si la description est vague (« skill utile pour les documents »), l'agent ne saura pas quand l'utiliser. Une bonne description dit **quoi** et **quand** : « Rédige un devis au format de l'entreprise. À utiliser dès que l'utilisateur demande un devis, une estimation ou un chiffrage. »
 
-On peut aussi appeler une skill **explicitement**, par exemple en tapant `/devis-entreprise` dans certains outils, ou en écrivant « utilise la skill devis ».
+On peut aussi appeler une skill **explicitement**, par exemple en tapant `/devis-entreprise` dans certains outils (comme Claude Code), ou en écrivant « utilise la skill devis ».
 
 ## Des exemples de skills pour tous les jours
 
@@ -195,7 +195,7 @@ Message clé : on trouve des skills officielles, des catalogues et des skills pa
 
 ### Les skills officielles
 
-Les éditeurs proposent des skills prêtes à l'emploi. Anthropic publie par exemple des skills pour créer ou modifier des documents Word, PowerPoint, Excel et PDF, utilisables dans l'application Claude et dans Claude Code. Dans l'application Claude, elles s'activent depuis les **paramètres**.
+Les éditeurs proposent des skills prêtes à l'emploi. Anthropic publie par exemple des skills pour créer ou modifier des documents Word, PowerPoint, Excel et PDF, utilisables dans l'application Claude et dans Claude Code. Dans l'application Claude, elles s'activent depuis les **paramètres** (l'exécution de code doit être activée).
 
 ### Les catalogues et marketplaces
 
@@ -218,7 +218,7 @@ Accroches :
 Message clé : le format des skills est un standard ouvert ; une même skill peut servir dans de nombreux agents.
 -->
 
-Le format des skills a été lancé par **Anthropic** pour Claude, puis publié comme **standard ouvert** (*Agent Skills*). Un standard ouvert, c'est une règle commune que tout le monde a le droit d'utiliser gratuitement, comme le format PDF ou les prises électriques normalisées.
+Le format des skills a été lancé par **Anthropic** pour Claude en octobre 2025, puis publié comme **standard ouvert** (*Agent Skills*) en décembre 2025. Un standard ouvert, c'est une règle commune que tout le monde a le droit d'utiliser gratuitement, comme le format PDF ou les prises électriques normalisées.
 
 Résultat : en décembre 2026, le même dossier avec son `SKILL.md` est compris par de nombreux outils, notamment :
 
@@ -228,10 +228,10 @@ Résultat : en décembre 2026, le même dossier avec son `SKILL.md` est compris 
 | Codex | OpenAI | Agent avec harness |
 | Google Antigravity, Gemini CLI | Google | Agents avec harness |
 | GitHub Copilot | GitHub (Microsoft) | Assistant de code |
-| Cursor | Anysphere | Éditeur de code avec agent |
+| Grok Build (ex-Cursor) | SpaceX (ex-Anysphere) | Éditeur de code avec agent |
 | Hermes Agent | Nous Research (open source) | Agent autonome |
 
-Chaque outil range simplement ses skills dans **son propre dossier** (par exemple `~/.claude/skills/` pour Claude Code). C'est pour cela que des outils de synchronisation comme **Skillshare** existent : ils gardent un seul exemplaire de vos skills et le recopient partout (voir [La mémoire partagée des agents](memoire-partagee-agents-ia.md)).
+Chaque outil range simplement ses skills dans **son propre dossier** (par exemple `~/.claude/skills/` pour Claude Code, où `~` désigne votre dossier personnel). C'est pour cela que des outils de synchronisation comme **Skillshare** existent : ils gardent un seul exemplaire de vos skills et le recopient partout (voir [La mémoire partagée des agents](memoire-partagee-agents-ia.md)).
 
 !!! tip "Pour aller plus loin"
     Le site officiel du standard, [agentskills.io](https://agentskills.io), décrit le format en détail et liste les outils compatibles.
@@ -251,8 +251,8 @@ Ces quatre notions travaillent ensemble mais ne font pas la même chose.
 |---|---|---|---|
 | **Prompt** | La demande que vous tapez maintenant | Ce que vous dites à votre collègue | « Fais un devis pour M. Durand, salle de bain de 6 m² » |
 | **Skill** | Un savoir-faire réutilisable, chargé à la demande | Une fiche pratique du classeur | « Comment on fait un devis chez nous » |
-| **MCP** (ou connecteur) | Un accès à un outil ou à un service extérieur | Le badge qui ouvre une porte | Accès à Google Drive pour y déposer le devis |
-| **Mémoire** | Ce que l'agent retient sur vous et vos projets | Le carnet de notes du collègue | « M. Durand est un client fidèle, il préfère être appelé le matin » |
+| **MCP** (ou connecteur) | Un accès à un outil ou à un service extérieur | La prise qui branche le collègue sur un outil | Accès à Google Drive pour y déposer le devis |
+| **Mémoire** | Ce que l'agent retient sur vous et vos projets | Le carnet de notes du collègue | « M. Durand est un client fidèle (remise de 5 %), il préfère être appelé le matin » |
 
 Dans une même tâche, les quatre peuvent intervenir : votre **prompt** demande un devis, l'agent ouvre la **skill** devis, se souvient grâce à la **mémoire** que le client est fidèle (remise de 5 %), puis utilise un **connecteur MCP** pour enregistrer le PDF dans votre Google Drive.
 
@@ -269,13 +269,13 @@ Message clé : une skill peut contenir des scripts et des consignes cachées ; o
 
 Une skill peut contenir des **scripts**, c'est-à-dire de vrais programmes que l'agent exécute sur votre ordinateur. Et même sans script, ses consignes peuvent demander à l'agent de faire des choses que vous ne voulez pas (envoyer vos fichiers quelque part, désactiver une protection…). C'est une forme d'**injection de prompt** : des instructions malveillantes cachées dans un contenu que l'agent lit.
 
-!!! danger "Une skill est du code"
-    Installer une skill trouvée au hasard sur Internet revient à installer un logiciel d'un inconnu. Les agents qui exécutent des commandes (Claude Code, Codex, Hermes…) ont souvent accès à vos fichiers et parfois à vos comptes.
+!!! danger "Une skill se traite comme un logiciel"
+    Installer une skill trouvée au hasard sur Internet revient à installer un logiciel d'un inconnu : ses consignes et ses scripts seront suivis par votre agent. Les agents qui exécutent des commandes (Claude Code, Codex, Hermes…) ont souvent accès à vos fichiers et parfois à vos comptes.
 
 Les bons réflexes :
 
 - [x] Préférer les skills **officielles** ou d'auteurs reconnus.
-- [x] **Lire** le `SKILL.md` avant d'installer : il est court et en langage courant.
+- [x] **Lire** le `SKILL.md` (et les autres fichiers texte de la skill) avant d'installer : il est généralement court et en langage courant.
 - [x] Regarder s'il y a un dossier `scripts/` et demander à votre agent d'**expliquer ce que fait chaque script** avant de l'utiliser.
 - [x] Se méfier des consignes qui parlent d'envoyer des données vers une adresse extérieure, de mots de passe ou de désactiver des confirmations.
 - [x] Garder la **validation des actions** activée dans votre agent (il vous demande avant d'exécuter une commande).
@@ -315,7 +315,7 @@ Message clé : une skill = un dossier + un SKILL.md, chargée seulement quand el
 | De quoi est-elle faite ? | Un dossier avec un fichier `SKILL.md`, et parfois des modèles et des scripts |
 | Quand l'agent la lit-il ? | Seulement quand votre demande correspond à sa description |
 | Faut-il savoir coder ? | Non, la plupart des skills ne sont que du texte |
-| Quels outils les utilisent ? | Claude, Claude Code, Codex, Antigravity, Gemini CLI, Copilot, Cursor, Hermes… |
+| Quels outils les utilisent ? | Claude, Claude Code, Codex, Antigravity, Gemini CLI, Copilot, Grok Build (ex-Cursor), Hermes… |
 | Où en trouver ? | Skills officielles, catalogues, GitHub, ou les créer soi-même |
 | Le piège à éviter ? | Installer une skill inconnue sans la lire |
 
@@ -342,7 +342,7 @@ Plugin
 Injection de prompt
 :   Instructions malveillantes cachées dans un contenu (page web, document, skill) que l'agent lit et risque d'exécuter.
 
-Retrouvez tous les termes de la formation dans [le glossaire complet](glossaire-ia.md).
+Retrouvez les principaux termes de la formation dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 
@@ -354,9 +354,9 @@ Retrouvez tous les termes de la formation dans [le glossaire complet](glossaire-
 
 ??? success "Corrigé"
     1. Le **prompt** est la demande ponctuelle que vous tapez maintenant ; la **skill** est un savoir-faire réutilisable, écrit une fois, que l'agent ressort à chaque fois que la situation se présente.
-    2. Grâce au **chargement progressif** : au départ, l'agent ne lit que le nom et la description de chaque skill (quelques lignes) ; il n'ouvre la fiche complète que lorsqu'elle sert.
+    2. Grâce au **chargement progressif** : au départ, l'agent ne lit que le nom et la description de chaque skill (quelques lignes) ; il n'ouvre la fiche complète que lorsqu'elle sert. Sa fenêtre de contexte n'est donc pas saturée.
     3. La **description**, dans l'en-tête du fichier. Elle doit dire ce que fait la skill et dans quelles situations l'utiliser.
-    4. Oui, en général : le format des skills est un **standard ouvert** (Agent Skills) repris par de nombreux agents. Il suffit de placer le dossier dans le répertoire de skills de Codex (ou d'utiliser un outil de synchronisation comme Skillshare).
+    4. Oui, en général : le format des skills est un **standard ouvert** (Agent Skills) repris par de nombreux agents. Il suffit de placer le dossier dans le répertoire de skills de Codex (ou d'utiliser un outil de synchronisation comme Skillshare). Attention seulement aux consignes propres à un outil (un nom d'outil ou une commande qui n'existe que dans Claude Code, par exemple).
     5. Par exemple : préférer les skills officielles ou d'auteurs reconnus ; lire le `SKILL.md` ; vérifier les scripts et demander à l'agent de les expliquer ; se méfier des consignes qui envoient des données à l'extérieur ; garder la validation des actions activée.
 
 ## Ressources

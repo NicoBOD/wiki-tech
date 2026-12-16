@@ -75,7 +75,7 @@ Accroches :
 Message clé : un agent IA = un modèle de langage (le cerveau) + un harness (le programme qui lui donne des outils, une méthode de travail et des règles).
 -->
 
-Un modèle de langage, seul, ne sait faire qu'une chose : **produire du texte**. Il n'a ni mains, ni yeux sur votre ordinateur. Pour qu'il puisse agir, on l'entoure d'un programme qu'on appelle un **harness**.
+Un modèle de langage, seul, ne sait faire qu'une chose : **produire du texte** (ou, pour certains, des images ou du son). Il n'a ni mains, ni yeux sur votre ordinateur : il peut seulement *écrire* quelle action il souhaite faire. Pour qu'il puisse agir, on l'entoure d'un programme qu'on appelle un **harness**.
 
 *Harness* est un mot anglais qui signifie **harnais** : l'équipement qui permet d'atteler un cheval à une charrette. Le cheval fournit la force ; le harnais la transforme en travail utile et permet de le diriger. Ici, le modèle fournit l'intelligence ; le harness la transforme en actions.
 
@@ -165,9 +165,9 @@ Message clé : Codex est l'agent d'OpenAI, accessible avec un compte ChatGPT, en
 | **Entreprise** | OpenAI |
 | **Modèles utilisés** | GPT |
 | **Interfaces** | Ligne de commande (Codex CLI), extension d'éditeur, application de bureau, Codex Cloud |
-| **Accès** | Avec votre compte ChatGPT : inclus dans les offres, avec des limites qui varient selon l'abonnement ; Codex Cloud à partir de l'offre Plus (état en décembre 2026) |
+| **Accès** | Avec votre compte ChatGPT (ou une clé API) : inclus dans les offres, avec des limites qui varient selon l'abonnement ; Codex Cloud à partir de l'offre Plus (état en décembre 2026) |
 
-**Codex** est l'agent d'OpenAI. Toutes ses versions se connectent avec le **même compte ChatGPT**. La version **Cloud** travaille sur une copie de votre projet dans les serveurs d'OpenAI : vous pouvez lancer plusieurs tâches en parallèle et revenir plus tard voir le résultat.
+**Codex** est l'agent d'OpenAI. Toutes ses versions peuvent se connecter avec le **même compte ChatGPT**. La version **Cloud** travaille sur une copie de votre projet dans les serveurs d'OpenAI : vous pouvez lancer plusieurs tâches en parallèle et revenir plus tard voir le résultat.
 
 ## Antigravity, l'agent de Google
 
@@ -183,16 +183,16 @@ Message clé : Antigravity est la plateforme de Google pensée pour les agents :
 |---|---|
 | **Entreprise** | Google |
 | **Modèles utilisés** | Gemini (d'autres modèles peuvent être proposés) |
-| **Interfaces** | Application de bureau Windows, macOS et Linux, avec trois espaces : Éditeur, Navigateur, Gestionnaire d'agents |
+| **Interfaces** | Application de bureau Windows, macOS et Linux pour lancer et suivre des agents, outil en ligne de commande (Antigravity CLI) et éditeur de code séparé (Antigravity IDE) |
 | **Accès** | Gratuit avec des limites hebdomadaires ; limites plus élevées avec Google AI Pro ou Ultra (état en décembre 2026) |
 
-**Google Antigravity** est une plateforme de développement dite *agent-first* : elle est pensée d'abord pour des agents, pas pour un humain qui tape du code. Elle réunit :
+**Google Antigravity** est une plateforme de développement dite *agent-first* : elle est pensée d'abord pour des agents, pas pour un humain qui tape du code. Elle réunit, entre son application et son éditeur :
 
 - un **Éditeur**, pour voir et modifier les fichiers ;
 - un **Navigateur** que l'agent pilote lui-même, par exemple pour tester le site qu'il vient de créer ;
 - un **Gestionnaire d'agents** (*Agent Manager*), une sorte de tableau de bord où l'on lance et surveille plusieurs agents qui travaillent en même temps.
 
-Lancée fin 2025, la plateforme a reçu en 2026 une version 2.0, puis des **agents distants** (qui tournent dans le cloud de Google) et un **mode vocal**.
+Lancée fin 2025, la plateforme est passée en version 2.0 en mai 2026 (une application de bureau dédiée aux agents, plus un outil en ligne de commande, **Antigravity CLI**), puis a reçu en novembre 2026 des **agents distants** (qui tournent dans le cloud de Google) et un **mode vocal**.
 
 ## Kilo Code, l'agent open source dans VS Code
 
@@ -208,7 +208,7 @@ Message clé : Kilo Code est un agent open source qui s'installe dans VS Code et
 |---|---|
 | **Éditeur** | Kilo Code (projet open source) |
 | **Modèles utilisés** | Au choix : des centaines de modèles de nombreux fournisseurs, y compris des modèles locaux |
-| **Interface** | Extension pour VS Code (l'éditeur de code gratuit de Microsoft) |
+| **Interface** | Extension pour VS Code (l'éditeur de code gratuit de Microsoft) ; existe aussi pour les éditeurs JetBrains et en ligne de commande |
 | **Accès** | Extension gratuite ; vous payez le fournisseur du modèle (ou rien si le modèle tourne chez vous) |
 
 **Kilo Code** est une extension **open source** (son code est public et réutilisable) pour **VS Code**. Sa particularité : il n'est lié à aucun fabricant de modèle. Vous pouvez y brancher un modèle Claude, GPT, Gemini, Mistral, un modèle open source via un service comme OpenRouter, ou un modèle qui tourne sur votre propre ordinateur avec [Ollama](../../ia/installer-utiliser-ollama-llm-local.md).
@@ -222,7 +222,7 @@ Pour cela, il suffit souvent de lui donner une **clé API**, une sorte de mot de
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Cursor, Copilot, Windsurf, Gemini CLI… on s'y perd. Voici la carte. »
+- « Grok Build, Copilot, Windsurf, Gemini CLI… on s'y perd. Voici la carte. »
 - « 10 agents IA en 45 secondes. »
 - « Lequel choisir quand on débute ? »
 Message clé : il existe de nombreux agents avec harness ; ils se distinguent par leur interface (terminal ou éditeur), leur fabricant et les modèles qu'ils acceptent.
@@ -230,14 +230,14 @@ Message clé : il existe de nombreux agents avec harness ; ils se distinguent pa
 
 | Agent | Fabricant | Type | À retenir |
 |---|---|---|---|
-| **Gemini CLI** | Google | Ligne de commande | Open source, l'équivalent de Claude Code chez Google |
+| **Gemini CLI** | Google | Ligne de commande | Open source ; remplacé pour les particuliers par Antigravity CLI depuis juin 2026 (reste proposé aux entreprises) |
 | **GitHub Copilot** | GitHub (Microsoft) | Extension d'éditeur, ligne de commande, cloud | Très répandu en entreprise, plusieurs modèles au choix |
-| **Cursor** | Anysphere | Éditeur complet (basé sur VS Code) | Éditeur pensé pour l'IA, très populaire |
-| **Windsurf** | Cognition | Éditeur complet | Concurrent direct de Cursor |
+| **Grok Build** (ex-Cursor) | SpaceX (ex-Anysphere) | Éditeur complet (basé sur VS Code) | Éditeur pensé pour l'IA, très populaire ; s'appelait Cursor jusqu'à fin novembre 2026 |
+| **Windsurf** | Cognition | Éditeur complet | Concurrent direct de Grok Build (ex-Cursor) |
 | **Cline** | Projet open source | Extension VS Code | L'ancêtre de Roo Code et Kilo Code |
 | **Roo Code** | Projet open source | Extension VS Code | Modes spécialisés (architecte, codeur…) |
 | **OpenCode** | Projet open source | Ligne de commande | Fonctionne avec de nombreux fournisseurs |
-| **Mistral Vibe** | Mistral AI | Ligne de commande et agents distants | L'agent de code de l'entreprise française |
+| **Vibe** (mode Code) | Mistral AI | Ligne de commande, extension VS Code et agents distants dans le cloud | L'agent de code de l'entreprise française, intégré à Vibe (ex-Le Chat) |
 
 !!! tip "Pour aller plus loin"
     Pour une approche 100 % locale, le wiki explique comment brancher l'extension [Continue.dev sur un modèle Ollama](../../ia/integrer-continue-dev-vscode-ollama-local.md) ou installer [Tabby, une alternative auto-hébergée à GitHub Copilot](../../ia/deployer-tabby-local-alternative-github-copilot.md).
@@ -266,13 +266,13 @@ Message clé : un même agent peut s'utiliser dans un terminal, dans un éditeur
 
 === "Le cloud"
 
-    Certains agents tournent **dans le navigateur**, sur un ordinateur prêté par le fournisseur (Claude Code sur le web, Codex Cloud, agents distants d'Antigravity). Vous lancez la tâche, fermez l'onglet, et revenez voir le résultat plus tard, même depuis votre téléphone.
+    Certains agents s'utilisent **depuis le navigateur** mais tournent sur un ordinateur virtuel prêté par le fournisseur (Claude Code sur le web, Codex Cloud, agents distants d'Antigravity). Vous lancez la tâche, fermez l'onglet, et revenez voir le résultat plus tard, même depuis votre téléphone.
 
 ## Où tourne un agent avec harness ?
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Claude Code tourne sur votre PC… mais son cerveau est en Californie. »
+- « Claude Code tourne sur votre PC… mais son cerveau est dans le cloud. »
 - « Votre agent IA travaille même quand votre ordinateur est éteint. Comment ? »
 - « L'agent et le modèle : deux endroits différents. »
 Message clé : le plus souvent, le harness tourne sur votre ordinateur et le modèle dans le cloud du fournisseur ; mais l'agent peut aussi tourner entièrement dans le cloud, ou entièrement chez vous.
@@ -326,7 +326,7 @@ Message clé : un agent agit sur votre ordinateur, donc il vous demande la permi
 
 Un agent peut modifier ou supprimer des fichiers et lancer des programmes : c'est puissant, donc potentiellement risqué. C'est pourquoi le harness intègre des **permissions** :
 
-- par défaut, l'agent **demande votre accord** avant de modifier un fichier ou de lancer une commande ;
+- par défaut, l'agent **demande votre accord** avant les actions sensibles, comme modifier un fichier ou lancer une commande (le réglage par défaut varie selon les outils : vérifiez-le au premier lancement) ;
 - vous pouvez **autoriser certaines actions** une fois pour toutes (« lire les fichiers, c'est toujours oui ») ;
 - les modes plus autonomes le laissent travailler sans interruption, idéalement dans un **environnement isolé** (un dossier de test, une machine virtuelle, le cloud) ;
 - il vous montre les **modifications proposées** avant de les appliquer, et la plupart des outils permettent d'**annuler**.
@@ -335,6 +335,7 @@ Un agent peut modifier ou supprimer des fichiers et lancer des programmes : c'es
     - Commencez en mode « demander avant chaque action » et **lisez** ce qu'il propose.
     - Faites-le travailler sur une **copie** de vos fichiers importants, ou sauvegardez-les avant.
     - Ne lui confiez jamais un dossier qui contient des mots de passe en clair.
+    - Méfiez-vous des fichiers et pages web d'origine inconnue : ils peuvent contenir des instructions cachées destinées à détourner l'agent (*injection de prompt*).
     
     Tout cela est détaillé dans [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
 
@@ -348,11 +349,11 @@ Accroches :
 Message clé : un fichier de consignes placé dans le dossier (AGENTS.md, CLAUDE.md) est lu automatiquement par l'agent à chaque session, pour qu'il respecte vos règles.
 -->
 
-Chaque fois que vous lancez un agent, il démarre sans souvenir de la session précédente. Pour lui transmettre les règles d'un projet, on place dans le dossier un **fichier de consignes** qu'il lit automatiquement :
+Chaque fois que vous lancez un agent, il démarre en général sans souvenir de la session précédente. Pour lui transmettre les règles d'un projet, on place dans le dossier un **fichier de consignes** qu'il lit automatiquement :
 
-- `AGENTS.md` : standard ouvert, lu par Codex, Antigravity, Copilot, Cursor et bien d'autres ;
+- `AGENTS.md` : standard ouvert, lu par Codex, Antigravity, Copilot, Grok Build (ex-Cursor), Kilo Code et bien d'autres ;
 - `CLAUDE.md` : l'équivalent pour Claude Code ;
-- `GEMINI.md` : l'équivalent pour Gemini CLI.
+- `GEMINI.md` : l'équivalent chez Google (Antigravity, Gemini CLI) ; Antigravity lit aussi `AGENTS.md`.
 
 On y écrit, en français, ce que l'agent doit savoir : « Ce dossier contient les factures de l'entreprise. Ne supprime jamais rien. Range toujours par année puis par fournisseur. »
 
@@ -371,9 +372,9 @@ Message clé : Claude Code, Codex, Antigravity et Kilo Code sont des harness qui
 |---|---|---|---|---|
 | **Fabricant** | Anthropic | OpenAI | Google | Open source |
 | **Modèles** | Claude | GPT | Gemini (principalement) | Au choix, y compris locaux |
-| **Interfaces** | Terminal, éditeur, application, web | Terminal, éditeur, application, cloud | Application (Éditeur, Navigateur, Gestionnaire d'agents) | Extension VS Code |
-| **Compte nécessaire** | Abonnement Claude ou clé API | Compte ChatGPT | Compte Google | Clé API du fournisseur choisi (ou modèle local) |
-| **Fichier de consignes** | `CLAUDE.md` | `AGENTS.md` | `AGENTS.md` | `AGENTS.md` et ses propres règles |
+| **Interfaces** | Terminal, éditeur, application, web | Terminal, éditeur, application, cloud | Application de bureau, CLI, éditeur (Antigravity IDE) | Extension VS Code |
+| **Compte nécessaire** | Abonnement Claude ou clé API | Compte ChatGPT ou clé API | Compte Google | Clé API du fournisseur choisi (ou modèle local) |
+| **Fichier de consignes** | `CLAUDE.md` | `AGENTS.md` | `AGENTS.md` ou `GEMINI.md` | `AGENTS.md` et ses propres règles |
 
 | À retenir | |
 |---|---|
@@ -413,24 +414,24 @@ Permissions
 :   Règles qui fixent ce que l'agent peut faire seul et ce pour quoi il doit vous demander votre accord.
 
 AGENTS.md
-:   Fichier de consignes placé dans un dossier, lu automatiquement par les agents au début de chaque session.
+:   Fichier de consignes placé dans un dossier, lu automatiquement par la plupart des agents au début de chaque session (Claude Code lit, lui, `CLAUDE.md`).
 
-Tous les termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
+Les principaux termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 
 1. Quelle est la différence entre Claude et Claude Code ?
 2. Expliquez la boucle agentique avec vos propres mots.
 3. Vous utilisez Claude Code sur votre PC Windows. Où tourne l'agent ? Où tourne le modèle ?
-4. Pourquoi Kilo Code peut-il fonctionner sans Internet, alors que Codex ne le peut pas ?
+4. Pourquoi Kilo Code peut-il fonctionner sans Internet, alors que Codex, utilisé avec votre compte ChatGPT, ne le peut pas ?
 5. Citez deux tâches non liées à la programmation qu'un agent avec harness peut réaliser.
 6. Pourquoi est-il conseillé de laisser l'agent demander la permission au début ?
 
 ??? success "Corrigé"
     1. **Claude** est un modèle de langage (et le chatbot qui porte son nom) : il répond. **Claude Code** est un harness qui utilise ce modèle et lui donne des outils pour agir sur des fichiers et lancer des commandes.
     2. L'agent décide de la prochaine action (réfléchir), l'exécute avec un outil (agir), lit le résultat (observer), puis recommence tant que la tâche n'est pas finie. Cela lui permet de corriger ses erreurs tout seul.
-    3. L'agent (le harness) tourne sur votre PC et agit sur vos fichiers ; le modèle Claude tourne dans le cloud d'Anthropic. Les deux communiquent par Internet.
-    4. Parce que Kilo Code accepte n'importe quel modèle, y compris un modèle qui tourne sur votre propre ordinateur (avec Ollama, par exemple). Codex utilise les modèles d'OpenAI, qui tournent uniquement dans le cloud d'OpenAI.
+    3. L'agent (le harness) tourne sur votre PC et agit sur vos fichiers ; le modèle Claude tourne dans le cloud d'Anthropic. Les deux communiquent par Internet : le contenu des fichiers que l'agent lit est envoyé au modèle.
+    4. Parce que Kilo Code accepte n'importe quel modèle, y compris un modèle qui tourne sur votre propre ordinateur (avec Ollama, par exemple). Avec un compte ChatGPT, Codex utilise les modèles GPT, qui tournent uniquement dans le cloud d'OpenAI. (Codex CLI propose aussi une option avancée pour utiliser un modèle local, mais ce n'est pas son usage normal.)
     5. Par exemple : renommer et ranger des photos, convertir des documents en PDF, extraire les données de factures dans un tableau, rédiger un rapport à partir de notes, installer un logiciel sur un serveur.
     6. Parce qu'un agent peut modifier ou supprimer des fichiers et lancer des programmes. Valider chaque action permet de comprendre ce qu'il fait, de repérer une erreur avant qu'elle ne cause des dégâts, et de lui faire confiance progressivement.
 

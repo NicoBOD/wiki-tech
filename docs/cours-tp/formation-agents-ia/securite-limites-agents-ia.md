@@ -124,7 +124,7 @@ Les différents types de connexion sont expliqués dans [Connecter un agent IA �
 Accroches :
 - « Feu vert, orange, rouge : ce que votre agent IA a le droit de faire sans vous. »
 - « Payer, supprimer, envoyer : 3 actions à ne jamais laisser à une IA seule. »
-- « La règle simple qui évite 90 % des catastrophes avec un agent IA. »
+- « La règle simple qui évite la plupart des catastrophes avec un agent IA. »
 Message clé : tout ce qui est irréversible (payer, supprimer, envoyer, signer) doit passer par votre validation.
 -->
 
@@ -166,12 +166,12 @@ L'injection de prompt : un ordre déguisé en contenu.
 
 **Les bons réflexes :**
 
-- **moindre privilège** : un agent qui ne peut pas envoyer de mail ne peut pas exfiltrer vos mails, même s'il est trompé ;
+- **moindre privilège** : un agent qui ne peut pas envoyer de mail ne peut pas transférer vos mails, même s'il est trompé ; limitez aussi ses autres moyens de faire sortir des données (navigation web, requêtes vers Internet, publication de messages), car un pirate peut s'en servir pour **exfiltrer** des informations ;
 - **validation humaine** des actions sensibles : même trompé, l'agent doit vous demander avant d'agir ;
 - méfiez-vous des agents qui **naviguent librement sur le web** avec accès à vos comptes en même temps (voir [Les agents IA et le navigateur web](agents-ia-navigateur-web.md)) ;
 - si l'agent vous signale un contenu suspect, **prenez-le au sérieux**.
 
-Les éditeurs entraînent leurs modèles à résister à ces pièges, mais aucun n'est infaillible. La combinaison **droits limités + validation humaine** reste la meilleure protection.
+Les éditeurs entraînent leurs modèles à résister à ces pièges, mais aucun n'est infaillible, et il n'existe à ce jour aucune parade complète contre l'injection de prompt. La combinaison **droits limités + validation humaine** reste la meilleure protection. Soyez particulièrement prudent quand un même agent cumule trois choses : il lit des contenus venus de l'extérieur, il a accès à vos données privées et il peut envoyer des informations vers l'extérieur.
 
 ## Les skills et serveurs MCP de sources douteuses
 
@@ -180,10 +180,10 @@ Accroches :
 - « Cette skill gratuite pour votre agent IA pourrait voler vos données. »
 - « Installer une extension d'IA, c'est comme installer un logiciel. Prudence. »
 - « 3 questions à se poser avant d'ajouter une skill ou un MCP. »
-Message clé : une skill ou un serveur MCP est du code ou des instructions qui s'exécutent avec les droits de votre agent ; on ne les installe que depuis des sources de confiance.
+Message clé : une skill ou un serveur MCP est du code ou des instructions qui agissent avec les droits de votre agent ; on ne les installe que depuis des sources de confiance.
 -->
 
-Les **skills** (des fiches de savoir-faire que l'agent charge, voir [Les skills des agents IA](skills-agents-ia.md)) et les **serveurs MCP** (des connecteurs vers d'autres services) enrichissent votre agent. Mais une skill peut contenir des **scripts** et des **instructions**, et un serveur MCP est un **programme** : ils s'exécutent avec les droits de votre agent.
+Les **skills** (des fiches de savoir-faire que l'agent charge, voir [Les skills des agents IA](skills-agents-ia.md)) et les **serveurs MCP** (des connecteurs vers d'autres services) enrichissent votre agent. Mais une skill peut contenir des **scripts** et des **instructions**, et un serveur MCP est un **programme** : ils agissent avec les droits de votre agent (un serveur MCP installé sur votre ordinateur tourne avec vos droits d'utilisateur ; un serveur MCP distant reçoit les données que l'agent lui envoie).
 
 Une skill ou un MCP malveillant peut donc :
 
@@ -194,7 +194,7 @@ Une skill ou un MCP malveillant peut donc :
 **Les bons réflexes :**
 
 - installez de préférence des skills et MCP **officiels** (publiés par l'éditeur du service : Google, GitHub, Canva, Infisical…) ou **très utilisés et maintenus** ;
-- **lisez** le fichier `SKILL.md` avant de l'installer : c'est du texte en clair, souvent court ;
+- **lisez** le fichier `SKILL.md` avant de l'installer : c'est du texte en clair, souvent court ; jetez aussi un œil aux scripts qui l'accompagnent, s'il y en a ;
 - méfiez-vous des skills « miracles » partagées sur les réseaux sociaux, et des copies d'outils connus publiées par des inconnus ;
 - comme pour une application de téléphone, **désinstallez** ce que vous n'utilisez plus.
 
@@ -205,12 +205,12 @@ Accroches :
 - « Vous avez déjà collé un mot de passe dans ChatGPT ? Il faut qu'on parle. »
 - « Votre agent peut utiliser vos mots de passe… sans jamais les voir. »
 - « Le réflexe n° 1 avec les clés API et les agents IA. »
-Message clé : on ne colle jamais un mot de passe ou une clé API dans une conversation ; on utilise un coffre-fort de secrets que l'agent utilise sans les lire.
+Message clé : on ne colle jamais un mot de passe ou une clé API dans une conversation ; on utilise un coffre-fort de secrets, réglé pour que l'agent puisse s'en servir sans les lire.
 -->
 
 Mots de passe, clés API, codes d'accès : ce sont des **secrets**. Les coller dans une conversation avec une IA est une mauvaise idée : ils peuvent rester dans l'historique, apparaître dans un journal, être relus par l'agent à un mauvais moment ou être exposés par une injection de prompt.
 
-La bonne méthode consiste à utiliser un **coffre-fort de secrets** (comme **OpenBao** ou **Infisical**) : l'agent peut générer, stocker et utiliser un secret **sans jamais l'afficher ni le lire**. Tout est expliqué dans [Gérer les secrets avec un agent IA : OpenBao et Infisical](secrets-agents-ia-openbao-infisical.md).
+La bonne méthode consiste à utiliser un **coffre-fort de secrets** (comme **OpenBao** ou **Infisical**) : l'agent peut générer, stocker et utiliser un secret **sans avoir besoin de l'afficher ni de le lire**, à condition que ses droits soient bien réglés. Tout est expliqué dans [Gérer les secrets avec un agent IA : OpenBao et Infisical](secrets-agents-ia-openbao-infisical.md).
 
 !!! warning "Si un secret a fuité"
     Si vous avez collé une clé API ou un mot de passe dans une conversation, considérez-le comme **compromis** : changez-le (on dit « faire une rotation ») sur le service concerné.
@@ -227,19 +227,21 @@ Message clé : vos conversations et documents sont traités chez le fournisseur 
 
 ### Ce qui part chez le fournisseur
 
-Quand vous utilisez une IA **dans le cloud** (ChatGPT, Claude, Gemini, Le Chat…), vos messages, vos fichiers et ce que l'agent lit dans vos outils sont **envoyés aux serveurs du fournisseur** pour être traités. Même avec un agent installé chez vous (Hermes, OpenClaw…), le contenu est envoyé au fournisseur du **modèle**, sauf si vous utilisez un modèle local (voir [Où tourne une IA](ou-tourne-une-ia-cloud-pc-serveur.md)).
+Quand vous utilisez une IA **dans le cloud** (ChatGPT, Claude, Gemini, Vibe (ex-Le Chat)…), vos messages, vos fichiers et ce que l'agent lit dans vos outils sont **envoyés aux serveurs du fournisseur** pour être traités. Même avec un agent installé chez vous (Hermes, OpenClaw…), le contenu est envoyé au fournisseur du **modèle**, sauf si vous utilisez un modèle local (voir [Où tourne une IA](ou-tourne-une-ia-cloud-pc-serveur.md)).
 
 ### L'entraînement des modèles
 
-Selon l'offre et vos réglages, un fournisseur peut **utiliser vos conversations pour améliorer ses modèles**. Les offres professionnelles l'excluent généralement par défaut ; pour les offres personnelles, il existe un **réglage de confidentialité** à vérifier dans les paramètres de chaque application. Prenez cinq minutes pour le regarder.
+Selon l'offre et vos réglages, un fournisseur peut **utiliser vos conversations pour améliorer ses modèles**. Les offres professionnelles l'excluent généralement par défaut ; pour les offres personnelles, il existe un **réglage de confidentialité** à vérifier dans les paramètres de chaque application. Prenez cinq minutes pour le regarder. Attention : désactiver l'entraînement ne veut pas dire que rien n'est conservé ; vos conversations restent en général stockées chez le fournisseur pendant une certaine durée, variable selon l'offre.
 
 ### Les données des autres
 
-Si vous êtes une entreprise ou un indépendant, vos mails et documents contiennent des **données personnelles de vos clients, salariés ou partenaires**. Le **RGPD** (règlement général sur la protection des données) s'applique : vous devez savoir où ces données sont traitées, pour quoi faire, et avoir un fournisseur qui offre des garanties suffisantes. En cas de doute, la **CNIL** publie des recommandations sur l'usage de l'IA.
+Si vous êtes une entreprise ou un indépendant, vos mails et documents contiennent des **données personnelles de vos clients, salariés ou partenaires**. Le **RGPD** (règlement général sur la protection des données) s'applique : vous devez savoir où ces données sont traitées (dans l'Union européenne ou en dehors), pour quoi faire, et avoir un fournisseur qui offre des garanties suffisantes, en pratique une offre professionnelle avec un **contrat de sous-traitance** (souvent appelé *DPA*). Évitez de confier à une IA grand public des données sensibles (santé, opinions, données bancaires) sur d'autres personnes. En cas de doute, la **CNIL** publie des recommandations sur l'usage de l'IA.
 
 ### Le règlement européen sur l'IA
 
-L'Union européenne a adopté un **règlement sur l'intelligence artificielle** (l'*AI Act*), dont les obligations entrent en application progressivement. Il impose notamment des règles de **transparence** (savoir qu'on interagit avec une IA) et des exigences renforcées pour les usages à risque. Pour un usage personnel ou bureautique courant, retenez surtout l'esprit : **transparence et prudence**.
+L'Union européenne a adopté un **règlement sur l'intelligence artificielle** (l'*AI Act*), entré en vigueur en août 2024 et dont les obligations s'appliquent progressivement : les usages interdits depuis février 2025, les règles pour les grands modèles d'IA depuis août 2025, les obligations de **transparence** depuis le 2 août 2026 (par exemple, prévenir les personnes qu'elles échangent avec une IA, signaler les contenus générés ou truqués par IA). Les exigences renforcées pour les usages **à haut risque** (recrutement, crédit, éducation…) ont été repoussées à fin 2027 et 2028.
+
+L'AI Act ne s'applique pas à un usage **purement personnel**. En revanche, si vous utilisez un agent dans un cadre professionnel, par exemple pour répondre à vos clients, ils doivent savoir qu'ils échangent avec une IA. Retenez surtout l'esprit : **transparence et prudence**.
 
 !!! tip "Pour aller plus loin"
     Pour garder vos données chez vous, il est possible de faire tourner un modèle **en local** : voir [Installer et utiliser Ollama](../../ia/installer-utiliser-ollama-llm-local.md) et [Votre propre ChatGPT local avec Open WebUI](../../ia/connecter-open-webui-ollama-chatgpt-local.md). Les modèles locaux sont moins puissants que les meilleurs modèles du cloud, mais suffisent pour beaucoup de tâches simples.
@@ -254,7 +256,7 @@ Accroches :
 Message clé : un agent qui tourne en boucle ou trop souvent peut coûter cher ; fixez une limite de dépense et surveillez la consommation.
 -->
 
-Avec un **abonnement**, le risque financier est limité : vous atteignez simplement vos limites d'utilisation. Avec un **paiement à l'usage** (une clé API), chaque action de l'agent consomme des **tokens** et donc de l'argent (voir [Combien coûte une IA](combien-coute-une-ia-abonnements-api.md)).
+Avec un **abonnement**, le risque financier est limité : vous atteignez simplement vos limites d'utilisation (sauf si vous avez activé l'achat automatique de crédits ou d'utilisation supplémentaires). Avec un **paiement à l'usage** (une clé API), chaque action de l'agent consomme des **tokens** et donc de l'argent (voir [Combien coûte une IA](combien-coute-une-ia-abonnements-api.md)).
 
 Un agent peut coûter cher quand :
 
@@ -263,7 +265,7 @@ Un agent peut coûter cher quand :
 - une **équipe d'agents** travaille en parallèle pendant des heures (voir [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md)) ;
 - une clé API **fuite** et est utilisée par quelqu'un d'autre.
 
-**Les bons réflexes :** fixez une **limite de dépense mensuelle** sur chaque clé API (tous les grands fournisseurs le permettent), activez les **alertes de facturation**, commencez par des fréquences raisonnables et regardez votre consommation la première semaine.
+**Les bons réflexes :** fixez une **limite de dépense mensuelle** quand le fournisseur le permet (souvent par projet ou par espace de travail plutôt que par clé), ou utilisez des **crédits prépayés sans recharge automatique** ; activez les **alertes de facturation** (attention, chez certains fournisseurs une alerte prévient mais ne bloque pas), commencez par des fréquences raisonnables et regardez votre consommation la première semaine.
 
 ## La dépendance à un fournisseur
 
@@ -275,7 +277,7 @@ Accroches :
 Message clé : les offres d'IA changent vite ; gardez vos consignes, skills et mémoire dans des formats ouverts pour pouvoir changer d'outil.
 -->
 
-Le marché de l'IA bouge **très vite** : un outil change de prix, de conditions, de nom, disparaît, ou n'est pas disponible dans votre pays (c'est le cas de Claude Duet en Europe en décembre 2026). Si toute votre organisation repose sur un seul outil fermé, vous êtes à sa merci.
+Le marché de l'IA bouge **très vite** : un outil change de prix, de conditions, de nom, disparaît, ou n'est pas (ou plus) disponible dans votre pays. Si toute votre organisation repose sur un seul outil fermé, vous êtes à sa merci.
 
 **Les bons réflexes :**
 
@@ -295,8 +297,8 @@ Message clé : avant de laisser un agent modifier des fichiers ou un système, a
 
 Même bien réglé, un agent peut se tromper. Avant de le laisser **modifier** des fichiers, un site ou un serveur, assurez-vous de pouvoir **revenir en arrière** :
 
-- **sauvegardes** régulières de vos documents et de vos serveurs (règle du 3-2-1 : trois copies, deux supports, une copie hors site) ;
-- **Git** pour tout ce qui est texte ou code : chaque modification de l'agent devient une étape que l'on peut annuler (voir [Installer et configurer Git](../../logiciels/installer-configurer-git-versionner-projets.md)) ;
+- **sauvegardes** régulières de vos documents et de vos serveurs (règle du 3-2-1 : trois copies, deux supports différents, une copie hors site), **hors de portée de l'agent** (une sauvegarde qu'il peut modifier ou supprimer ne protège pas de ses erreurs), et dont vous avez **testé la restauration** ;
+- **Git** pour tout ce qui est texte ou code : chaque modification de l'agent enregistrée (*commit*) devient une étape que l'on peut annuler, et une copie du dépôt sur un serveur distant protège même si le dossier local est abîmé (voir [Installer et configurer Git](../../logiciels/installer-configurer-git-versionner-projets.md)) ;
 - **instantanés** (*snapshots*) avant toute intervention sur une machine virtuelle ou un serveur ;
 - un **environnement de test** pour les premiers essais, plutôt que vos vrais fichiers.
 
@@ -339,7 +341,7 @@ Avant de confier une nouvelle tâche à un agent, vérifiez :
 - [ ] Aucun **mot de passe ni clé API** n'est collé dans la conversation ; j'utilise un coffre-fort de secrets.
 - [ ] J'ai vérifié le **réglage de confidentialité** (utilisation de mes données pour l'entraînement).
 - [ ] Je sais **où sont traitées** les données de mes clients ou collègues.
-- [ ] Une **limite de dépense** et des alertes sont réglées sur mes clés API.
+- [ ] Une **limite de dépense** et des alertes sont réglées pour mes clés API.
 - [ ] J'ai une **sauvegarde** ou un moyen de revenir en arrière.
 - [ ] Je vérifie les **informations importantes** produites par l'agent (montants, dates, noms, références).
 
@@ -391,7 +393,7 @@ RGPD
 AI Act
 :   Règlement européen sur l'intelligence artificielle, qui fixe des règles selon le niveau de risque des usages.
 
-Tous les termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
+Les principaux termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 
@@ -404,8 +406,8 @@ Tous les termes de la formation sont réunis dans [le glossaire complet](glossai
 ??? success "Corrigé"
     1. Parce qu'un chatbot ne fait que **répondre** (on peut ignorer la réponse), alors qu'un agent **agit** : une erreur peut devenir un mail envoyé, un fichier supprimé ou un paiement.
     2. **Lecture** de l'agenda et des mails suffit. À refuser : l'envoi de mails, la suppression, la modification de l'agenda, l'accès à des dossiers sans rapport.
-    3. C'est un **ordre caché dans un contenu** que l'agent lit (mail, page web, document), qui tente de le détourner. Parades : **limiter les droits** de l'agent (moindre privilège) et exiger une **validation humaine** avant les actions sensibles ; installer des skills et MCP de confiance.
-    4. Considérer la clé comme **compromise** : la **révoquer et en créer une nouvelle** (rotation) sur le service concerné, vérifier qu'aucune consommation anormale n'a eu lieu, puis à l'avenir passer par un **coffre-fort de secrets**.
+    3. C'est un **ordre caché dans un contenu** que l'agent lit (mail, page web, document), qui tente de le détourner. Parades : **limiter les droits** de l'agent (moindre privilège, y compris ses moyens d'envoyer des données vers l'extérieur) et exiger une **validation humaine** avant les actions sensibles ; on peut aussi n'installer que des skills et MCP de confiance.
+    4. Considérer la clé comme **compromise** : la **révoquer et en créer une nouvelle** (rotation) sur le service concerné, mettre à jour les programmes qui l'utilisaient, vérifier qu'aucune consommation anormale n'a eu lieu, puis à l'avenir passer par un **coffre-fort de secrets**.
     5. Par exemple : signer un contrat, effectuer un paiement sans validation, annoncer une mauvaise nouvelle à une personne, prendre une décision d'embauche, modifier les accès administrateurs.
 
 ## Ressources

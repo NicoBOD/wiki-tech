@@ -31,7 +31,7 @@ status: publié
 |-----------|--------|
 | Public | Débutant total, grand public : aucune connaissance technique n'est demandée |
 | Durée totale | Environ 6 à 7 h de lecture, questions de révision comprises ; chaque article se lit seul en 15 à 30 min |
-| Outils présentés | ChatGPT, Claude, Gemini, Le Chat, Claude Code, Codex, Google Antigravity, Kilo Code, Hermes Agent, Claude Duet, ChatGPT Dots, OpenClaw, Multica, Paperclip, OpenBao, Infisical, Skillshare, Obsidian… |
+| Outils présentés | ChatGPT, Claude, Gemini, Vibe (ex-Le Chat), Claude Code, Codex, Google Antigravity, Kilo Code, Hermes Agent, Claude Duet, ChatGPT Dots, OpenClaw, Multica, Paperclip, OpenBao, Infisical, Skillshare, Obsidian… |
 | État des lieux | Décembre 2026 (les offres et les prix évoluent vite) |
 | Dernière mise à jour | 2026-12-15 |
 
@@ -49,14 +49,14 @@ Message clé : Les outils d'IA se rangent en quatre familles, du chatbot qui ré
 
 Toute la formation s'organise autour d'une idée simple : les outils d'IA se rangent en **quatre familles**, de la moins autonome à la plus autonome.
 
-![Quatre marches qui montent de gauche à droite avec une flèche « autonomie croissante ». Chatbot : il répond (ChatGPT, Claude, Gemini, Le Chat). Agent avec harness : il agit sur demande (Claude Code, Codex, Antigravity, Kilo Code). Agent proactif : il prend l'initiative (Hermes, Claude Duet, ChatGPT Dots, OpenClaw). Équipe d'agents : ils se répartissent le travail (Multica, Paperclip).](images/accueil/schema-quatre-familles-ia.svg){ loading=lazy }
+![Quatre marches qui montent de gauche à droite avec une flèche « autonomie croissante ». Chatbot : il répond (ChatGPT, Claude, Gemini, Vibe). Agent avec harness : il agit sur demande (Claude Code, Codex, Antigravity, Kilo Code). Agent proactif : il prend l'initiative (Hermes, Claude Duet, ChatGPT Dots, OpenClaw). Équipe d'agents : ils se répartissent le travail (Multica, Paperclip).](images/accueil/schema-quatre-familles-ia.svg){ loading=lazy }
 /// caption
 Les quatre familles d'IA, de « je lui parle » à « ils travaillent en équipe ».
 ///
 
 | Famille | Ce qu'elle fait | Exemples |
 |---|---|---|
-| **Chatbot** (agent conversationnel) | Vous lui parlez, il vous répond | ChatGPT, Claude, Gemini, Le Chat |
+| **Chatbot** (agent conversationnel) | Vous lui parlez, il vous répond | ChatGPT, Claude, Gemini, Vibe |
 | **Agent avec harness** | Vous lui confiez une tâche, il agit sur vos fichiers et vos outils jusqu'à la terminer | Claude Code, Codex, Google Antigravity, Kilo Code |
 | **Agent autonome et proactif** | Il travaille en continu, prend l'initiative et vous propose des actions | Hermes Agent, Claude Duet, ChatGPT Dots, OpenClaw |
 | **Équipe d'agents** | Plusieurs agents aux rôles différents se répartissent le travail | Multica, Paperclip |
@@ -136,7 +136,7 @@ Les règles à connaître avant de confier quoi que ce soit à un agent.
 
 ### Annexe
 
-- [Glossaire de l'IA et des agents](glossaire-ia.md) : tous les termes de la formation, expliqués simplement.
+- [Glossaire de l'IA et des agents](glossaire-ia.md) : les principaux termes de la formation, expliqués simplement.
 
 ## Comment suivre cette formation
 
@@ -148,7 +148,7 @@ Message clé : Les articles se suivent dans un ordre conseillé, mais chacun peu
 -->
 
 - **Suivez l'ordre conseillé** si vous débutez : chaque module s'appuie sur le vocabulaire des précédents. Le module « Les bases de l'IA » est particulièrement utile pour ne pas se perdre ensuite.
-- **Chaque article se lit aussi seul** : si un mot vous échappe, un lien vous renvoie vers l'article qui l'explique, et le [glossaire](glossaire-ia.md) rassemble toutes les définitions.
+- **Chaque article se lit aussi seul** : si un mot vous échappe, un lien vous renvoie vers l'article qui l'explique, et le [glossaire](glossaire-ia.md) rassemble les principales définitions.
 - **Lisez les encadrés** : « Analogie » pour comprendre avec des images de la vie courante, « Exemple concret » pour voir l'outil en situation, « Pour aller plus loin » et « Outils similaires » pour découvrir d'autres solutions.
 - **Faites les questions de révision** à la fin de chaque article **avant** d'ouvrir le corrigé, qui est replié exprès.
 - **Les schémas** résument chaque notion importante : prenez le temps de les regarder.
@@ -167,9 +167,9 @@ Message clé : Les produits, les noms et les prix changent sans cesse, mais les 
 
 L'IA évolue plus vite que n'importe quel autre domaine informatique : de nouveaux outils apparaissent chaque mois, d'autres changent de nom, de prix ou disparaissent. Par exemple, en décembre 2026 :
 
-- **ChatGPT Dots** viennent d'arriver en France (2 décembre 2026) ;
-- **Claude Duet** vient de sortir de préversion (10 décembre 2026), mais pas encore en Europe ;
-- la possibilité pour un agent de **passer des appels téléphoniques** à votre place est encore en test limité.
+- les **ChatGPT Dots** d'OpenAI, lancés le 29 septembre 2026, sont arrivés en France le 2 décembre 2026 ;
+- **Claude Duet** d'Anthropic vient de sortir de préversion (10 décembre 2026) ;
+- ces deux agents proactifs sont déjà disponibles en France, mais les offres qui y donnent accès peuvent changer d'un mois à l'autre : vérifiez-les sur les sites officiels.
 
 !!! warning "Vérifiez toujours les informations récentes"
     Cette formation décrit l'état des lieux de **décembre 2026**. Les prix, les disponibilités par pays et les fonctions peuvent avoir changé depuis : vérifiez toujours sur les **sites officiels** des outils avant de souscrire ou d'installer quoi que ce soit.

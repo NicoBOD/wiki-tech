@@ -61,7 +61,7 @@ Faire tourner un modèle d'IA coûte cher aux entreprises : des milliers de puce
 
 Pour s'y retrouver, il suffit de connaître **quatre façons de payer** :
 
-![Quatre colonnes. Gratuit : 0 €, avec des limites d'usage, des fonctions réduites et des modèles moins puissants ; ChatGPT, Claude, Gemini, Le Chat, Antigravity (limité) ; idéal pour découvrir. Abonnement : 8 à 25 € par mois, prix fixe et prévisible, offres intensives de 100 à 250 € par mois ; Claude Pro ou Max, ChatGPT Go, Plus ou Pro, Google AI Pro ; le bon choix pour la plupart. À l'usage (API) : au token, vous payez ce qui est consommé, de quelques centimes à plusieurs euros ; Hermes, OpenClaw, Kilo Code, Paperclip avec une clé API ; peut s'emballer. Local ou serveur : le matériel, logiciel et modèle ouvert gratuits mais PC, carte graphique et électricité à payer ; un VPS pour un agent coûte quelques euros par mois ; Ollama, LM Studio ; confidentialité maximale.](images/combien-coute-une-ia-abonnements-api/schema-quatre-facons-payer.svg){ loading=lazy }
+![Quatre colonnes. Gratuit : 0 €, avec des limites d'usage, des fonctions réduites et des modèles moins puissants ; ChatGPT, Claude, Gemini, Vibe (ex-Le Chat), Antigravity (limité) ; idéal pour découvrir. Abonnement : 8 à 25 € par mois, prix fixe et prévisible, offres intensives d'environ 100 à 220 € par mois, voire 500 $ ; Claude Pro ou Max, ChatGPT Go, Plus ou Pro, Google AI Pro ; le bon choix pour la plupart. À l'usage (API) : au token, vous payez ce qui est consommé, de quelques centimes à plusieurs euros ; Hermes, OpenClaw, Kilo Code, Paperclip avec une clé API ; peut s'emballer. Local ou serveur : le matériel, logiciel et modèle ouvert gratuits mais PC, carte graphique et électricité à payer ; un VPS pour un agent coûte quelques euros par mois ; Ollama, LM Studio ; confidentialité maximale.](images/combien-coute-une-ia-abonnements-api/schema-quatre-facons-payer.svg){ loading=lazy }
 /// caption
 Les quatre façons de payer une IA (prix indicatifs, décembre 2026).
 ///
@@ -75,14 +75,14 @@ Accroches :
 Message clé : Les versions gratuites suffisent pour découvrir, mais elles limitent le nombre de messages, les fonctions et parfois la qualité du modèle.
 -->
 
-Tous les grands chatbots ont une **offre gratuite** : ChatGPT, Claude, Gemini, Le Chat. Certains agents aussi : **Google Antigravity** est utilisable gratuitement avec des limites hebdomadaires, et **Codex** est inclus, avec des limites, jusque dans l'offre gratuite de ChatGPT.
+Tous les grands chatbots ont une **offre gratuite** : ChatGPT, Claude, Gemini, Vibe. Certains agents aussi : **Google Antigravity** est utilisable gratuitement avec des limites hebdomadaires, et **Codex** est inclus, avec des limites, jusque dans l'offre gratuite de ChatGPT.
 
 Ce que l'on perd en général avec le gratuit :
 
 - un **nombre limité de messages** (au-delà, il faut attendre quelques heures) ;
 - l'accès aux **modèles les plus puissants** réduit ou absent ;
 - des **fonctions avancées** absentes ou très limitées (agents, recherche approfondie, génération de vidéos, connecteurs) ;
-- parfois, l'utilisation de vos conversations pour **améliorer les modèles** par défaut (option désactivable dans les paramètres).
+- parfois, l'utilisation de vos conversations pour **améliorer les modèles** par défaut (option désactivable dans les paramètres ; c'est souvent aussi le cas des abonnements individuels payants).
 
 !!! tip "Conseil"
     Testez les offres gratuites de **plusieurs** chatbots avant de payer quoi que ce soit. Vous verrez vite celui dont le style vous convient le mieux.
@@ -105,7 +105,7 @@ On trouve en général trois niveaux :
 |---|---|---|
 | **Entrée de gamme** | environ 8 à 15 €/mois | Usage régulier mais léger |
 | **Standard** | environ 20 à 25 €/mois | La plupart des utilisateurs, y compris pour débuter avec les agents |
-| **Intensif** | environ 100 à 250 €/mois | Usage professionnel quotidien, agents qui travaillent des heures |
+| **Intensif** | environ 100 à 220 €/mois (jusqu'à 500 $ pour le palier le plus élevé de ChatGPT Pro) | Usage professionnel quotidien, agents qui travaillent des heures |
 
 Les offres **professionnelles** (Team, Business, Enterprise) sont facturées **par utilisateur** et ajoutent des garanties : gestion des comptes, confidentialité contractuelle, administration centralisée.
 
@@ -113,8 +113,8 @@ Les offres **professionnelles** (Team, Business, Enterprise) sont facturées **p
 
 Point important : un abonnement à un chatbot donne souvent accès, **sans surcoût**, aux agents du même fournisseur :
 
-- un abonnement **Claude** (Pro, Max…) inclut **Claude Code**, et **Claude Duet** là où il est disponible (pas encore en France en décembre 2026) ;
-- un abonnement **ChatGPT** inclut **Codex** et, à partir de Plus, les **ChatGPT Dots** ;
+- un abonnement **Claude** (Pro, Max…) inclut **Claude Code** et donne accès à **Claude Duet**, disponible en France (consultez le site officiel pour les offres concernées) ;
+- un abonnement **ChatGPT** inclut **Codex** et donne accès aux **ChatGPT Dots**, disponibles en France (consultez le site officiel pour les offres concernées) ;
 - un abonnement **Google AI Pro** augmente les limites dans **Antigravity**.
 
 Ce qui change d'un niveau à l'autre, c'est surtout **la quantité d'usage** (combien de messages ou de travail d'agent avant d'atteindre la limite) et l'accès aux fonctions les plus récentes.
@@ -123,13 +123,13 @@ Ce qui change d'un niveau à l'autre, c'est surtout **la quantité d'usage** (co
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Claude, ChatGPT, Gemini, Le Chat : combien ça coûte vraiment ? Le comparatif. »
+- « Claude, ChatGPT, Gemini, Vibe : combien ça coûte vraiment ? Le comparatif. »
 - « Le tableau des prix de l'IA à enregistrer. »
-Message clé : Les offres standard des grands chatbots tournent toutes autour de 20 €/mois, avec des paliers intensifs de 100 à 250 €/mois.
+Message clé : Les offres standard des grands chatbots tournent toutes autour de 20 €/mois, avec des paliers intensifs d'environ 100 à 220 €/mois, voire 500 $.
 -->
 
 !!! warning "Prix indicatifs"
-    Relevés en décembre 2026, souvent par des sources tierces. Les prix en dollars s'entendent en général **hors taxes** : en France, la TVA s'ajoute. S'abonner depuis la boutique d'applications d'un téléphone peut coûter **plus cher** que sur le site web.
+    Relevés en décembre 2026, souvent par des sources tierces. Les prix en dollars s'entendent en général **hors taxes** : en France, la TVA s'ajoute. Les prix en euros affichés pour la France sont en général **TTC** (TVA comprise). S'abonner depuis la boutique d'applications d'un téléphone peut coûter **plus cher** que sur le site web.
 
 === "ChatGPT (OpenAI)"
 
@@ -137,9 +137,9 @@ Message clé : Les offres standard des grands chatbots tournent toutes autour de
     |---|---|---|
     | Gratuit | 0 € | Limité, inclut un accès limité à Codex |
     | Go | environ 8 €/mois | Limites plus hautes que le gratuit |
-    | Plus | environ 23 €/mois | L'offre standard, avec les Dots et Codex Cloud |
-    | Pro | à partir d'environ 100 €/mois | Plusieurs paliers, pour un usage intensif |
-    | Business | environ 25 € par utilisateur et par mois | Pour les équipes |
+    | Plus | environ 23 €/mois | L'offre standard, avec Codex Cloud |
+    | Pro | à partir d'environ 100 €/mois, puis paliers à 200 et 500 $ | Trois paliers, pour un usage intensif |
+    | Business | environ 25 $ par utilisateur et par mois (20 $ en annuel) | Pour les équipes |
 
 === "Claude (Anthropic)"
 
@@ -148,7 +148,7 @@ Message clé : Les offres standard des grands chatbots tournent toutes autour de
     | Gratuit | 0 € | Limité |
     | Pro | environ 20 $/mois (moins cher en annuel) | L'offre standard, avec Claude Code |
     | Max | environ 100 $/mois | Environ 5 fois l'usage de Pro |
-    | Ultra | environ 200 $/mois | Usage très intensif |
+    | Ultra | environ 200 $/mois | Usage très intensif, au-delà de Max |
     | Team / Enterprise | par utilisateur | Pour les équipes et les entreprises |
 
 === "Gemini (Google)"
@@ -156,16 +156,16 @@ Message clé : Les offres standard des grands chatbots tournent toutes autour de
     | Offre | Prix indicatif | À retenir |
     |---|---|---|
     | Gratuit | 0 € | Limité ; Antigravity utilisable avec des limites hebdomadaires |
-    | Google AI Plus | moins cher que Pro | Entrée de gamme |
+    | Google AI Plus | 4,99 €/mois | Entrée de gamme |
     | Google AI Pro | 21,99 €/mois | L'offre standard ; limites plus hautes dans Antigravity ; stockage Google One inclus |
-    | Google AI Ultra | palier haut (environ 100 € et plus par mois) | Usage intensif |
+    | Google AI Ultra | 99,99 € ou 219,99 €/mois (deux paliers) | Usage intensif |
 
-=== "Le Chat (Mistral AI)"
+=== "Vibe, ex-Le Chat (Mistral AI)"
 
     | Offre | Prix indicatif | À retenir |
     |---|---|---|
     | Gratuit | 0 € | Déjà généreux |
-    | Pro | environ 15 €/mois | Limites plus hautes, fonctions avancées |
+    | Pro | environ 15 €/mois hors taxes (17,99 € TTC en France) | L'offre standard, moins chère que chez les concurrents ; limites plus hautes, fonctions avancées |
     | Team / Enterprise | par utilisateur | Pour les équipes |
 
 === "Outils open source"
@@ -230,7 +230,7 @@ Message clé : Pour un usage personnel, l'abonnement est plus simple et plus sû
 | Vous discutez avec une IA tous les jours | **Abonnement** standard |
 | Vous voulez essayer Claude Code, Codex ou Antigravity | **Abonnement** (ou offre gratuite pour Antigravity) |
 | Vous installez un agent open source (Hermes, OpenClaw, Kilo Code) | **API** avec limite de dépense, ou modèle local |
-| Vous automatisez une petite tâche (trier 20 mails par jour) | **API** : quelques centimes par jour |
+| Vous automatisez une petite tâche (trier 20 mails par jour) | **API** : quelques centimes par jour avec un petit modèle |
 | Vous faites travailler des agents des heures chaque jour | **Abonnement intensif** (souvent plus rentable que l'API) |
 
 !!! note "Les abonnements utilisables dans d'autres outils"
@@ -238,7 +238,7 @@ Message clé : Pour un usage personnel, l'abonnement est plus simple et plus sû
 
 ### Les intermédiaires : OpenRouter et compagnie
 
-Des services comme **OpenRouter** donnent accès, avec **une seule clé API** et un seul crédit prépayé, à des centaines de modèles de fournisseurs différents (Anthropic, OpenAI, Google, Mistral, modèles ouverts…). C'est pratique pour tester plusieurs modèles dans un agent open source sans créer dix comptes. Le wiki présente aussi une solution auto-hébergée du même genre : [Déployer un proxy IA unifié avec LiteLLM](../../ia/deployer-proxy-ia-unifie-litellm-docker.md).
+Des services comme **OpenRouter** donnent accès, avec **une seule clé API** et un seul crédit prépayé, à des centaines de modèles de fournisseurs différents (Anthropic, OpenAI, Google, Mistral, modèles ouverts…), moyennant une petite commission sur les crédits achetés. C'est pratique pour tester plusieurs modèles dans un agent open source sans créer dix comptes. Le wiki présente aussi une solution auto-hébergée du même genre : [Déployer un proxy IA unifié avec LiteLLM](../../ia/deployer-proxy-ia-unifie-litellm-docker.md).
 
 ## Le local et le serveur : payer le matériel
 
@@ -280,7 +280,7 @@ Message clé : Fixez toujours une limite de dépense, protégez vos clés API et
 Un agent mal réglé peut tourner en rond (répéter la même action en boucle) ou traiter beaucoup plus de données que prévu. Avec une API, **chaque tour de boucle se paie**.
 
 !!! danger "Règle d'or"
-    Sur la console de chaque fournisseur d'API, **définissez une limite de dépense mensuelle** et une **alerte par e-mail**. Préférez les **crédits prépayés** : quand ils sont épuisés, tout s'arrête, sans mauvaise surprise.
+    Sur la console de chaque fournisseur d'API, **définissez une limite de dépense mensuelle** et une **alerte par e-mail**. Préférez les **crédits prépayés**, sans recharge automatique : quand ils sont épuisés, tout s'arrête, sans mauvaise surprise.
 
 ### La clé API qui fuit
 
@@ -292,11 +292,11 @@ Un abonnement n'est jamais vraiment illimité. La plupart des offres ont des **l
 
 ### Le cumul d'abonnements
 
-Il est tentant de s'abonner à ChatGPT, Claude, Gemini et Le Chat à la fois. Pour débuter, **un seul abonnement standard** suffit largement ; utilisez les offres gratuites des autres pour comparer.
+Il est tentant de s'abonner à ChatGPT, Claude, Gemini et Vibe à la fois. Pour débuter, **un seul abonnement standard** suffit largement ; utilisez les offres gratuites des autres pour comparer.
 
 ### Les prix en dollars et la TVA
 
-Beaucoup de prix sont affichés **en dollars et hors taxes**. En France, la TVA (20 %) s'ajoute, et le taux de change fait varier le montant prélevé.
+Beaucoup de prix sont affichés **en dollars et hors taxes**. En France, la TVA (20 %) s'ajoute (un abonnement à 20 $ HT revient donc à 24 $ TTC), et, si vous payez en dollars, le taux de change fait varier le montant prélevé.
 
 ## Débuter sans se ruiner
 
@@ -309,7 +309,7 @@ Message clé : On peut apprendre l'essentiel gratuitement, puis passer à un seu
 
 Une progression raisonnable :
 
-1. **0 €** : testez les offres gratuites de ChatGPT, Claude, Gemini et Le Chat. Installez **Antigravity** (gratuit avec limites) pour découvrir les agents.
+1. **0 €** : testez les offres gratuites de ChatGPT, Claude, Gemini et Vibe. Installez **Antigravity** (gratuit avec limites) pour découvrir les agents.
 2. **Environ 20 €/mois** : choisissez **un** abonnement standard (Claude Pro, ChatGPT Plus ou Google AI Pro). Il inclut un agent de code (Claude Code, Codex ou des limites plus hautes dans Antigravity).
 3. **Quelques euros de plus** : si vous voulez un assistant permanent, louez un petit VPS pour **Hermes** ou **OpenClaw**, avec une clé API plafonnée à quelques euros par mois pour commencer.
 4. **Plus tard** : passez à une offre intensive seulement si vous atteignez **régulièrement** les limites de l'offre standard.
@@ -327,7 +327,7 @@ Message clé : Gratuit pour découvrir, abonnement pour l'usage quotidien, API p
 |---|---|---|---|
 | **Gratuit** | 0 € | Découvrir | Limites de messages et de fonctions |
 | **Abonnement standard** | environ 20 à 25 €/mois | La plupart des gens | Limites d'usage par période |
-| **Abonnement intensif** | environ 100 à 250 €/mois | Usage pro quotidien, agents | Ne le prendre que si nécessaire |
+| **Abonnement intensif** | environ 100 à 220 €/mois (jusqu'à 500 $) | Usage pro quotidien, agents | Ne le prendre que si nécessaire |
 | **API (au token)** | quelques centimes à beaucoup plus | Agents open source, automatisations | Fixer une limite de dépense, protéger la clé |
 | **Local** | Matériel + électricité | Confidentialité, indépendance | PC puissant pour les bons modèles |
 | **VPS pour un agent** | quelques €/mois + modèle | Assistant permanent | Sécuriser le serveur |
@@ -358,7 +358,7 @@ Limite de dépense
 OpenRouter
 :   Service intermédiaire qui donne accès à des centaines de modèles avec une seule clé API.
 
-Retrouvez tous les termes du parcours dans [le glossaire complet](glossaire-ia.md).
+Retrouvez les principaux termes du parcours dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 
@@ -380,7 +380,7 @@ Retrouvez tous les termes du parcours dans [le glossaire complet](glossaire-ia.m
 - [Tarifs de ChatGPT](https://chatgpt.com/pricing) — Page officielle des offres ChatGPT
 - [Tarifs de Claude](https://claude.com/pricing) — Page officielle des offres Claude
 - [Abonnements Google AI](https://gemini.google/fr/subscriptions/) — Page officielle des offres Gemini et Google AI
-- [Tarifs de Mistral AI](https://mistral.ai/fr/pricing) — Offres Le Chat et prix de l'API Mistral
-- [Tarifs de l'API Anthropic](https://claude.com/pricing) — Prix par million de tokens des modèles Claude
+- [Tarifs de Mistral AI](https://mistral.ai/fr/pricing) — Offres Vibe et prix de l'API Mistral
+- [Tarifs de l'API Anthropic](https://claude.com/pricing#api) — Prix par million de tokens des modèles Claude
 - [Tarifs de l'API OpenAI](https://openai.com/api/pricing/) — Prix par million de tokens des modèles d'OpenAI
 - [OpenRouter](https://openrouter.ai/models) — Catalogue de modèles et prix comparés

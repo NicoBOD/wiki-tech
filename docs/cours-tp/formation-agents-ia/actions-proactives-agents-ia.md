@@ -112,7 +112,7 @@ Un bon briefing ne se contente pas de lister : il **propose**. À partir de vos 
     *« Je vous propose pour ce matin :*
     *1. Répondre au client qui attend un devis (brouillon prêt, 2 minutes).*
     *2. Envoyer les relevés au comptable (je peux les retrouver dans votre Drive).*
-    *3. Reporter la réunion de 14 h, qui chevauche votre rendez-vous chez le médecin.*
+    *3. Valider la commande de matériel (brouillon prêt, à relire).*
     *Répondez « 1 », « 2 », « 3 » ou « tout » pour que je m'en occupe. »*
 
 Vous gardez la décision : il suffit de répondre en un mot. C'est le principe central de cet article, détaillé plus bas : **il propose, vous disposez**.
@@ -154,7 +154,7 @@ Relancer un client qui n'a pas payé est une tâche simple mais désagréable, d
 1. repérer chaque jour les factures **arrivées à échéance** et non réglées ;
 2. préparer une **relance adaptée** : courtoise à J+7, plus ferme à J+30 ;
 3. vous la **présenter pour validation**, puis l'envoyer quand vous dites oui ;
-4. noter la date de relance pour ne pas relancer deux fois le même jour.
+4. noter la date de chaque relance pour ne pas relancer le même client trop souvent.
 
 !!! example "Exemple concret"
     Un artisan reçoit chaque lundi : *« 2 factures en retard : Dupont (450 €, 12 jours) et SCI Les Tilleuls (1 200 €, 35 jours). Brouillons de relance prêts. Je les envoie ? »*
@@ -267,7 +267,7 @@ Derrière l'effet « magique », un agent proactif repose sur **trois ingrédien
 L'agent doit savoir **quand** se réveiller. Il existe deux grands types de déclencheurs :
 
 - **l'heure** : *« tous les jours de semaine à 7 h »*, *« chaque vendredi à 17 h »*, *« toutes les 15 minutes »*. On parle de **tâche planifiée**. Dans le monde informatique, l'outil historique qui fait cela s'appelle **cron** (voir [Planifier des tâches récurrentes avec cron](../../automatisation/planifier-taches-recurrentes-linux-cron-crontab.md)) ;
-- **un événement** : *« quand un nouveau mail arrive »*, *« quand une facture passe en retard »*, *« quand le site ne répond plus »*. L'événement est souvent signalé par un **webhook**, une sorte de sonnette qu'un service tire pour prévenir un autre service.
+- **un événement** : *« quand un nouveau mail arrive »*, *« quand une facture passe en retard »*, *« quand le site ne répond plus »*. L'événement est souvent signalé par un **webhook**, une sorte de sonnette qu'un service actionne pour prévenir un autre service.
 
 !!! info "Analogie"
     La tâche planifiée, c'est le **réveil** qui sonne tous les matins à la même heure. Le webhook, c'est la **sonnette** de la porte d'entrée : elle sonne quand quelqu'un arrive, à n'importe quel moment.
@@ -304,9 +304,9 @@ Comme vous l'hébergez vous-même, vous choisissez le **modèle d'IA** qu'il uti
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
 - « OpenAI et Anthropic lancent leurs agents qui vous écrivent en premier. »
-- « Les Dots de ChatGPT sont arrivés en France. Voici ce qu'ils font. »
-- « Claude Duet : pourquoi vous ne pouvez pas encore l'utiliser en France. »
-Message clé : OpenAI (Dots) et Anthropic (Duet) proposent des agents proactifs hébergés dans leur cloud ; les Dots sont disponibles en France, Duet pas encore.
+- « Les Dots de ChatGPT sont disponibles en France. Voici ce qu'ils font. »
+- « Claude Duet : l'agent d'Anthropic qui prend des tâches en charge sans attendre. »
+Message clé : OpenAI (Dots) et Anthropic (Duet) proposent des agents proactifs hébergés dans leur cloud, tous deux disponibles en France.
 -->
 
 Si vous ne voulez rien installer, les grands éditeurs proposent désormais des agents proactifs **hébergés chez eux**, inclus dans certains abonnements.
@@ -314,7 +314,7 @@ Si vous ne voulez rien installer, les grands éditeurs proposent désormais des 
 === "ChatGPT Dots (OpenAI)"
 
     - Des agents **« toujours actifs »** qui continuent à travailler en arrière-plan une fois lancés.
-    - **Disponibles en France depuis le 2 décembre 2026**, avec les offres Plus, Pro et Business (certaines sources signalent des restrictions pour l'offre Pro en Europe : vérifiez sur le site d'OpenAI).
+    - Lancés le 29 septembre 2026, **disponibles en France** depuis le 2 décembre 2026 (vérifiez les offres concernées sur le site d'OpenAI).
     - Exemple typique : chaque matin de semaine, parcourir l'agenda et la boîte mail, puis signaler les décisions qui demandent votre attention.
     - Les étapes sensibles (virement, mot de passe) vous **rendent la main**. Le paiement automatisé n'est pas disponible en France pour l'instant.
 
@@ -322,10 +322,10 @@ Si vous ne voulez rien installer, les grands éditeurs proposent désormais des 
 
     - Un agent proactif **pour le travail** : il consulte les outils connectés (mail, agenda, documents) et prend des tâches **sans attendre qu'on lui demande**.
     - Il travaille dans **son propre ordinateur dans le cloud** et vous rend le travail pour relecture ; il demande votre accord avant les actions importantes (message sensible, paiement).
-    - Sorti de préversion le 10 décembre 2026 dans plus de 150 pays (offres Pro, Max, Ultra, Team)… **mais pas encore dans l'Espace économique européen, au Royaume-Uni ni en Suisse**. Depuis la France, il n'est donc **pas disponible** pour le moment, et un VPN n'y change rien : c'est le pays de facturation qui compte.
+    - Sorti de préversion le 10 décembre 2026 et **disponible en France** (vérifiez les offres concernées sur le site d'Anthropic).
 
 !!! warning "État en décembre 2026"
-    Ces produits sont très récents et évoluent chaque mois. Vérifiez la disponibilité dans votre pays et les offres concernées sur les pages officielles avant de vous abonner.
+    Ces produits sont très récents et évoluent chaque mois. Vérifiez les offres concernées et les fonctions disponibles dans votre pays sur les pages officielles avant de vous abonner.
 
 ## Il propose, vous disposez : les niveaux d'autonomie
 
@@ -374,7 +374,7 @@ Pour être proactif, l'agent doit lire vos mails, votre agenda, vos documents. P
 
 ### Les coûts
 
-Un agent qui se réveille toutes les 5 minutes consomme de l'IA à chaque réveil. Avec un abonnement, cela entame vos limites d'utilisation ; avec un paiement à l'usage (clé API), cela peut faire grimper la facture. Commencez par des fréquences raisonnables (une fois par jour, une fois par heure) et surveillez votre consommation. Voir [Combien coûte une IA](combien-coute-une-ia-abonnements-api.md).
+Un agent qui se réveille toutes les 5 minutes consomme de l'IA à chaque réveil. Avec un abonnement, cela entame vos limites d'utilisation ; avec un paiement à l'usage (clé API), cela peut faire grimper la facture. Commencez par des fréquences raisonnables (une fois par jour, une fois par heure) et surveillez votre consommation. Pour une surveillance très fréquente (toutes les 5 minutes), confiez le simple contrôle à un outil classique et ne faites intervenir l'agent qu'en cas d'anomalie. Voir [Combien coûte une IA](combien-coute-une-ia-abonnements-api.md).
 
 ## Aide-mémoire
 
@@ -421,7 +421,7 @@ Brouillon
 Niveau d'autonomie
 :   Degré de liberté laissé à l'agent pour une tâche : informer, proposer, préparer, agir après validation ou agir seul.
 
-Tous les termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
+Les principaux termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 
@@ -429,14 +429,14 @@ Tous les termes de la formation sont réunis dans [le glossaire complet](glossai
 2. Citez les trois ingrédients nécessaires pour qu'un agent soit proactif.
 3. Pourquoi est-il recommandé que l'agent prépare des **brouillons** de mails plutôt que de les envoyer lui-même ?
 4. Un artisan veut que son agent relance automatiquement les factures impayées. Quel niveau d'autonomie lui conseillez-vous, et pourquoi ?
-5. Vous habitez en France. Pouvez-vous utiliser ChatGPT Dots ? Et Claude Duet ? (état en décembre 2026)
+5. Vous habitez en France et ne voulez rien installer. Quels agents proactifs « clés en main » pouvez-vous utiliser, et que faut-il vérifier avant de vous abonner ? (état en décembre 2026)
 
 ??? success "Corrigé"
     1. Le chatbot **attend vos questions** et répond ; l'agent proactif **se manifeste de lui-même** au bon moment (briefing, alerte, brouillon) selon les consignes qu'on lui a données.
     2. Un **déclencheur** (une heure ou un événement), des **consignes** claires et l'**accès aux outils** (mail, agenda, documents) grâce à des connexions.
     3. Parce qu'un mail envoyé ne se rattrape pas : l'agent peut se tromper, inventer une information ou choisir un mauvais ton. Le brouillon vous laisse relire et décider.
     4. **Agir après validation** : l'agent repère les retards et prépare la relance, mais l'envoi attend votre accord. Une relance touche directement la relation avec un client, une erreur (facture déjà payée, mauvais montant) serait gênante.
-    5. **ChatGPT Dots** : oui, disponibles en France depuis le 2 décembre 2026 avec les offres Plus, Pro et Business (à vérifier pour l'offre Pro). **Claude Duet** : non, il exclut pour l'instant l'Espace économique européen (donc la France), le Royaume-Uni et la Suisse.
+    5. **ChatGPT Dots** (OpenAI) et **Claude Duet** (Anthropic) : tous deux sont disponibles en France. Avant de vous abonner, vérifiez sur les sites officiels quelles offres y donnent accès et quelles fonctions sont proposées en France (par exemple, le paiement automatisé de ChatGPT n'y est pas disponible).
 
 ## Ressources
 

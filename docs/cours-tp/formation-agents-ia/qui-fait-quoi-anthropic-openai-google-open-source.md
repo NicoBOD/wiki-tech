@@ -40,7 +40,7 @@ status: publié
 
 <!-- NOTE DE RÉDACTION — TP à intégrer plus tard
 - Installer l'application Claude, l'application ChatGPT et l'application Gemini sur Windows et sur téléphone
-- Installer Le Chat (Mistral) et comparer les réponses des quatre chatbots à une même question
+- Installer Vibe (ex-Le Chat, de Mistral AI) et comparer les réponses des quatre chatbots à une même question
 - Explorer un dépôt GitHub open source (Hermes Agent, OpenClaw, Kilo Code) : lire le README, la licence, les étoiles
 -->
 
@@ -58,17 +58,20 @@ Message clé : Quatre grandes entreprises (Anthropic, OpenAI, Google, Mistral AI
 
 Le monde de l'IA générative évolue chaque semaine, mais les grands acteurs sont assez stables. Le tableau ci-dessous range leurs produits phares selon les quatre familles d'IA présentées dans ce parcours.
 
-![Tableau croisé : en colonnes les quatre familles d'IA (chatbot, agent avec harness, agent proactif, équipe d'agents), en lignes les acteurs. Anthropic : Claude, Claude Code, Claude Duet. OpenAI : ChatGPT, Codex, ChatGPT Dots. Google : Gemini, Antigravity et Gemini CLI. Mistral AI : Le Chat, Mistral Vibe. Open source : Open WebUI et AnythingLLM, Kilo Code, Cline et OpenCode, Hermes et OpenClaw, Multica et Paperclip.](images/qui-fait-quoi-anthropic-openai-google-open-source/schema-carte-acteurs.svg){ loading=lazy }
+![Tableau croisé : en colonnes les quatre familles d'IA (chatbot, agent avec harness, agent proactif, équipe d'agents), en lignes les acteurs. Anthropic : Claude, Claude Code, Claude Duet. OpenAI : ChatGPT, Codex, ChatGPT Dots. Google : Gemini, Antigravity et Antigravity CLI. Mistral AI : Vibe (mode Chat), Vibe (mode Code). Open source : Open WebUI et AnythingLLM, Kilo Code, Cline et OpenCode, Hermes et OpenClaw, Multica et Paperclip.](images/qui-fait-quoi-anthropic-openai-google-open-source/schema-carte-acteurs.svg){ loading=lazy }
 /// caption
 Les principaux produits de chaque acteur, rangés par famille d'IA (décembre 2026).
 ///
 
 | Famille | Anthropic | OpenAI | Google | Mistral AI | Open source |
 |---|---|---|---|---|---|
-| **Chatbot** | Claude | ChatGPT | Gemini | Le Chat | Open WebUI, AnythingLLM |
-| **Agent avec harness** | Claude Code | Codex | Antigravity, Gemini CLI | Mistral Vibe | Kilo Code, Cline, OpenCode |
+| **Chatbot** | Claude | ChatGPT | Gemini | Vibe (mode Chat) | Open WebUI, AnythingLLM |
+| **Agent avec harness** | Claude Code | Codex | Antigravity (et Antigravity CLI) | Vibe (mode Code) | Kilo Code, Cline, OpenCode |
 | **Agent proactif** | Claude Duet | ChatGPT Dots | — | — | Hermes Agent, OpenClaw |
 | **Équipe d'agents** | — | — | — | — | Multica, Paperclip |
+
+!!! info "« Open source » au sens large"
+    Dans ce tableau, la colonne « Open source » regroupe les logiciels dont le **code est public** et gratuit à installer. Deux d'entre eux ont toutefois une licence avec des restrictions : **Open WebUI** (au-delà de 50 utilisateurs, interdiction de retirer son nom et son logo sans licence entreprise) et **Multica** (interdiction de le proposer comme service en ligne à d'autres sans licence commerciale). Ce ne sont donc pas des logiciels open source au sens strict, même s'ils restent gratuits pour un usage personnel ou pour votre propre organisation.
 
 Les familles elles-mêmes sont expliquées dans [Les chatbots IA](chatbots-ia-chatgpt-claude-gemini.md), [Les agents IA avec harness](agents-ia-harness-claude-code-codex-antigravity.md), [Les agents autonomes et proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md) et [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).
 
@@ -94,13 +97,13 @@ Message clé : Anthropic est une entreprise américaine qui fabrique les modèle
 | L'**agent de code** | Claude Code (terminal, VS Code, application, web) | [Agent avec harness](agents-ia-harness-claude-code-codex-antigravity.md) |
 | L'**agent proactif** | Claude Duet | [Agent proactif](agents-ia-autonomes-proactifs-hermes-duet-dots.md) |
 
-Anthropic est aussi à l'origine de deux standards très utilisés par tous les agents :
+Anthropic est aussi à l'origine de deux standards ouverts, aujourd'hui repris par de nombreux agents, y compris ceux d'autres entreprises :
 
 - le **MCP** (*Model Context Protocol*), qui permet de brancher un agent sur vos applications (voir [Connecter un agent à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md)) ;
 - les **skills** (compétences), des fiches de savoir-faire que l'agent charge quand il en a besoin (voir [Les skills des agents IA](skills-agents-ia.md)).
 
-!!! warning "Claude Duet et l'Europe"
-    En décembre 2026, Claude Duet est disponible dans plus de 150 pays, **mais pas encore** dans l'Espace économique européen (donc pas en France), au Royaume-Uni ni en Suisse. C'est le pays de facturation de l'abonnement qui compte. Anthropic indique travailler à son ouverture, sans date annoncée.
+!!! note "Claude Duet en France"
+    **Claude Duet** est sorti de préversion le 10 décembre 2026 et il est **disponible en France**. Les abonnements qui y donnent accès peuvent évoluer : vérifiez-les sur le [site officiel de Claude](https://claude.com/).
 
 ## OpenAI : ChatGPT, Codex et les Dots
 
@@ -122,7 +125,7 @@ Message clé : OpenAI est l'entreprise américaine derrière les modèles GPT et
 | Les **agents proactifs** | ChatGPT Dots | [Agent proactif](agents-ia-autonomes-proactifs-hermes-duet-dots.md) |
 
 !!! note "Les Dots en France"
-    Les **ChatGPT Dots** sont arrivés en France le 2 décembre 2026 pour les abonnés Plus, Pro et Business. Certaines fonctions restent réservées aux États-Unis, comme le paiement automatisé ou les appels téléphoniques passés par un Dot (encore en test limité).
+    Les **ChatGPT Dots**, lancés le 29 septembre 2026, sont **disponibles en France** depuis le 2 décembre 2026. Vérifiez sur le [site officiel de ChatGPT](https://chatgpt.com/) quelles offres y donnent accès. Certaines fonctions restent pour l'instant réservées aux États-Unis, comme le paiement automatisé. Les « appels » avec un Dot sont des **conversations vocales en temps réel**, comme au téléphone, mais ce ne sont pas de vrais appels téléphoniques.
 
 ## Google : Gemini et Antigravity
 
@@ -140,7 +143,7 @@ Message clé : Google fabrique les modèles Gemini, le chatbot Gemini intégré 
 |---|---|---|
 | Les **modèles** | Gemini (et les modèles ouverts Gemma) | Le « cerveau » |
 | Le **chatbot** | Gemini (web, mobile, intégré à Android et Google Workspace) | [Chatbot](chatbots-ia-chatgpt-claude-gemini.md) |
-| Les **agents de code** | Google Antigravity (application de bureau), Gemini CLI (terminal) | [Agent avec harness](agents-ia-harness-claude-code-codex-antigravity.md) |
+| Les **agents de code** | Google Antigravity (application de bureau, et Antigravity CLI dans le terminal, qui remplace Gemini CLI pour les particuliers depuis juin 2026) | [Agent avec harness](agents-ia-harness-claude-code-codex-antigravity.md) |
 
 **Antigravity** est une plateforme de développement pensée « agents d'abord » : un éditeur de code, un navigateur que l'agent sait piloter, et un gestionnaire pour lancer et surveiller plusieurs agents en parallèle. Elle s'installe sur Windows, Mac et Linux.
 
@@ -151,10 +154,10 @@ Message clé : Google fabrique les modèles Gemini, le chatbot Gemini intégré 
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Il existe un ChatGPT français. Et il s'appelle… Le Chat. »
+- « Il existe un ChatGPT français. Et il s'appelle… Vibe. »
 - « Mistral AI : la start-up parisienne qui tient tête aux géants américains. »
 - « Vous cherchez une IA européenne ? Commencez par celle-ci. »
-Message clé : Mistral AI est une entreprise française qui propose le chatbot Le Chat et des modèles, dont beaucoup sont ouverts.
+Message clé : Mistral AI est une entreprise française qui propose le chatbot Vibe et des modèles, dont beaucoup sont ouverts.
 -->
 
 **Mistral AI** est une entreprise française fondée en 2023 à Paris. Elle est souvent mise en avant par les entreprises et administrations européennes qui veulent limiter leur dépendance aux acteurs américains.
@@ -162,10 +165,10 @@ Message clé : Mistral AI est une entreprise française qui propose le chatbot L
 | Ce qu'elle fabrique | Nom | Famille |
 |---|---|---|
 | Les **modèles** | Mistral (beaucoup sont ouverts et téléchargeables) | Le « cerveau » |
-| Le **chatbot** | Le Chat (web, mobile) avec mémoire, connecteurs et agents | [Chatbot](chatbots-ia-chatgpt-claude-gemini.md) |
-| L'**agent de code** | Mistral Vibe | [Agent avec harness](agents-ia-harness-claude-code-codex-antigravity.md) |
+| Le **chatbot** | Vibe (web, mobile), mode Chat, avec mémoire, connecteurs et un mode Work pour les tâches en plusieurs étapes | [Chatbot](chatbots-ia-chatgpt-claude-gemini.md) |
+| L'**agent de code** | Vibe (mode Code) | [Agent avec harness](agents-ia-harness-claude-code-codex-antigravity.md) |
 
-Le Chat a reçu en 2025 une **mémoire** et plus de vingt **connecteurs** vers des outils professionnels (basés sur le protocole MCP), puis en 2026 des agents capables de travailler à distance.
+Le chatbot de Mistral s'appelait **Le Chat** jusqu'au 28 mai 2026, date à laquelle il est devenu **Vibe** : une seule application avec trois modes, **Chat** (l'ancien Le Chat), **Work** (des tâches en plusieurs étapes dans vos applications) et **Code** (l'agent de code). Il dispose d'une **mémoire** et de plus d'une centaine de **connecteurs** vers des outils professionnels (basés sur le protocole MCP), et ses agents de code peuvent travailler **à distance**, dans le cloud de Mistral.
 
 ## Les autres grands noms à connaître
 
@@ -188,7 +191,7 @@ Ce parcours se concentre sur Anthropic, OpenAI, Google, Mistral et l'open source
 | **Alibaba** | Chine | Les modèles ouverts Qwen |
 
 !!! tip "Pour aller plus loin"
-    Pour comparer les modèles entre eux, des classements publics comme **LMArena** (votes des internautes) ou **Artificial Analysis** (tests de performance et de prix) sont régulièrement mis à jour.
+    Pour comparer les modèles entre eux, des classements publics comme **Arena** (anciennement LMArena, votes des internautes) ou **Artificial Analysis** (tests de performance et de prix) sont régulièrement mis à jour.
 
 ## Open source : de quoi parle-t-on ?
 
@@ -209,7 +212,7 @@ La plupart des projets open source sont publiés sur **GitHub**, un site qui hé
 
 ### Open source ne veut pas dire gratuit à l'usage
 
-Le **logiciel** est gratuit, mais son **utilisation** peut coûter de l'argent :
+Le **logiciel** est en général gratuit, mais son **utilisation** peut coûter de l'argent :
 
 - il faut une **machine** pour le faire tourner (votre PC ou un serveur loué) ;
 - s'il utilise un modèle fermé (Claude, GPT, Gemini), il faut payer ce modèle, souvent à l'usage via une **clé API**.
@@ -232,7 +235,7 @@ Modèles, agents, orchestrateurs : trois couches open source que l'on peut combi
 
 ### Les modèles ouverts
 
-Ce sont des **cerveaux téléchargeables**. On peut les faire tourner sur son propre ordinateur ou son serveur, sans envoyer ses données à une entreprise. Exemples : **Llama** (Meta), **Mistral** (Mistral AI), **Qwen** (Alibaba), **DeepSeek**, **Gemma** (Google), **gpt-oss** (OpenAI).
+Ce sont des **cerveaux téléchargeables**. On peut les faire tourner sur son propre ordinateur ou son serveur, sans envoyer ses données à une entreprise. Exemples : **Llama** (Meta), une partie des modèles **Mistral** (Mistral AI), **Qwen** (Alibaba), **DeepSeek**, **Gemma** (Google), **gpt-oss** (OpenAI).
 
 La différence entre modèle ouvert et modèle fermé est détaillée dans [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
 
@@ -240,7 +243,7 @@ La différence entre modèle ouvert et modèle fermé est détaillée dans [Comp
 
 Ce sont des **logiciels d'agents** que vous installez vous-même :
 
-- **Hermes Agent**, créé par **Nous Research** (un laboratoire de recherche en IA connu pour ses modèles ouverts « Hermes »), sous licence MIT depuis février 2026. Il s'installe sur votre PC ou sur un serveur, se pilote depuis Telegram, WhatsApp, Discord, etc., et travaille de façon proactive.
+- **Hermes Agent**, créé par **Nous Research** (un laboratoire de recherche en IA connu pour ses modèles ouverts « Hermes »), publié en février 2026 sous licence MIT. Il s'installe sur votre PC ou sur un serveur, se pilote depuis Telegram, WhatsApp, Discord, etc., et travaille de façon proactive.
 - **OpenClaw**, un agent personnel très populaire (licence MIT), géré par une fondation à but non lucratif, l'**OpenClaw Foundation**, soutenue entre autres par OpenAI, GitHub et Nvidia.
 - **Kilo Code**, **Cline**, **OpenCode** : des agents de code que l'on installe dans un éditeur comme VS Code ou dans un terminal, et qui acceptent des centaines de modèles différents.
 
@@ -267,9 +270,9 @@ Message clé : Les produits des grandes entreprises sont plus simples à utilise
 | **Installation** | Aucune : on crée un compte | Il faut installer et entretenir le logiciel |
 | **Facilité** | Très simple, pensé pour le grand public | Plus technique, surtout au début |
 | **Données** | Stockées chez l'entreprise | Peuvent rester chez vous |
-| **Coût** | Abonnement mensuel | Logiciel gratuit, mais machine et modèle à payer |
+| **Coût** | Version gratuite limitée, puis abonnement mensuel | Logiciel gratuit, mais machine et modèle à payer |
 | **Liberté** | Vous utilisez ce que l'entreprise propose | Vous choisissez le modèle, l'hébergement, les règles |
-| **Disponibilité** | Parfois limitée selon les pays (ex. Claude Duet) | Fonctionne partout où vous l'installez |
+| **Disponibilité** | Parfois limitée selon les pays (certaines fonctions sortent d'abord aux États-Unis) | Fonctionne partout où vous l'installez |
 
 Il n'y a pas de bon ou de mauvais choix : beaucoup de gens combinent les deux, par exemple un abonnement à Claude ou ChatGPT pour discuter, et un agent open source comme Hermes sur un petit serveur pour les tâches automatiques.
 
@@ -286,8 +289,8 @@ Message clé : Chaque grand acteur a son modèle, son chatbot et son agent de co
 |---|---|---|---|
 | Anthropic | Entreprise (États-Unis) | Claude | Claude, Claude Code, Claude Duet |
 | OpenAI | Entreprise (États-Unis) | GPT, gpt-oss | ChatGPT, Codex, ChatGPT Dots |
-| Google | Entreprise (États-Unis) | Gemini, Gemma | Gemini, Antigravity, Gemini CLI |
-| Mistral AI | Entreprise (France) | Mistral | Le Chat, Mistral Vibe |
+| Google | Entreprise (États-Unis) | Gemini, Gemma | Gemini, Antigravity |
+| Mistral AI | Entreprise (France) | Mistral | Vibe (ex-Le Chat), avec ses modes Chat, Work et Code |
 | Nous Research | Laboratoire de recherche | Hermes | Hermes Agent (open source) |
 | OpenClaw Foundation | Fondation à but non lucratif | — | OpenClaw (open source) |
 | Communautés | Open source | — | Kilo Code, Cline, OpenCode, Multica, Paperclip |
@@ -304,7 +307,7 @@ Google DeepMind
 :   Laboratoire d'IA de Google, qui développe les modèles Gemini.
 
 Mistral AI
-:   Entreprise française qui fabrique des modèles d'IA et le chatbot Le Chat.
+:   Entreprise française qui fabrique des modèles d'IA et le chatbot Vibe.
 
 Open source
 :   Se dit d'un logiciel dont le code est public et peut être lu, modifié, installé et redistribué selon sa licence.
@@ -318,19 +321,19 @@ GitHub
 Orchestrateur
 :   Logiciel qui distribue le travail entre plusieurs agents, suit leur avancement et centralise les validations.
 
-Retrouvez tous les termes du parcours dans [le glossaire complet](glossaire-ia.md).
+Retrouvez les principaux termes du parcours dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 
 1. À quelle entreprise appartiennent Codex, Antigravity et Claude Code ?
-2. Pourquoi un abonné français ne peut-il pas utiliser Claude Duet en décembre 2026, même avec un VPN ?
+2. Claude Duet et ChatGPT Dots appartiennent-ils à la même entreprise ? Dans quelle famille d'IA les range-t-on ?
 3. Un logiciel open source est-il forcément gratuit à utiliser ? Expliquez.
 4. Quelle est la différence entre un modèle ouvert comme Llama et un agent open source comme Hermes ?
 5. Multica et Paperclip contiennent-ils leur propre agent ?
 
 ??? success "Corrigé"
     1. Codex : **OpenAI** ; Antigravity : **Google** ; Claude Code : **Anthropic**.
-    2. Parce que la disponibilité dépend du **pays de facturation** de l'abonnement, et que l'Espace économique européen (dont la France) n'est pas encore ouvert.
+    2. Non : Claude Duet appartient à **Anthropic** et ChatGPT Dots à **OpenAI**. Tous deux sont des **agents proactifs** (agents autonomes qui prennent l'initiative).
     3. Non : le **logiciel** est gratuit, mais il faut une **machine** pour le faire tourner et, souvent, payer le **modèle** qu'il utilise (via une clé API).
     4. Llama est un **modèle** (un cerveau téléchargeable qui produit du texte) ; Hermes est un **logiciel d'agent** qui utilise un modèle (ouvert ou fermé) et lui donne des outils pour agir.
     5. Non : ce sont des **orchestrateurs**. Ils pilotent des agents existants (Claude Code, Codex, Hermes, OpenClaw…).
