@@ -421,7 +421,7 @@ Brouillon
 Niveau d'autonomie
 :   Degré de liberté laissé à l'agent pour une tâche : informer, proposer, préparer, agir après validation ou agir seul.
 
-Tous les termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
+Les principaux termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 

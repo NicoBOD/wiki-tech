@@ -416,7 +416,7 @@ Permissions
 AGENTS.md
 :   Fichier de consignes placé dans un dossier, lu automatiquement par la plupart des agents au début de chaque session (Claude Code lit, lui, `CLAUDE.md`).
 
-Tous les termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
+Les principaux termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 

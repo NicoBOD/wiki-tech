@@ -264,7 +264,7 @@ Synchrone / asynchrone
 Agent vocal téléphonique
 :   Agent IA relié à un numéro de téléphone, qui répond aux appels ou en passe.
 
-Tous les termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
+Les principaux termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 

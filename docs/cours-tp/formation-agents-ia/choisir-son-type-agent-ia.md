@@ -293,7 +293,7 @@ Arbre de décision
 Écosystème
 :   Ensemble de services d'une même entreprise qui fonctionnent bien ensemble (par exemple Gmail, Drive et Gemini chez Google).
 
-Tous les termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
+Les principaux termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 

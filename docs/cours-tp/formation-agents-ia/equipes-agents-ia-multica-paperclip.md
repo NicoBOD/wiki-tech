@@ -385,7 +385,7 @@ Heartbeat
 Validation humaine
 :   Étape où une personne approuve (ou refuse) le travail ou l'action proposée par les agents.
 
-Tous les termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
+Les principaux termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 

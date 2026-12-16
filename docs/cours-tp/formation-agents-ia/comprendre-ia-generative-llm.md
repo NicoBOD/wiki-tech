@@ -96,7 +96,7 @@ L'**IA générative** est une famille d'IA qui **produit du contenu nouveau** : 
 |---|---|---|
 | Texte | Réponses, mails, résumés, articles, code | ChatGPT, Claude, Gemini, Le Chat |
 | Image | Illustrations, photos réalistes, logos | Midjourney, Nano Banana (Google), FLUX, Ideogram |
-| Vidéo | Clips, animations | Veo (Google), Sora (OpenAI), Kling, Runway |
+| Vidéo | Clips, animations | Veo (Google), Kling, Runway |
 | Voix et son | Voix off, musique | ElevenLabs, Suno |
 
 Dans ce parcours, on s'intéresse surtout à l'IA qui **comprend et produit du texte**, parce que c'est elle qui sert de « cerveau » aux agents.
@@ -119,7 +119,7 @@ Message clé : Un LLM (grand modèle de langage) est un programme entraîné sur
 
 ### Comment un LLM apprend
 
-L'apprentissage d'un LLM se fait en plusieurs grandes étapes, réalisées par l'entreprise qui le fabrique, avant que vous ne l'utilisiez :
+L'apprentissage d'un LLM se fait en deux grandes étapes, réalisées par l'entreprise qui le fabrique, avant que vous ne l'utilisiez :
 
 1. **Le pré-entraînement** : le modèle lit des milliards de pages et apprend, à force d'exercices, à deviner la suite d'un texte. C'est l'étape la plus longue et la plus coûteuse (des milliers de puces spécialisées pendant des semaines ou des mois).
 2. **L'ajustement** : on lui apprend ensuite à se comporter en assistant utile, à suivre des instructions, à refuser les demandes dangereuses, souvent avec l'aide d'humains qui notent ses réponses.
@@ -220,6 +220,9 @@ Comparez :
 !!! tip "Astuce"
     N'hésitez pas à **discuter** : si la première réponse ne convient pas, dites ce qui ne va pas (« plus court », « moins formel », « ajoute le prix »). L'IA corrige en tenant compte de tout l'échange.
 
+!!! warning "Attention à ce que vous mettez dans un prompt"
+    Avec un chatbot en ligne, tout ce que vous écrivez ou joignez est envoyé chez le fournisseur. N'y collez pas de **mots de passe**, de **codes bancaires** ni de **données personnelles sensibles** (santé, documents d'identité) sur vous ou sur d'autres personnes. Les règles détaillées sont dans [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
+
 ### Le prompt système : les consignes que vous ne voyez pas
 
 Avant même votre message, le produit envoie au modèle des **instructions cachées** : c'est le **prompt système**. Il explique au modèle qui il est (« Tu es Claude, un assistant… »), quelle date on est, quels outils il peut utiliser, quelles règles respecter. C'est l'une des raisons pour lesquelles un même modèle se comporte différemment selon le produit dans lequel il est utilisé.
@@ -244,8 +247,8 @@ Un LLM ne découpe pas le texte en mots, mais en **tokens** (en français, on di
 
 Le découpage exact dépend de chaque modèle. Pour vous faire une idée :
 
-- **1 token ≈ 3 à 4 caractères** en français, soit environ **¾ de mot** ;
-- **1 000 tokens ≈ 700 à 750 mots** en anglais, un peu moins en français ;
+- **1 token ≈ 4 caractères** en anglais, soit environ **¾ de mot** ; en français, les tokens sont un peu plus courts (souvent 3 à 4 caractères) ;
+- **1 000 tokens ≈ 700 à 750 mots** en anglais, plutôt 600 à 700 mots en français ;
 - une page de roman ≈ 400 à 500 tokens.
 
 ### Pourquoi les tokens comptent pour vous
@@ -348,7 +351,7 @@ C'est pour cela que la question « quelle est la meilleure IA ? » n'a pas de r�
 Accroches :
 - « Certaines IA, vous pouvez les télécharger et les faire tourner chez vous. Gratuitement. »
 - « Open source, open weight : la différence que personne n'explique. »
-- « ChatGPT ne sortira jamais de chez OpenAI. Llama, si. »
+- « Les modèles de ChatGPT restent chez OpenAI. Llama, lui, se télécharge. »
 Message clé : Un modèle fermé ne s'utilise qu'à travers les services de son fabricant ; un modèle ouvert peut être téléchargé et exécuté sur votre propre matériel.
 -->
 
@@ -358,7 +361,7 @@ Les modèles se répartissent en deux grandes catégories.
 |---|---|---|
 | Principe | Le fichier du modèle reste chez le fabricant | Le fichier du modèle est téléchargeable |
 | Comment l'utiliser | Via le produit ou l'API du fabricant, sur Internet | Sur votre PC, votre serveur, ou chez un hébergeur de votre choix |
-| Exemples | Claude (Anthropic), GPT (OpenAI), Gemini (Google) | Llama (Meta), Mistral, Qwen (Alibaba), DeepSeek, Gemma (Google), gpt-oss (OpenAI) |
+| Exemples | Claude (Anthropic), GPT (OpenAI), Gemini (Google), certains modèles Mistral | Llama (Meta), une partie des modèles Mistral, Qwen (Alibaba), DeepSeek, Gemma (Google), gpt-oss (OpenAI) |
 | Points forts | Souvent les plus performants, rien à installer | Confidentialité, indépendance, pas d'abonnement obligatoire |
 | Points faibles | Dépendance au fabricant, données envoyées chez lui | Demande du matériel puissant pour les gros modèles |
 
@@ -426,7 +429,7 @@ Message clé : Sept mots suffisent pour comprendre de quoi on parle : IA génér
 | **IA générative** | Une IA qui crée du contenu nouveau (texte, image, son, vidéo) |
 | **LLM** | Grand modèle de langage : le « cerveau » qui comprend et produit du texte |
 | **Prompt** | La consigne que vous donnez à l'IA |
-| **Token** | Petit morceau de texte (≈ ¾ de mot) : l'unité de mesure des IA |
+| **Token** | Petit morceau de texte (≈ ¾ de mot en anglais, un peu moins en français) : l'unité de mesure des IA |
 | **Fenêtre de contexte** | Tout ce que le modèle peut lire à un instant donné |
 | **Hallucination** | Une information fausse mais crédible inventée par l'IA |
 | **Modèle / produit / interface** | Le cerveau / le service autour / l'endroit où vous l'utilisez |
@@ -464,7 +467,7 @@ Hallucination
 Modèle ouvert (*open weight*)
 :   Modèle dont le fichier peut être téléchargé et exécuté sur son propre matériel.
 
-Retrouvez tous les termes du parcours dans [le glossaire complet](glossaire-ia.md).
+Retrouvez les principaux termes du parcours dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 

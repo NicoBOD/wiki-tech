@@ -368,7 +368,7 @@ Passerelle de messagerie
 Injection de prompt
 :   Instructions cachées dans un contenu (mail, page web, document) pour tromper un agent IA et lui faire faire autre chose que ce que vous voulez.
 
-Tous les termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
+Les principaux termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 

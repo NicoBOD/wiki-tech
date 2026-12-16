@@ -358,7 +358,7 @@ Limite de dépense
 OpenRouter
 :   Service intermédiaire qui donne accès à des centaines de modèles avec une seule clé API.
 
-Retrouvez tous les termes du parcours dans [le glossaire complet](glossaire-ia.md).
+Retrouvez les principaux termes du parcours dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 

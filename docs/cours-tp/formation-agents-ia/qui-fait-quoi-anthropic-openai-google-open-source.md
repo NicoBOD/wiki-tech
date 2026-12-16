@@ -94,13 +94,13 @@ Message clé : Anthropic est une entreprise américaine qui fabrique les modèle
 | L'**agent de code** | Claude Code (terminal, VS Code, application, web) | [Agent avec harness](agents-ia-harness-claude-code-codex-antigravity.md) |
 | L'**agent proactif** | Claude Duet | [Agent proactif](agents-ia-autonomes-proactifs-hermes-duet-dots.md) |
 
-Anthropic est aussi à l'origine de deux standards très utilisés par tous les agents :
+Anthropic est aussi à l'origine de deux standards ouverts, aujourd'hui repris par de nombreux agents, y compris ceux d'autres entreprises :
 
 - le **MCP** (*Model Context Protocol*), qui permet de brancher un agent sur vos applications (voir [Connecter un agent à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md)) ;
 - les **skills** (compétences), des fiches de savoir-faire que l'agent charge quand il en a besoin (voir [Les skills des agents IA](skills-agents-ia.md)).
 
-!!! warning "Claude Duet et l'Europe"
-    En décembre 2026, Claude Duet est disponible dans plus de 150 pays, **mais pas encore** dans l'Espace économique européen (donc pas en France), au Royaume-Uni ni en Suisse. C'est le pays de facturation de l'abonnement qui compte. Anthropic indique travailler à son ouverture, sans date annoncée.
+!!! note "Claude Duet en France"
+    **Claude Duet** est sorti de préversion le 10 décembre 2026 et il est **disponible en France**. Les abonnements qui y donnent accès peuvent évoluer : vérifiez-les sur le [site officiel de Claude](https://claude.com/).
 
 ## OpenAI : ChatGPT, Codex et les Dots
 
@@ -122,7 +122,7 @@ Message clé : OpenAI est l'entreprise américaine derrière les modèles GPT et
 | Les **agents proactifs** | ChatGPT Dots | [Agent proactif](agents-ia-autonomes-proactifs-hermes-duet-dots.md) |
 
 !!! note "Les Dots en France"
-    Les **ChatGPT Dots** sont arrivés en France le 2 décembre 2026 pour les abonnés Plus, Pro et Business. Certaines fonctions restent réservées aux États-Unis, comme le paiement automatisé ou les appels téléphoniques passés par un Dot (encore en test limité).
+    Les **ChatGPT Dots** ont été lancés le 2 décembre 2026 et sont **disponibles en France**. Vérifiez sur le [site officiel de ChatGPT](https://chatgpt.com/) quelles offres y donnent accès. Certaines fonctions restent pour l'instant réservées aux États-Unis, comme le paiement automatisé. Les « appels » avec un Dot sont des **conversations vocales en temps réel**, comme au téléphone, mais ce ne sont pas de vrais appels téléphoniques.
 
 ## Google : Gemini et Antigravity
 
@@ -188,7 +188,7 @@ Ce parcours se concentre sur Anthropic, OpenAI, Google, Mistral et l'open source
 | **Alibaba** | Chine | Les modèles ouverts Qwen |
 
 !!! tip "Pour aller plus loin"
-    Pour comparer les modèles entre eux, des classements publics comme **LMArena** (votes des internautes) ou **Artificial Analysis** (tests de performance et de prix) sont régulièrement mis à jour.
+    Pour comparer les modèles entre eux, des classements publics comme **Arena** (anciennement LMArena, votes des internautes) ou **Artificial Analysis** (tests de performance et de prix) sont régulièrement mis à jour.
 
 ## Open source : de quoi parle-t-on ?
 
@@ -209,7 +209,7 @@ La plupart des projets open source sont publiés sur **GitHub**, un site qui hé
 
 ### Open source ne veut pas dire gratuit à l'usage
 
-Le **logiciel** est gratuit, mais son **utilisation** peut coûter de l'argent :
+Le **logiciel** est en général gratuit, mais son **utilisation** peut coûter de l'argent :
 
 - il faut une **machine** pour le faire tourner (votre PC ou un serveur loué) ;
 - s'il utilise un modèle fermé (Claude, GPT, Gemini), il faut payer ce modèle, souvent à l'usage via une **clé API**.
@@ -232,7 +232,7 @@ Modèles, agents, orchestrateurs : trois couches open source que l'on peut combi
 
 ### Les modèles ouverts
 
-Ce sont des **cerveaux téléchargeables**. On peut les faire tourner sur son propre ordinateur ou son serveur, sans envoyer ses données à une entreprise. Exemples : **Llama** (Meta), **Mistral** (Mistral AI), **Qwen** (Alibaba), **DeepSeek**, **Gemma** (Google), **gpt-oss** (OpenAI).
+Ce sont des **cerveaux téléchargeables**. On peut les faire tourner sur son propre ordinateur ou son serveur, sans envoyer ses données à une entreprise. Exemples : **Llama** (Meta), une partie des modèles **Mistral** (Mistral AI), **Qwen** (Alibaba), **DeepSeek**, **Gemma** (Google), **gpt-oss** (OpenAI).
 
 La différence entre modèle ouvert et modèle fermé est détaillée dans [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
 
@@ -267,9 +267,9 @@ Message clé : Les produits des grandes entreprises sont plus simples à utilise
 | **Installation** | Aucune : on crée un compte | Il faut installer et entretenir le logiciel |
 | **Facilité** | Très simple, pensé pour le grand public | Plus technique, surtout au début |
 | **Données** | Stockées chez l'entreprise | Peuvent rester chez vous |
-| **Coût** | Abonnement mensuel | Logiciel gratuit, mais machine et modèle à payer |
+| **Coût** | Version gratuite limitée, puis abonnement mensuel | Logiciel gratuit, mais machine et modèle à payer |
 | **Liberté** | Vous utilisez ce que l'entreprise propose | Vous choisissez le modèle, l'hébergement, les règles |
-| **Disponibilité** | Parfois limitée selon les pays (ex. Claude Duet) | Fonctionne partout où vous l'installez |
+| **Disponibilité** | Parfois limitée selon les pays (certaines fonctions sortent d'abord aux États-Unis) | Fonctionne partout où vous l'installez |
 
 Il n'y a pas de bon ou de mauvais choix : beaucoup de gens combinent les deux, par exemple un abonnement à Claude ou ChatGPT pour discuter, et un agent open source comme Hermes sur un petit serveur pour les tâches automatiques.
 
@@ -318,19 +318,19 @@ GitHub
 Orchestrateur
 :   Logiciel qui distribue le travail entre plusieurs agents, suit leur avancement et centralise les validations.
 
-Retrouvez tous les termes du parcours dans [le glossaire complet](glossaire-ia.md).
+Retrouvez les principaux termes du parcours dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 
 1. À quelle entreprise appartiennent Codex, Antigravity et Claude Code ?
-2. Pourquoi un abonné français ne peut-il pas utiliser Claude Duet en décembre 2026, même avec un VPN ?
+2. Claude Duet et ChatGPT Dots appartiennent-ils à la même entreprise ? Dans quelle famille d'IA les range-t-on ?
 3. Un logiciel open source est-il forcément gratuit à utiliser ? Expliquez.
 4. Quelle est la différence entre un modèle ouvert comme Llama et un agent open source comme Hermes ?
 5. Multica et Paperclip contiennent-ils leur propre agent ?
 
 ??? success "Corrigé"
     1. Codex : **OpenAI** ; Antigravity : **Google** ; Claude Code : **Anthropic**.
-    2. Parce que la disponibilité dépend du **pays de facturation** de l'abonnement, et que l'Espace économique européen (dont la France) n'est pas encore ouvert.
+    2. Non : Claude Duet appartient à **Anthropic** et ChatGPT Dots à **OpenAI**. Tous deux sont des **agents proactifs** (agents autonomes qui prennent l'initiative).
     3. Non : le **logiciel** est gratuit, mais il faut une **machine** pour le faire tourner et, souvent, payer le **modèle** qu'il utilise (via une clé API).
     4. Llama est un **modèle** (un cerveau téléchargeable qui produit du texte) ; Hermes est un **logiciel d'agent** qui utilise un modèle (ouvert ou fermé) et lui donne des outils pour agir.
     5. Non : ce sont des **orchestrateurs**. Ils pilotent des agents existants (Claude Code, Codex, Hermes, OpenClaw…).

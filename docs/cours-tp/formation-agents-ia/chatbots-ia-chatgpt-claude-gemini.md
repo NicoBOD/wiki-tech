@@ -425,7 +425,7 @@ Connecteur
 Projet
 :   Espace qui regroupe des conversations, des documents de référence et des consignes autour d'un même sujet.
 
-Tous les termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
+Les principaux termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 

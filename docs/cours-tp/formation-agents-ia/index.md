@@ -136,7 +136,7 @@ Les règles à connaître avant de confier quoi que ce soit à un agent.
 
 ### Annexe
 
-- [Glossaire de l'IA et des agents](glossaire-ia.md) : tous les termes de la formation, expliqués simplement.
+- [Glossaire de l'IA et des agents](glossaire-ia.md) : les principaux termes de la formation, expliqués simplement.
 
 ## Comment suivre cette formation
 
@@ -148,7 +148,7 @@ Message clé : Les articles se suivent dans un ordre conseillé, mais chacun peu
 -->
 
 - **Suivez l'ordre conseillé** si vous débutez : chaque module s'appuie sur le vocabulaire des précédents. Le module « Les bases de l'IA » est particulièrement utile pour ne pas se perdre ensuite.
-- **Chaque article se lit aussi seul** : si un mot vous échappe, un lien vous renvoie vers l'article qui l'explique, et le [glossaire](glossaire-ia.md) rassemble toutes les définitions.
+- **Chaque article se lit aussi seul** : si un mot vous échappe, un lien vous renvoie vers l'article qui l'explique, et le [glossaire](glossaire-ia.md) rassemble les principales définitions.
 - **Lisez les encadrés** : « Analogie » pour comprendre avec des images de la vie courante, « Exemple concret » pour voir l'outil en situation, « Pour aller plus loin » et « Outils similaires » pour découvrir d'autres solutions.
 - **Faites les questions de révision** à la fin de chaque article **avant** d'ouvrir le corrigé, qui est replié exprès.
 - **Les schémas** résument chaque notion importante : prenez le temps de les regarder.
@@ -167,9 +167,9 @@ Message clé : Les produits, les noms et les prix changent sans cesse, mais les 
 
 L'IA évolue plus vite que n'importe quel autre domaine informatique : de nouveaux outils apparaissent chaque mois, d'autres changent de nom, de prix ou disparaissent. Par exemple, en décembre 2026 :
 
-- **ChatGPT Dots** viennent d'arriver en France (2 décembre 2026) ;
-- **Claude Duet** vient de sortir de préversion (10 décembre 2026), mais pas encore en Europe ;
-- la possibilité pour un agent de **passer des appels téléphoniques** à votre place est encore en test limité.
+- les **ChatGPT Dots** d'OpenAI ont été lancés le 2 décembre 2026 ;
+- **Claude Duet** d'Anthropic vient de sortir de préversion (10 décembre 2026) ;
+- ces deux agents proactifs sont déjà disponibles en France, mais les offres qui y donnent accès peuvent changer d'un mois à l'autre : vérifiez-les sur les sites officiels.
 
 !!! warning "Vérifiez toujours les informations récentes"
     Cette formation décrit l'état des lieux de **décembre 2026**. Les prix, les disponibilités par pays et les fonctions peuvent avoir changé depuis : vérifiez toujours sur les **sites officiels** des outils avant de souscrire ou d'installer quoi que ce soit.

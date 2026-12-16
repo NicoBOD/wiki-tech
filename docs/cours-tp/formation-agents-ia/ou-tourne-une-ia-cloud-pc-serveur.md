@@ -394,7 +394,7 @@ WSL
 RGPD
 :   Règlement européen qui encadre la collecte et le traitement des données personnelles.
 
-Retrouvez tous les termes du parcours dans [le glossaire complet](glossaire-ia.md).
+Retrouvez les principaux termes du parcours dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 
