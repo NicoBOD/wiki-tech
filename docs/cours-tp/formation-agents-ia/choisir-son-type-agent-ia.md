@@ -234,7 +234,7 @@ Accroches :
 Message clé : commencez par un chatbot, passez à un agent avec harness sur des fichiers de test, puis à un agent proactif, et seulement ensuite aux équipes d'agents.
 -->
 
-![Progression en quatre étapes : chatbot les premières semaines (écrire, comprendre, résumer, tester 2 ou 3 chatbots gratuitement) ; agent avec harness ensuite (Antigravity, Codex, Claude, Kilo Code, sur un dossier de test en validant chaque action) ; agent proactif une fois à l'aise (un Dot dans ChatGPT ou Hermes sur un VPS, en commençant par un briefing quotidien) ; équipe d'agents pour les projets ambitieux (Multica, Paperclip, avec budgets et validation humaine) ; à chaque étape, ajouter skills, mémoire partagée, connexions aux applications et secrets](images/choisir-son-type-agent-ia/schema-progression-debutant.svg){ loading=lazy }
+![Progression en quatre étapes : chatbot les premières semaines (écrire, comprendre, résumer, tester 2 ou 3 chatbots gratuitement) ; agent avec harness ensuite (Antigravity, Codex, Claude, Kilo Code, sur un dossier de test en validant chaque action) ; agent proactif une fois à l'aise (un Dot dans ChatGPT, Claude Duet ou Hermes sur un VPS, en commençant par un briefing quotidien) ; équipe d'agents pour les projets ambitieux (Multica, Paperclip, avec budgets et validation humaine) ; à chaque étape, ajouter skills, mémoire partagée, connexions aux applications et secrets](images/choisir-son-type-agent-ia/schema-progression-debutant.svg){ loading=lazy }
 
 /// caption
 Une marche à la fois : chaque étape prépare la suivante.
@@ -242,7 +242,7 @@ Une marche à la fois : chaque étape prépare la suivante.
 
 1. **Le chatbot (les premières semaines)** : utilisez-en un tous les jours pour de vraies tâches. Testez-en deux ou trois gratuitement, puis choisissez votre préféré. Apprenez à formuler vos demandes et à vérifier les réponses.
 2. **L'agent avec harness (ensuite)** : installez une application comme Antigravity, Codex ou Claude, ou VS Code avec Kilo Code. Confiez-lui des tâches sur un **dossier de test**, en **validant chaque action**. Écrivez votre premier fichier de consignes.
-3. **L'agent proactif (une fois à l'aise)** : activez un Dot dans ChatGPT, ou installez Hermes sur un petit serveur. Commencez par **une seule** routine utile, comme le briefing du matin.
+3. **L'agent proactif (une fois à l'aise)** : activez un Dot dans ChatGPT ou Claude Duet dans l'application Claude, ou installez Hermes sur un petit serveur. Commencez par **une seule** routine utile, comme le briefing du matin.
 4. **L'équipe d'agents (pour les projets ambitieux)** : quand un projet dépasse ce qu'un agent seul peut faire, essayez Multica ou Paperclip, avec des budgets et une validation humaine.
 
 À chaque étape, ajoutez progressivement les « super-pouvoirs » présentés dans le module suivant : [les skills](skills-agents-ia.md), [la mémoire partagée](memoire-partagee-agents-ia.md), [les connexions aux applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md), [la gestion des secrets](secrets-agents-ia-openbao-infisical.md) et [la navigation web](agents-ia-navigateur-web.md).
