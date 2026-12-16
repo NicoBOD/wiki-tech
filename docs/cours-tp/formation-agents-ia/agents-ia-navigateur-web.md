@@ -172,7 +172,7 @@ Message clé : chaque grand acteur propose son agent web : extension, navigateur
 | Outil | Éditeur | Forme |
 |---|---|---|
 | **Claude dans Chrome** | Anthropic | Extension pour le navigateur Chrome : Claude lit et pilote vos onglets |
-| **Claude Duet** | Anthropic | Agent proactif qui travaille dans son propre ordinateur dans le cloud, navigateur compris (pas encore disponible en France en décembre 2026) |
+| **Claude Duet** | Anthropic | Agent proactif qui travaille dans son propre ordinateur dans le cloud, navigateur compris |
 | **Mode agent de ChatGPT** | OpenAI | ChatGPT utilise un navigateur virtuel dans le cloud |
 | **ChatGPT Atlas** | OpenAI | Navigateur web avec ChatGPT intégré et un mode agent |
 | **ChatGPT Dots** | OpenAI | Agents proactifs qui travaillent en arrière-plan et peuvent naviguer pour vous |
@@ -212,7 +212,7 @@ Message clé : les agents web sont plus lents qu'un humain, bloquent sur les CAP
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Votre IA ne paiera jamais à votre place. Et c'est une très bonne nouvelle. »
+- « Votre IA ne devrait jamais payer sans votre feu vert. Et c'est une très bonne nouvelle. »
 - « Le moment où l'IA s'arrête et vous dit : "À vous de jouer". »
 Message clé : avant de payer, d'envoyer ou de saisir un mot de passe, l'agent s'arrête et vous rend la main.
 -->
@@ -334,7 +334,7 @@ Retrouvez tous les termes de la formation dans [le glossaire complet](glossaire-
     2. Dans **votre navigateur**, l'agent profite de vos comptes déjà connectés et vous le voyez travailler, mais votre ordinateur doit rester allumé. Dans un **navigateur cloud**, il travaille sur un ordinateur distant, même quand le vôtre est éteint, mais il doit vous rendre la main pour se connecter à vos comptes.
     3. Par exemple : remplir un formulaire administratif, prendre un rendez-vous, comparer des prix, réserver un restaurant, télécharger des factures fournisseurs, publier une annonce, remplir un CRM, tester un site.
     4. Parce que ce sont des actions **sensibles ou irréversibles** : l'humain doit vérifier et décider. Cela protège aussi contre les erreurs et contre les pages piégées.
-    5. Le **connecteur** Gmail (OAuth ou MCP) : il est plus rapide, plus fiable, moins coûteux, ses droits peuvent être limités à la lecture, et il est moins exposé aux pièges que la navigation.
+    5. Le **connecteur** Gmail (connecteur officiel ou serveur MCP, autorisé via OAuth) : il est plus rapide, plus fiable, moins coûteux, ses droits peuvent être limités à la lecture, et il est moins exposé aux pièges que la navigation.
 
 ## Ressources
 

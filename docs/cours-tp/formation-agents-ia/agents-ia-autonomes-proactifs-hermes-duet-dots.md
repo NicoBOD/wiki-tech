@@ -124,14 +124,14 @@ Accroches :
 - « J'envoie un vocal WhatsApp à mon agent IA. Il s'occupe du reste. »
 - « Votre agent IA a un numéro Telegram. »
 - « Plus besoin d'ouvrir une application : il est dans votre messagerie. »
-Message clé : les agents proactifs se contactent là où vous êtes déjà, par messagerie (Telegram, WhatsApp…), par message vocal, voire par téléphone.
+Message clé : les agents proactifs se contactent là où vous êtes déjà, par messagerie (Telegram, WhatsApp…), par message vocal, voire en conversation vocale en temps réel, comme au téléphone.
 -->
 
 Un agent proactif ne vous oblige pas à ouvrir une application : il vous rejoint là où vous êtes déjà.
 
-- **Hermes** et **OpenClaw** se connectent à vos messageries : Telegram, WhatsApp, Discord, Slack, Signal, e-mail… Vous lui écrivez comme à un contact.
-- Vous pouvez lui envoyer des **messages vocaux** : il les transcrit, agit, et peut même vous répondre à voix haute.
-- **ChatGPT Dots** teste même la possibilité de **passer des appels téléphoniques à votre place** (par exemple appeler un commerce), en s'annonçant comme une IA.
+- **Hermes** et **OpenClaw** se connectent à vos messageries : Telegram, WhatsApp, Discord, Slack, Signal, e-mail… Vous leur écrivez comme à un contact.
+- Vous pouvez leur envoyer des **messages vocaux** : l'agent les transcrit, agit, et peut même vous répondre à voix haute.
+- Avec **ChatGPT Dots**, vous pouvez aussi parler à un Dot en **conversation vocale en temps réel**, comme si vous l'appeliez au téléphone. Ce n'est pas un vrai appel téléphonique : la conversation se passe dans l'application ChatGPT.
 
 Tout cela est détaillé dans [Parler à son agent IA : vocal et téléphone](parler-a-son-agent-ia-vocal-telephone.md).
 
@@ -175,10 +175,10 @@ Ce qu'il sait faire :
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Anthropic a lancé un agent qui vous écrit avant que vous lui parliez. Mais pas en France. »
-- « Claude Duet : pourquoi vous ne pouvez pas encore l'utiliser. »
+- « Anthropic a lancé un agent qui vous écrit avant que vous lui parliez. »
+- « Claude Duet : l'agent qui fait le travail au lieu de vous dire quoi faire. »
 - « L'agent IA qui a son propre ordinateur dans le cloud. »
-Message clé : Claude Duet est l'agent proactif d'Anthropic, qui surveille vos outils de travail et prend des tâches en charge ; en décembre 2026, il n'est pas disponible en France.
+Message clé : Claude Duet est l'agent proactif d'Anthropic, qui surveille vos outils de travail et prend des tâches en charge ; il est disponible en France.
 -->
 
 | | |
@@ -189,23 +189,23 @@ Message clé : Claude Duet est l'agent proactif d'Anthropic, qui surveille vos o
 | **Sortie** | Fin de la préversion le 10 décembre 2026 |
 | **Offres** | Inclus dans Pro, Max, Ultra et Team |
 | **Applications** | iPhone, Android, Mac, web |
-| **France** | **Non disponible** en décembre 2026 (voir ci-dessous) |
+| **France** | **Disponible** (voir le site officiel pour les offres concernées) |
 
 **Claude Duet** est présenté par Anthropic comme un agent proactif **pour le travail**. Il consulte les outils que vous lui connectez (e-mail, agenda, documents) et **prend en charge des tâches sans attendre qu'on le lui demande**.
 
 Sa particularité : il dispose de son **propre ordinateur dans le cloud**. Plutôt que de vous envoyer une liste d'étapes à faire, il réalise lui-même une bonne partie du travail, puis vous le rend pour relecture. Il peut aussi démarrer une session de [Claude Code](agents-ia-harness-claude-code-codex-antigravity.md) pour une tâche technique. Il vérifie avec vous avant les actions importantes, comme l'envoi d'un message sensible ou un paiement.
 
-!!! warning "Pas encore disponible en France"
-    En décembre 2026, Claude Duet est ouvert dans plus de 150 pays, **sauf l'Espace économique européen (dont la France), le Royaume-Uni et la Suisse**. Anthropic indique travailler à son arrivée, sans donner de date. C'est le **pays de facturation** de l'abonnement qui compte : un VPN ne change rien.
+!!! note "Disponible en France"
+    Claude Duet est disponible en France. Les abonnements qui y donnent accès peuvent évoluer : vérifiez les offres concernées sur le [site officiel d'Anthropic](https://claude.com/) avant de vous abonner.
 
 ## ChatGPT Dots : les agents proactifs d'OpenAI
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Les Dots de ChatGPT sont arrivés en France. Voici ce qu'ils font. »
+- « Les Dots de ChatGPT sont disponibles en France. Voici ce qu'ils font. »
 - « Un ChatGPT qui travaille pour vous 24 h sur 24. »
-- « Bientôt, ChatGPT pourra appeler votre plombier à votre place. »
-Message clé : les Dots sont les agents proactifs de ChatGPT, toujours actifs en arrière-plan ; ils sont disponibles en France depuis le 2 décembre 2026 avec les offres payantes.
+- « Parlez à votre Dot à voix haute, comme au téléphone. »
+Message clé : les Dots sont les agents proactifs de ChatGPT, toujours actifs en arrière-plan ; lancés le 2 décembre 2026, ils sont disponibles en France.
 -->
 
 | | |
@@ -213,16 +213,18 @@ Message clé : les Dots sont les agents proactifs de ChatGPT, toujours actifs en
 | **Entreprise** | OpenAI |
 | **Type** | Fonction de ChatGPT, dans le cloud |
 | **Où il tourne** | Dans le cloud d'OpenAI |
-| **France** | **Disponible** depuis le 2 décembre 2026 |
-| **Offres** | Plus, Pro et Business (des restrictions ont été signalées pour l'offre Pro en Europe : à vérifier) |
+| **Sortie** | 2 décembre 2026 |
+| **Offres** | Plus, Pro et Business |
+| **France** | **Disponible** (voir le site officiel pour les offres concernées) |
 
 Les **Dots** sont des agents qui restent **actifs en arrière-plan, 24 heures sur 24**, sur les tâches que vous leur avez confiées. Chaque Dot a sa mission. Exemple donné par OpenAI : chaque matin de semaine, parcourir votre agenda et votre boîte mail, puis vous signaler les décisions qui demandent votre attention.
+
+Vous pouvez aussi échanger avec un Dot de vive voix, en **conversation vocale en temps réel**, comme lors d'un appel téléphonique. Ce n'est pas un véritable appel passé sur le réseau téléphonique : vous parlez avec le Dot depuis l'application ChatGPT, et il ne téléphone à personne à votre place.
 
 Les limites à connaître en France :
 
 - pour les étapes sensibles (un virement, un mot de passe), le Dot **vous rend la main** ;
-- le **paiement automatisé** n'est pas disponible, car le portefeuille de ChatGPT est pour l'instant réservé aux États-Unis ;
-- les **appels téléphoniques** passés par un Dot à votre place (par exemple pour prendre rendez-vous) sont **en test auprès d'un petit groupe d'utilisateurs** : ils ne sont pas encore ouverts à tous.
+- le **paiement automatisé** n'est pas disponible, car le portefeuille de ChatGPT est pour l'instant réservé aux États-Unis.
 
 ## OpenClaw : l'autre grand agent open source
 
@@ -266,13 +268,13 @@ Deux philosophies : la simplicité ou le contrôle.
     - :material-check: Interface soignée, mises à jour automatiques.
     - :material-close: Abonnement payant obligatoire.
     - :material-close: Vos données sont traitées chez le fournisseur.
-    - :material-close: Disponibilité selon les pays (Duet absent en France).
+    - :material-close: Offres et fonctions variables selon les pays : vérifiez sur le site officiel.
 
 === "Auto-hébergé (Hermes, OpenClaw)"
 
     - :material-check: Logiciel gratuit, vous choisissez le modèle.
     - :material-check: Vous gardez le contrôle de vos données et de la configuration.
-    - :material-check: Utilisable partout, y compris en France.
+    - :material-check: Fonctionne partout où vous l'installez, sans dépendre des choix d'un éditeur.
     - :material-close: Il faut l'installer, le mettre à jour et le sécuriser.
     - :material-close: Il faut un ordinateur ou un serveur allumé en permanence.
 
@@ -281,8 +283,8 @@ Deux philosophies : la simplicité ou le contrôle.
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
 - « Hermes, Duet, Dots, OpenClaw : le comparatif en une image. »
-- « Lequel est disponible en France ? Lequel est gratuit ? »
-Message clé : les quatre agents proactifs se distinguent par leur éditeur, le lieu où ils tournent, leur ouverture (open source ou non), leurs canaux et leur disponibilité en France.
+- « Lequel est open source ? Lequel est gratuit ? »
+Message clé : les quatre agents proactifs, tous disponibles en France, se distinguent par leur éditeur, le lieu où ils tournent, leur ouverture (open source ou non), leurs canaux et leur prix.
 -->
 
 | | Hermes Agent | Claude Duet | ChatGPT Dots | OpenClaw |
@@ -291,9 +293,9 @@ Message clé : les quatre agents proactifs se distinguent par leur éditeur, le 
 | **Open source** | Oui (MIT) | Non | Non | Oui (MIT) |
 | **Où il tourne** | Votre PC ou votre serveur | Cloud d'Anthropic | Cloud d'OpenAI | Votre PC ou votre serveur |
 | **Modèle** | Au choix | Claude | GPT | Au choix |
-| **Canaux** | Telegram, WhatsApp, Discord, Slack, Signal, e-mail, SMS… | Applications Claude (mobile, Mac, web) | Application ChatGPT ; appels téléphoniques en test | Messageries (WhatsApp, Telegram…) |
+| **Canaux** | Telegram, WhatsApp, Discord, Slack, Signal, e-mail, SMS… | Applications Claude (mobile, Mac, web) | Application ChatGPT, y compris en conversation vocale en temps réel (comme un appel) | Messageries (WhatsApp, Telegram…) |
 | **Prix** | Gratuit + serveur + usage du modèle | Inclus dans Pro, Max, Ultra, Team | Inclus dans Plus, Pro, Business | Gratuit + serveur + usage du modèle |
-| **Disponible en France** | Oui | **Non** (décembre 2026) | Oui (depuis le 2 décembre 2026) | Oui |
+| **Disponible en France** | Oui | Oui | Oui | Oui |
 | **Niveau technique** | Intermédiaire (installation) | Débutant | Débutant | Intermédiaire (installation) |
 
 !!! note "État en décembre 2026"
@@ -314,7 +316,7 @@ Un agent proactif est puissant parce qu'il a **accès à beaucoup de choses** : 
 - **Confidentialité** : il lit des données personnelles et professionnelles. Vérifiez où elles vont et ce que dit votre employeur.
 - **Erreurs** : il peut mal interpréter un mail ou se tromper de destinataire. D'où l'importance de valider les envois.
 - **Manipulation** : un mail piégé peut contenir des instructions cachées destinées à tromper l'agent (on parle d'**injection de prompt**).
-- **Coûts** : un agent qui travaille 24 h sur 24 consomme du modèle en continu. Surveillez votre facture, surtout en auto-hébergé avec paiement à l'usage.
+- **Coûts** : un agent qui travaille 24 h sur 24 sollicite le modèle à chaque tâche, jour et nuit. Surveillez votre facture, surtout en auto-hébergé avec paiement à l'usage.
 
 !!! danger "Trois règles de base"
     1. Ne lui donnez accès **qu'à ce dont il a besoin**.
@@ -338,8 +340,8 @@ Message clé : un agent proactif travaille en continu, prend l'initiative, se co
 | Proactif | Travaille en continu et prend l'initiative |
 | Autonome | Avance seul, mais s'arrête avant les actions sensibles |
 | Hermes Agent | Open source, Nous Research, auto-hébergé, messageries, tâches planifiées |
-| Claude Duet | Anthropic, cloud, ordinateur virtuel dédié, **pas en France** (décembre 2026) |
-| ChatGPT Dots | OpenAI, cloud, en France depuis le 2 décembre 2026, appels téléphoniques en test |
+| Claude Duet | Anthropic, cloud, ordinateur virtuel dédié, disponible en France |
+| ChatGPT Dots | OpenAI, cloud, lancé le 2 décembre 2026, disponible en France, conversation vocale en temps réel |
 | OpenClaw | Open source, fondation, alternative à Hermes |
 | Règle d'or | Accès minimum, validation humaine, relecture régulière |
 
@@ -372,15 +374,15 @@ Tous les termes de la formation sont réunis dans [le glossaire complet](glossai
 
 1. Quelle est la différence entre un agent réactif et un agent proactif ?
 2. Un agent autonome peut-il envoyer un paiement sans votre accord ? Que font les agents présentés ici ?
-3. Pourquoi ne pouvez-vous pas utiliser Claude Duet depuis la France en décembre 2026, même avec un VPN ?
+3. Quelle est la particularité de Claude Duet pour réaliser une tâche, et que fait-il avant une action importante ?
 4. Citez deux avantages et deux inconvénients d'Hermes Agent par rapport à ChatGPT Dots.
 5. Où tourne Hermes Agent ? Où tourne ChatGPT Dots ?
 
 ??? success "Corrigé"
     1. Un agent **réactif** attend vos demandes et ne fait rien sans elles. Un agent **proactif** travaille en continu, surveille ce que vous lui avez confié et prend l'initiative de vous proposer des actions.
-    2. Les agents présentés ici sont conçus pour **s'arrêter et vous demander** avant les actions sensibles comme un paiement. De plus, le paiement automatisé de ChatGPT n'est pas disponible en France.
-    3. Parce que Claude Duet est exclu de l'Espace économique européen, du Royaume-Uni et de la Suisse, et que c'est le **pays de facturation** de l'abonnement qui détermine l'accès, pas l'adresse de connexion.
-    4. Avantages d'Hermes : open source et gratuit, choix du modèle, données sous votre contrôle, disponible en France, messageries variées. Inconvénients : il faut l'installer, le maintenir et le sécuriser, et disposer d'une machine allumée en permanence.
+    2. Un agent bien conçu ne devrait **pas** payer sans votre accord : les agents présentés ici sont conçus pour **s'arrêter et vous demander** avant les actions sensibles comme un paiement. De plus, le paiement automatisé de ChatGPT n'est pas disponible en France.
+    3. Claude Duet dispose de **son propre ordinateur dans le cloud** : plutôt que de vous donner une liste d'étapes, il réalise lui-même une bonne partie du travail (il peut même lancer une session de Claude Code), puis vous le rend pour relecture. Avant une action importante (message sensible, paiement), il **vérifie avec vous**.
+    4. Avantages d'Hermes : open source et logiciel gratuit, choix du modèle, données sous votre contrôle, messageries variées (Telegram, WhatsApp…). Inconvénients : il faut l'installer, le maintenir et le sécuriser, et disposer d'une machine allumée en permanence.
     5. Hermes tourne **chez vous** (votre ordinateur ou un VPS que vous louez). ChatGPT Dots tourne **dans le cloud d'OpenAI**.
 
 ## Ressources

@@ -117,8 +117,8 @@ Un **VPS** (*Virtual Private Server*, serveur privé virtuel) est un **petit ser
 
 Un **homelab** (« laboratoire à la maison ») est un ou plusieurs ordinateurs installés **chez vous** et utilisés comme serveurs : un vieux PC, un mini-PC, un Raspberry Pi, ou une machine équipée d'une bonne carte graphique pour faire tourner des modèles en local.
 
-- **Avantages** : pas de loyer mensuel, vos données ne sortent pas de chez vous, possibilité d'ajouter une carte graphique.
-- **Limites** : achat du matériel, consommation électrique, panne de courant ou de box = service arrêté.
+- **Avantages** : pas de loyer mensuel, vos données restent chez vous (sauf les extraits envoyés à un modèle du cloud, si vous en utilisez un), possibilité d'ajouter une carte graphique.
+- **Limites** : achat du matériel, consommation électrique, sécurité à gérer vous-même, panne de courant ou de box = service arrêté.
 
 ### L'auto-hébergement
 
@@ -166,7 +166,7 @@ Les agents **autonomes** qui doivent travailler en permanence, comme **Hermes Ag
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Claude Code tourne sur votre PC… mais son cerveau, lui, est en Californie. »
+- « Claude Code tourne sur votre PC… mais son cerveau, lui, est dans un data center. »
 - « "Mon IA est installée chez moi" ne veut pas dire que vos données restent chez vous. »
 - « Trois questions pour savoir vraiment où tourne une IA. »
 Message clé : Le modèle, l'agent et vos données peuvent se trouver à trois endroits différents ; il faut se poser la question pour chacun.
