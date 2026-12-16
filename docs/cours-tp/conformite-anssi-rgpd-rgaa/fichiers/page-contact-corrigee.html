@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nous contacter - Pédalune</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0 auto; max-width: 50rem; padding: 1rem; color: #222; background: #fff; }
+  *:focus-visible { outline: 3px solid #b34700; outline-offset: 2px; }
+  .evitement { position: absolute; left: -999rem; } .evitement:focus { position: static; }
+  nav a { margin-right: 1rem; color: #0b4f9e; }
+  .info { color: #595959; }
+  label { display: block; margin-top: .9rem; font-weight: bold; }
+  input, textarea { display: block; width: 100%; max-width: 25rem; margin: .3rem 0; padding: .5rem; border: 1px solid #666; box-sizing: border-box; }
+  button { margin-top: 1rem; padding: .6rem 1.2rem; background: #0b4f9e; color: #fff; border: 0; font-size: 1rem; cursor: pointer; }
+  table { border-collapse: collapse; } th, td { border: 1px solid #666; padding: .4rem .8rem; text-align: left; }
+</style>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header>
+  <img src="logo-pedalune.svg" width="180" height="50" alt="Pédalune">
+  <nav aria-label="Menu principal"><a href="#accueil">Accueil</a><a href="#velos">Nos vélos</a><a href="#location">Vélos en libre-service</a></nav>
+</header>
+<main id="contenu" tabindex="-1">
+  <h1>Nous contacter</h1>
+  <p class="info">Réponse sous deux jours ouvrés. En cas d'accident, appeler le 112.</p>
+  <p><a href="#stations">Voir la liste des stations ouvertes</a></p>
+  <h2>Horaires de l'atelier</h2>
+  <table>
+    <tr><th scope="col">Jour</th><th scope="col">Matin</th><th scope="col">Après-midi</th></tr>
+    <tr><th scope="row">Mardi</th><td>9 h - 12 h</td><td>14 h - 18 h</td></tr>
+    <tr><th scope="row">Samedi</th><td>9 h - 12 h</td><td>Fermé</td></tr>
+  </table>
+  <h2>Écrire un message</h2>
+  <p>Les champs marqués « (obligatoire) » doivent être remplis.</p>
+  <form id="contact">
+    <label for="nom">Nom (obligatoire)</label>
+    <input type="text" id="nom" name="nom" autocomplete="name" required>
+    <label for="mel">Adresse e-mail (obligatoire), exemple : nom@exemple.fr</label>
+    <input type="email" id="mel" name="mel" autocomplete="email" required>
+    <label for="tel">Téléphone</label>
+    <input type="tel" id="tel" name="tel" autocomplete="tel">
+    <label for="message">Message (obligatoire)</label>
+    <textarea id="message" name="message" rows="4" required></textarea>
+    <button type="submit">Envoyer</button>
+  </form>
+  <p id="retour" role="status"></p>
+</main>
+<footer><p>Pédalune, entreprise fictive. Page d'exercice.</p></footer>
+<script>
+  document.getElementById('contact').addEventListener('submit', function (evenement) {
+    evenement.preventDefault();
+    document.getElementById('retour').textContent = "Message envoyé (exercice : rien n'a été transmis).";
+  });
+</script>
+</body>
+</html>

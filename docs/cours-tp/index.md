@@ -69,6 +69,14 @@ Tous les TP se déroulent dans un **laboratoire virtuel** : les captures d'écra
 
     [:octicons-arrow-right-24: Commencer le parcours](tests/index.md)
 
+- :material-scale-balance:{ .lg .middle } __Conformité : ANSSI, RGPD et RGAA__
+
+    ---
+
+    Comprendre et appliquer les trois cadres qui concernent l'administration d'infrastructure : corriger une configuration avec les guides de l'ANSSI, gérer journaux, sous-traitants et violation de données avec le RGPD, auditer et réparer une page web avec le RGAA. Une journée de cours et d'exercices, sans machine virtuelle.
+
+    [:octicons-arrow-right-24: Commencer le parcours](conformite-anssi-rgpd-rgaa/index.md)
+
 </div>
 
 ## Autres cours et TP du wiki
