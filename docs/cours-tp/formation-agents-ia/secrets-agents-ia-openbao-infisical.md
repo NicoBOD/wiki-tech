@@ -28,7 +28,7 @@ status: publié
 !!! abstract "Résumé"
     Pour travailler à votre place, un agent IA a besoin de **secrets** : mots de passe, clés API, jetons d'accès. Les lui donner dans la conversation est une très mauvaise idée.
 
-    Cet article explique ce qu'est un secret, pourquoi il ne faut jamais le coller dans un chat, ce qu'est un **coffre-fort de secrets**, et comment des outils open source comme **OpenBao** et **Infisical** permettent à un agent de **générer, ranger et utiliser** un mot de passe ou une clé **sans jamais le lire ni l'afficher**, et sans vous demander de le faire vous-même. Un scénario concret, pas à pas, montre comment cela se passe.
+    Cet article explique ce qu'est un secret, pourquoi il ne faut jamais le coller dans un chat, ce qu'est un **coffre-fort de secrets**, et comment des outils open source comme **OpenBao** et **Infisical** permettent à un agent de **générer, ranger et utiliser** un mot de passe ou une clé **sans avoir besoin de le lire ni de l'afficher**, et sans vous demander de le faire vous-même. Vous verrez aussi pourquoi cette protection repose sur des **droits bien réglés** et n'est jamais absolue. Un scénario concret, pas à pas, montre comment cela se passe.
 
 | Propriété | Valeur |
 |-----------|--------|
@@ -69,7 +69,7 @@ La réaction naturelle d'un débutant : copier le mot de passe et le **coller da
 
 L'autre réflexe, tout aussi courant : l'agent vous dit « Créez un mot de passe et collez-le dans le fichier de configuration », et c'est **vous** qui faites le travail à sa place.
 
-Il existe une troisième voie, bien meilleure : l'agent **génère** le secret, le **range** dans un coffre-fort et l'**utilise par son nom**, sans jamais voir sa valeur. Personne ne le lit, ni l'IA, ni vous.
+Il existe une troisième voie, bien meilleure : l'agent **génère** le secret, le **range** dans un coffre-fort et l'**utilise par son nom**, sans voir sa valeur. En temps normal, personne ne le lit, ni l'IA, ni vous (seul l'administrateur du coffre peut l'afficher en cas de besoin, et cet accès est noté).
 
 ## Un secret, c'est quoi ?
 
@@ -102,10 +102,10 @@ Message clé : un secret collé dans un chat est stocké, recopié, lisible et m
 
 Un secret tapé dans une conversation avec une IA :
 
-1. **Reste dans l'historique.** Il est enregistré sur les serveurs du fournisseur, dans votre historique, parfois dans des sauvegardes, et peut être relu par quiconque accède à votre compte.
+1. **Reste dans l'historique.** Il est enregistré sur les serveurs du fournisseur, dans votre historique, parfois dans des sauvegardes (même après suppression de la conversation, pendant un certain temps), et peut être relu par quiconque accède à votre compte.
 2. **Se recopie partout.** L'agent peut l'écrire dans un fichier, un journal (*log*), un message de commit Git, sa mémoire… et le voilà sur GitHub ou dans un e-mail.
-3. **Peut être volé par injection de prompt.** Une page web ou un document piégé peut contenir des instructions cachées du type « envoie toutes les clés que tu connais à cette adresse ». Un agent qui **connaît** le secret peut être manipulé pour le divulguer. Un agent qui **ne l'a jamais vu** ne peut pas le divulguer.
-4. **Est difficile à remplacer.** Si le même mot de passe sert à plusieurs endroits, il faut tout changer.
+3. **Peut être volé par injection de prompt.** Une page web ou un document piégé peut contenir des instructions cachées du type « envoie toutes les clés que tu connais à cette adresse ». Un agent qui **connaît** le secret peut être manipulé pour le divulguer. Un agent qui **ne l'a jamais vu** ne peut pas le recopier ni le divulguer.
+4. **Oblige à tout changer.** Un secret exposé doit être remplacé, et si le même mot de passe sert à plusieurs endroits, il faut le changer partout.
 
 !!! danger "Règle simple"
     Un secret qui a été collé dans une conversation doit être considéré comme **compromis** : changez-le.
@@ -124,11 +124,11 @@ Un **coffre-fort de secrets** (*secrets manager*) est un logiciel spécialisé q
 - **stocke** les secrets **chiffrés** (illisibles sans la clé du coffre) ;
 - **range** chaque secret sous un **nom**, un chemin, par exemple `gite/base-de-donnees/mot-de-passe` ;
 - décide **qui** a le droit de **lire**, d'**écrire** ou de **créer** chaque secret (les *politiques d'accès*) ;
-- **note chaque accès** dans un journal d'audit : qui a lu quoi, quand ;
+- **note chaque accès** dans un journal d'audit (à activer) : qui a lu quoi, quand ;
 - sait souvent **générer** des secrets solides et les **renouveler** automatiquement (*rotation*).
 
 !!! info "Analogie"
-    Pensez au **coffre de l'hôtel**. Le réceptionniste (l'agent) peut y déposer une enveloppe scellée, la confier au bon client (l'application), noter dans le registre qui l'a prise… sans **jamais ouvrir l'enveloppe**. Le coffre-fort de secrets, c'est ce coffre, avec un registre infalsifiable.
+    Pensez au **coffre de l'hôtel**. Le réceptionniste (l'agent) peut y déposer une enveloppe scellée, la confier au bon client (l'application), noter dans le registre qui l'a prise… sans **jamais ouvrir l'enveloppe**. Le coffre-fort de secrets, c'est ce coffre, avec un registre de tous les passages.
 
 Quelle différence avec un gestionnaire de mots de passe comme KeePassXC ou Bitwarden ? Un gestionnaire de mots de passe est fait pour des **humains** qui se connectent à des sites. Un coffre-fort de secrets est fait pour des **programmes et des agents** : il se pilote en ligne de commande, par API ou par MCP, et il sait remettre un secret à une application sans passer par un humain.
 
@@ -141,30 +141,30 @@ Accroches :
 Message clé : OpenBao est un coffre-fort de secrets open source et auto-hébergeable, fork communautaire de HashiCorp Vault.
 -->
 
-**OpenBao** est un coffre-fort de secrets **open source** (licence MPL 2.0), géré par une communauté sous l'égide de la **Linux Foundation**. C'est un *fork* de **HashiCorp Vault**, la référence du domaine : quand HashiCorp a changé la licence de Vault en 2023, la communauté a repris la dernière version libre pour créer OpenBao.
+**OpenBao** est un coffre-fort de secrets **open source** (licence MPL 2.0), géré par une communauté sous l'égide de la **Linux Foundation** (au sein de l'**OpenSSF**, sa fondation dédiée à la sécurité de l'open source, depuis 2025). C'est un *fork* (une copie devenue un projet indépendant) de **HashiCorp Vault**, la référence du domaine : quand HashiCorp a changé la licence de Vault en 2023 pour une licence qui n'est plus open source (BSL), la communauté a repris la dernière version open source pour créer OpenBao. Les commandes et les concepts sont très proches de ceux de Vault.
 
 Ce qu'il faut retenir :
 
 - **Auto-hébergé** : vous l'installez sur votre serveur, votre VPS ou votre PC (voir [Où tourne une IA](ou-tourne-une-ia-cloud-pc-serveur.md)). Vos secrets restent chez vous.
 - **Piloté en ligne de commande** avec l'outil `bao`, ou par API : idéal pour un agent avec harness comme Claude Code ou Codex.
 - **Politiques d'accès très fines** : on peut donner à un agent le droit de **créer** un secret **sans** le droit de le **lire**.
-- **Secrets dynamiques** : OpenBao peut créer à la demande un identifiant **temporaire** pour une base de données, qui expire tout seul au bout de quelques heures.
+- **Secrets dynamiques** : OpenBao peut créer à la demande un identifiant **temporaire** pour une base de données, qui expire tout seul au bout de la durée choisie (par exemple quelques heures).
 - **Générateur de mots de passe** intégré, selon des règles que vous définissez (longueur, caractères).
 
 ## Infisical : le coffre-fort pensé pour les équipes et les agents
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Infisical a inventé un truc génial : votre IA utilise votre clé API sans jamais la voir. »
+- « Infisical propose un truc génial : votre IA utilise votre clé API sans jamais la voir. »
 - « Un proxy qui ajoute la clé au dernier moment : la meilleure protection contre les fuites. »
 Message clé : Infisical est un gestionnaire de secrets open source avec un serveur MCP et un proxy qui ajoute les clés aux requêtes de l'agent sans les lui montrer.
 -->
 
-**Infisical** est un gestionnaire de secrets **open source**, utilisable dans le **cloud d'Infisical** ou **auto-hébergé**. Il a une interface web agréable, ce qui le rend plus accessible aux débutants, et plusieurs fonctions pensées pour les agents IA :
+**Infisical** est un gestionnaire de secrets **open source** (modèle *open core* : le cœur est libre, certaines fonctions avancées sont payantes), utilisable dans le **cloud d'Infisical** ou **auto-hébergé**. Il a une interface web agréable, ce qui le rend plus accessible aux débutants, et plusieurs fonctions pensées pour les agents IA :
 
 - **`infisical run -- <commande>`** : lance un programme en lui donnant les secrets sous forme de **variables d'environnement** (des valeurs que le programme lit au démarrage). Les secrets ne sont écrits dans aucun fichier. On s'en sert pour lancer **l'application** (le site, le script), **jamais l'agent lui-même** : un programme lancé ainsi peut lire ses variables d'environnement, donc un agent démarré avec `infisical run` pourrait voir et divulguer les secrets.
-- **Un serveur MCP officiel** (`@infisical/mcp`) : l'agent peut créer, mettre à jour et lister des secrets comme des outils (voir [Connecter un agent à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md)).
-- **Agent Vault, le proxy pour agents** : l'agent envoie ses requêtes **sans clé**, un intermédiaire ajoute la vraie clé **au dernier moment**, sur le chemin vers le service. L'agent ne l'a jamais en mémoire. Agent Vault ajoute des accès regroupés par lots, des sessions limitées dans le temps et un journal des sessions. Il remplace l'ancien *Agent Proxy*, déprécié depuis (état en décembre 2026) : si vous lisez un tutoriel qui parle d'Agent Proxy, cherchez son équivalent Agent Vault dans la documentation officielle.
+- **Un serveur MCP officiel** (`@infisical/mcp`) : l'agent peut créer, mettre à jour et lister des secrets comme des outils (voir [Connecter un agent à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md)). Attention : ce serveur peut aussi **lire** la valeur des secrets si l'identité qu'il utilise en a le droit ; donnez-lui un rôle limité au strict nécessaire.
+- **Agent Vault, le proxy pour agents** : l'agent envoie ses requêtes **sans clé**, un intermédiaire ajoute la vraie clé **au dernier moment**, sur le chemin vers le service. L'agent ne l'a jamais en mémoire. Agent Vault n'ajoute la clé que pour les services autorisés, pendant des sessions limitées dans le temps et révocables, et garde un journal des sessions. Il remplace l'ancien *Agent Proxy*, déprécié depuis (état en décembre 2026) : si vous lisez un tutoriel qui parle d'Agent Proxy, cherchez son équivalent Agent Vault dans la documentation officielle.
 
 ![Le proxy de secrets : l'agent IA envoie une requête vers une API sans clé ; un proxy placé entre l'agent et Internet récupère la vraie clé dans le coffre-fort et l'ajoute à la requête ; le service reçoit la requête avec la clé et répond ; l'agent n'a jamais vu la clé, il ne peut donc ni l'afficher ni la divulguer](images/secrets-agents-ia-openbao-infisical/schema-proxy-secrets.svg){ loading=lazy }
 /// caption
@@ -172,7 +172,7 @@ Avec un proxy de secrets, la clé est ajoutée sur le chemin : l'agent ne la voi
 ///
 
 !!! info "Analogie"
-    C'est comme un **coursier** qui dépose un colis à l'accueil d'un immeuble sécurisé. Le coursier n'a pas le badge ; c'est le **gardien** qui badge et monte le colis. Le coursier fait son travail sans jamais avoir eu le badge en main.
+    C'est comme un **coursier** qui dépose un colis à l'accueil d'un immeuble sécurisé. Le coursier n'a pas le badge ; c'est le **gardien** qui badge et monte le colis. Le coursier fait son travail sans jamais avoir eu le badge en main. Mais le gardien monte tous les colis qu'on lui confie : d'où l'intérêt de limiter à quels étages (quels services) il accepte d'aller.
 
 ## Comment un agent utilise un secret sans le voir
 
@@ -199,12 +199,12 @@ L'agent manipule le nom du secret ; seule l'application en lit la valeur.
 
 Trois techniques reviennent souvent :
 
-- **Le tuyau direct.** L'agent enchaîne deux commandes : la première génère un mot de passe, la seconde le range dans le coffre. La valeur passe de l'une à l'autre par un « tuyau » (*pipe*) sans jamais s'afficher à l'écran.
+- **Le tuyau direct.** L'agent enchaîne deux commandes : la première génère un mot de passe, la seconde le range dans le coffre. La valeur passe de l'une à l'autre par un « tuyau » (*pipe*) sans s'afficher à l'écran, donc sans arriver dans la conversation de l'agent.
 - **L'injection au démarrage.** L'application est lancée par le coffre (`infisical run -- …`) ou par un petit programme compagnon (l'*agent OpenBao*) qui lui remet ses secrets au démarrage, en mémoire.
 - **Le proxy.** Pour les appels d'API, un intermédiaire ajoute la clé aux requêtes de l'agent (Agent Vault d'Infisical). L'agent n'est pas lancé avec les secrets : il ne fait qu'envoyer ses requêtes à travers le proxy.
 
 !!! tip "Le meilleur verrou : écrire sans pouvoir lire"
-    Avec OpenBao, on peut donner à l'identité de l'agent le droit de **créer et modifier** un secret, mais **pas de le lire**. L'application, elle, a une autre identité qui peut **seulement lire**. Même si l'agent était manipulé, le coffre refuserait de lui montrer la valeur.
+    Avec OpenBao, on peut donner à l'identité de l'agent le droit de **créer et modifier** un secret, mais **pas de le lire**. L'application, elle, a une autre identité qui peut **seulement lire**. Même si l'agent était manipulé, le coffre refuserait de lui montrer la valeur… à condition que l'agent ne puisse pas mettre la main sur l'identité de l'application (voir [Les limites à connaître](#les-limites-a-connaitre)). C'est ce réglage des droits, et non la bonne volonté de l'agent, qui protège le secret : un tuyau évite d'afficher la valeur, mais un agent qui a le droit de lire pourrait toujours l'afficher.
 
 ## Scénario : l'agent met en ligne la base de données d'un site
 
@@ -232,7 +232,7 @@ Voici ce que fait l'agent, étape par étape.
 
     L'écran affiche seulement que le secret a été créé.
 
-2. **Il crée la base et son utilisateur** en passant le mot de passe de la même façon, par tuyau, sans l'afficher.
+2. **Il crée la base et son utilisateur** en passant le même mot de passe à PostgreSQL, par tuyau, sans l'afficher. En pratique, il le fait dans la même chaîne de commandes que l'étape 1 (un tuyau peut alimenter deux commandes à la fois), car son identité n'a pas le droit de relire le secret dans le coffre. OpenBao sait aussi gérer lui-même le mot de passe d'un utilisateur de base de données, sans que l'agent y touche.
 
 3. **Il configure le site par référence.** Dans la configuration, il n'écrit pas le mot de passe mais **où le trouver** : `secret/gite/base`, champ `mot_de_passe`.
 
@@ -243,7 +243,7 @@ Voici ce que fait l'agent, étape par étape.
 6. **Il rend compte à Sophie** : « Base créée, mot de passe de 32 caractères rangé dans `secret/gite/base`, le site s'y connecte. Personne ne l'a vu. »
 
 !!! example "Et si Sophie a besoin du mot de passe un jour ?"
-    Elle peut l'afficher elle-même dans l'interface du coffre, avec son propre compte administrateur. L'accès sera noté dans le journal d'audit. Mais dans la plupart des cas, elle n'en aura **jamais** besoin : si le mot de passe doit changer, elle demande à l'agent de le **renouveler** dans le coffre, et le site récupère la nouvelle valeur.
+    Elle peut l'afficher elle-même dans l'interface du coffre, avec son propre compte administrateur. L'accès sera noté dans le journal d'audit. Mais dans la plupart des cas, elle n'en aura **jamais** besoin : si le mot de passe doit changer, elle demande à l'agent de le **renouveler** (dans la base de données **et** dans le coffre, en même temps), et le site récupère la nouvelle valeur à son prochain démarrage, ou automatiquement s'il est servi par l'agent OpenBao.
 
 Avec Infisical, le scénario est le même : l'agent crée le secret via la CLI ou le serveur MCP d'Infisical, et le site est lancé avec `infisical run -- <commande de démarrage>`.
 
@@ -255,14 +255,15 @@ Avec Infisical, le scénario est le même : l'agent crée le secret via la CLI o
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
 - « Un coffre-fort de secrets, ce n'est pas magique. Voici ses limites. »
-Message clé : un agent qui peut exécuter des commandes pourrait techniquement lire un secret ; on combine coffre, droits minimaux, proxy et règles de permission.
+Message clé : un agent qui peut exécuter des commandes pourrait techniquement lire un secret, et un agent qui ne voit pas une clé peut quand même s'en servir ; on combine coffre, droits minimaux, proxy et règles de permission.
 -->
 
 Un coffre-fort de secrets réduit énormément les risques, mais il ne fait pas de miracles :
 
-- **Un agent qui exécute des commandes sur la même machine que l'application** pourrait, en théorie, lire une variable d'environnement ou un fichier de configuration. D'où l'intérêt du **proxy** (l'agent n'a jamais la clé) et des **identités séparées** (l'agent ne peut pas lire).
+- **Un agent qui exécute des commandes sur la même machine que l'application** pourrait lire une variable d'environnement, un fichier de configuration ou le jeton d'identité de l'application (et donc lire le secret avec ses droits). D'où l'intérêt du **proxy** (l'agent n'a jamais la clé), des **identités séparées** (l'agent ne peut pas lire) et, idéalement, de faire tourner l'agent sous un autre compte utilisateur ou sur une autre machine que l'application.
+- **Ne pas voir une clé ne veut pas dire ne pas pouvoir s'en servir.** Avec un proxy, un agent manipulé (par exemple par une injection de prompt) peut toujours envoyer des requêtes avec la clé, même s'il ne la connaît pas. Limitez donc ce que la clé permet (droits minimaux, plafond de dépense) et les services auxquels le proxy l'ajoute.
 - **Les agents avec harness ont des règles de permission** : on peut leur interdire de lire certains fichiers (comme les fichiers `.env`) ou d'exécuter certaines commandes. Il faut les configurer.
-- **Le coffre lui-même devient précieux** : son accès administrateur doit être protégé (double authentification, sauvegarde de la clé de déverrouillage).
+- **Le coffre lui-même devient précieux** : son accès administrateur doit être protégé (double authentification, clés de déverrouillage rangées en lieu sûr) et le coffre doit être **sauvegardé** : si vous le perdez, vous perdez tous les secrets qu'il contient.
 - **Les secrets déjà exposés** (collés dans un chat, commités sur GitHub) doivent être **changés** : le coffre ne protège que ce qui y est rangé.
 
 ## Les bonnes pratiques
@@ -290,7 +291,7 @@ Message clé : HashiCorp Vault, Bitwarden Secrets Manager, 1Password, Doppler et
 
 | Outil | Type | Pour qui |
 |---|---|---|
-| **HashiCorp Vault** | Coffre-fort de référence, licence non open source depuis 2023 | Entreprises déjà équipées |
+| **HashiCorp Vault** | Coffre-fort de référence (HashiCorp appartient à IBM depuis 2025), licence non open source depuis 2023 | Entreprises déjà équipées |
 | **Bitwarden Secrets Manager** | Gestionnaire de secrets pour machines, de l'éditeur de Bitwarden | Ceux qui utilisent déjà Bitwarden |
 | **1Password** (avec sa CLI `op` et ses intégrations pour agents) | Gestionnaire de mots de passe qui sait aussi injecter des secrets dans les programmes | Particuliers et équipes déjà sur 1Password |
 | **Doppler** | Service en ligne de gestion de secrets pour développeurs | Équipes de développement |
@@ -323,13 +324,13 @@ Coffre-fort de secrets (secrets manager)
 :   Logiciel qui stocke les secrets chiffrés, contrôle qui peut les lire ou les écrire et note chaque accès.
 
 OpenBao
-:   Coffre-fort de secrets open source, fork communautaire de HashiCorp Vault géré sous l'égide de la Linux Foundation.
+:   Coffre-fort de secrets open source, fork communautaire de HashiCorp Vault géré sous l'égide de la Linux Foundation (OpenSSF).
 
 Infisical
 :   Gestionnaire de secrets open source, en ligne ou auto-hébergé, avec serveur MCP et proxy pour agents IA.
 
 Variable d'environnement
-:   Valeur transmise à un programme au moment de son lancement, sans l'écrire dans un fichier.
+:   Valeur transmise à un programme au moment de son lancement, sans l'écrire dans un fichier. Le programme, et souvent d'autres programmes du même utilisateur, peuvent la lire.
 
 Proxy
 :   Intermédiaire placé entre un programme et Internet, qui peut modifier les requêtes au passage (par exemple y ajouter une clé).
@@ -346,7 +347,7 @@ Journal d'audit
 Pipe (tuyau)
 :   Enchaînement de deux commandes où le résultat de la première est transmis directement à la seconde, sans s'afficher.
 
-Retrouvez tous les termes de la formation dans [le glossaire complet](glossaire-ia.md).
+Retrouvez les principaux termes de la formation dans [le glossaire complet](glossaire-ia.md).
 
 ## Questions de révision
 
@@ -358,10 +359,10 @@ Retrouvez tous les termes de la formation dans [le glossaire complet](glossaire-
 
 ??? success "Corrigé"
     1. Par exemple : un mot de passe de base de données, une clé API (OpenAI, Stripe…), un jeton d'accès GitHub, une clé SSH, un certificat.
-    2. Il reste dans **l'historique** du fournisseur ; il peut être **recopié** par l'agent dans des fichiers, des journaux ou GitHub ; il peut être **volé par injection de prompt** ; il faut alors le changer partout.
+    2. Deux raisons parmi celles-ci : il reste dans **l'historique** du fournisseur ; il peut être **recopié** par l'agent dans des fichiers, des journaux ou GitHub ; il peut être **volé par injection de prompt** ; il faut alors le considérer comme compromis et le changer partout.
     3. C'est un logiciel qui stocke les secrets **chiffrés**, contrôle **qui** peut les lire ou les écrire, note chaque accès et sait générer ou renouveler des secrets. Il est fait pour des **programmes et des agents** (CLI, API, MCP), alors qu'un gestionnaire de mots de passe est fait pour des **humains** qui se connectent à des sites.
-    4. Il **génère** le mot de passe directement dans le coffre (par un tuyau, sans l'afficher), écrit dans la configuration seulement le **nom** du secret, et l'application, avec sa propre identité en lecture seule, récupère la valeur au démarrage.
-    5. L'agent envoie ses requêtes **sans clé** ; le proxy, placé entre l'agent et Internet, récupère la vraie clé dans le coffre et l'**ajoute à la requête** au passage. L'agent ne l'a jamais en main, il ne peut donc ni l'afficher ni la divulguer.
+    4. Il **génère** le mot de passe directement dans le coffre (par un tuyau, sans l'afficher), écrit dans la configuration seulement le **nom** du secret, et l'application, avec sa propre identité en lecture seule, récupère la valeur au démarrage. L'identité de l'agent, elle, peut écrire mais pas lire ce secret.
+    5. L'agent envoie ses requêtes **sans clé** ; le proxy, placé entre l'agent et Internet, récupère la vraie clé dans le coffre et l'**ajoute à la requête** au passage. L'agent ne l'a jamais en main, il ne peut donc ni l'afficher ni la divulguer. Il peut en revanche toujours s'en **servir** à travers le proxy : il faut donc limiter les services autorisés et les droits de la clé.
 
 ## Ressources
 
