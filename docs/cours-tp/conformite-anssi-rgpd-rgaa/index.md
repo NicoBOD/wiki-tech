@@ -38,6 +38,10 @@ status: publié
 | Matériel | Un navigateur, un éditeur de texte, un accès à Internet |
 | Dernière mise à jour | 2026-12-16 |
 
+[:material-file-pdf-box: Télécharger le cours complet en PDF (90 pages · 1,3 Mo)](fichiers/conformite-anssi-rgpd-rgaa.pdf){ .md-button .md-button--primary download="conformite-anssi-rgpd-rgaa.pdf" }
+
+*Support complet hors ligne : cours, exercices, corrigés dépliés, schémas et fichiers d'exercice en annexe.*
+
 ---
 
 ## Objectifs du parcours

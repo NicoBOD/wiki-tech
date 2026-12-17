@@ -77,6 +77,8 @@ Tous les TP se déroulent dans un **laboratoire virtuel** : les captures d'écra
 
     [:octicons-arrow-right-24: Commencer le parcours](conformite-anssi-rgpd-rgaa/index.md)
 
+    [:material-file-pdf-box: Télécharger le cours en PDF (90 pages)](conformite-anssi-rgpd-rgaa/fichiers/conformite-anssi-rgpd-rgaa.pdf){ download="conformite-anssi-rgpd-rgaa.pdf" }
+
 </div>
 
 ## Autres cours et TP du wiki
