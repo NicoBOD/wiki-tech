@@ -6061,7 +6061,7 @@
 </code></pre></div>
 <hr />
 <h2 id="2-politique-de-mots-de-passe-anssi-nist-fgpp-et-rotation-des-secrets">2. Politique de mots de passe (ANSSI / NIST), FGPP et rotation des secrets<a class="headerlink" href="#2-politique-de-mots-de-passe-anssi-nist-fgpp-et-rotation-des-secrets" title="Permanent link">&para;</a></h2>
-<p>Les référentiels actuels (<strong>ANSSI</strong>, <strong>NIST SP 800-63B</strong>) privilégient des <strong>phrases de passe longues</strong> plutôt que des changements périodiques forcés tous les 90 jours, qui conduisent les utilisateurs à des variantes prévisibles (<code>Soleil2025!</code>, <code>Soleil2026!</code>).</p>
+<p>Les référentiels actuels (<strong>ANSSI</strong>, <strong>NIST SP 800-63B</strong>) privilégient des <strong>phrases de passe longues</strong> plutôt que des changements périodiques forcés tous les 90 jours, qui conduisent les utilisateurs à des variantes prévisibles (<code>Soleil1!</code>, <code>Soleil2!</code>).</p>
 <p>🪟 <strong>Sur <code>SRV-DC-01</code></strong> :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c"># 1. Politique par défaut du domaine : 14 caractères min., pas d'expiration forcée, verrouillage après 5 échecs</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">Set-ADDefaultDomainPasswordPolicy</span> <span class="n">-Identity</span> <span class="s1">'ad.bodaine.fr'</span> <span class="p">`</span>

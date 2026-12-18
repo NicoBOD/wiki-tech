@@ -6277,7 +6277,7 @@
 </div>
 <div class="admonition danger">
 <p class="admonition-title">Uniquement dans le laboratoire du parcours</p>
-<p>Ces outils ne doivent être utilisés que sur les VM du parcours, dont vous êtes propriétaire, sur le réseau virtuel isolé <code>192.168.20.0/24</code>. Ne les lancez jamais sur un réseau réel sans autorisation écrite. L'objectif est de comprendre le risque afin de le supprimer dans la partie 5.</p>
+<p>Ces outils ne doivent être utilisés que sur les VM du parcours, sur le réseau virtuel isolé <code>192.168.20.0/24</code>. Ne jamais les lancer sur un réseau réel sans autorisation écrite. L'objectif est de comprendre le risque afin de le supprimer dans la partie 5.</p>
 </div>
 <h2 id="1-preparer-le-scenario">1. Préparer le scénario<a class="headerlink" href="#1-preparer-le-scenario" title="Permanent link">&para;</a></h2>
 <h3 id="11-machines-et-prerequis">1.1 Machines et prérequis<a class="headerlink" href="#11-machines-et-prerequis" title="Permanent link">&para;</a></h3>
@@ -6297,7 +6297,7 @@
 </tr>
 <tr>
 <td><code>PC01</code></td>
-<td style="text-align: right;"><code>192.168.20.20</code></td>
+<td style="text-align: right;"><code>192.168.20.100</code> (DHCP <code>192.168.20.100–199</code>)</td>
 <td>Poste Windows 11 joint au domaine</td>
 </tr>
 <tr>
@@ -6323,16 +6323,16 @@
 <p>L'interface connectée au LAN est généralement <code>eth0</code> ou <code>enp1s0</code>. Adapter le nom dans les commandes suivantes. Les machines doivent rester sur le même segment : <abbr title="Link-Local Multicast Name Resolution">LLMNR</abbr> et <abbr title="NetBIOS Name Service">NBT-NS</abbr> ne traversent pas les routeurs.</p>
 <h2 id="2-observer-lechec-dns-qui-declenche-le-repli">2. Observer l'échec DNS qui déclenche le repli<a class="headerlink" href="#2-observer-lechec-dns-qui-declenche-le-repli" title="Permanent link">&para;</a></h2>
 <p>Sur <code>PC01</code>, demander un partage dont le nom n'existe volontairement pas :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">Resolve-DnsName</span> <span class="n">SRV-INCONNU</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">Resolve-DnsName</span> <span class="n">SRV-COMPTA</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
 </code></pre></div>
 <p>Le DNS du domaine ne possède aucun enregistrement pour ce nom. Windows utilise alors ses mécanismes de repli locaux : <abbr title="Link-Local Multicast Name Resolution">LLMNR</abbr> sur UDP 5355, éventuellement mDNS sur UDP 5353, puis <abbr title="NetBIOS Name Service">NBT-NS</abbr> sur UDP 137.</p>
 <p>Pour rendre ce fonctionnement visible avant toute réponse, ouvrir sur <code>KALI-01</code> une capture limitée au laboratoire :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-ni<span class="w"> </span>eth0<span class="w"> </span><span class="s1">'udp port 5355 or udp port 5353 or udp port 137'</span>
 </code></pre></div>
 <p>Puis, sur <code>PC01</code> :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">Test-Path</span> <span class="s2">"\\SRV-INCONNU\partage"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">Test-Path</span> <span class="s2">"\\SRV-COMPTA\partage"</span>
 </code></pre></div>
-<p>Arrêter la capture avec <code>Ctrl+C</code>. Les requêtes émises par <code>192.168.20.20</code> montrent que le poste demande à ses voisins s'ils connaissent <code>SRV-INCONNU</code>. Comme ces protocoles n'authentifient pas la réponse, n'importe quelle machine du segment peut prétendre être la destination.</p>
+<p>Arrêter la capture avec <code>Ctrl+C</code>. Les requêtes émises par <code>PC01</code> (par exemple <code>192.168.20.100</code>) montrent que le poste demande à ses voisins s'ils connaissent <code>SRV-COMPTA</code>. Comme ces protocoles n'authentifient pas la réponse, n'importe quelle machine du segment peut prétendre être la destination.</p>
 <h2 id="3-capturer-un-condensat-netntlmv2">3. Capturer un condensat <abbr title="Réponse d'authentification NTLM version 2 échangée sur le réseau">NetNTLMv2</abbr><a class="headerlink" href="#3-capturer-un-condensat-netntlmv2" title="Permanent link">&para;</a></h2>
 <h3 id="31-lancer-responder">3.1 Lancer Responder<a class="headerlink" href="#31-lancer-responder" title="Permanent link">&para;</a></h3>
 <p>Sur <code>KALI-01</code>, vérifier l'installation puis lancer Responder sur la seule interface du LAN :</p>
@@ -6343,13 +6343,13 @@
 <p class="admonition-title">Emplacement d'exécution</p>
 <p>La commande est lancée sur <code>KALI-01</code>, dans le laboratoire. Ne pas copier cette configuration sur la machine hôte ni sur un autre réseau.</p>
 </div>
-<p>Responder écoute les requêtes de secours et répond qu'il est <code>SRV-INCONNU</code>. Il présente ensuite un faux service d'authentification au poste qui cherche le partage.</p>
+<p>Responder écoute les requêtes de secours et répond qu'il est <code>SRV-COMPTA</code>. Il présente ensuite un faux service d'authentification au poste qui cherche le partage.</p>
 <h3 id="32-declencher-lauthentification-depuis-pc01">3.2 Déclencher l'authentification depuis PC01<a class="headerlink" href="#32-declencher-lauthentification-depuis-pc01" title="Permanent link">&para;</a></h3>
 <p>Laisser Responder actif. Sur <code>PC01</code>, ouvrir l'Explorateur de fichiers puis saisir dans la barre d'adresse :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>\\SRV-INCONNU\partage
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>\\SRV-COMPTA\partage
 </code></pre></div>
 <p>Il est également possible d'utiliser PowerShell :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">Test-Path</span> <span class="s2">"\\SRV-INCONNU\partage"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">Test-Path</span> <span class="s2">"\\SRV-COMPTA\partage"</span>
 </code></pre></div>
 <p>Revenir immédiatement sur <code>KALI-01</code>. Responder doit afficher :</p>
 <ul>
@@ -6358,8 +6358,13 @@
 <li>le compte <code>Administrateur</code> et le domaine <code>BODAINE</code> ;</li>
 <li>un condensat <strong><abbr title="Réponse d'authentification NTLM version 2 échangée sur le réseau">NetNTLMv2</abbr></strong>, reconnaissable à ses champs séparés par <code>::</code> et <code>:</code>.</li>
 </ul>
+<figure>
 <p><img alt="Capture NetNTLMv2 affichée par Responder" loading="lazy" src="../images/p03-responder-capture.png" /></p>
-<p>Copier la ligne complète du condensat dans <code>/home/kali/hash-netntlmv2.txt</code>, sur une seule ligne. Vérifier qu'elle ne contient ni horodatage, ni texte de journal, ni retour à la ligne intermédiaire.</p>
+<figcaption>
+<p>Journal de laboratoire montrant une requête sur le nom inexistant SRV-COMPTA émise depuis PC01 (192.168.20.100) et le condensat capturé.</p>
+</figcaption>
+</figure>
+<p>Le condensat est enregistré automatiquement dans <code>/usr/share/responder/logs/</code> (fichier <code>SMB-NTLMv2-SSP-*.txt</code>). Copier la ligne complète du condensat dans <code>~/hash-netntlmv2.txt</code>, sur une seule ligne. Vérifier qu'elle ne contient ni horodatage, ni texte de journal, ni retour à la ligne intermédiaire.</p>
 <div class="admonition note">
 <p class="admonition-title">Ce qui a réellement été capturé</p>
 <p>Il ne s'agit ni du mot de passe, ni du hash NT du compte. <abbr title="Réponse d'authentification NTLM version 2 échangée sur le réseau">NetNTLMv2</abbr> est une réponse à un défi fourni par le faux serveur. Elle ne permet pas de se connecter directement, mais elle peut être comparée hors ligne à des réponses calculées à partir de mots de passe candidats.</p>
@@ -6374,15 +6379,15 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo<span class="w"> </span>gzip<span class="w"> </span>-dk<span class="w"> </span>/usr/share/wordlists/rockyou.txt.gz
 </code></pre></div>
 <p>Vérifier que le condensat tient sur une ligne :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>wc<span class="w"> </span>-l<span class="w"> </span>/home/kali/hash-netntlmv2.txt
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>wc<span class="w"> </span>-l<span class="w"> </span>~/hash-netntlmv2.txt
 </code></pre></div>
 <p>Le résultat attendu est <code>1</code>.</p>
 <h3 id="42-utiliser-le-mode-netntlmv2-de-hashcat">4.2 Utiliser le mode <abbr title="Réponse d'authentification NTLM version 2 échangée sur le réseau">NetNTLMv2</abbr> de Hashcat<a class="headerlink" href="#42-utiliser-le-mode-netntlmv2-de-hashcat" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>hashcat<span class="w"> </span>-m<span class="w"> </span><span class="m">5600</span><span class="w"> </span>/home/kali/hash-netntlmv2.txt<span class="w"> </span>/usr/share/wordlists/rockyou.txt
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>hashcat<span class="w"> </span>-m<span class="w"> </span><span class="m">5600</span><span class="w"> </span>~/hash-netntlmv2.txt<span class="w"> </span>/usr/share/wordlists/rockyou.txt
 </code></pre></div>
 <p>Le mode <code>5600</code> correspond à <strong><abbr title="Réponse d'authentification NTLM version 2 échangée sur le réseau">NetNTLMv2</abbr></strong>. Hashcat calcule localement la réponse associée à chaque candidat et la compare au condensat capturé. Aucune tentative de connexion n'est envoyée au contrôleur de domaine : il n'y a donc ni verrouillage du compte ni événement <code>4625</code> pendant cette recherche.</p>
 <p>Lorsque le mot de passe est trouvé, l'afficher sans relancer tout le calcul :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>hashcat<span class="w"> </span>-m<span class="w"> </span><span class="m">5600</span><span class="w"> </span>/home/kali/hash-netntlmv2.txt<span class="w"> </span>--show
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>hashcat<span class="w"> </span>-m<span class="w"> </span><span class="m">5600</span><span class="w"> </span>~/hash-netntlmv2.txt<span class="w"> </span>--show
 </code></pre></div>
 <p>Le résultat attendu dans ce laboratoire est <code>P@ssword1</code>. Cette récupération rapide ne signifie pas que <abbr title="Réponse d'authentification NTLM version 2 échangée sur le réseau">NetNTLMv2</abbr> est toujours cassable : elle démontre qu'un condensat capturé associé à un mot de passe faible compromet le compte sans toucher au <abbr title="Domain Controller — contrôleur de domaine">DC</abbr>.</p>
 <h2 id="5-verifier-les-droits-obtenus">5. Vérifier les droits obtenus<a class="headerlink" href="#5-verifier-les-droits-obtenus" title="Permanent link">&para;</a></h2>
@@ -6418,7 +6423,7 @@
 <li>les événements d'authentification correspondants sur le <abbr title="Domain Controller — contrôleur de domaine">DC</abbr>.</li>
 </ul>
 <p>Supprimer ensuite la copie en clair du condensat de la machine Kali :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>shred<span class="w"> </span>-u<span class="w"> </span>/home/kali/hash-netntlmv2.txt
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>shred<span class="w"> </span>-u<span class="w"> </span>~/hash-netntlmv2.txt
 </code></pre></div>
 <p>Fermer toutes les sessions d'audit. Ne pas changer le mot de passe à cette étape : il sera remplacé selon une méthode encadrée dans la partie 6. La partie 5 commence par la suppression du vecteur réseau qui a permis la capture.</p>
 <h2 id="7-verifier-les-acquis">7. Vérifier les acquis<a class="headerlink" href="#7-verifier-les-acquis" title="Permanent link">&para;</a></h2>

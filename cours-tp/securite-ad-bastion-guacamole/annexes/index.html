@@ -5963,8 +5963,8 @@
 <td>Autoriser</td>
 <td><code>172.16.20.10</code></td>
 <td><code>192.168.20.10</code> (<code>SRV-DC-01</code>)</td>
-<td><code>TCP 389</code> / <code>636</code></td>
-<td>Authentification LDAP / LDAPS Active Directory</td>
+<td><code>TCP 636</code></td>
+<td>Authentification LDAPS chiffrée Active Directory</td>
 </tr>
 <tr>
 <td><strong>DMZ</strong></td>
@@ -6152,14 +6152,24 @@
 <td>Vérifier <code>ipconfig /all</code> : le serveur DNS doit être uniquement <code>192.168.20.10</code>. Désactiver le DHCP de l'hyperviseur sur le LAN.</td>
 </tr>
 <tr>
-<td>Responder ne capture rien en partie 3</td>
+<td>Aucune trame observée en partie 3 depuis <code>KALI-01</code></td>
 <td>Mauvaise interface réseau (<code>-I</code>), pare-feu local ou <code>PC01</code> résout un nom existant</td>
-<td>Vérifier l'interface avec <code>ip -br a</code> (<code>eth0</code> ou <code>enp1s0</code>) et tester un chemin UNC inexistant (<code>\\SRV-INCONNU\partage</code>).</td>
+<td>Vérifier l'interface avec <code>ip -br a</code> (<code>eth0</code> ou <code>enp1s0</code>) et tester un chemin UNC inexistant (<code>\\SRV-COMPTA\partage</code>).</td>
 </tr>
 <tr>
-<td><code>Windows LAPS</code> ne stocke pas le mot de passe de <code>PC01</code></td>
-<td><code>PC01</code> est encore dans <code>CN=Computers</code> au lieu de <code>OU=Postes,OU=Ecole_BODAINE</code></td>
-<td>Déplacer l'objet ordinateur <code>PC01</code> dans <code>OU=Postes</code>, puis lancer <code>gpupdate /force</code> sur <code>PC01</code> et consulter le journal <code>Microsoft-Windows-LAPS/Operational</code>.</td>
+<td>Option DHCP 001 (désactivation NetBIOS) ignorée par Windows 11</td>
+<td>Option créée dans la classe <code>Options Microsoft</code> au lieu de <code>Options Microsoft Windows 2000</code></td>
+<td>Windows 11 envoie la classe vendeur <code>MSFT 5.0</code> : créer l'option <code>001</code> (valeur <code>0x2</code>) dans <strong>Options Microsoft Windows 2000</strong>, puis exécuter <code>ipconfig /renew</code> sur <code>PC01</code> et vérifier <code>NetBIOS sur Tcpip : Désactivé</code>.</td>
+</tr>
+<tr>
+<td><code>Windows LAPS</code> ne stocke pas le mot de passe ou journalise l'événement <code>10060</code></td>
+<td><code>PC01</code> encore dans <code>CN=Computers</code> ou <code>BackupDirectory</code> réglé sur <code>1</code> (Entra ID) au lieu de <code>2</code> (Active Directory)</td>
+<td>Déplacer <code>PC01</code> dans <code>OU=Postes</code>, vérifier que la GPO configure <code>BackupDirectory = 2</code> (Active Directory), lancer <code>gpupdate /force</code> sur <code>PC01</code> et vérifier le journal <code>Microsoft-Windows-LAPS/Operational</code>.</td>
+</tr>
+<tr>
+<td>Échec d'authentification AD dans Guacamole (<code>Stronger authentication required</code> ou erreur SSL)</td>
+<td>Windows Server 2025 impose LDAP signé/TLS (refuse le bind simple TCP 389) ou certificat LDAPS signé en SHA-1 / non présent dans <code>cacerts</code> Java</td>
+<td>Activer <strong>LDAPS sur TCP 636</strong> avec un certificat <strong>SHA-256</strong> (importé dans <code>Cert:\LocalMachine\Root</code> sur le DC), ouvrir TCP 636 dans le pare-feu Windows pour <code>172.16.20.10</code> et importer ce certificat dans le <em>truststore</em> Java (<code>cacerts</code>) du conteneur Guacamole.</td>
 </tr>
 <tr>
 <td>Erreur <code>502 Bad Gateway</code> sur <code>https://bastion.ad.bodaine.fr</code></td>
@@ -6172,14 +6182,14 @@
 <td>Dans les paramètres de connexion RDP, sélectionner <strong>NLA</strong> et cocher <strong>Ignorer le certificat du serveur</strong> en environnement de lab (ou importer la CA interne).</td>
 </tr>
 <tr>
-<td>Aucune vidéo rejouable dans <em>Historique</em></td>
+<td>Aucune vidéo consultable dans <em>Historique</em></td>
 <td>Dossier <code>/record</code> non monté dans les deux conteneurs (<code>guacd</code> et <code>guacamole</code>) ou droits d'écriture insuffisants</td>
 <td>Vérifier le montage <code>./recordings:/record:rw</code> sur <code>guacd</code> <strong>et</strong> <code>./recordings:/record:ro</code> sur <code>guacamole</code> avec <code>RECORDING_SEARCH_PATH=/record</code> et <code>chown 1000:1001 /opt/guacamole/recordings</code>.</td>
 </tr>
 <tr>
-<td>Tunnel WireGuard actif mais <code>https://172.16.20.10</code> inaccessible</td>
-<td>Route <code>AllowedIPs</code> incomplète côté client ou règle pare-feu manquante sur l'onglet WireGuard de pfSense</td>
-<td>Vérifier <code>AllowedIPs = 10.10.20.0/24, 172.16.20.0/24</code> sur le client et la règle <code>Pass TCP 10.10.20.2/32 → 172.16.20.10:443</code> dans <code>FW-BODAINE</code>.</td>
+<td>Tunnel WireGuard actif mais <code>https://172.16.20.10</code> inaccessible (ou pas de <em>handshake</em> sur WAN de lab)</td>
+<td>Route <code>AllowedIPs</code> incomplète, règle pare-feu manquante sur <code>WG_PRESTA</code>, ou option <code>reply-to</code> active sur un WAN de lab dans le même sous-réseau</td>
+<td>Vérifier <code>AllowedIPs = 172.16.20.10/32, 10.10.20.0/24</code> sur le client, la règle <code>Pass TCP 10.10.20.2/32 → 172.16.20.10:443</code> dans <code>FW-BODAINE</code>, et cocher <strong>Disable reply-to</strong> sur la règle WAN <code>UDP 51820</code> si le client externe est sur le même sous-réseau WAN que <code>FW-BODAINE</code>.</td>
 </tr>
 </tbody>
 </table>
