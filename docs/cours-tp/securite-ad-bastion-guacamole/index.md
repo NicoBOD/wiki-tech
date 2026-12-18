@@ -101,7 +101,7 @@ Architecture complète du lab : pare-feu pfSense (FW-BODAINE) reliant le WAN (19
 | Serveur métier | `SRV-METIER-01` | Données Scolarité/RH, SSH | LAN | `192.168.20.20/24` | `192.168.20.254` / `192.168.20.10` | Debian 13.7 |
 | Poste utilisateur | `PC01` | Poste membre du domaine | LAN | DHCP (`192.168.20.100–199`) | `192.168.20.254` / `192.168.20.10` | Windows 11 Professionnel |
 | Poste offensif | `KALI-01` | Audit LLMNR/NetNTLMv2 puis simulation client VPN | LAN (P3–P5), WAN (P9) | `192.168.20.50/24` (LAN) · `10.10.20.2/32` (VPN) | `192.168.20.254` / `192.168.20.10` | Kali Linux 2025.3 |
-| Bastion | `SRV-BASTION-01` | Apache Guacamole 1.6.0 (Docker) + Nginx HTTPS | DMZ | `172.16.20.10/24` | `172.16.20.254` / `192.168.20.10` | Debian 13.7 |
+| Bastion | `SRV-BASTION-01` | Apache Guacamole 1.6.0 (Docker) + Nginx HTTPS | DMZ | `172.16.20.10/24` | `172.16.20.254` / `172.16.20.254` (relais DNS pfSense) | Debian 13.7 |
 
 !!! warning "Désactiver le DHCP de l'hyperviseur sur le LAN et la DMZ"
     Sur le réseau **LAN** (`192.168.20.0/24`), seul **`SRV-DC-01`** doit distribuer des adresses DHCP. Si l'hyperviseur garde un serveur DHCP actif sur ce réseau virtuel, les postes risquent de recevoir une mauvaise passerelle ou un mauvais serveur DNS et ne pourront pas joindre le domaine `ad.bodaine.fr`.
