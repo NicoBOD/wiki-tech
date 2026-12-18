@@ -243,6 +243,11 @@ Sortie attendue : `HTTP/2 200` servi par `nginx`.
 | 3 | Pass | TCP | `172.16.20.10` | `192.168.20.20` | `22` | Bastion DMZ vers `SRV-METIER-01` SSH |
 | 4 | **Block** (Log) | Any | `DMZ subnets` | `LAN subnets` | `*` | Bloquer tout autre flux DMZ → LAN |
 
+![Règles pare-feu strictes sur l'interface DMZ dans pfSense CE 2.9.2](images/p08-pfsense-regles-dmz.png){ loading=lazy }
+/// caption
+Règles pare-feu DMZ sur `FW-BODAINE` : seuls les flux explicites depuis `172.16.20.10` vers `SRV-DC-01` (RDP/LDAPS) et `SRV-METIER-01` (SSH) sont autorisés avant la règle de blocage vers le LAN.
+///
+
 !!! tip "Vérifier les ports autorisés et bloqués depuis `SRV-BASTION-01`"
     Depuis `SRV-BASTION-01`, tester que `192.168.20.10:3389` et `192.168.20.20:22` répondent, tandis que `192.168.20.10:445` (SMB) est bien bloqué par pfSense.
 
@@ -266,6 +271,16 @@ Sortie attendue : `HTTP/2 200` servi par `nginx`.
   - Chemin d'enregistrement : **`/record/${HISTORY_UUID}`** ;
   - Nom d'enregistrement : **`${GUAC_USERNAME}-${GUAC_DATE}-${GUAC_TIME}`** ;
   - Cocher **Créer automatiquement le chemin d'enregistrement** et **Inclure les événements clés**.
+
+![Paramètres réseau et sécurité NLA de la connexion RDP SRV-DC-01 dans Guacamole](images/p08-guacamole-connexion-rdp.png){ loading=lazy }
+/// caption
+Configuration réseau et sécurité RDP dans Apache Guacamole 1.6.0 : adresse `192.168.20.10:3389`, mode `NLA (Network Level Authentication)` et case *Ignorer le certificat du serveur* cochée en environnement de laboratoire.
+///
+
+![Paramètres d'enregistrement d'écran avec /record/${HISTORY_UUID} dans Guacamole](images/p08-guacamole-enregistrement-params.png){ loading=lazy }
+/// caption
+Paramétrage de l'enregistrement d'écran dans Guacamole : chemin `/record/${HISTORY_UUID}`, création automatique du dossier et capture des événements clavier.
+///
 
 ### Connexion 2 — `SRV-METIER-01 (SSH Admin)`
 

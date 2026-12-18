@@ -103,6 +103,11 @@ $x.HealthcheckData.RiskRules.HealthcheckRiskRule |
 
 ### Synthèse des 12 règles valorisées à l'état initial
 
+![Matrice de risques PingCastle 4.1.3 sur le domaine ad.bodaine.fr](images/p04-pingcastle-constats.png){ loading=lazy }
+/// caption
+Matrice des domaines de risque PingCastle 4.1.3 avant durcissement : les cases orange et jaunes guident directement l'ordre de priorité des remédiations (chaque intitulé est cliquable dans le rapport HTML).
+///
+
 | Catégorie | Règle PingCastle | Points | Constat sur `ad.bodaine.fr` | Partie de remédiation |
 |---|---|---:|---|---|
 | **Anomalies** (`45/100`) | `A-LAPS-Not-Installed` | +15 | Aucune gestion centralisée des mots de passe administrateurs locaux | Partie 6 (Windows LAPS) |

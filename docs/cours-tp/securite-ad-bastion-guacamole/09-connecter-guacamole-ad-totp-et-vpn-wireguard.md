@@ -75,6 +75,11 @@ Test-NetConnection 127.0.0.1 -Port 636 | Select-Object TcpTestSucceeded
 2. Saisir exactement **`GG_Prestataires`** (même casse que le groupe Active Directory !).
 3. Dans la section **Connexions**, cocher **`SRV-DC-01 (RDP Admin)`** et **`SRV-METIER-01 (SSH Admin)`**, ne cocher **aucun** privilège d'administration Guacamole, puis cliquer sur **Enregistrer**.
 
+![Configuration du groupe miroir GG_Prestataires dans Apache Guacamole 1.6.0](images/p09-guacamole-groupes-ad.png){ loading=lazy }
+/// caption
+Groupe miroir `GG_Prestataires` dans Apache Guacamole 1.6.0 : nom identique au groupe Active Directory, MFA TOTP conservé actif et aucune permission d'administration cochée (seules les connexions autorisées sont cochées plus bas).
+///
+
 ### Importer le certificat LDAPS dans le magasin Java et activer LDAP + TOTP
 
 🏰 **Sur `SRV-BASTION-01`**, récupérer le certificat `dc01-ldaps.cer` (converti en PEM avec `openssl x509 -inform DER -in dc01-ldaps.cer -outform PEM -out /opt/guacamole/certs/dc01-ldaps.crt`), l'importer dans une copie du magasin `cacerts` Java de Guacamole :
@@ -188,6 +193,16 @@ Pour éviter d'exposer le port HTTPS du bastion directement sur Internet, le pre
    - **Public Key** : coller la clé publique générée sur le poste externe (`wg genkey | tee private.key | wg pubkey`) ;
    - **Allowed IPs** : **`10.10.20.2 / 32`** ;
    - **Save Peer**, puis **Apply Changes**.
+
+![Tunnel WireGuard tun_wg0 configuré sur pfSense CE 2.9.2](images/p09-pfsense-wireguard-tunnel.png){ loading=lazy }
+/// caption
+Vue `VPN > WireGuard > Tunnels` sur `FW-BODAINE` : le tunnel `tun_wg0` écoute sur `UDP 51820`, est rattaché à l'interface `WG_PRESTA (opt2)` et référence un pair autorisé.
+///
+
+![Assignation des quatre interfaces WAN, LAN, DMZ et WG_PRESTA dans pfSense](images/p02-pfsense-interfaces.png){ loading=lazy }
+/// caption
+Vue `Interfaces > Assignments` sur `FW-BODAINE` une fois l'interface `WG_PRESTA` assignée au tunnel `tun_wg0` aux côtés de `WAN`, `LAN` et `DMZ`.
+///
 
 ### Appliquer les règles pare-feu strictes (WAN et `WG_PRESTA`)
 
