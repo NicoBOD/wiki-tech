@@ -6090,15 +6090,16 @@
 <div class="admonition warning">
 <p class="admonition-title">Désactiver le DHCP de l'hyperviseur sur le LAN et la DMZ</p>
 <p>Sur le réseau <strong>LAN</strong> (<code>192.168.20.0/24</code>), seul <strong><code>SRV-DC-01</code></strong> doit distribuer des adresses DHCP. Si l'hyperviseur garde un serveur DHCP actif sur ce réseau virtuel, les postes risquent de recevoir une mauvaise passerelle ou un mauvais serveur DNS et ne pourront pas joindre le domaine <code>ad.bodaine.fr</code>.</p>
+<p><strong>Attention sous VMware Workstation</strong> : par convention, le serveur DHCP intégré de VMware (activé par défaut) s'attribue automatiquement la <strong>dernière adresse IP du sous-réseau (<code>.254</code>)</strong>. S'il reste actif sur le LAN ou la DMZ, il provoquera un <strong>conflit d'adresse IP</strong> avec les interfaces de <code>FW-BODAINE</code> (<code>192.168.20.254</code> et <code>172.16.20.254</code>). Voir la <a href="https://techdocs.broadcom.com/fr/fr/vmware-cis/desktop-hypervisors/workstation-pro/25H2/using-vmware-workstation-pro/configuring-network-connections/assigning-ip-addresses-in-host-only-networks-and-nat-configurations/dhcp-conventions-for-assigning-ip-addresses-in-host-only-and-nat-networks.html">documentation officielle Broadcom / VMware Workstation sur les conventions DHCP et NAT</a>.</p>
 </div>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">VMware Workstation</label><label for="__tabbed_1_2">VirtualBox</label><label for="__tabbed_1_3">Proxmox VE</label><label for="__tabbed_1_4">KVM / virt-manager</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Créer deux réseaux dédiés dans <strong>Edit &gt; Virtual Network Editor</strong> (en tant qu'administrateur) :</p>
 <ul>
-<li><strong>WAN</strong> : <strong>VMnet8 (NAT)</strong> existant (noter le sous-réseau et la passerelle NAT, souvent <code>.2</code> ; adapter l'IP WAN de <code>FW-BODAINE</code> si le sous-réseau diffère de <code>192.168.8.0/24</code>).</li>
-<li><strong>LAN</strong> : <strong>VMnet20</strong>, type <strong>Host-only</strong>, sous-réseau <code>192.168.20.0/24</code>, <strong>décocher</strong> <em>Use local DHCP service</em>.</li>
-<li><strong>DMZ</strong> : <strong>VMnet21</strong>, type <strong>Host-only</strong> (ou <em>LAN Segment</em>), sous-réseau <code>172.16.20.0/24</code>, <strong>décocher</strong> <em>Use local DHCP service</em>.</li>
+<li><strong>WAN</strong> : <strong>VMnet8 (NAT)</strong> existant. Sous VMware Workstation, l'interface virtuelle de la machine hôte reçoit <strong><code>.1</code></strong> et la <strong>passerelle NAT est en <code>.2</code></strong> (par exemple <code>192.168.8.2</code>, contrairement à <code>.1</code> sous VirtualBox et QEMU/KVM) ; adapter l'IP WAN et la passerelle de <code>FW-BODAINE</code> si le sous-réseau diffère de <code>192.168.8.0/24</code>.</li>
+<li><strong>LAN</strong> : <strong>VMnet20</strong>, type <strong>Host-only</strong>, sous-réseau <code>192.168.20.0/24</code>, <strong>décocher impérativement</strong> <em>Use local DHCP service</em> (évite à la fois un DHCP concurrent de <code>SRV-DC-01</code> et le conflit d'IP <code>.254</code> avec <code>FW-BODAINE</code>).</li>
+<li><strong>DMZ</strong> : <strong>VMnet21</strong>, type <strong>Host-only</strong> (ou <em>LAN Segment</em>), sous-réseau <code>172.16.20.0/24</code>, <strong>décocher impérativement</strong> <em>Use local DHCP service</em> (évite le conflit d'IP <code>.254</code> avec <code>FW-BODAINE</code>).</li>
 </ul>
 </div>
 <div class="tabbed-block">

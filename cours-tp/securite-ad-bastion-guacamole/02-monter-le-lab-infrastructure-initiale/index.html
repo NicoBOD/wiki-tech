@@ -6233,7 +6233,7 @@
 <td><strong>WAN</strong></td>
 <td>Réseau NAT de sortie</td>
 <td><code>192.168.8.0/24</code> <em>(ou NAT de votre hyperviseur)</em></td>
-<td><code>192.168.8.1</code></td>
+<td><code>192.168.8.1</code> <em>(VirtualBox, QEMU/KVM)</em> · <code>192.168.8.2</code> <em>(VMware Workstation)</em></td>
 <td>Facultatif (IP statique sur <code>FW-BODAINE</code>)</td>
 </tr>
 <tr>
@@ -6257,13 +6257,14 @@
 <div class="tabbed-block">
 <ol>
 <li>Ouvrir <strong>Edit &gt; Virtual Network Editor</strong> puis cliquer sur <strong>Change Settings</strong> (droits administrateur).</li>
-<li>Vérifier le sous-réseau du réseau <strong>VMnet8 (NAT)</strong> (ex. <code>192.168.8.0/24</code>) : il servira de <strong>WAN</strong>.</li>
+<li>Vérifier le sous-réseau et la passerelle du réseau <strong>VMnet8 (NAT)</strong> (bouton <strong>NAT Settings</strong>) : sous VMware Workstation, la machine hôte occupe la première adresse <strong><code>.1</code></strong> et la <strong>passerelle NAT se trouve en <code>.2</code></strong> par défaut (par exemple <code>192.168.8.2</code>, contrairement à <code>.1</code> sous VirtualBox et QEMU/KVM).</li>
 <li>Cliquer sur <strong>Add Network</strong>, choisir <strong>VMnet20</strong> :</li>
 <li>Type : <strong>Host-only</strong> ;</li>
-<li>Cocher <em>Connect a host virtual adapter</em> uniquement si besoin, <strong>décocher</strong> <em>Use local DHCP service</em> ;</li>
+<li>Cocher <em>Connect a host virtual adapter</em> uniquement si besoin, <strong>décocher impérativement</strong> <em>Use local DHCP service</em> : par défaut, le serveur DHCP de VMware prend la dernière adresse du réseau (<strong><code>.254</code></strong>), ce qui entrerait en conflit direct avec l'IP LAN de <code>FW-BODAINE</code> (<code>192.168.20.254</code>) en plus de concurrencer le DHCP de <code>SRV-DC-01</code> ;</li>
 <li>Subnet IP : <code>192.168.20.0</code>, masque <code>255.255.255.0</code>.</li>
-<li>Répéter l'opération pour <strong>VMnet21</strong> (DMZ) : type <strong>Host-only</strong>, <strong>décocher</strong> <em>Use local DHCP service</em>, Subnet IP <code>172.16.20.0</code>, masque <code>255.255.255.0</code>.</li>
+<li>Répéter l'opération pour <strong>VMnet21</strong> (DMZ) : type <strong>Host-only</strong>, <strong>décocher impérativement</strong> <em>Use local DHCP service</em> (pour éviter le conflit sur <code>172.16.20.254</code>), Subnet IP <code>172.16.20.0</code>, masque <code>255.255.255.0</code>.</li>
 </ol>
+<p>Référence : <a href="https://techdocs.broadcom.com/fr/fr/vmware-cis/desktop-hypervisors/workstation-pro/25H2/using-vmware-workstation-pro/configuring-network-connections/assigning-ip-addresses-in-host-only-networks-and-nat-configurations/dhcp-conventions-for-assigning-ip-addresses-in-host-only-and-nat-networks.html">Broadcom / VMware Workstation — Conventions DHCP et NAT pour l'attribution des adresses IP</a>.</p>
 </div>
 <div class="tabbed-block">
 <ol>
@@ -6324,7 +6325,7 @@
 <h3 id="installation-pas-a-pas">Installation pas à pas<a class="headerlink" href="#installation-pas-a-pas" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Accepter la licence (<strong>Accept</strong>), puis sélectionner <strong>Install</strong> (<em>Install pfSense</em>).</li>
-<li><strong>WAN (<code>em0</code>)</strong> : passer <em>Interface Mode</em> sur <strong>STATIC</strong>, saisir <code>192.168.8.250/24</code> (adapter au sous-réseau NAT de votre hyperviseur), passerelle <code>192.168.8.1</code>, DNS <code>1.1.1.1</code>, puis <strong>Continue</strong>.</li>
+<li><strong>WAN (<code>em0</code>)</strong> : passer <em>Interface Mode</em> sur <strong>STATIC</strong>, saisir <code>192.168.8.250/24</code> (adapter au sous-réseau NAT de l'hyperviseur), passerelle <strong><code>192.168.8.1</code></strong> sous VirtualBox / QEMU-KVM ou <strong><code>192.168.8.2</code></strong> sous VMware Workstation (où <code>.1</code> appartient à la machine hôte), DNS <code>1.1.1.1</code>, puis <strong>Continue</strong>.</li>
 <li><strong>LAN (<code>em1</code>)</strong> : <em>Interface Mode</em> <strong>STATIC</strong>, adresse <code>192.168.20.254/24</code>, passer <strong>DHCPD Enabled</strong> sur <strong><code>false</code></strong> (le DHCP du LAN sera porté par <code>SRV-DC-01</code>), puis <strong>Continue</strong>.</li>
 <li>À l'écran <em>Active Subscription Validation</em>, choisir <strong>Install CE</strong>, valider <strong>ZFS (GPT)</strong> sur le disque <code>vtbd0</code> (<code>da0</code> / <code>ada0</code> selon l'hyperviseur), confirmer l'effacement, puis sélectionner <strong>pfSense CE 2.9.2 (current)</strong>.</li>
 <li>À la fin du téléchargement et de l'installation des paquets, <strong>éjecter l'ISO</strong> et redémarrer la VM.</li>
@@ -6591,7 +6592,7 @@
 <p><strong>Pourquoi faut-il impérativement désactiver le serveur DHCP de l'hyperviseur et de pfSense sur le réseau <code>SECUAD-LAN</code> ?</strong></p>
 <details class="success">
 <summary>Réponse</summary>
-<p>Dans un domaine Active Directory, les postes doivent recevoir <strong><code>192.168.20.10</code></strong> (<code>SRV-DC-01</code>) comme serveur DNS afin de résoudre les enregistrements SRV (<code>_ldap._tcp</code>, <code>_kerberos._tcp</code>) indispensables à la jonction et à l'authentification. Un second serveur DHCP concurrent distribuerait une mauvaise configuration DNS ou passerelle et provoquerait des pannes intermittentes.</p>
+<p>Pour deux raisons : d'abord, dans un domaine Active Directory, les postes doivent recevoir <strong><code>192.168.20.10</code></strong> (<code>SRV-DC-01</code>) comme serveur DNS afin de résoudre les enregistrements SRV (<code>_ldap._tcp</code>, <code>_kerberos._tcp</code>) indispensables à la jonction et à l'authentification ; un second serveur DHCP distribuerait une mauvaise configuration DNS ou passerelle. Ensuite, sous <strong>VMware Workstation</strong>, le serveur DHCP virtuel s'attribue automatiquement la dernière adresse du réseau (<code>.254</code>), ce qui provoque un <strong>conflit d'adresse IP</strong> avec la passerelle LAN (<code>192.168.20.254</code>) et la passerelle DMZ (<code>172.16.20.254</code>) de <code>FW-BODAINE</code>.</p>
 </details>
 </li>
 <li>

@@ -6342,7 +6342,7 @@
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">Point important en laboratoire (client sur le même sous-réseau WAN)</p>
-<p>Si votre poste externe de test partage le même sous-réseau NAT que l'interface WAN de pfSense (<code>192.168.8.0/24</code>), cliquer sur <strong>Display Advanced</strong> dans cette règle WAN et cocher <strong>Disable reply-to</strong>. Sans cette option, pfSense renvoie les paquets de réponse WireGuard à la passerelle WAN (<code>192.168.8.1</code>) au lieu de répondre directement au poste client (<code>192.168.8.50</code>).</p>
+<p>Si votre poste externe de test partage le même sous-réseau NAT que l'interface WAN de pfSense (<code>192.168.8.0/24</code>), cliquer sur <strong>Display Advanced</strong> dans cette règle WAN et cocher <strong>Disable reply-to</strong>. Sans cette option, pfSense renvoie les paquets de réponse WireGuard à la passerelle WAN (<code>192.168.8.1</code> sous VirtualBox / QEMU-KVM, ou <code>192.168.8.2</code> sous VMware Workstation) au lieu de répondre directement au poste client (<code>192.168.8.50</code>).</p>
 </div>
 <p>🛡️ <strong>Dans Firewall &gt; Rules &gt; <code>WG_PRESTA</code></strong>, créer les <strong>trois règles</strong> dans cet ordre exact :</p>
 <table>
@@ -6395,7 +6395,7 @@
 </figure>
 <hr />
 <h2 id="4-valider-lacces-complet-depuis-un-poste-externe">4. Valider l'accès complet depuis un poste externe<a class="headerlink" href="#4-valider-lacces-complet-depuis-un-poste-externe" title="Permanent link">&para;</a></h2>
-<p>🐉 <strong>Basculer la carte réseau de <code>KALI-01</code></strong> sur le réseau <strong>WAN</strong> (<code>NAT</code> / <code>default</code>) avec l'adresse <strong><code>192.168.8.50/24</code></strong> (passerelle <code>192.168.8.1</code>), afin de simuler le PC du prestataire à l'extérieur de l'école.</p>
+<p>🐉 <strong>Basculer la carte réseau de <code>KALI-01</code></strong> sur le réseau <strong>WAN</strong> (<code>NAT</code> / <code>default</code>) avec l'adresse <strong><code>192.168.8.50/24</code></strong> (passerelle <strong><code>192.168.8.1</code></strong> sous VirtualBox / QEMU-KVM, ou <strong><code>192.168.8.2</code></strong> sous VMware Workstation), afin de simuler le PC du prestataire à l'extérieur de l'école.</p>
 <h3 id="creer-la-configuration-cliente-etcwireguardwg0conf">Créer la configuration cliente <code>/etc/wireguard/wg0.conf</code><a class="headerlink" href="#creer-la-configuration-cliente-etcwireguardwg0conf" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Générer la paire de clés du poste externe (ne jamais partager la clé privée)</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>wg<span class="w"> </span>genkey<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/wireguard/client.key<span class="w"> </span><span class="p">|</span><span class="w"> </span>wg<span class="w"> </span>pubkey
