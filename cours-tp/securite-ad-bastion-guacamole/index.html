@@ -6098,8 +6098,8 @@
 <p>Créer deux réseaux dédiés dans <strong>Edit &gt; Virtual Network Editor</strong> (en tant qu'administrateur) :</p>
 <ul>
 <li><strong>WAN</strong> : <strong>VMnet8 (NAT)</strong> existant. Sous VMware Workstation, l'interface virtuelle de la machine hôte reçoit <strong><code>.1</code></strong> et la <strong>passerelle NAT est en <code>.2</code></strong> (par exemple <code>192.168.8.2</code>, contrairement à <code>.1</code> sous VirtualBox et QEMU/KVM) ; adapter l'IP WAN et la passerelle de <code>FW-BODAINE</code> si le sous-réseau diffère de <code>192.168.8.0/24</code>.</li>
-<li><strong>LAN</strong> : <strong>VMnet20</strong>, type <strong>Host-only</strong>, sous-réseau <code>192.168.20.0/24</code>, <strong>décocher impérativement</strong> <em>Use local DHCP service</em> (évite à la fois un DHCP concurrent de <code>SRV-DC-01</code> et le conflit d'IP <code>.254</code> avec <code>FW-BODAINE</code>).</li>
-<li><strong>DMZ</strong> : <strong>VMnet21</strong>, type <strong>Host-only</strong> (ou <em>LAN Segment</em>), sous-réseau <code>172.16.20.0/24</code>, <strong>décocher impérativement</strong> <em>Use local DHCP service</em> (évite le conflit d'IP <code>.254</code> avec <code>FW-BODAINE</code>).</li>
+<li><strong>LAN</strong> : <strong>VMnet12</strong>, type <strong>Host-only</strong>, sous-réseau <code>192.168.20.0/24</code>, <strong>décocher impérativement</strong> <em>Use local DHCP service</em> (évite à la fois un DHCP concurrent de <code>SRV-DC-01</code> et le conflit d'IP <code>.254</code> avec <code>FW-BODAINE</code>).</li>
+<li><strong>DMZ</strong> : <strong>VMnet13</strong>, type <strong>Host-only</strong> (ou <em>LAN Segment</em>), sous-réseau <code>172.16.20.0/24</code>, <strong>décocher impérativement</strong> <em>Use local DHCP service</em> (évite le conflit d'IP <code>.254</code> avec <code>FW-BODAINE</code>).</li>
 </ul>
 </div>
 <div class="tabbed-block">

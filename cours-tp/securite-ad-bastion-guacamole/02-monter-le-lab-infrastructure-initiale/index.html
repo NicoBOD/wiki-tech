@@ -6258,11 +6258,11 @@
 <ol>
 <li>Ouvrir <strong>Edit &gt; Virtual Network Editor</strong> puis cliquer sur <strong>Change Settings</strong> (droits administrateur).</li>
 <li>Vérifier le sous-réseau et la passerelle du réseau <strong>VMnet8 (NAT)</strong> (bouton <strong>NAT Settings</strong>) : sous VMware Workstation, la machine hôte occupe la première adresse <strong><code>.1</code></strong> et la <strong>passerelle NAT se trouve en <code>.2</code></strong> par défaut (par exemple <code>192.168.8.2</code>, contrairement à <code>.1</code> sous VirtualBox et QEMU/KVM).</li>
-<li>Cliquer sur <strong>Add Network</strong>, choisir <strong>VMnet20</strong> :</li>
+<li>Cliquer sur <strong>Add Network</strong>, choisir <strong>VMnet12</strong> :</li>
 <li>Type : <strong>Host-only</strong> ;</li>
 <li>Cocher <em>Connect a host virtual adapter</em> uniquement si besoin, <strong>décocher impérativement</strong> <em>Use local DHCP service</em> : par défaut, le serveur DHCP de VMware prend la dernière adresse du réseau (<strong><code>.254</code></strong>), ce qui entrerait en conflit direct avec l'IP LAN de <code>FW-BODAINE</code> (<code>192.168.20.254</code>) en plus de concurrencer le DHCP de <code>SRV-DC-01</code> ;</li>
 <li>Subnet IP : <code>192.168.20.0</code>, masque <code>255.255.255.0</code>.</li>
-<li>Répéter l'opération pour <strong>VMnet21</strong> (DMZ) : type <strong>Host-only</strong>, <strong>décocher impérativement</strong> <em>Use local DHCP service</em> (pour éviter le conflit sur <code>172.16.20.254</code>), Subnet IP <code>172.16.20.0</code>, masque <code>255.255.255.0</code>.</li>
+<li>Répéter l'opération pour <strong>VMnet13</strong> (DMZ) : type <strong>Host-only</strong>, <strong>décocher impérativement</strong> <em>Use local DHCP service</em> (pour éviter le conflit sur <code>172.16.20.254</code>), Subnet IP <code>172.16.20.0</code>, masque <code>255.255.255.0</code>.</li>
 </ol>
 <p>Référence : <a href="https://techdocs.broadcom.com/fr/fr/vmware-cis/desktop-hypervisors/workstation-pro/25H2/using-vmware-workstation-pro/configuring-network-connections/assigning-ip-addresses-in-host-only-networks-and-nat-configurations/dhcp-conventions-for-assigning-ip-addresses-in-host-only-and-nat-networks.html">Broadcom / VMware Workstation — Conventions DHCP et NAT pour l'attribution des adresses IP</a>.</p>
 </div>
