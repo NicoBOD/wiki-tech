@@ -106,13 +106,15 @@ Architecture complète du lab : pare-feu pfSense (FW-BODAINE) reliant le WAN (19
 !!! warning "Désactiver le DHCP de l'hyperviseur sur le LAN et la DMZ"
     Sur le réseau **LAN** (`192.168.20.0/24`), seul **`SRV-DC-01`** doit distribuer des adresses DHCP. Si l'hyperviseur garde un serveur DHCP actif sur ce réseau virtuel, les postes risquent de recevoir une mauvaise passerelle ou un mauvais serveur DNS et ne pourront pas joindre le domaine `ad.bodaine.fr`.
 
+    **Attention sous VMware Workstation** : par convention, le serveur DHCP intégré de VMware (activé par défaut) s'attribue automatiquement la **dernière adresse IP du sous-réseau (`.254`)**. S'il reste actif sur le LAN ou la DMZ, il provoquera un **conflit d'adresse IP** avec les interfaces de `FW-BODAINE` (`192.168.20.254` et `172.16.20.254`). Voir la [documentation officielle Broadcom / VMware Workstation sur les conventions DHCP et NAT](https://techdocs.broadcom.com/fr/fr/vmware-cis/desktop-hypervisors/workstation-pro/25H2/using-vmware-workstation-pro/configuring-network-connections/assigning-ip-addresses-in-host-only-networks-and-nat-configurations/dhcp-conventions-for-assigning-ip-addresses-in-host-only-and-nat-networks.html).
+
 === "VMware Workstation"
 
     Créer deux réseaux dédiés dans **Edit > Virtual Network Editor** (en tant qu'administrateur) :
 
-    - **WAN** : **VMnet8 (NAT)** existant (noter le sous-réseau et la passerelle NAT, souvent `.2` ; adapter l'IP WAN de `FW-BODAINE` si le sous-réseau diffère de `192.168.8.0/24`).
-    - **LAN** : **VMnet20**, type **Host-only**, sous-réseau `192.168.20.0/24`, **décocher** *Use local DHCP service*.
-    - **DMZ** : **VMnet21**, type **Host-only** (ou *LAN Segment*), sous-réseau `172.16.20.0/24`, **décocher** *Use local DHCP service*.
+    - **WAN** : **VMnet8 (NAT)** existant. Sous VMware Workstation, l'interface virtuelle de la machine hôte reçoit **`.1`** et la **passerelle NAT est en `.2`** (par exemple `192.168.8.2`, contrairement à `.1` sous VirtualBox et QEMU/KVM) ; adapter l'IP WAN et la passerelle de `FW-BODAINE` si le sous-réseau diffère de `192.168.8.0/24`.
+    - **LAN** : **VMnet20**, type **Host-only**, sous-réseau `192.168.20.0/24`, **décocher impérativement** *Use local DHCP service* (évite à la fois un DHCP concurrent de `SRV-DC-01` et le conflit d'IP `.254` avec `FW-BODAINE`).
+    - **DMZ** : **VMnet21**, type **Host-only** (ou *LAN Segment*), sous-réseau `172.16.20.0/24`, **décocher impérativement** *Use local DHCP service* (évite le conflit d'IP `.254` avec `FW-BODAINE`).
 
 === "VirtualBox"
 
