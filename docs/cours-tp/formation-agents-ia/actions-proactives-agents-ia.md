@@ -24,49 +24,42 @@ status: publié
 
 # Les actions proactives des agents IA
 
+![Module 5, Un agent au quotidien : une journée, du matin au soir, avec un message, une alerte, la voix et une horloge au centre.](images/ouvertures/ouverture-module-5.svg)
+
 !!! abstract "Résumé"
-    Un agent IA **proactif** n'attend pas vos questions : il prépare votre journée, rédige des brouillons de réponse, relance les factures en retard, prépare vos réunions, surveille ce qui doit l'être et vous alerte quand il le faut. Cet article passe en revue ces actions une par une, avec des exemples concrets, puis explique **comment on les programme** (tâches planifiées, déclencheurs, connexions aux outils) et **jusqu'où laisser l'agent agir seul**. À la fin, vous saurez imaginer les tâches que vous pourriez confier à un agent comme Hermes, ChatGPT Dots ou Claude Duet, et les garde-fous à poser.
+    Un agent IA **proactif** prépare votre journée, rédige des brouillons de réponse, prépare les relances de factures en retard et vos réunions, surveille ce qui doit l'être et vous alerte quand il le faut. Cette page passe ces actions en revue une par une, avec des exemples concrets. Elle explique ensuite quand une simple **règle fixe** suffit et quand il faut un **agent**, puis **jusqu'où laisser l'agent agir seul**. À la fin, vous saurez imaginer les tâches à confier à un agent comme Hermes, ChatGPT Dots ou Claude Duet, et les garde-fous à poser.
 
 | Propriété | Valeur |
 |-----------|--------|
 | Difficulté | Débutant — aucun prérequis |
-| Durée estimée | 30 min de lecture |
-| Module | Un agent au quotidien, du parcours [Formation agents IA](index.md) |
-| État des lieux | Décembre 2026 (les offres et les prix évoluent vite) |
-| Dernière mise à jour | 2026-12-15 |
+| Durée estimée | 20 min de lecture |
+| Module | Module 5, « Un agent au quotidien », du parcours [Formation agents IA](index.md) |
+| Dernière mise à jour | 2026-12-17 |
 
 <!-- NOTE DE RÉDACTION — TP à intégrer plus tard
 - Programmer un briefing du matin avec Hermes (planificateur intégré) envoyé sur Telegram
 - Créer un Dot dans ChatGPT qui résume l'agenda et la boîte mail chaque matin de semaine
 - Programmer une surveillance de site web avec alerte sur Telegram
-- Écrire une tâche planifiée « récap du vendredi » et choisir son niveau d'autonomie
+- Écrire une tâche planifiée « bilan du vendredi » et choisir son cran d'autonomie
 -->
 
 ---
 
-## L'agent qui travaille avant que vous lui demandiez
+## Du mécanisme aux usages
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
 - « Et si votre IA vous écrivait AVANT que vous ouvriez votre boîte mail ? »
-- « ChatGPT attend vos questions. Cet agent, lui, n'attend rien. »
+- « ChatGPT attend vos questions. Cet agent, lui, vous écrit le premier. »
 - « 7 h du matin : votre résumé de la journée est déjà prêt. Voici comment. »
-Message clé : un agent proactif prend l'initiative de vous informer et de préparer le travail, sans attendre que vous lui posiez une question.
+Message clé : un agent proactif est lancé par un déclencheur et vient vers vous ; cette page montre ce que cela donne concrètement, action par action.
 -->
 
-Avec un **chatbot** comme ChatGPT, Claude ou Gemini dans leur usage classique, c'est toujours vous qui commencez : vous ouvrez l'application, vous posez une question, il répond. Si vous ne lui écrivez pas, il ne se passe rien.
+Avec un **chatbot**, c'est vous qui commencez : vous ouvrez l'application, vous posez une question, il répond. Un **agent proactif** fonctionne à l'inverse : il vous envoie un message sur votre téléphone, dépose un brouillon dans votre boîte mail, vous prévient qu'une facture n'est pas payée.
 
-Un **agent proactif** fonctionne à l'inverse : il a une liste de choses à surveiller et à préparer, et il **se manifeste de lui-même** au bon moment. Il vous envoie un message sur votre téléphone, il dépose un brouillon dans votre boîte mail, il vous prévient qu'une facture n'est pas payée.
+La page [Les agents proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md) explique ce qui le rend possible. En bref, cinq éléments : un **déclencheur** (une heure ou un événement), une **instruction**, des **outils** (les actions que l'agent peut faire : lire vos mails, lire votre agenda…), un **moyen de vous écrire** et une **mémoire**. Ce n'est pas le modèle qui décide de se réveiller.
 
-!!! info "Analogie"
-    Un chatbot ressemble à un **conseiller au guichet** : il est compétent, mais il faut se déplacer et lui poser la question. Un agent proactif ressemble à un **bon assistant de direction** : le matin, il a déjà lu le courrier, préparé les dossiers et noté ce qui demande votre attention.
-
-Les grandes familles d'agents proactifs sont présentées dans l'article [Les agents IA autonomes et proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md). Ici, on se concentre sur **ce qu'ils font concrètement** de vos journées.
-
-![Frise d'une journée : à 7 h briefing du matin (agenda, mails importants, tâches du jour, météo et trajets) ; à 9 h brouillons de réponse aux mails jamais envoyés sans accord ; à 11 h relance rédigée pour une facture impayée depuis 30 jours ; à 14 h préparation de la réunion (dossier, ordre du jour, participants) ; à 18 h récapitulatif du soir ; la nuit, surveillance d'un site ou d'un serveur avec alerte sur le téléphone. En bas : il propose, vous disposez.](images/actions-proactives-agents-ia/schema-journee-agent-proactif.svg){ loading=lazy }
-/// caption
-Une journée type avec un agent proactif.
-///
+Ici, on regarde **ce que cela donne concrètement** dans vos journées.
 
 ## Le briefing du matin
 
@@ -83,7 +76,7 @@ C'est l'action proactive la plus répandue, et souvent la première que l'on met
 Un briefing typique contient :
 
 - **l'agenda du jour** : rendez-vous, réunions, horaires, lieux ;
-- **les mails importants** reçus depuis la veille, résumés en une ligne, en ignorant les publicités et les newsletters ;
+- **les mails importants** reçus depuis la veille, résumés en une ligne, sans les publicités ni les lettres d'information ;
 - **les tâches du jour** et celles qui sont en retard ;
 - **les informations pratiques** : météo, temps de trajet vers le premier rendez-vous, grève annoncée, travaux ;
 - **les décisions qui vous attendent** : un devis à valider, une question d'un client restée sans réponse.
@@ -93,8 +86,11 @@ Un briefing typique contient :
 
 Le message arrive là où vous le lirez vraiment : une messagerie (Telegram, WhatsApp, Slack…), une notification de l'application, ou un mail.
 
+!!! warning "Un résumé peut oublier"
+    C'est l'agent qui juge qu'un mail est « important ». Il peut en écarter un qui comptait, ou le résumer de travers. Le briefing ne remplace pas la lecture des mails qui comptent.
+
 !!! tip "Bon à savoir"
-    OpenAI donne lui-même cet exemple pour ses **ChatGPT Dots** : demander à un Dot de parcourir l'agenda chaque matin et d'annoncer ce qui arrive. Avec **Hermes**, l'agent open source que l'on installe soi-même, on programme ce briefing grâce à son planificateur intégré, et il l'envoie sur la messagerie de votre choix.
+    OpenAI donne ce type d'exemple pour ses **ChatGPT Dots** : demander à son Dot de consulter chaque matin de semaine l'agenda et les messages récents, puis de résumer ce qui a changé et ce qui attend une décision.
 
 ## Proposer les actions à faire en début de journée
 
@@ -106,23 +102,23 @@ Accroches :
 Message clé : au-delà du résumé, l'agent propose une liste d'actions classées, que vous acceptez, modifiez ou refusez d'un mot.
 -->
 
-Un bon briefing ne se contente pas de lister : il **propose**. À partir de vos mails, de votre agenda et de votre liste de tâches, l'agent suggère un ordre de priorité et des actions précises.
+Un briefing utile ne se contente pas de lister : il **propose**. À partir de vos mails, de votre agenda et de votre liste de tâches, l'agent suggère un ordre de priorité et des actions précises.
 
 !!! example "Exemple concret"
     *« Je vous propose pour ce matin :*
     *1. Répondre au client qui attend un devis (brouillon prêt, 2 minutes).*
     *2. Envoyer les relevés au comptable (je peux les retrouver dans votre Drive).*
     *3. Valider la commande de matériel (brouillon prêt, à relire).*
-    *Répondez « 1 », « 2 », « 3 » ou « tout » pour que je m'en occupe. »*
+    *Répondez « 1 », « 2 » ou « 3 » : je vous montre le brouillon avant tout envoi. »*
 
-Vous gardez la décision : il suffit de répondre en un mot. C'est le principe central de cet article, détaillé plus bas : **il propose, vous disposez**.
+Vous gardez la décision : vous répondez en un mot, puis vous relisez le brouillon avant de dire oui. C'est le principe central de cette page, détaillé plus bas : **il propose, vous disposez**.
 
 ## Rédiger des brouillons de réponse aux mails
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
 - « J'ouvre ma boîte mail : les réponses sont déjà écrites. »
-- « Votre IA peut préparer vos mails… mais elle ne doit JAMAIS les envoyer seule. Voici pourquoi. »
+- « Votre IA peut préparer vos mails… mais c'est vous qui cliquez sur Envoyer. Voici pourquoi. »
 - « Le brouillon, c'est le meilleur ami de l'agent IA. »
 Message clé : l'agent prépare des brouillons de réponse dans votre boîte mail, et c'est vous qui relisez et cliquez sur « Envoyer ».
 -->
@@ -137,30 +133,30 @@ Exemples de brouillons utiles :
 - refuser poliment une sollicitation commerciale.
 
 !!! warning "Attention"
-    Le brouillon est le bon réglage par défaut. Un mail envoyé ne se rattrape pas : une erreur, un ton mal choisi ou une information inventée (une **hallucination**) partirait directement chez votre interlocuteur. Les agents sérieux sont d'ailleurs conçus pour **demander confirmation** avant un message sensible. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
+    Le brouillon est le bon réglage par défaut. Un mail envoyé ne se rattrape pas : une erreur, un ton mal choisi ou une information inventée (une **hallucination**, voir [Bien demander et bien vérifier](bien-utiliser-ia-prompt-verification.md)) partirait directement chez votre interlocuteur. Demander confirmation avant l'envoi est un réglage : vérifiez qu'il est en place, et écrivez-le dans l'instruction (« prépare le brouillon, n'envoie rien »).
 
 ## Relancer les factures impayées
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Combien de factures oubliez-vous de relancer ? Votre agent, lui, n'oublie pas. »
+- « Combien de factures oubliez-vous de relancer ? Votre agent, lui, a tout noté. »
 - « Relancer un client, c'est pénible. Faites-le préparer par l'IA. »
-- « Indépendants : cette tâche, déléguez-la à un agent. »
+- « Indépendants : cette tâche, faites-la préparer par un agent. »
 Message clé : l'agent repère les factures arrivées à échéance et prépare des relances polies et graduées, à valider.
 -->
 
-Relancer un client qui n'a pas payé est une tâche simple mais désagréable, donc souvent repoussée. Un agent connecté à votre outil de facturation ou à un simple tableau peut :
+Relancer un client qui n'a pas payé est une tâche simple mais désagréable, donc souvent repoussée. Un agent connecté à votre logiciel de facturation ou à un simple tableau peut :
 
 1. repérer chaque jour les factures **arrivées à échéance** et non réglées ;
-2. préparer une **relance adaptée** : courtoise à J+7, plus ferme à J+30 ;
+2. préparer une **relance adaptée** : courtoise après une semaine de retard, plus ferme après un mois ;
 3. vous la **présenter pour validation**, puis l'envoyer quand vous dites oui ;
-4. noter la date de chaque relance pour ne pas relancer le même client trop souvent.
+4. noter la date de chaque relance dans sa mémoire, pour ne pas relancer le même client trop souvent.
 
 !!! example "Exemple concret"
     Un artisan reçoit chaque lundi : *« 2 factures en retard : Dupont (450 €, 12 jours) et SCI Les Tilleuls (1 200 €, 35 jours). Brouillons de relance prêts. Je les envoie ? »*
 
-!!! tip "Outils similaires"
-    Beaucoup de logiciels de facturation (Pennylane, Axonaut, Sellsy, QuickBooks…) proposent déjà des relances automatiques. L'intérêt d'un agent est de **relier plusieurs sources** (mails, tableau, banque) et d'adapter le ton au client. Pour des automatisations plus classiques, voir aussi [Les bases de n8n](../../automatisation/bases-n8n.md).
+!!! tip "Logiciels similaires"
+    Beaucoup de logiciels de facturation (Pennylane, Axonaut, Sellsy, QuickBooks…) proposent déjà des relances automatiques : ce sont des règles fixes, expliquées plus bas. L'intérêt d'un agent est de **relier plusieurs sources** (mails, tableau, banque) et d'adapter le ton au client.
 
 ## Préparer une réunion
 
@@ -186,45 +182,45 @@ Après la réunion, il peut aussi proposer un **compte rendu** à partir de vos 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
 - « Votre agent IA peut surveiller vos concurrents pendant que vous dormez. »
-- « Une offre d'emploi parfaite vient de sortir ? Vous le saurez en premier. »
+- « Une offre d'emploi qui correspond à vos critères est publiée ? Vous le saurez vite. »
 - « La veille, c'est chronophage. Sauf si un agent la fait pour vous. »
 Message clé : l'agent surveille régulièrement des sources choisies (concurrents, actualités, annonces) et ne vous remonte que ce qui compte.
 -->
 
-La **veille**, c'est surveiller régulièrement des sources pour ne rien rater d'important. C'est long à faire soi-même, et parfait pour un agent. Quelques exemples :
+La **veille**, c'est surveiller régulièrement des sources pour ne pas manquer ce qui est important. C'est long à faire soi-même, et bien adapté à un agent. Quelques exemples :
 
 - **concurrents** : nouveaux tarifs, nouvelle offre, avis clients récents ;
 - **actualités** de votre métier : nouvelle réglementation, salon professionnel, aide publique ;
 - **offres d'emploi** ou **appels d'offres** correspondant à vos critères ;
 - **petites annonces** : un modèle précis de vélo, un local commercial dans votre quartier ;
-- **prix** d'un produit que vous voulez acheter.
+- **tarif** d'un produit que vous voulez acheter.
 
-L'agent consulte ces sources à intervalles réguliers (souvent grâce à un **navigateur piloté**, voir [Les agents IA et le navigateur web](agents-ia-navigateur-web.md)) et vous envoie **uniquement les nouveautés pertinentes**, pas cinquante liens par jour.
+L'agent consulte ces sources à intervalles réguliers, souvent grâce à un **navigateur piloté** (voir [Les agents IA et le navigateur web](agents-ia-navigateur-web.md)). Il vous envoie **les nouveautés qui correspondent à vos critères**, pas cinquante liens par jour.
 
 ## Surveiller un site ou un serveur et alerter
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Votre site est tombé à 3 h du matin. Votre agent vous a prévenu à 3 h 01. »
-- « Un agent IA de garde 24 h sur 24, sans heures sup. »
+- « Votre site est tombé à 3 h du matin. Votre agent vous a prévenu dans les minutes qui suivent. »
+- « Un agent IA de garde la nuit, sans heures sup. »
 - « Il ne se contente pas d'alerter : il explique ce qui se passe. »
 Message clé : l'agent vérifie régulièrement qu'un site ou un serveur fonctionne et vous alerte, avec une explication, s'il y a un problème.
 -->
 
-Si vous avez un site web, une boutique en ligne ou un petit serveur, un agent peut vérifier régulièrement que tout fonctionne : le site répond-il ? Le disque est-il presque plein ? Le certificat de sécurité expire-t-il bientôt ? Une sauvegarde a-t-elle échoué cette nuit ?
+Si vous avez un site web, une boutique en ligne ou un petit serveur (un ordinateur allumé en permanence, qui héberge par exemple votre site), un agent peut vérifier régulièrement que tout fonctionne : le site répond-il ? Le disque est-il presque plein ? Le certificat de sécurité du site (ce qui permet l'adresse en https) expire-t-il bientôt ? Une sauvegarde a-t-elle échoué cette nuit ?
 
-En cas de problème, il vous **alerte sur votre téléphone**. Contrairement à un outil de surveillance classique, il peut aussi **expliquer** ce qu'il observe en langage simple et **proposer une solution** : *« Le disque du serveur est plein à 95 % à cause des journaux. Je peux supprimer les journaux de plus de 30 jours, voulez-vous ? »*
+En cas de problème, il vous **alerte sur votre téléphone**. Contrairement à un logiciel de surveillance classique, il peut aussi **expliquer** ce qu'il observe en langage simple et **proposer une solution** : *« Le disque du serveur est plein à 95 % à cause des journaux (les fichiers où le serveur note son activité). Je peux supprimer ceux de plus de 30 jours, voulez-vous ? »*
 
-!!! tip "Outils similaires"
-    Pour une surveillance purement technique, des outils dédiés comme Uptime Kuma, Prometheus et Grafana restent les références (voir [Surveillance centralisée avec Prometheus et Grafana](../../cloud/mettre-en-place-surveillance-centralisee-prometheus-grafana-cloud-hybride.md)). L'agent vient **en plus**, pour interpréter les alertes et proposer des actions.
+!!! tip "Logiciels similaires"
+    Pour une surveillance purement technique, des logiciels dédiés comme Uptime Kuma, Prometheus et Grafana restent les références (voir [Surveillance centralisée avec Prometheus et Grafana](../../cloud/mettre-en-place-surveillance-centralisee-prometheus-grafana-cloud-hybride.md)). L'agent vient **en plus**, pour interpréter les alertes et proposer des actions.
 
 ## Les rappels administratifs
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Contrôle technique, impôts, assurance : votre agent s'en souvient pour vous. »
+- « Contrôle technique, impôts, assurance : votre agent vous les rappelle à temps. »
 - « La pénalité de retard que vous auriez pu éviter. »
-- « Votre IA comme pense-bête intelligent. »
+- « Votre IA comme pense-bête. »
 Message clé : l'agent repère les échéances dans vos mails et documents et vous les rappelle à temps, avec ce qu'il faut préparer.
 -->
 
@@ -233,7 +229,9 @@ Déclaration d'impôts, renouvellement d'assurance, contrôle technique, fin d'u
 !!! example "Exemple concret"
     *« Votre abonnement à la salle de sport se renouvelle automatiquement le 3 janvier. Pour le résilier, il faut envoyer un courrier avant le 20 décembre. Je prépare la lettre ? »*
 
-## Le récap du soir et de la semaine
+Vérifiez vous-même la date dans le document d'origine avant de vous y fier : une échéance mal lue coûte cher.
+
+## Le bilan du soir et de la semaine
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
@@ -243,205 +241,188 @@ Accroches :
 Message clé : en fin de journée ou de semaine, l'agent résume ce qui a été fait, ce qui reste à faire et ce qui attend votre décision.
 -->
 
-En miroir du briefing du matin, l'agent peut envoyer un **récapitulatif** :
+En miroir du briefing du matin, l'agent peut envoyer un **bilan** :
 
 - **le soir** : ce qui a été fait aujourd'hui, ce qui reste en suspens, ce qui attend votre décision demain ;
 - **le vendredi** : le bilan de la semaine, les dossiers qui avancent, ceux qui sont bloqués, les priorités de la semaine suivante.
 
 C'est aussi l'occasion pour l'agent de **rendre des comptes** : la liste de ce qu'il a fait seul (classer des mails, préparer des brouillons) vous permet de vérifier qu'il reste dans son rôle.
 
-## Comment on programme un agent proactif
+## Règle fixe ou agent : lequel choisir ?
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Un agent proactif, ce n'est pas magique : c'est un réveil et une liste de consignes. »
-- « 3 ingrédients pour qu'une IA travaille toute seule. »
-- « Vous savez régler un réveil ? Alors vous savez programmer un agent. »
-Message clé : un agent proactif repose sur trois ingrédients : un moment de déclenchement, des consignes, et l'accès aux bons outils.
+- « Vous n'avez pas besoin d'une IA pour ranger vos factures. »
+- « Règle fixe ou agent IA : la question à se poser avant d'automatiser. »
+- « n8n ou agent IA ? La différence en un exemple. »
+Message clé : une règle fixe fait toujours la même chose, pour un coût très faible ; un agent interprète et s'adapte, coûte plus cher et peut se tromper. Si la règle peut s'écrire à l'avance, la règle fixe suffit.
 -->
 
-Derrière l'effet « magique », un agent proactif repose sur **trois ingrédients** simples.
+Tout ce qui se répète n'a pas besoin d'un agent. Depuis longtemps, des logiciels d'**automatisation à règles fixes** exécutent des enchaînements du type « **si** ceci arrive, **alors** fais cela ». Le plus cité dans ce cours est **n8n**, un logiciel d'automatisation au code public (licence avec restrictions), présenté dans [Les bases de n8n](../../automatisation/bases-n8n.md).
 
-### Un moment de déclenchement
+La différence tient en une phrase : une **règle fixe** fait toujours la même chose ; un **agent** lit la situation et décide quoi faire.
 
-L'agent doit savoir **quand** se réveiller. Il existe deux grands types de déclencheurs :
+- **Règle fixe** : *« Si un mail contient le mot "facture", le ranger dans le dossier Factures. »* Elle le fera mille fois de la même façon, pour un coût presque nul. Mais elle rangera aussi le mail « Je conteste votre facture », sans signaler qu'il attendait une réponse.
+- **Agent** : *« Lis le mail et décide quoi en faire. »* Il traite le second mail comme une réclamation et prépare une réponse. En échange, il coûte plus cher à chaque exécution, il est plus lent, et il peut se tromper.
 
-- **l'heure** : *« tous les jours de semaine à 7 h »*, *« chaque vendredi à 17 h »*, *« toutes les 15 minutes »*. On parle de **tâche planifiée**. Dans le monde informatique, l'outil historique qui fait cela s'appelle **cron** (voir [Planifier des tâches récurrentes avec cron](../../automatisation/planifier-taches-recurrentes-linux-cron-crontab.md)) ;
-- **un événement** : *« quand un nouveau mail arrive »*, *« quand une facture passe en retard »*, *« quand le site ne répond plus »*. L'événement est souvent signalé par un **webhook**, une sorte de sonnette qu'un service actionne pour prévenir un autre service.
+[![Deux colonnes. À gauche, la règle fixe : « si un mail contient le mot facture, le ranger dans le dossier Factures » ; elle fait toujours la même chose, coûte très peu et ne voit pas le cas imprévu. À droite, l'agent : « lire le mail et décider quoi en faire » ; il interprète et s'adapte, coûte plus cher à chaque exécution et peut se tromper. En bas, les deux se combinent : la règle fixe surveille et ne réveille l'agent que lorsqu'il faut interpréter.](images/actions-proactives-agents-ia/schema-regle-fixe-ou-agent.svg){ loading=lazy }](images/actions-proactives-agents-ia/schema-regle-fixe-ou-agent.svg "Ouvrir le schéma en grand")
+/// caption
+La règle fixe répète, l'agent interprète.
+///
 
-!!! info "Analogie"
-    La tâche planifiée, c'est le **réveil** qui sonne tous les matins à la même heure. Le webhook, c'est la **sonnette** de la porte d'entrée : elle sonne quand quelqu'un arrive, à n'importe quel moment.
+Voici les trois solutions côte à côte :
 
-### Des consignes claires
+| | Chatbot | Agent | Automatisation à règles fixes |
+|---|---|---|---|
+| **Qui le lance** | Vous, à chaque question | Vous (agent à la demande) ou un déclencheur (agent proactif) | Un déclencheur : une heure ou un événement |
+| **Ce qu'il fait** | Il répond | Il interprète la situation, puis agit avec ses outils | Il exécute les étapes prévues, les mêmes à chaque fois |
+| **Face à un cas imprévu** | Il répond à ce que vous lui décrivez | Il s'adapte, et peut se tromper | Il applique la règle telle quelle, ou s'arrête |
+| **Deux fois la même situation** | La réponse peut varier | Le résultat peut varier | Le résultat est identique |
+| **Coût de chaque exécution** | Compris dans l'abonnement, dans ses limites | Le plus élevé : le modèle travaille à chaque étape | Très faible : pas de modèle d'IA à faire travailler |
+| **Exemple** | « Aide-moi à répondre à ce client » | « Prépare une réponse adaptée à chaque réclamation » | « Range chaque mail qui contient le mot facture » |
 
-Au moment du réveil, l'agent reçoit une **consigne** écrite en français, comme un message que vous lui enverriez : *« Lis mes mails non lus depuis hier, ignore les newsletters, résume les importants en une ligne chacun, ajoute mon agenda du jour et la météo à Lyon, puis envoie-moi le tout sur Telegram. »* Plus la consigne est précise, meilleur est le résultat. Ces consignes peuvent être rangées dans des **skills** réutilisables (voir [Les skills des agents IA](skills-agents-ia.md)).
+**En pratique.** Posez-vous une question : *puis-je écrire la règle à l'avance ?* Si oui, choisissez la règle fixe : elle est plus fiable et moins chère. S'il faut lire, interpréter, choisir un ton, prenez un agent. Souvent, on combine les deux : la règle fixe surveille (« toutes les cinq minutes, le site répond-il ? ») et ne réveille l'agent qu'en cas d'anomalie à interpréter.
 
-### L'accès aux bons outils
+!!! tip "Logiciels similaires"
+    **Make** et **Zapier** sont des services en ligne d'automatisation à règles fixes, comparables à n8n. Ces logiciels savent aussi appeler un modèle d'IA à l'une de leurs étapes : la frontière entre règle fixe et agent n'est pas étanche.
 
-Pour lire vos mails ou votre agenda, l'agent doit y être **connecté** : connecteurs, serveurs MCP, connexions OAuth (« Se connecter avec Google »), clés API… Tout cela est expliqué dans [Connecter un agent IA à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md). Sans connexion, pas de proactivité : l'agent ne peut pas deviner ce qu'il y a dans votre boîte mail.
-
-## Hermes : un planificateur dans votre propre agent
+## Avec quel agent programmer ces actions ?
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Cet agent IA gratuit et open source vous écrit sur Telegram tous les matins. »
+- « Cet agent IA open source vous écrit sur Telegram tous les matins. »
 - « Hermes : l'agent proactif que vous hébergez vous-même. »
-- « Pas besoin d'abonnement pour avoir un agent qui travaille la nuit. »
-Message clé : Hermes, agent open source auto-hébergé, intègre un planificateur qui lance des tâches à heure fixe et envoie le résultat sur votre messagerie.
+- « Rien à installer : les agents proactifs clés en main. »
+Message clé : Hermes, open source et à héberger soi-même, intègre un planificateur qui lance des tâches à heure fixe ; ChatGPT Dots et Claude Duet offrent la même chose clés en main, dans le cloud de leur entreprise.
 -->
 
-**Hermes Agent**, publié en open source par Nous Research (licence MIT), s'installe sur **votre ordinateur ou votre propre serveur** (un VPS par exemple). Il comprend une **passerelle de messagerie** qui le relie à Telegram, WhatsApp, Discord, Slack, Signal, l'e-mail ou les SMS, et un **planificateur intégré**.
+**Si vous hébergez votre agent.** [Hermes Agent](agents-ia-autonomes-proactifs-hermes-duet-dots.md), logiciel open source (son code est public), s'installe sur votre ordinateur ou sur votre serveur. Il comprend un **planificateur** et une **passerelle de messagerie**, la partie qui le relie à Telegram, WhatsApp ou au mail. Vous lui demandez en langage courant : *« Tous les matins de semaine à 7 h, envoie-moi sur Telegram un résumé de mon agenda et de mes mails importants »*. Il crée la **tâche planifiée** (une action lancée automatiquement à heure fixe) et, chaque matin, l'exécute et vous envoie le résultat.
 
-Concrètement, vous pouvez lui demander en langage naturel : *« Tous les matins de semaine à 7 h, envoie-moi sur Telegram un résumé de mon agenda et de mes mails importants »*. Il crée la tâche planifiée et, chaque matin, l'exécute et vous envoie le résultat. Sa documentation cite justement les **briefings du matin**, les **rapports quotidiens**, les **sauvegardes nocturnes** et les **audits hebdomadaires**.
+**Si vous ne voulez rien installer.** Les **ChatGPT Dots** (OpenAI) et **Claude Duet** (Anthropic) sont des agents proactifs **clés en main** : ils tournent dans le cloud de leur entreprise, c'est-à-dire sur ses ordinateurs, accessibles par Internet. Vous leur confiez une tâche récurrente en langage courant, dans leur application.
 
-Comme vous l'hébergez vous-même, vous choisissez le **modèle d'IA** qu'il utilise (OpenAI, Anthropic, OpenRouter, un modèle local…) et vos données restent sur votre machine, en dehors des appels au modèle. Le revers : c'est à vous de l'installer, de le maintenir à jour et de le sécuriser.
+Ces agents sont présentés et comparés dans [Les agents proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md). Les offres, les prix et les pays de disponibilité changent souvent : voir [Repères du moment](reperes-prix-disponibilites.md).
 
-!!! tip "Outils similaires"
-    **OpenClaw**, autre agent personnel open source très populaire, propose une approche comparable (messagerie, tâches planifiées, skills). Pour des automatisations plus « tuyauterie » sans agent, **n8n**, **Make** ou **Zapier** permettent aussi de programmer des envois à heure fixe.
-
-## ChatGPT Dots et Claude Duet : la proactivité clés en main
-
-<!-- NOTE DE RÉDACTION — Vidéo
-Accroches :
-- « OpenAI et Anthropic lancent leurs agents qui vous écrivent en premier. »
-- « Les Dots de ChatGPT sont disponibles en France. Voici ce qu'ils font. »
-- « Claude Duet : l'agent d'Anthropic qui prend des tâches en charge sans attendre. »
-Message clé : OpenAI (Dots) et Anthropic (Duet) proposent des agents proactifs hébergés dans leur cloud, tous deux disponibles en France.
--->
-
-Si vous ne voulez rien installer, les grands éditeurs proposent désormais des agents proactifs **hébergés chez eux**, inclus dans certains abonnements.
-
-=== "ChatGPT Dots (OpenAI)"
-
-    - Des agents **« toujours actifs »** qui continuent à travailler en arrière-plan une fois lancés.
-    - Lancés le 29 septembre 2026, **disponibles en France** depuis le 2 décembre 2026 (vérifiez les offres concernées sur le site d'OpenAI).
-    - Exemple typique : chaque matin de semaine, parcourir l'agenda et la boîte mail, puis signaler les décisions qui demandent votre attention.
-    - Les étapes sensibles (virement, mot de passe) vous **rendent la main**. Le paiement automatisé n'est pas disponible en France pour l'instant.
-
-=== "Claude Duet (Anthropic)"
-
-    - Un agent proactif **pour le travail** : il consulte les outils connectés (mail, agenda, documents) et prend des tâches **sans attendre qu'on lui demande**.
-    - Il travaille dans **son propre ordinateur dans le cloud** et vous rend le travail pour relecture ; il demande votre accord avant les actions importantes (message sensible, paiement).
-    - Sorti de préversion le 10 décembre 2026 et **disponible en France** (vérifiez les offres concernées sur le site d'Anthropic).
-
-!!! warning "État en décembre 2026"
-    Ces produits sont très récents et évoluent chaque mois. Vérifiez les offres concernées et les fonctions disponibles dans votre pays sur les pages officielles avant de vous abonner.
-
-## Il propose, vous disposez : les niveaux d'autonomie
+## Il propose, vous disposez : l'échelle d'autonomie
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
 - « Votre agent IA doit-il envoyer vos mails tout seul ? Réponse : presque jamais. »
-- « Les 5 niveaux d'autonomie d'un agent IA. Vous êtes à quel niveau ? »
-- « Le bon réglage pour un agent IA, c'est celui-ci. »
-Message clé : pour chaque tâche, on choisit un niveau d'autonomie : informer, proposer, préparer, agir après validation ou agir seul ; le niveau « agir après validation » est le bon réglage par défaut.
+- « Les 4 crans d'autonomie d'un agent IA. Vous êtes à quel cran ? »
+- « Le bon réglage pour débuter avec un agent IA, c'est celui-ci. »
+Message clé : pour chaque tâche, on choisit un cran sur l'échelle d'autonomie : il propose ; il prépare, vous validez ; il agit seul sur le réversible ; il agit seul sur tout. Le cran « il prépare, vous validez » est le bon réglage pour débuter.
 -->
 
-Un agent proactif peut aller plus ou moins loin. Pour **chaque tâche**, il est utile de choisir un **niveau d'autonomie** :
+Un agent proactif peut aller plus ou moins loin. Pour **chaque tâche**, vous choisissez un cran sur l'**échelle d'autonomie**, présentée dans [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md). Rappel de ses quatre crans :
 
-| Niveau | Ce que fait l'agent | Exemple | Risque |
-|---|---|---|---|
-| **Informer** | Il vous signale quelque chose | « 3 mails urgents ce matin » | Aucun |
-| **Proposer** | Il suggère une action | « Voulez-vous que je relance M. Martin ? » | Aucun |
-| **Préparer** | Il fait le travail sans l'envoyer | Brouillon de mail prêt | Faible |
-| **Agir après validation** | Il exécute quand vous dites oui | Vous répondez « oui », il envoie | Maîtrisé |
-| **Agir seul** | Il exécute sans vous demander | Trier la boîte mail, classer des fichiers | À réserver aux tâches sans conséquence grave |
+1. **Il propose** : il lit, il informe, il annonce un plan ; il ne modifie rien.
+2. **Il prépare, vous validez** chaque action (le bon réglage pour débuter).
+3. **Il agit seul sur ce qui est réversible**, dans un périmètre limité (un dossier, un bac à sable : un environnement isolé où une erreur ne touche pas vos vrais fichiers).
+4. **Il agit seul sur tout** : réservé à un environnement de test isolé.
 
-![Échelle de cinq marches montantes : Informer (aucun risque), Proposer (aucun risque), Préparer (risque faible), Agir après validation (le bon réglage par défaut, vous gardez la main), Agir seul (à réserver aux tâches sans conséquence grave comme trier, classer, archiver, surveiller). Une flèche indique que la confiance et les garde-fous nécessaires augmentent avec l'autonomie.](images/actions-proactives-agents-ia/schema-niveaux-autonomie.svg){ loading=lazy }
-/// caption
-Plus l'agent agit seul, plus il faut de confiance et de garde-fous.
-///
+Appliquée aux actions de cette page, l'échelle donne ceci :
 
-La règle d'or : **commencez bas** (informer, proposer, préparer), observez l'agent pendant quelques semaines, puis montez d'un niveau uniquement pour les tâches où il ne s'est jamais trompé. Tout ce qui est **irréversible** (envoyer, payer, supprimer) reste au niveau « agir après validation ». Le détail est dans [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
+| Cran | Exemple avec un agent proactif |
+|---|---|
+| **1. Il propose** | « 3 mails urgents ce matin » ; « Voulez-vous que je relance M. Martin ? » |
+| **2. Il prépare, vous validez** | Le brouillon de relance est prêt ; vous répondez « oui », il l'envoie |
+| **3. Il agit seul sur ce qui est réversible** | Classer les mails d'un dossier que vous lui avez désigné, archiver des fichiers |
+| **4. Il agit seul sur tout** | À ne pas utiliser sur vos vrais mails, vos vrais fichiers ou votre argent |
+
+Même au premier cran, le risque n'est pas nul : l'agent lit vos données, et son résumé peut oublier ou déformer une information.
+
+La règle : **commencez bas** (crans 1 et 2), observez l'agent pendant quelques semaines, puis ne montez au cran 3 que pour des tâches réversibles où vous n'avez relevé aucune erreur. Ce qui est **irréversible** (envoyer, payer, supprimer) reste au cran 2.
+
+!!! warning "Une tâche planifiée ne redemande pas toujours votre accord"
+    Sur un agent proactif, une tâche planifiée ou une règle permanente (« ceci, tu peux le faire sans me demander ») peut s'exécuter sans nouvelle demande de confirmation. Écrivez le cran voulu dans l'instruction elle-même (« prépare les relances et attends mon accord »), puis contrôlez les premières exécutions dans l'historique de l'agent.
+
+**Sachez arrêter l'agent.** Deux gestes, à repérer dès la première tâche. D'abord, **désactiver ou supprimer la tâche planifiée** : dans l'application de l'agent, ou en le lui demandant, puis en vérifiant dans la liste des tâches qu'elle n'y est plus. Ensuite, s'il fait autre chose que prévu, **retirer l'accès** que vous lui avez accordé, dans les réglages du service concerné (messagerie, agenda, stockage) : voir [Connecter un agent IA à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md). Ce second geste vaut même si l'agent ne répond plus.
+
+Quelles actions relèvent de quel cran, et lesquelles ne se délèguent pas : c'est l'objet de [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
 
 ## À quoi faire attention
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
 - « Un agent proactif mal réglé, c'est 40 notifications par jour. »
-- « 3 pièges avant d'activer un agent qui travaille tout seul. »
+- « 4 pièges avant d'activer un agent qui travaille sans vous. »
 - « Votre agent travaille la nuit… et votre facture aussi. »
-Message clé : avant d'activer un agent proactif, surveillez trois choses : le bruit des notifications, l'accès à vos données et les coûts.
+Message clé : avant d'activer un agent proactif, surveillez quatre choses : le bruit des notifications, l'accès à vos données, les mails et les pages piégés (injection de prompt) et les coûts.
 -->
 
 ### Le bruit
 
-Un agent trop zélé peut vite devenir **pénible** : une notification pour chaque mail, une alerte pour chaque détail. Demandez-lui explicitement de **regrouper** (un message le matin, un le soir) et de ne vous déranger en dehors que pour les **vraies urgences**, que vous définissez vous-même.
+Un agent mal réglé devient vite **pénible** : une notification pour chaque mail, une alerte pour chaque détail. Demandez-lui explicitement de **regrouper** (un message le matin, un le soir) et de ne vous déranger en dehors que pour les **vraies urgences**, que vous définissez vous-même.
 
 ### L'accès à vos données
 
-Pour être proactif, l'agent doit lire vos mails, votre agenda, vos documents. Posez-vous la question : **qui d'autre** y accède ? Où sont traitées ces données ? Donnez-lui **le minimum** nécessaire (lecture seule de l'agenda plutôt que modification, par exemple) et préférez un compte ou une boîte mail dédiés pour les tests.
+Pour être proactif, l'agent doit lire vos mails, votre agenda, vos documents. Posez-vous la question : **qui d'autre** y accède ? Où ces données sont-elles traitées ? Donnez-lui **le minimum** nécessaire (lecture seule de l'agenda plutôt que modification, par exemple) et préférez un compte ou une boîte mail dédiés pour les essais.
+
+### Les mails et les pages piégés
+
+Un agent proactif qui lit vos mails chaque matin lit aussi des contenus écrits par des inconnus : mails entrants, pages web. L'un d'eux peut contenir un texte écrit pour l'agent, que le modèle risque de prendre pour un ordre : c'est l'**injection de prompt**. Un agent qui lit vos mails, accède à vos documents et peut envoyer des messages réunit le **trio dangereux** décrit dans [Sécurité et limites des agents IA](securite-limites-agents-ia.md). Tant qu'il lit des contenus extérieurs, ne le laissez pas envoyer seul : il prépare, vous validez chaque envoi. Et refusez une action sans rapport avec la tâche demandée.
 
 ### Les coûts
 
-Un agent qui se réveille toutes les 5 minutes consomme de l'IA à chaque réveil. Avec un abonnement, cela entame vos limites d'utilisation ; avec un paiement à l'usage (clé API), cela peut faire grimper la facture. Commencez par des fréquences raisonnables (une fois par jour, une fois par heure) et surveillez votre consommation. Pour une surveillance très fréquente (toutes les 5 minutes), confiez le simple contrôle à un outil classique et ne faites intervenir l'agent qu'en cas d'anomalie. Voir [Combien coûte une IA](combien-coute-une-ia-abonnements-api.md).
+Un agent qui se réveille toutes les cinq minutes fait travailler le modèle à chaque réveil. Avec un abonnement, cela entame vos limites d'utilisation. Avec un paiement à l'usage, par une clé API (le code secret qui identifie votre compte chez le fournisseur du modèle et sert à vous facturer), la facture grimpe. Commencez par des fréquences raisonnables : une fois par jour, une fois par heure. Pour une surveillance très fréquente, confiez le contrôle à une règle fixe et ne faites intervenir l'agent qu'en cas d'anomalie. Voir [Combien coûte une IA ?](combien-coute-une-ia-abonnements-api.md).
 
 ## Aide-mémoire
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
 - « 9 tâches à confier dès demain à un agent IA proactif. »
-- « Enregistrez cette liste : tout ce qu'un agent peut faire sans que vous demandiez. »
+- « Enregistrez cette liste : ce qu'un agent peut préparer sans que vous demandiez. »
 - « Le récap en une image. »
-Message clé : neuf tâches proactives courantes, avec leur déclencheur et le niveau d'autonomie conseillé.
+Message clé : neuf tâches proactives courantes, avec leur déclencheur et le cran d'autonomie conseillé.
 -->
 
-| Action proactive | Déclencheur typique | Niveau d'autonomie conseillé |
+| Action proactive | Déclencheur typique | Cran d'autonomie conseillé |
 |---|---|---|
-| Briefing du matin | Tous les jours à 7 h | Informer |
-| Actions proposées pour la journée | Avec le briefing | Proposer |
-| Brouillons de réponse aux mails | Nouveau mail important | Préparer |
-| Relance de factures | Facture en retard | Agir après validation |
-| Préparation de réunion | 30 min avant un rendez-vous | Préparer |
-| Veille (concurrents, annonces, actus) | Tous les jours ou toutes les heures | Informer |
-| Surveillance de site ou serveur | Toutes les 5 à 15 min | Informer (alerte) |
-| Rappels administratifs | Échéance repérée dans un mail | Proposer |
-| Récap du soir / de la semaine | 18 h / vendredi 17 h | Informer |
+| Briefing du matin | Tous les jours à 7 h | 1. Il propose |
+| Actions proposées pour la journée | Avec le briefing | 1. Il propose |
+| Brouillons de réponse aux mails | Nouveau mail important | 2. Il prépare, vous validez l'envoi |
+| Relance de factures | Facture en retard | 2. Il prépare, vous validez l'envoi |
+| Préparation de réunion | 30 min avant un rendez-vous | 1. Il propose |
+| Veille (concurrents, annonces, actualités) | Tous les jours ou toutes les heures | 1. Il propose |
+| Surveillance de site ou de serveur | Toutes les 5 à 15 min, par une règle fixe | 1. Il propose (alerte) ; 2 pour une réparation |
+| Rappels administratifs | Échéance repérée dans un mail | 1. Il propose |
+| Bilan du soir ou de la semaine | 18 h, ou le vendredi à 17 h | 1. Il propose |
 
-## Glossaire
+| À retenir | En une ligne |
+|---|---|
+| Règle fixe | Toujours la même chose, coût très faible ; à choisir si la règle s'écrit à l'avance |
+| Agent | Interprète et s'adapte, coûte plus cher, peut se tromper |
+| Brouillon | Le bon réglage par défaut pour tout ce qui s'envoie |
+| Tâche planifiée | Peut s'exécuter sans vous redemander : écrivez le cran dans l'instruction |
+| Mail ou page piégés | L'agent lit des contenus écrits par des inconnus : il prépare, vous validez chaque envoi |
+| Arrêter l'agent | Désactiver la tâche planifiée, puis retirer l'accès accordé |
 
-Agent proactif
-:   Agent IA qui prend l'initiative de vous informer ou d'agir, sans attendre que vous lui posiez une question.
-
-Briefing
-:   Résumé envoyé à heure fixe qui regroupe les informations utiles de la journée.
-
-Tâche planifiée (cron)
-:   Action programmée pour se lancer automatiquement à une heure ou une fréquence donnée. Cron est l'outil historique qui fait cela sur Linux.
-
-Déclencheur
-:   Ce qui réveille l'agent : une heure précise ou un événement (nouveau mail, facture en retard, site en panne).
-
-Webhook
-:   Signal envoyé automatiquement par un service à un autre quand un événement se produit, comme une sonnette.
-
-Brouillon
-:   Message préparé mais non envoyé, qui attend votre relecture.
-
-Niveau d'autonomie
-:   Degré de liberté laissé à l'agent pour une tâche : informer, proposer, préparer, agir après validation ou agir seul.
-
-Les principaux termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
+Les mots en pointillés affichent leur définition au survol ; toutes les définitions sont dans le [glossaire](glossaire-ia.md).
 
 ## Questions de révision
 
-1. Quelle est la différence entre un chatbot et un agent proactif ?
-2. Citez les trois ingrédients nécessaires pour qu'un agent soit proactif.
-3. Pourquoi est-il recommandé que l'agent prépare des **brouillons** de mails plutôt que de les envoyer lui-même ?
-4. Un artisan veut que son agent relance automatiquement les factures impayées. Quel niveau d'autonomie lui conseillez-vous, et pourquoi ?
-5. Vous habitez en France et ne voulez rien installer. Quels agents proactifs « clés en main » pouvez-vous utiliser, et que faut-il vérifier avant de vous abonner ? (état en décembre 2026)
+1. Pourquoi est-il recommandé que l'agent prépare des **brouillons** de mails plutôt que de les envoyer lui-même ?
+2. Un artisan veut que son agent s'occupe des factures impayées. Quel cran de l'échelle d'autonomie lui conseillez-vous, et pourquoi ?
+3. Règle fixe ou agent ? Classez ces trois besoins et justifiez : (a) ranger dans un dossier chaque mail qui contient le mot « facture » ; (b) répondre à un client mécontent sur le ton qui convient ; (c) vérifier toutes les cinq minutes qu'un site web répond.
+4. Votre briefing du matin annonce : « Aucun mail important depuis hier. » Que faites-vous avant de le croire ?
+5. Vous programmez la tâche : « Chaque lundi à 9 h, relance les clients dont la facture est en retard. » Qu'est-ce qui risque de se passer, et comment réécrivez-vous l'instruction ?
+6. Votre agent vous envoie quarante notifications par jour et votre consommation a doublé. Citez deux réglages à changer.
 
 ??? success "Corrigé"
-    1. Le chatbot **attend vos questions** et répond ; l'agent proactif **se manifeste de lui-même** au bon moment (briefing, alerte, brouillon) selon les consignes qu'on lui a données.
-    2. Un **déclencheur** (une heure ou un événement), des **consignes** claires et l'**accès aux outils** (mail, agenda, documents) grâce à des connexions.
-    3. Parce qu'un mail envoyé ne se rattrape pas : l'agent peut se tromper, inventer une information ou choisir un mauvais ton. Le brouillon vous laisse relire et décider.
-    4. **Agir après validation** : l'agent repère les retards et prépare la relance, mais l'envoi attend votre accord. Une relance touche directement la relation avec un client, une erreur (facture déjà payée, mauvais montant) serait gênante.
-    5. **ChatGPT Dots** (OpenAI) et **Claude Duet** (Anthropic) : tous deux sont disponibles en France. Avant de vous abonner, vérifiez sur les sites officiels quelles offres y donnent accès et quelles fonctions sont proposées en France (par exemple, le paiement automatisé de ChatGPT n'y est pas disponible).
+    1. Parce qu'un mail envoyé ne se rattrape pas : l'agent peut se tromper, inventer une information ou choisir un mauvais ton. Le brouillon vous laisse relire et décider. C'est le cran 2 de l'échelle : il prépare, vous validez.
+    2. Le **cran 2** : l'agent repère les retards et prépare la relance, mais l'envoi attend son accord. Une relance touche la relation avec un client, et un envoi est irréversible : une erreur (facture déjà payée, mauvais montant) serait gênante.
+    3. (a) **Règle fixe** : la règle s'écrit à l'avance et se répète à l'identique. (b) **Agent** : il faut lire le message, interpréter la situation et choisir un ton. (c) **Règle fixe** pour le contrôle, très fréquent et identique à chaque fois ; l'agent n'intervient qu'en cas d'anomalie, pour l'expliquer et proposer une solution.
+    4. Vous **parcourez vous-même** la boîte de réception, au moins les expéditeurs qui comptent. C'est l'agent qui a jugé ce qui était « important » : il peut avoir écarté un mail à tort, ou ne pas avoir eu accès à la boîte ce matin-là. Si un mail a été oublié, précisez l'instruction (« les mails de mon comptable sont importants »).
+    5. Une tâche planifiée peut s'exécuter **sans nouvelle demande de confirmation** : l'agent risque d'envoyer les relances seul, y compris à un client qui vient de payer. Instruction réécrite : « Chaque lundi à 9 h, prépare un brouillon de relance pour chaque facture en retard, envoie-moi la liste et attends mon accord avant tout envoi. » Vous contrôlez ensuite les premières exécutions.
+    6. Par exemple : **regrouper** les messages (un le matin, un le soir, et les seules vraies urgences entre les deux) ; **espacer les réveils** (une fois par heure ou par jour au lieu de toutes les cinq minutes) ; confier la surveillance fréquente à une **règle fixe** qui ne réveille l'agent qu'en cas d'anomalie.
 
 ## Ressources
 
-- [Documentation de Hermes Agent](https://hermes-agent.nousresearch.com/docs/index) — Nous Research, passerelle de messagerie et planificateur
-- [Présentation des Dots](https://openai.com/fr-FR/index/introducing-dots/) — OpenAI
-- [Claude](https://claude.com/) — Anthropic, page officielle (Claude Duet et offres)
-- [OpenClaw](https://openclaw.ai/) — agent personnel open source
-- [n8n](https://n8n.io/) — outil d'automatisation open source, alternative sans agent pour les tâches planifiées
+- [Hermes Agent — documentation](https://hermesagent.com/docs) — Nous Research : passerelle de messagerie, planificateur, tutoriel du briefing quotidien
+- [Les dots arrivent dans ChatGPT pour un public élargi — OpenAI](https://openai.com/fr-FR/index/bringing-dots-to-more-people-in-chatgpt/) — Billet officiel, avec des exemples de tâches à confier à un Dot
+- [Get started with Claude Duet — aide d'Anthropic](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) — Tâches récurrentes, validations et règles permanentes (en anglais)
+- [OpenClaw](https://openclaw.ai/) — Agent personnel open source
+- [n8n](https://n8n.io/) — Logiciel d'automatisation à règles fixes, au code public (licence avec restrictions)
+
+Partie précédente : [Les secrets et les agents IA](secrets-agents-ia-openbao-infisical.md) · Partie suivante : [Parler à son agent IA](parler-a-son-agent-ia-vocal-telephone.md)
+
+--8<-- "includes/formation-agents-ia-abreviations.md"

@@ -23,297 +23,570 @@ status: publié
 # Glossaire de l'IA et des agents IA
 
 !!! abstract "Résumé"
-    Les principaux termes utilisés dans la [Formation agents IA](index.md), classés par ordre alphabétique et expliqués simplement, sans prérequis. Chaque définition renvoie, quand c'est utile, vers l'article qui détaille la notion. Utilisez la recherche de votre navigateur (++ctrl+f++) pour trouver un mot rapidement.
+    Tous les mots techniques de la [Formation agents IA](index.md), classés par ordre alphabétique. Chaque définition tient en une ou deux phrases et renvoie à la page qui explique la notion. Dans les pages du cours, les mots en pointillés affichent cette même définition au survol.
 
 | Propriété | Valeur |
 |-----------|--------|
 | Difficulté | Débutant — aucun prérequis |
 | Durée estimée | Page de référence, à consulter au besoin |
-| Module | Annexe du parcours [Formation agents IA](index.md) |
-| État des lieux | Décembre 2026 |
-| Dernière mise à jour | 2026-12-15 |
+| Module | Module 6, « Pour finir », du parcours [Formation agents IA](index.md) |
+| Dernière mise à jour | 2026-12-17 |
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Format série « Un mot d'IA par jour » : une vidéo de 20-30 s par terme du glossaire.
 Accroches :
 - « Le mot d'IA du jour : harness. Vous allez enfin comprendre. »
 - « Vous entendez ce mot partout sans savoir ce qu'il veut dire ? »
-- « 1 mot, 30 secondes, et vous parlez IA couramment. »
-Message clé : chaque terme technique de l'IA peut s'expliquer en une phrase simple et une analogie.
+- « 1 mot, 30 secondes, et vous savez de quoi on parle. »
+Message clé : chaque terme technique de l'IA peut s'expliquer en une phrase simple.
 -->
 
 ---
 
+## Comment utiliser ce glossaire
+
+- Pour trouver un mot, utilisez la recherche de votre navigateur (++ctrl+f++) ou la recherche du site.
+- Chaque définition se termine par un lien vers la page qui présente la notion, avec des exemples.
+- Ce glossaire définit surtout des **notions**. Il ne garde que les quelques logiciels qui servent de vocabulaire dans tout le cours (Git, GitHub, Docker, Obsidian, Skillshare). Les autres (Claude Code, Hermes Agent, OpenBao…) sont présentés dans [Qui fait quoi en IA ?](qui-fait-quoi-anthropic-openai-google-open-source.md) et dans [La carte de l'atelier](carte-atelier-agents-ia.md).
+
+## Les dix mots à connaître d'abord
+
+Si vous ne deviez en retenir que dix, ce seraient ceux-ci. Ils reviennent dans toutes les pages.
+
+| Mot | En une phrase | Expliqué dans |
+|---|---|---|
+| **Modèle** | Le programme qui produit les réponses : le « cerveau », qui devine la suite d'un texte | [Comprendre l'IA générative](comprendre-ia-generative-llm.md) |
+| **Prompt** | La demande que vous envoyez à l'IA | [Bien demander et bien vérifier](bien-utiliser-ia-prompt-verification.md) |
+| **Token** | Petit morceau de texte : l'unité de mesure des IA | [Comprendre l'IA générative](comprendre-ia-generative-llm.md) |
+| **Contexte** | Ce que le modèle lit à cet instant | [Comprendre l'IA générative](comprendre-ia-generative-llm.md) |
+| **Hallucination** | Information fausse mais crédible, inventée par le modèle | [Bien demander et bien vérifier](bien-utiliser-ia-prompt-verification.md) |
+| **Chatbot** | Programme avec lequel on discute : il répond | [Les chatbots IA](chatbots-ia-chatgpt-claude-gemini.md) |
+| **Agent IA** | IA qui agit : modèle (il décide) + harness (il exécute) | [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md) |
+| **Harness** | Le programme qui exécute ce que le modèle décide | [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md) |
+| **Outil** | Action que le harness met à la disposition du modèle | [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md) |
+| **Clé API** | Code secret qui donne à un programme le droit d'utiliser un service | [Connecter un agent IA à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md) |
+
 ## A
 
 Abonnement
-:   Formule payée chaque mois (par exemple Claude Pro, ChatGPT Plus, Google AI Pro) qui donne accès à une application d'IA avec des limites d'utilisation. S'oppose au **paiement à l'usage** via une **API**. Voir [Combien coûte une IA](combien-coute-une-ia-abonnements-api.md).
+:   Formule à prix fixe, payée chaque mois, qui donne le droit d'utiliser un produit d'IA dans la limite d'un **quota d'usage**. Voir [Combien coûte une IA ?](combien-coute-une-ia-abonnements-api.md).
 
-Agent autonome
-:   Agent IA capable d'enchaîner seul de nombreuses étapes pour atteindre un objectif, sur une longue durée, sans qu'on le guide à chaque étape. Voir [Les agents IA autonomes et proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md).
+Agent à la demande
+:   Agent qui se met au travail quand vous lui confiez une tâche, puis s'arrête et attend la suivante. Son nom d'usage est « agent de code ». Voir [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md).
 
-Agent avec harness
-:   Agent IA qui agit sur demande : vous lui confiez une tâche, il utilise des outils (fichiers, commandes, navigateur) jusqu'à la terminer. Exemples : Claude Code, Codex, Antigravity, Kilo Code. Voir **Harness**.
-
-Agent conversationnel (chatbot)
-:   Programme avec lequel on discute par écrit ou à l'oral, qui **répond** à des questions mais n'agit pas de lui-même sur vos outils. Exemples : ChatGPT, Claude, Gemini, Vibe (ex-Le Chat) dans leur usage classique. Voir [Les chatbots IA](chatbots-ia-chatgpt-claude-gemini.md).
+Agent chef
+:   Agent comme les autres, chargé de découper une demande et de confier chaque morceau au bon agent de l'équipe. Il peut se tromper. Voir [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).
 
 Agent IA
-:   Programme qui utilise un modèle d'IA pour **agir** : il reçoit un objectif, choisit des actions (lire un fichier, lancer une commande, ouvrir une page web, envoyer un message), observe le résultat et recommence jusqu'à ce que la tâche soit terminée. Voir [Les agents IA avec harness](agents-ia-harness-claude-code-codex-antigravity.md).
+:   IA qui peut **agir** (modifier des fichiers, lancer des programmes, utiliser vos services en ligne) et pas seulement répondre. Il réunit un **modèle**, qui décide, et un **harness**, qui exécute. Voir [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md).
 
 Agent proactif
-:   Agent IA qui **prend l'initiative** : il vous informe, vous propose des actions ou prépare du travail sans attendre que vous lui posiez une question (briefing du matin, brouillons de mails, alertes). Exemples : Hermes, ChatGPT Dots, Claude Duet. Voir [Les actions proactives des agents IA](actions-proactives-agents-ia.md).
+:   Agent lancé par une heure ou par un événement, qui vient vers vous avec une information, un brouillon ou une alerte sans attendre votre demande. Voir [Les agents proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md).
+
+Agent Skills
+:   Nom du format ouvert des **skills**, créé par Anthropic puis confié à une fondation indépendante. Voir [Les skills des agents IA](skills-agents-ia.md).
+
+Agent vocal téléphonique
+:   Agent relié à un numéro de téléphone, qui répond aux appels d'une entreprise ou en passe. Voir [Parler à son agent IA](parler-a-son-agent-ia-vocal-telephone.md).
+
+Agent web
+:   Agent qui pilote un navigateur : il lit la page, clique, tape du texte et fait défiler. Voir [Les agents IA et le navigateur web](agents-ia-navigateur-web.md).
 
 AGENTS.md
-:   Fichier texte placé dans un dossier de projet, qui donne aux agents IA les consignes à suivre (règles, commandes, conventions). Standard ouvert lu par de nombreux agents (Codex, Copilot, Grok Build (ex-Cursor), Antigravity…). Claude Code utilise l'équivalent `CLAUDE.md`. Voir [La mémoire partagée des agents IA](memoire-partagee-agents-ia.md).
-
-AI Act
-:   Règlement européen sur l'intelligence artificielle, qui fixe des règles selon le niveau de risque des usages, notamment des obligations de transparence. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
+:   Voir **Fichier d'instructions**.
 
 API
-:   *Application Programming Interface* (interface de programmation). Une « porte d'entrée » qui permet à un programme de parler à un autre programme. Les fournisseurs d'IA proposent une API pour utiliser leurs modèles depuis n'importe quel logiciel, en payant à l'usage. Voir [Connecter un agent IA à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md).
+:   Porte d'entrée d'un service réservée aux programmes : un programme y envoie des demandes dans un format convenu et reçoit des réponses dans le même format. Voir [Connecter un agent IA à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md).
+
+Appel d'outil
+:   Message par lequel le modèle écrit quel **outil** il veut utiliser et avec quelles informations. Le harness l'exécute et lui renvoie le résultat. Voir [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md).
+
+Atelier
+:   Dans ce cours, l'ensemble des machines, des logiciels et des réglages avec lesquels on fait travailler ses agents. Voir [La carte de l'atelier](carte-atelier-agents-ia.md).
 
 Auto-hébergement
-:   Le fait d'installer et de faire fonctionner un logiciel **sur votre propre matériel** (votre ordinateur, votre serveur, votre VPS) plutôt que d'utiliser le service en ligne d'une entreprise. Hermes, Multica ou Paperclip peuvent être auto-hébergés. Voir [Où tourne une IA](ou-tourne-une-ia-cloud-pc-serveur.md).
+:   Fait d'installer et de faire tourner soi-même un logiciel, sur un serveur loué ou chez soi, au lieu d'utiliser le service **clés en main** d'une entreprise. Voir [Où tourne une IA ?](ou-tourne-une-ia-cloud-pc-serveur.md).
+
+Automatisation à règles fixes
+:   Enchaînement du type « si ceci arrive, alors fais cela », exécuté à l'identique à chaque fois, sans modèle pour interpréter. Voir [Les actions proactives des agents IA](actions-proactives-agents-ia.md).
+
+Automatisme
+:   Petite action que le harness lance tout seul à certains moments de son travail (en anglais, *hook*). Voir [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).
 
 ## B
 
-Boucle agentique
-:   Cycle « réfléchir, agir, observer, recommencer » que répète un agent jusqu'à la fin de sa tâche. Voir [Les agents IA avec harness](agents-ia-harness-claude-code-codex-antigravity.md).
+Bac à sable
+:   Environnement isolé, où une erreur ne touche pas vos vrais fichiers ni vos vrais comptes : par exemple un ordinateur ou un serveur réservé aux essais. Un simple dossier de test sur votre ordinateur de tous les jours n'est pas un environnement isolé : l'agent peut en sortir. Voir [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md).
+
+Base de données
+:   Logiciel qui range des données de façon organisée. Voir [Les secrets et les agents IA](secrets-agents-ia-openbao-infisical.md).
+
+Biais
+:   Penchant systématique d'un modèle, hérité des textes sur lesquels il a appris : la réponse tire toujours un peu du même côté. Voir [Bien demander et bien vérifier](bien-utiliser-ia-prompt-verification.md).
+
+Boucle
+:   Cycle « réfléchir, agir, observer, recommencer » que l'agent répète jusqu'à la fin de la tâche. Voir [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md).
 
 Briefing
-:   Résumé envoyé automatiquement à heure fixe (souvent le matin) qui regroupe l'agenda, les mails importants et les tâches du jour.
+:   Message envoyé à heure fixe par un agent proactif, qui regroupe les informations utiles de la journée. Voir [Les actions proactives des agents IA](actions-proactives-agents-ia.md).
 
 Brouillon
-:   Message préparé par l'agent mais non envoyé, qui attend votre relecture. C'est le bon réglage par défaut pour les mails.
+:   Message préparé par l'agent mais non envoyé, qui attend votre relecture. Voir [Les actions proactives des agents IA](actions-proactives-agents-ia.md).
 
 ## C
 
+CAPTCHA
+:   Test du type « Je ne suis pas un robot », fait pour bloquer les programmes. Voir [Les agents IA et le navigateur web](agents-ia-navigateur-web.md).
+
+Carte graphique
+:   Composant d'ordinateur spécialisé, sur lequel se font les calculs d'un modèle. Voir [Où tourne une IA ?](ou-tourne-une-ia-cloud-pc-serveur.md).
+
+Catalogue
+:   Liste où l'on choisit des skills ou des extensions à installer ; elle porte souvent le nom anglais de *marketplace*. Voir [Les skills des agents IA](skills-agents-ia.md).
+
+Centre de données
+:   Grand bâtiment qui regroupe des milliers de serveurs, alimentés et refroidis en permanence. Voir [Où tourne une IA ?](ou-tourne-une-ia-cloud-pc-serveur.md).
+
 Chatbot
-:   Voir **Agent conversationnel**.
+:   Programme avec lequel on discute avec ses propres mots : vous envoyez une demande, il répond par un texte, une image ou un fichier. Voir [Les chatbots IA](chatbots-ia-chatgpt-claude-gemini.md).
+
+Chiffré
+:   Rendu illisible sans la clé qui permet de le déchiffrer. Voir [Les secrets et les agents IA](secrets-agents-ia-openbao-infisical.md).
 
 Clé API
-:   Longue suite de caractères secrète qui sert de **badge d'accès** à une API : elle identifie qui fait la demande et à qui facturer. C'est un **secret** à protéger comme un mot de passe. Voir [Connecter un agent IA à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md).
+:   Long code secret, remis par un service, qui donne à un programme le droit d'utiliser son **API** au nom d'un compte. À garder comme un mot de passe. Voir [Connecter un agent IA à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md).
 
-CLI (ligne de commande)
-:   *Command Line Interface*. Façon d'utiliser un logiciel en tapant des commandes texte dans un **terminal**, sans fenêtres ni boutons. De nombreux services (GitHub, AWS, Google Cloud, Azure…) ont un outil en ligne de commande que les agents IA savent utiliser.
+Clés en main
+:   Se dit d'un service prêt à l'emploi, sans rien à installer ni à entretenir. Voir [Les agents proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md).
+
+CLI
+:   Voir **Ligne de commande**.
 
 Cloud
-:   Ordinateurs et services situés dans les centres de données d'une entreprise (Anthropic, OpenAI, Google, Microsoft, Amazon…), auxquels on accède par Internet. « Utiliser une IA dans le cloud » signifie que le calcul se fait chez le fournisseur, pas sur votre machine. Voir [Où tourne une IA](ou-tourne-une-ia-cloud-pc-serveur.md).
+:   Serveurs d'une entreprise, regroupés dans des centres de données, que l'on utilise à distance par Internet. Voir [Où tourne une IA ?](ou-tourne-une-ia-cloud-pc-serveur.md).
+
+CNIL
+:   Commission nationale de l'informatique et des libertés : l'autorité française de protection des données. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
+
+Code public, licence avec restrictions
+:   Se dit d'un logiciel dont le code se lit et s'installe, mais dont la licence interdit certains usages, par exemple le proposer à d'autres comme service payant. Voir [Qui fait quoi en IA ?](qui-fait-quoi-anthropic-openai-google-open-source.md).
 
 Coffre-fort de secrets
-:   Logiciel qui stocke les mots de passe et clés API de façon chiffrée et contrôle qui peut les utiliser. OpenBao et Infisical sont des coffres-forts open source que les agents peuvent utiliser **sans lire** les secrets. Voir [Gérer les secrets avec un agent IA](secrets-agents-ia-openbao-infisical.md).
+:   Logiciel qui range chiffrés les secrets dont se servent des programmes et décide qui peut lire ou écrire chacun. Un agent peut l'utiliser sans avoir besoin de lire le secret, à condition que ses droits soient bien réglés. Voir [Les secrets et les agents IA](secrets-agents-ia-openbao-infisical.md).
+
+Commande
+:   Ordre écrit que l'on donne à l'ordinateur, une ligne à la fois. Voir [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md).
+
+Compte développeur
+:   Page d'un fournisseur, souvent appelée « console », où l'on crée ses clés API et où l'on suit et limite sa dépense. Voir [Combien coûte une IA ?](combien-coute-une-ia-abonnements-api.md).
 
 Connecteur
-:   Module qui relie une application d'IA à un autre service (Gmail, Google Drive, Canva, GitHub…) pour qu'elle puisse y lire ou y faire des choses. Beaucoup de connecteurs reposent sur **MCP** et **OAuth**.
+:   Petit programme qui relie un agent, ou un chatbot, à un service et lui présente des **outils** pour ce service. Voir [Connecter un agent IA à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md).
 
-Contexte (fenêtre de contexte)
-:   Quantité de texte qu'un modèle peut « avoir en tête » à un instant donné : votre conversation, les documents fournis, les consignes. Elle se mesure en **tokens**. Quand elle est pleine, le produit doit retirer ou résumer les plus anciens messages : le modèle « oublie » alors le début. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
+Conteneur
+:   Boîte fermée qui contient une application et tout ce qu'il lui faut pour fonctionner. Plusieurs conteneurs tournent côte à côte sur un même serveur. Voir [La carte de l'atelier](carte-atelier-agents-ia.md).
 
-Cron (tâche planifiée)
-:   Outil historique des systèmes Unix et Linux qui lance automatiquement une action à heure fixe (« tous les jours à 7 h »). Par extension, toute **tâche planifiée**. Les agents proactifs utilisent ce principe pour se réveiller. Voir [Planifier des tâches avec cron](../../automatisation/planifier-taches-recurrentes-linux-cron-crontab.md).
+Contexte
+:   Ce que le modèle lit à cet instant : votre message, le début de la conversation, les documents joints et les instructions de l'application. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
+
+Conversation temporaire
+:   Conversation d'un chatbot qui n'alimente pas sa mémoire et n'apparaît pas dans l'historique. Voir [Les chatbots IA](chatbots-ia-chatgpt-claude-gemini.md).
+
+Cran
+:   Voir **Échelle d'autonomie**.
+
+Crédit prépayé
+:   Somme versée d'avance chez un fournisseur, dans laquelle on puise à chaque usage. Voir [Combien coûte une IA ?](combien-coute-une-ia-abonnements-api.md).
+
+CRM
+:   Logiciel de fichier clients (de l'anglais *Customer Relationship Management*). Voir [Les agents IA et le navigateur web](agents-ia-navigateur-web.md).
 
 ## D
 
-Data center (centre de données)
-:   Bâtiment qui regroupe des milliers de serveurs ; c'est là que tournent les modèles d'IA « dans le cloud ».
-
-Date de coupure des connaissances
-:   Date au-delà de laquelle le modèle n'a rien appris pendant son entraînement. Pour connaître l'actualité, il doit faire une recherche web. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
+Date de coupure
+:   Date où s'arrête ce que le modèle a appris. Ensuite il est figé : il peut ignorer, ou nier, ce qui est sorti depuis. Voir [Bien demander et bien vérifier](bien-utiliser-ia-prompt-verification.md).
 
 Déclencheur
-:   Ce qui réveille un agent : une heure (tâche planifiée) ou un événement (nouveau mail, site en panne, **webhook**).
+:   Ce qui lance un agent proactif ou une automatisation : une heure (tâche planifiée) ou un événement (un nouveau mail, par exemple). Voir [Les agents proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md).
 
-Dépôt Git
-:   Dossier dont toutes les versions successives sont enregistrées par le logiciel **Git**, ce qui permet de revenir en arrière et de synchroniser le dossier entre plusieurs machines (souvent via **GitHub**). Voir [Installer et configurer Git](../../logiciels/installer-configurer-git-versionner-projets.md).
+Dépôt
+:   Dossier suivi par **Git**, avec tout son historique. Voir [La mémoire partagée des agents IA](memoire-partagee-agents-ia.md).
+
+Docker
+:   Logiciel qui fait tourner des **conteneurs**. Voir [La carte de l'atelier](carte-atelier-agents-ia.md).
+
+Données personnelles
+:   Informations qui se rapportent à une personne identifiable : clients, salariés, adhérents. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
+
+Dossier de notes
+:   Dossier de fichiers Markdown où vous et vos agents rangez les notes et le journal (Obsidian l'appelle un « coffre »). À ne pas confondre avec le **coffre-fort de secrets**. Voir [La mémoire partagée des agents IA](memoire-partagee-agents-ia.md).
+
+Double authentification
+:   Code demandé en plus du mot de passe pour se connecter à un compte. Voir [La mémoire partagée des agents IA](memoire-partagee-agents-ia.md).
 
 ## E
 
+Échelle d'autonomie
+:   Les quatre crans de liberté laissés à un agent : il propose ; il prépare, vous validez ; il agit seul sur ce qui est réversible ; il agit seul sur tout. Voir [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md).
+
 Éditeur de code
-:   Voir **IDE**.
+:   Logiciel qui affiche vos dossiers et vos fichiers et permet de les modifier. Un agent peut s'y ajouter sous la forme d'une **extension**. Voir [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md).
 
-Équipe d'agents (système multi-agents)
-:   Voir **Multi-agents**.
+Enregistrer une version
+:   Demander à Git de noter ce qui a changé dans un dossier, avec la date, l'auteur et un court message. Voir [La mémoire partagée des agents IA](memoire-partagee-agents-ia.md).
 
-Exfiltration
-:   Sortie non autorisée de données vers l'extérieur, par exemple quand un agent piégé envoie vos informations à un pirate. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
+Environnement isolé
+:   Voir **Bac à sable**.
+
+Équipe d'agents
+:   Plusieurs agents aux rôles différents qui se répartissent un travail et se relisent. Un seul agent suffit le plus souvent. Voir [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).
+
+Essaim
+:   Groupe d'agents lancés ensemble sur une même tâche, à l'intérieur d'une session de harness (en anglais, *swarm*). Voir [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).
+
+Extension
+:   Module que l'on installe dans un logiciel, par exemple un éditeur de code ou un navigateur, pour lui donner une fonction de plus. Voir [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md).
 
 ## F
 
-Fournisseur (de modèle)
-:   Entreprise ou service qui fait tourner un modèle d'IA et le met à disposition : Anthropic (Claude), OpenAI (GPT), Google (Gemini), Mistral AI, ou des intermédiaires comme OpenRouter. Voir [Qui fait quoi](qui-fait-quoi-anthropic-openai-google-open-source.md).
+Fenêtre de contexte
+:   Taille maximale du **contexte**, mesurée en tokens. Elle dépend du modèle. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
+
+Feu tricolore
+:   Classement des actions d'un agent en trois groupes : celles qui s'annulent et que personne d'autre ne voit (vert), celles qui ne s'annulent pas mais dont les suites se réparent (orange), celles dont les suites ne se réparent pas ou qui vous engagent (rouge). Il indique le cran de l'échelle d'autonomie qui convient. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
+
+Fichier d'instructions
+:   Fichier texte (`AGENTS.md`, `CLAUDE.md`) placé dans un dossier, que le harness lit au début de chaque session. Vous y écrivez vos règles. Voir [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md).
+
+Fournisseur
+:   Entreprise qui fait tourner un modèle ou un service sur ses machines et vous y donne accès. Voir [Où tourne une IA ?](ou-tourne-une-ia-cloud-pc-serveur.md).
 
 ## G
 
+Garde-fou
+:   Règle qui limite ce qu'un agent ou une équipe d'agents peut faire seul : budget, nombre d'essais, relecture, validation humaine. Voir [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).
+
+Gestionnaire de mots de passe
+:   Logiciel qui range vos mots de passe, en fabrique de solides et les saisit à votre place sur les sites. Voir [Les secrets et les agents IA](secrets-agents-ia-openbao-infisical.md).
+
+Git
+:   Logiciel qui garde l'historique d'un dossier, comme un cahier dont chaque page est datée et signée. Voir [La mémoire partagée des agents IA](memoire-partagee-agents-ia.md).
+
 GitHub
-:   Site web (propriété de Microsoft) qui héberge des **dépôts Git** en ligne, publics ou privés. Très utilisé pour partager du code, mais aussi pour synchroniser des notes, des skills ou la mémoire des agents entre plusieurs appareils. Voir [La mémoire partagée des agents IA](memoire-partagee-agents-ia.md).
+:   Site qui conserve en ligne une copie d'un dossier suivi par Git, publique ou privée. On y trouve la plupart des logiciels au code public. Voir [La mémoire partagée des agents IA](memoire-partagee-agents-ia.md).
+
+Gratuit
+:   Se dit de ce que l'on utilise sans payer. Cela ne dit rien du code ni du lieu où vont les données. Voir [Qui fait quoi en IA ?](qui-fait-quoi-anthropic-openai-google-open-source.md).
 
 ## H
 
 Hallucination
-:   Information **inventée** par une IA (chiffre, date, citation, loi) et présentée avec assurance comme vraie. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md) et [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
+:   Information fausse mais crédible, inventée par le modèle et écrite sur le même ton qu'une réponse juste. Voir [Bien demander et bien vérifier](bien-utiliser-ia-prompt-verification.md).
 
 Harness
-:   Mot anglais qui signifie « harnais ». C'est le **programme qui entoure le modèle d'IA** et lui donne des outils (lire et écrire des fichiers, lancer des commandes, naviguer sur le web), de la mémoire et des règles. Claude Code, Codex, Antigravity ou Kilo Code sont des harness. Voir [Les agents IA avec harness](agents-ia-harness-claude-code-codex-antigravity.md).
+:   Programme installé autour d'un modèle, qui exécute ce que le modèle décide : il lui offre des outils, fait tourner la boucle et applique les permissions. Modèle + harness = agent. Voir [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md).
+
+Heartbeat
+:   Réveil d'un agent par la plateforme d'équipe d'agents (une tâche lui arrive, un message, une heure prévue) : il consulte ses tâches, agit, puis s'arrête. Voir [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).
 
 Hébergement
-:   L'endroit où un logiciel ou un service **fonctionne** : chez le fournisseur (cloud), sur votre ordinateur (local) ou sur votre serveur (auto-hébergement). Voir [Où tourne une IA](ou-tourne-une-ia-cloud-pc-serveur.md).
+:   Le fait de faire tourner un logiciel sur une machine et de le rendre accessible. Voir [Où tourne une IA ?](ou-tourne-une-ia-cloud-pc-serveur.md).
+
+Hébergeur
+:   Entreprise qui fournit la machine sur laquelle tourne un logiciel. Voir [Où tourne une IA ?](ou-tourne-une-ia-cloud-pc-serveur.md).
 
 Homelab
-:   « Laboratoire maison » : un ou plusieurs ordinateurs installés chez soi pour héberger ses propres services (serveur de fichiers, agent IA, domotique…).
+:   Un ou plusieurs ordinateurs installés chez soi et utilisés comme serveurs. Voir [Où tourne une IA ?](ou-tourne-une-ia-cloud-pc-serveur.md).
 
 ## I
 
 IA générative
-:   Intelligence artificielle capable de **produire** du contenu nouveau (texte, image, son, vidéo, code) à partir d'une demande. ChatGPT, Claude et Gemini sont des IA génératives. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
+:   Famille d'IA qui produit du contenu nouveau : texte, image, son, vidéo, code. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
 
-IDE (éditeur de code)
-:   *Integrated Development Environment*. Logiciel dans lequel on écrit et organise du code, comme **VS Code**. Beaucoup d'agents de code s'y intègrent (Kilo Code, Claude Code, Codex) ou en sont un (Antigravity, Cursor).
+Identité
+:   Dans un coffre-fort de secrets, le compte d'une personne ou d'un programme, avec ses propres droits. Voir [Les secrets et les agents IA](secrets-agents-ia-openbao-infisical.md).
 
 Injection de prompt
-:   Attaque qui consiste à **cacher des instructions** dans un contenu lu par un agent (mail, page web, document) pour le détourner. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
+:   Texte caché dans un mail, un fichier ou une page web, écrit pour que le modèle le prenne pour un ordre. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
+
+Instruction
+:   Pour une tâche planifiée : le texte, écrit en français, que l'agent reçoit à chaque réveil et qui dit quoi faire. Voir [Les agents proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md).
+
+Instructions personnalisées
+:   Texte que vous écrivez une fois (votre métier, le ton souhaité) et que le chatbot applique à toutes vos conversations. Voir [Les chatbots IA](chatbots-ia-chatgpt-claude-gemini.md).
 
 Interface
-:   L'endroit où vous utilisez un produit d'IA : site web, application mobile ou de bureau, terminal, messagerie. À distinguer du **modèle** et du **produit**. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
+:   L'endroit où vous utilisez un produit : site web, application mobile ou de bureau, terminal. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
+
+Intermédiaire
+:   Programme placé entre l'agent et Internet (en anglais, *proxy*), qui peut compléter une demande au passage, par exemple y ajouter une clé API. Voir [Les secrets et les agents IA](secrets-agents-ia-openbao-infisical.md).
 
 ## J
 
-Journal d'audit
-:   Registre qui note chaque accès aux secrets ou chaque action sensible : qui, quoi, quand. Voir [Gérer les secrets avec un agent IA](secrets-agents-ia-openbao-infisical.md).
+Journal
+:   Fichier daté où chaque agent note ce qu'il a fait. Il le lit en arrivant et le complète en partant. Voir [La mémoire partagée des agents IA](memoire-partagee-agents-ia.md).
 
 ## L
 
+Laissez-passer (jeton d'accès)
+:   Code remis par un service après une autorisation, limité à certains droits. Rien à voir avec les **tokens** qui mesurent le texte. Voir [Connecter un agent IA à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md).
+
+Licence
+:   Texte qui fixe ce que l'on a le droit de faire avec un logiciel ou un modèle. Voir [Qui fait quoi en IA ?](qui-fait-quoi-anthropic-openai-google-open-source.md).
+
+Ligne de commande (CLI)
+:   Façon d'utiliser un logiciel en lui donnant des ordres écrits, une ligne à la fois, dans un terminal. En anglais : *Command Line Interface*. Voir [Connecter un agent IA à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md).
+
+Limite de dépense
+:   Plafond réglé sur le compte développeur, au-delà duquel l'API s'arrête. Voir [Combien coûte une IA ?](combien-coute-une-ia-abonnements-api.md).
+
 LLM
-:   *Large Language Model* (grand modèle de langage). Modèle d'IA entraîné sur d'énormes quantités de textes, qui sait comprendre et produire du langage. C'est le « cerveau » des chatbots et des agents. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
+:   Voir **Modèle de langage**.
 
 Local
-:   Qui fonctionne **sur votre propre machine**, sans passer par Internet. Un « modèle local » tourne sur votre ordinateur (par exemple avec Ollama). Voir [Installer et utiliser Ollama](../../ia/installer-utiliser-ollama-llm-local.md).
+:   Qui tourne sur votre propre appareil. Voir [Où tourne une IA ?](ou-tourne-une-ia-cloud-pc-serveur.md).
 
 ## M
 
+Markdown
+:   Façon d'écrire du texte avec quelques signes de mise en forme : un `#` pour un titre, un tiret pour une liste. Ces fichiers portent l'extension `.md`. Voir [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md).
+
 MCP
-:   *Model Context Protocol*. Protocole ouvert, lancé par Anthropic fin 2024 puis confié à la Linux Foundation, qui standardise la façon dont un agent IA se branche à des outils et services. On le compare souvent à la **prise USB-C des IA** : un même branchement pour tout. Adopté par OpenAI, Google, Microsoft, Mistral… Voir [Connecter un agent IA à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md).
+:   *Model Context Protocol*. Façon standard d'écrire les **connecteurs**, comprise par la plupart des logiciels d'IA. C'est un standard ouvert, confié à une fondation indépendante. Voir [Connecter un agent IA à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md).
 
 Mémoire
-:   Ce qu'un agent retient d'une conversation à l'autre : vos préférences, vos projets, ce qui a déjà été fait. Elle peut être stockée par l'application ou dans des fichiers que vous contrôlez (AGENTS.md, notes Obsidian synchronisées avec GitHub). Voir [La mémoire partagée des agents IA](memoire-partagee-agents-ia.md).
+:   Ce qui est écrit quelque part et replacé dans le contexte : des règles, des savoir-faire, des souvenirs. Le modèle, lui, n'apprend pas. Voir [La mémoire partagée des agents IA](memoire-partagee-agents-ia.md).
+
+Mémoire intégrée
+:   Notes qu'une application de chatbot garde sur vous et replace dans le contexte des conversations suivantes. Voir [Les chatbots IA](chatbots-ia-chatgpt-claude-gemini.md).
+
+Message vocal
+:   Enregistrement audio envoyé sur une messagerie, que l'agent traite en différé. Voir [Parler à son agent IA](parler-a-son-agent-ia-vocal-telephone.md).
+
+Mode réflexion
+:   Réglage par lequel le modèle rédige un raisonnement au brouillon avant de répondre : plus lent, il consomme plus, et sert pour un problème à étapes. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
+
+Mode sans confirmation
+:   Réglage où le harness exécute tout sans rien demander : c'est le quatrième cran de l'échelle d'autonomie. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
 
 Mode vocal
-:   Conversation orale en temps réel avec une application d'IA. Certains produits la présentent comme un « appel » (par exemple avec les ChatGPT Dots) : on parle comme au téléphone, mais ce n'est pas un vrai appel téléphonique. Voir [Parler à son agent IA](parler-a-son-agent-ia-vocal-telephone.md).
+:   Conversation orale en direct avec une application d'IA, que l'on peut interrompre. Voir [Parler à son agent IA](parler-a-son-agent-ia-vocal-telephone.md).
 
 Modèle
-:   Le programme d'IA lui-même, issu d'un entraînement, qui produit les réponses (par exemple les modèles Claude, GPT ou Gemini). À distinguer du **produit** (l'application) et de l'**interface** (web, mobile, terminal). Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
+:   Le programme qui produit les réponses : dans l'image du cours, le « cerveau », qui devine la suite d'un texte. Il n'a ni compte ni historique ; c'est le **produit** qui les ajoute. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
 
-Modèle fermé (propriétaire)
-:   Modèle qui reste chez son fabricant : on ne peut l'utiliser qu'à travers ses produits ou son API (par exemple Claude, GPT, Gemini). S'oppose au **modèle ouvert**.
+Modèle de langage (LLM)
+:   Modèle qui a appris sur de très grandes quantités de textes et qui fabrique sa réponse en devinant la suite d'un texte. LLM vient de l'anglais *Large Language Model*. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
 
-Modèle ouvert (open weights)
-:   Modèle dont les « poids » (le résultat de l'entraînement) sont publiés et téléchargeables : on peut le faire tourner chez soi. Exemples : Llama, Qwen, Gemma, gpt-oss ou une partie des modèles Mistral. Ce n'est pas toujours de l'**open source** au sens strict.
+Modèle fermé
+:   Modèle dont le fichier reste chez son fabricant. On l'utilise par son application ou par une API. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
+
+Modèle ouvert
+:   Modèle dont le fichier est téléchargeable et peut tourner sur votre propre matériel. Sa licence peut imposer des limites. Voir [Qui fait quoi en IA ?](qui-fait-quoi-anthropic-openai-google-open-source.md).
 
 Moindre privilège
-:   Principe de sécurité : ne donner à un agent (ou à une personne) que les droits strictement nécessaires à sa tâche. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
+:   Principe de sécurité : chaque personne, et chaque agent, ne reçoit que les droits nécessaires à sa tâche. Voir [Connecter un agent IA à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md).
 
-Multi-agents
-:   Organisation où **plusieurs agents IA** aux rôles différents (chef de projet, développeur, relecteur…) se répartissent le travail et se coordonnent. Voir [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).
+Multimodal
+:   Se dit d'un modèle qui lit, en plus du texte, des images, des fichiers ou du son. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
 
 ## N
 
-Navigateur piloté
-:   Navigateur web (Chrome, Edge…) contrôlé par un agent IA, qui peut cliquer, remplir des formulaires et lire les pages comme un humain. Voir [Les agents IA et le navigateur web](agents-ia-navigateur-web.md).
+Navigateur dans le cloud
+:   Navigateur qui tourne sur un ordinateur du fournisseur et que l'agent pilote à distance. Voir [Les agents IA et le navigateur web](agents-ia-navigateur-web.md).
 
 ## O
 
 OAuth
-:   Méthode de connexion sécurisée derrière les boutons « Se connecter avec Google » ou « Autoriser l'accès » : vous autorisez une application à accéder à **une partie** de votre compte **sans lui donner votre mot de passe**, et vous pouvez retirer cet accès à tout moment. Voir [Connecter un agent IA à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md).
+:   Méthode d'autorisation : sur la page officielle d'un service, vous accordez à une application des droits limités sur votre compte, sans lui donner votre mot de passe. Vous pouvez retirer cet accord. Voir [Connecter un agent IA à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md).
 
 Obsidian
-:   Application de prise de notes qui enregistre tout dans de simples fichiers texte (Markdown) sur votre ordinateur. Synchronisé avec GitHub, un dossier Obsidian peut servir de **mémoire commune** à plusieurs agents. Voir [Obsidian : créer sa base de connaissances](../../logiciels/obsidian-base-connaissances-technique-markdown.md).
+:   Application de prise de notes en fichiers Markdown. Voir [La mémoire partagée des agents IA](memoire-partagee-agents-ia.md).
 
 Open source
-:   Logiciel dont le **code source est public** : tout le monde peut le lire, le modifier et le redistribuer selon une licence (MIT, Apache, MPL…). Hermes, OpenClaw, Paperclip, Kilo Code, OpenBao et Infisical sont open source. Certains logiciels au code public, comme Multica ou Open WebUI, ont une licence avec des restrictions : ils ne sont pas open source au sens strict. Voir [Qui fait quoi](qui-fait-quoi-anthropic-openai-google-open-source.md).
+:   Se dit d'un logiciel dont le code est public et dont la licence autorise chacun à l'utiliser, à le modifier et à le redistribuer. Voir [Qui fait quoi en IA ?](qui-fait-quoi-anthropic-openai-google-open-source.md).
 
 Orchestration
-:   Coordination de plusieurs agents ou tâches : qui fait quoi, dans quel ordre, avec quelles validations. Multica et Paperclip sont des outils d'orchestration d'agents (des **orchestrateurs**) : ils ne contiennent pas d'agent eux-mêmes, mais pilotent des agents existants. Voir [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).
+:   Coordination d'une équipe d'agents : qui fait quoi, dans quel ordre, avec quelles règles. Voir [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).
+
+Outil
+:   Action précise que le harness, ou l'application, met à la disposition du modèle : lire un fichier, lancer une commande, chercher sur le web. Dans ce cours, le mot ne désigne pas un logiciel. Voir [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md).
 
 ## P
 
 Paiement à l'usage
-:   Mode de facturation où l'on paie selon la quantité réellement consommée (en **tokens** pour l'IA), typiquement via une **API**. Voir [Combien coûte une IA](combien-coute-une-ia-abonnements-api.md).
+:   Façon de payer un modèle par son API, selon le nombre de tokens envoyés et produits. Voir [Combien coûte une IA ?](combien-coute-une-ia-abonnements-api.md).
 
-Paramètres
-:   Les milliards de nombres qui constituent un modèle et qui sont réglés pendant son entraînement. On parle aussi de « poids ».
+Passerelle de messagerie
+:   Partie d'un agent proactif qui le relie à des messageries, pour que vous lui écriviez comme à un contact. Voir [Les agents proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md).
+
+Passerelle de modèles
+:   Service placé entre les agents et les fournisseurs de modèles : les agents ne connaissent qu'une adresse et qu'une clé, et la passerelle répartit les demandes. Voir [La carte de l'atelier](carte-atelier-agents-ia.md).
 
 Permissions
-:   Règles qui fixent ce qu'un agent peut faire seul et ce pour quoi il doit vous demander votre accord. Voir [Les agents IA avec harness](agents-ia-harness-claude-code-codex-antigravity.md).
+:   Réglage qui fixe ce que le harness exécute sans vous demander et ce qu'il vous soumet d'abord. Voir [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md).
 
-Proactif
-:   Qui agit par anticipation, sans attendre qu'on le lui demande. Voir **Agent proactif**.
+Planificateur
+:   Partie d'un agent proactif qui lance les tâches planifiées à l'heure prévue. Voir [Les agents proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md).
+
+Plateforme d'équipe d'agents
+:   Logiciel sans modèle qui fournit le bureau et ses règles (tableau de tickets, réveils, budgets, historique) et fait travailler des agents existants. Voir [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).
+
+Préversion
+:   Version d'essai d'un logiciel, proposée avant sa version définitive : ses fonctions et ses conditions peuvent changer. Voir [Les secrets et les agents IA](secrets-agents-ia-openbao-infisical.md).
+
+Prix d'entrée, prix de sortie
+:   Prix des tokens envoyés au modèle et prix des tokens qu'il produit, affichés par million de tokens. Voir [Combien coûte une IA ?](combien-coute-une-ia-abonnements-api.md).
+
+Production
+:   « En production » se dit d'un service dont on se sert réellement, par opposition à un service de test. Voir [La carte de l'atelier](carte-atelier-agents-ia.md).
 
 Produit
-:   Le service construit autour d'un modèle (application ChatGPT, Claude, Vibe, Claude Code…) : il ajoute le compte, l'historique, la mémoire, les fichiers et les outils. À distinguer du **modèle** et de l'**interface**. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
+:   Le service construit autour d'un modèle, le plus souvent une application : il ajoute le compte, l'historique, les fichiers et les outils. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
+
+Profil de navigateur
+:   Espace séparé dans un navigateur, avec ses propres comptes connectés et son propre historique. Voir [Les agents IA et le navigateur web](agents-ia-navigateur-web.md).
+
+Projet
+:   Dossier d'un chatbot qui regroupe les conversations, les documents de référence et les instructions d'un même sujet. Voir [Les chatbots IA](chatbots-ia-chatgpt-claude-gemini.md).
 
 Prompt
-:   La demande ou la consigne que l'on écrit (ou dit) à une IA. « Bien écrire son prompt » signifie formuler une demande claire, précise et avec le bon contexte.
+:   La demande que vous envoyez à l'IA : votre question, vos explications, vos documents. Voir [Bien demander et bien vérifier](bien-utiliser-ia-prompt-verification.md).
 
 Prompt système
-:   Instructions cachées que le produit envoie au modèle avant vos messages (qui il est, quelle date on est, quels outils il peut utiliser, quelles règles respecter).
+:   Instructions que l'application envoie au modèle avant votre message, sans vous les montrer. Voir [Bien demander et bien vérifier](bien-utiliser-ia-prompt-verification.md).
+
+## Q
+
+Quota d'usage
+:   Quantité maximale de messages ou de travail qu'un abonnement autorise sur une période. Voir [Combien coûte une IA ?](combien-coute-une-ia-abonnements-api.md).
 
 ## R
 
+Recherche approfondie
+:   Recherche web répétée pendant plusieurs minutes sur des dizaines de pages, pour aboutir à un rapport. Voir [Les chatbots IA](chatbots-ia-chatgpt-claude-gemini.md).
+
+Recherche web
+:   Outil qui permet au modèle de lire des pages récentes et de répondre avec les liens de ses sources. Voir [Les chatbots IA](chatbots-ia-chatgpt-claude-gemini.md).
+
+Règle permanente
+:   Autorisation donnée une fois à un agent (« ceci, tu peux le faire sans me demander »), qui vaut pour les fois suivantes. Voir [Les agents proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md).
+
+Règlement européen sur l'IA
+:   Texte européen, souvent appelé *AI Act*, qui fixe des règles selon le niveau de risque des usages de l'IA, dont des obligations de transparence. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
+
+Relecture croisée
+:   Vérification du travail d'un agent par un autre agent. Elle ne remplace pas la relecture humaine. Voir [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).
+
+Réseau privé virtuel (VPN)
+:   Liaisons chiffrées qui relient vos appareils comme s'ils étaient sur le même réseau. Dans ce cours, il sert à réserver l'administration d'un serveur à vos seuls appareils. Voir [La carte de l'atelier](carte-atelier-agents-ia.md).
+
+Réversible
+:   Se dit d'une action que l'on peut annuler. Modifier un fichier dont on a une copie est réversible ; envoyer un mail ne l'est pas. Voir [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md).
+
+Révoquer
+:   Annuler un secret (clé API, laissez-passer) chez le service qui l'a délivré, pour qu'il ne fonctionne plus. C'est le premier geste quand un secret a fuité. Voir [Les secrets et les agents IA](secrets-agents-ia-openbao-infisical.md).
+
 RGPD
-:   Règlement général sur la protection des données. Règlement européen qui encadre la collecte et l'utilisation des données personnelles : transparence, minimisation, sécurité, droits des personnes. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
+:   Règlement général sur la protection des données : le texte européen qui encadre l'usage des **données personnelles**. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
+
+Rôle
+:   Agent à qui l'on a donné des instructions propres, et parfois un modèle et des outils différents. Voir [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).
 
 ## S
 
-SaaS
-:   *Software as a Service* (logiciel en tant que service). Logiciel que l'on utilise **en ligne** via un navigateur ou une application, sans l'installer, généralement avec un abonnement : Gmail, Google Drive, Canva, Microsoft 365, Notion… Les agents IA peuvent agir sur ces services grâce aux connecteurs.
+Script
+:   Petit programme : une suite d'ordres écrits dans un fichier, que l'ordinateur exécute toujours de la même façon. Voir [Les skills des agents IA](skills-agents-ia.md).
 
 Secret
-:   Information confidentielle qui donne un accès : mot de passe, clé API, jeton, certificat. Voir [Gérer les secrets avec un agent IA](secrets-agents-ia-openbao-infisical.md).
+:   Information qui donne un accès : mot de passe, clé API, laissez-passer. Voir [Les secrets et les agents IA](secrets-agents-ia-openbao-infisical.md).
+
+Secret professionnel
+:   Obligation de ne pas divulguer ce que l'on apprend dans l'exercice de certains métiers (santé, droit, comptabilité, travail social). Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
 
 Serveur
-:   Ordinateur qui fonctionne en permanence pour rendre des services à d'autres machines (site web, stockage, agent IA…). Il peut être chez vous (**homelab**), dans une entreprise ou loué en ligne (**VPS**).
+:   Ordinateur allumé en permanence, qui rend un service à d'autres appareils. Voir [Où tourne une IA ?](ou-tourne-une-ia-cloud-pc-serveur.md).
 
 Serveur MCP
-:   Programme, local ou distant, qui présente à l'agent les outils d'un service (créer un événement, lire un fichier…) selon le protocole **MCP**. Voir [Connecter un agent IA à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md).
+:   Nom technique d'un connecteur MCP. Ici, « serveur » désigne un petit programme connecteur, pas une machine. Voir [Connecter un agent IA à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md).
+
+Service en ligne
+:   Logiciel que l'on utilise par Internet, sans l'installer. Vos données y sont conservées, chez le service. Voir [Connecter un agent IA à vos applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md).
+
+Session
+:   Séance de travail avec un agent, de son lancement à sa fermeture. Voir [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md).
 
 Skill
-:   « Compétence » : un dossier contenant un fichier `SKILL.md` (des instructions en langage courant) et parfois des scripts ou modèles, que l'agent charge automatiquement quand la tâche s'y prête. Format lancé par Anthropic puis devenu un standard ouvert repris par de nombreux agents. Voir [Les skills des agents IA](skills-agents-ia.md).
+:   Fiche de savoir-faire : un dossier avec un fichier `SKILL.md`, que l'agent ouvre seulement quand la tâche s'y prête. Le cours dit « une skill ». Voir [Les skills des agents IA](skills-agents-ia.md).
 
 Skillshare
-:   Outil open source en ligne de commande qui garde un dossier central de skills et le synchronise vers tous les agents installés. Voir [La mémoire partagée des agents IA](memoire-partagee-agents-ia.md).
+:   Logiciel open source en ligne de commande, qui garde un dossier central de skills et le répartit entre les harness d'un appareil. Voir [La mémoire partagée des agents IA](memoire-partagee-agents-ia.md).
 
-Synthèse vocale (TTS)
-:   *Text-to-speech*. Technologie qui transforme un texte en voix, pour qu'un agent réponde à l'oral. Voir [Parler à son agent IA](parler-a-son-agent-ia-vocal-telephone.md).
+Sous-agent
+:   Second agent que l'agent principal lance pour une partie du travail. Il travaille avec son propre contexte et ne lui rend qu'un résumé. Voir [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).
+
+Souveraineté numérique
+:   Le fait de garder le contrôle de ses données et de ses logiciels, sans dépendre des lois ou des décisions d'un autre pays. Voir [Où tourne une IA ?](ou-tourne-une-ia-cloud-pc-serveur.md).
+
+Spécification
+:   Description précise de ce qu'il faut faire et de la façon de vérifier que c'est réussi. Voir [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).
+
+Standard ouvert
+:   Règle commune, publiée, que tout le monde a le droit d'utiliser. Le format des skills et le MCP en sont deux exemples. Voir [Les skills des agents IA](skills-agents-ia.md).
+
+Surcouche
+:   Programme qui s'ajoute à un harness déjà installé, sans le remplacer, pour lui apporter des fonctions de plus. Voir [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).
+
+Synchroniser
+:   Faire en sorte que chaque appareil ait la même version d'un dossier : on envoie ses nouvelles versions, on récupère celles des autres appareils. Voir [La mémoire partagée des agents IA](memoire-partagee-agents-ia.md).
+
+Synthèse vocale
+:   Transformation d'un texte en voix. Voir [Parler à son agent IA](parler-a-son-agent-ia-vocal-telephone.md).
 
 ## T
 
 Tâche planifiée
-:   Voir **Cron**.
+:   Action lancée automatiquement à une heure ou à une fréquence donnée. Voir [Les agents proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md).
 
 Terminal
-:   Fenêtre dans laquelle on tape des commandes texte pour piloter un ordinateur (PowerShell ou Windows Terminal sous Windows, Terminal sous macOS et Linux). Claude Code ou Codex CLI s'utilisent dans un terminal. Voir [Installer et configurer Windows Terminal](../../logiciels/installer-configurer-windows-terminal.md).
+:   Fenêtre dans laquelle on tape des commandes au lieu de cliquer. Voir [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md).
+
+Ticket
+:   Fiche qui décrit une tâche, son responsable, son statut et l'historique de ce qui a été fait. Voir [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md).
 
 Token
-:   Petit morceau de texte (souvent une partie de mot) que manipule un modèle d'IA. Les longueurs de contexte et les prix des API se comptent en tokens : en français, 1 000 tokens représentent grossièrement 600 à 700 mots. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
+:   Petit morceau de texte, souvent une partie de mot : l'unité dans laquelle se mesurent le contexte et le paiement à l'usage. À ne pas confondre avec un **laissez-passer (jeton d'accès)**. Voir [Comprendre l'IA générative](comprendre-ia-generative-llm.md).
 
 Transcription
-:   Transformation de la parole en texte écrit (reconnaissance vocale), par exemple avec Whisper. Voir [Transcrire de l'audio en texte avec Whisper](../../ia/transcrire-audio-texte-local-whisper.md).
+:   Transformation de la parole en texte (reconnaissance vocale). Voir [Parler à son agent IA](parler-a-son-agent-ia-vocal-telephone.md).
+
+Trio dangereux
+:   Réunion, chez un même agent, de trois capacités : lire des contenus venus de l'extérieur, accéder à vos données privées, envoyer vers l'extérieur. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
 
 ## V
 
 Validation humaine
-:   Étape où une personne approuve (ou refuse) le travail ou l'action proposée par un agent, avant qu'elle soit exécutée. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
+:   Étape où une personne approuve ou refuse ce que l'agent a préparé, avant que ce soit exécuté. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
 
 Variable d'environnement
-:   Valeur transmise à un programme au moment de son lancement, sans être écrite dans un fichier. Souvent utilisée pour fournir une clé API à un agent. Voir [Gérer les secrets avec un agent IA](secrets-agents-ia-openbao-infisical.md).
+:   Valeur remise à un programme quand il démarre, souvent utilisée pour lui fournir un secret. Un agent qui exécute des commandes sur la même machine peut parfois la lire. Voir [Les secrets et les agents IA](secrets-agents-ia-openbao-infisical.md).
+
+Veille
+:   Surveillance régulière de sources choisies, pour ne pas manquer ce qui compte. Voir [Les actions proactives des agents IA](actions-proactives-agents-ia.md).
+
+VPN
+:   Voir **Réseau privé virtuel**.
 
 VPS
-:   *Virtual Private Server* (serveur privé virtuel). Serveur loué chez un hébergeur (OVHcloud, Hetzner, Scaleway, IONOS…) pour quelques euros par mois, allumé en permanence et accessible par Internet. Idéal pour héberger un agent comme Hermes qui doit tourner 24 h sur 24. Voir [Où tourne une IA](ou-tourne-une-ia-cloud-pc-serveur.md).
+:   Petit serveur loué chez un hébergeur, allumé en permanence. Le sigle vient de l'anglais *Virtual Private Server*. Voir [Où tourne une IA ?](ou-tourne-une-ia-cloud-pc-serveur.md).
 
 ## W
 
 Webhook
-:   Signal envoyé automatiquement par un service à une adresse web quand un événement se produit (nouveau paiement, nouveau ticket…). Il sert de **sonnette** pour réveiller un agent ou une automatisation.
+:   Signal qu'un service envoie à un autre quand quelque chose se produit, comme une sonnette. Voir [Les agents proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md).
 
-WSL
-:   *Windows Subsystem for Linux*. Fonction de Windows qui permet de faire tourner Linux à l'intérieur de Windows. Certains agents et outils en ligne de commande s'installent plus facilement via WSL.
+---
+
+Partie précédente : [Repères du moment](reperes-prix-disponibilites.md) · Retour à l'[accueil de la formation](index.md)
+
+--8<-- "includes/formation-agents-ia-abreviations.md"
