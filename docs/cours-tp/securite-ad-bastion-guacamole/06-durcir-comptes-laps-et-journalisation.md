@@ -60,7 +60,7 @@ Remove-ADGroupMember -Identity 'Administrateurs du schéma' -Members 'Administra
 
 ## 2. Politique de mots de passe (ANSSI / NIST), FGPP et rotation des secrets
 
-Les référentiels actuels (**ANSSI**, **NIST SP 800-63B**) privilégient des **phrases de passe longues** plutôt que des changements périodiques forcés tous les 90 jours, qui conduisent les utilisateurs à des variantes prévisibles (`Soleil2025!`, `Soleil2026!`).
+Les référentiels actuels (**ANSSI**, **NIST SP 800-63B**) privilégient des **phrases de passe longues** plutôt que des changements périodiques forcés tous les 90 jours, qui conduisent les utilisateurs à des variantes prévisibles (`Soleil1!`, `Soleil2!`).
 
 🪟 **Sur `SRV-DC-01`** :
 

@@ -69,9 +69,9 @@ New-ADUser -Name 'Samir Haddad' -SamAccountName 'prestataire.audit' `
 
 ```bash
 # Régression 4 : réactivation temporaire du login root par mot de passe sur SSH
-sudo sed -i 's/^PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config
-sudo sed -i 's/^PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config
-sudo systemctl restart ssh
+sudo sed -i 's/^PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config.d/01-durcissement.conf
+sudo sed -i 's/^PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config.d/01-durcissement.conf
+sudo sshd -t && sudo systemctl restart ssh
 ```
 
 ---
@@ -97,13 +97,13 @@ La direction informatique de l'**École BODAINE** demande un contrôle complet d
 
 ### Mission 3 — Audit et remise en conformité SSH de `SRV-METIER-01`
 
-1. Détecter l'anomalie de configuration dans `/etc/ssh/sshd_config` (`sshd -T`).
+1. Détecter l'anomalie de configuration dans `/etc/ssh/sshd_config.d/01-durcissement.conf` (`sshd -T`).
 2. Restaurer le durcissement SSH (`PermitRootLogin no`, `PasswordAuthentication no`, `PubkeyAuthentication yes`, `AllowUsers adminlab`) et vérifier que le pare-feu **UFW** n'autorise le port `22/tcp` que depuis les sources légitimes (LAN / bastion).
 3. Prouver qu'une tentative de connexion `ssh root@192.168.20.20` échoue.
 
 ### Mission 4 — Intégration du nouveau prestataire dans le bastion Guacamole
 
-1. Vérifier que le compte `prestataire.audit` (membre de `GG_Prestataires`) peut s'authentifier sur `https://bastion.ad.bodaine.fr` via **LDAP** avec enrôlement **MFA TOTP**.
+1. Vérifier que le compte `prestataire.audit` (membre de `GG_Prestataires`) peut s'authentifier sur `https://bastion.ad.bodaine.fr` via **LDAPS (TCP 636)** avec enrôlement **MFA TOTP**.
 2. Vérifier que ce compte ne voit **que** les connexions autorisées pour les prestataires (aucun menu *Paramètres* ni accès administrateur Guacamole).
 3. Ouvrir une session SSH sur `SRV-METIER-01`, taper `id && hostname`, fermer la session et vérifier que l'enregistrement est présent dans `/opt/guacamole/recordings/` et visible dans **Paramètres > Historique** côté `guacadmin`.
 
@@ -208,8 +208,8 @@ Avant d'ouvrir le corrigé, cocher chaque preuve obtenue :
     sudo sshd -T | grep -E '^(permitrootlogin|passwordauthentication|pubkeyauthentication|allowusers)'
 
     # Corriger
-    sudo sed -i 's/^PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config
-    sudo sed -i 's/^PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd_config
+    sudo sed -i 's/^PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config.d/01-durcissement.conf
+    sudo sed -i 's/^PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd_config.d/01-durcissement.conf
     sudo sshd -t && sudo systemctl restart ssh
 
     # Vérifier le résultat effectif et UFW

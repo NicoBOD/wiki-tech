@@ -20,7 +20,7 @@ status: publié
     Reproduire, dans le laboratoire isolé, la chaîne qui mène d'une simple erreur de résolution de nom à la compromission du contrôleur de domaine : empoisonnement LLMNR/NBT-NS avec **Responder**, capture d'un condensat **NetNTLMv2**, cassage hors ligne avec **Hashcat**, validation avec **NetExec**, puis ouverture d'une session d'administration avec **Evil-WinRM**.
 
 !!! danger "Uniquement dans le laboratoire du parcours"
-    Ces outils ne doivent être utilisés que sur les VM du parcours, dont vous êtes propriétaire, sur le réseau virtuel isolé `192.168.20.0/24`. Ne les lancez jamais sur un réseau réel sans autorisation écrite. L'objectif est de comprendre le risque afin de le supprimer dans la partie 5.
+    Ces outils ne doivent être utilisés que sur les VM du parcours, sur le réseau virtuel isolé `192.168.20.0/24`. Ne jamais les lancer sur un réseau réel sans autorisation écrite. L'objectif est de comprendre le risque afin de le supprimer dans la partie 5.
 
 ## 1. Préparer le scénario
 
@@ -29,7 +29,7 @@ status: publié
 | Machine | Adresse | Rôle |
 |---|---:|---|
 | `SRV-DC-01` | `192.168.20.10` | Contrôleur du domaine `ad.bodaine.fr` |
-| `PC01` | `192.168.20.20` | Poste Windows 11 joint au domaine |
+| `PC01` | `192.168.20.100` (DHCP `192.168.20.100–199`) | Poste Windows 11 joint au domaine |
 | `KALI-01` | `192.168.20.50` | Observation et audit depuis le LAN |
 
 Vérifier que les trois machines sont démarrées à partir de l'état `01-lab-initial`. Le compte `BODAINE\Administrateur` utilise encore le mot de passe volontairement faible `P@ssword1`, présent dans le dictionnaire `rockyou.txt`.
@@ -61,7 +61,7 @@ L'interface connectée au LAN est généralement `eth0` ou `enp1s0`. Adapter le 
 Sur `PC01`, demander un partage dont le nom n'existe volontairement pas :
 
 ```powershell
-Resolve-DnsName SRV-INCONNU -ErrorAction SilentlyContinue
+Resolve-DnsName SRV-COMPTA -ErrorAction SilentlyContinue
 ```
 
 Le DNS du domaine ne possède aucun enregistrement pour ce nom. Windows utilise alors ses mécanismes de repli locaux : LLMNR sur UDP 5355, éventuellement mDNS sur UDP 5353, puis NBT-NS sur UDP 137.
@@ -75,10 +75,10 @@ sudo tcpdump -ni eth0 'udp port 5355 or udp port 5353 or udp port 137'
 Puis, sur `PC01` :
 
 ```powershell
-Test-Path "\\SRV-INCONNU\partage"
+Test-Path "\\SRV-COMPTA\partage"
 ```
 
-Arrêter la capture avec `Ctrl+C`. Les requêtes émises par `192.168.20.20` montrent que le poste demande à ses voisins s'ils connaissent `SRV-INCONNU`. Comme ces protocoles n'authentifient pas la réponse, n'importe quelle machine du segment peut prétendre être la destination.
+Arrêter la capture avec `Ctrl+C`. Les requêtes émises par `PC01` (par exemple `192.168.20.100`) montrent que le poste demande à ses voisins s'ils connaissent `SRV-COMPTA`. Comme ces protocoles n'authentifient pas la réponse, n'importe quelle machine du segment peut prétendre être la destination.
 
 ## 3. Capturer un condensat NetNTLMv2
 
@@ -94,20 +94,20 @@ sudo responder -I eth0 -v
 !!! warning "Emplacement d'exécution"
     La commande est lancée sur `KALI-01`, dans le laboratoire. Ne pas copier cette configuration sur la machine hôte ni sur un autre réseau.
 
-Responder écoute les requêtes de secours et répond qu'il est `SRV-INCONNU`. Il présente ensuite un faux service d'authentification au poste qui cherche le partage.
+Responder écoute les requêtes de secours et répond qu'il est `SRV-COMPTA`. Il présente ensuite un faux service d'authentification au poste qui cherche le partage.
 
 ### 3.2 Déclencher l'authentification depuis PC01
 
 Laisser Responder actif. Sur `PC01`, ouvrir l'Explorateur de fichiers puis saisir dans la barre d'adresse :
 
 ```text
-\\SRV-INCONNU\partage
+\\SRV-COMPTA\partage
 ```
 
 Il est également possible d'utiliser PowerShell :
 
 ```powershell
-Test-Path "\\SRV-INCONNU\partage"
+Test-Path "\\SRV-COMPTA\partage"
 ```
 
 Revenir immédiatement sur `KALI-01`. Responder doit afficher :
@@ -118,8 +118,11 @@ Revenir immédiatement sur `KALI-01`. Responder doit afficher :
 - un condensat **NetNTLMv2**, reconnaissable à ses champs séparés par `::` et `:`.
 
 ![Capture NetNTLMv2 affichée par Responder](images/p03-responder-capture.png){ loading=lazy }
+/// caption
+Journal de laboratoire montrant une requête sur le nom inexistant SRV-COMPTA émise depuis PC01 (192.168.20.100) et le condensat capturé.
+///
 
-Copier la ligne complète du condensat dans `/home/kali/hash-netntlmv2.txt`, sur une seule ligne. Vérifier qu'elle ne contient ni horodatage, ni texte de journal, ni retour à la ligne intermédiaire.
+Le condensat est enregistré automatiquement dans `/usr/share/responder/logs/` (fichier `SMB-NTLMv2-SSP-*.txt`). Copier la ligne complète du condensat dans `~/hash-netntlmv2.txt`, sur une seule ligne. Vérifier qu'elle ne contient ni horodatage, ni texte de journal, ni retour à la ligne intermédiaire.
 
 !!! note "Ce qui a réellement été capturé"
     Il ne s'agit ni du mot de passe, ni du hash NT du compte. NetNTLMv2 est une réponse à un défi fourni par le faux serveur. Elle ne permet pas de se connecter directement, mais elle peut être comparée hors ligne à des réponses calculées à partir de mots de passe candidats.
@@ -145,7 +148,7 @@ sudo gzip -dk /usr/share/wordlists/rockyou.txt.gz
 Vérifier que le condensat tient sur une ligne :
 
 ```bash
-wc -l /home/kali/hash-netntlmv2.txt
+wc -l ~/hash-netntlmv2.txt
 ```
 
 Le résultat attendu est `1`.
@@ -153,7 +156,7 @@ Le résultat attendu est `1`.
 ### 4.2 Utiliser le mode NetNTLMv2 de Hashcat
 
 ```bash
-hashcat -m 5600 /home/kali/hash-netntlmv2.txt /usr/share/wordlists/rockyou.txt
+hashcat -m 5600 ~/hash-netntlmv2.txt /usr/share/wordlists/rockyou.txt
 ```
 
 Le mode `5600` correspond à **NetNTLMv2**. Hashcat calcule localement la réponse associée à chaque candidat et la compare au condensat capturé. Aucune tentative de connexion n'est envoyée au contrôleur de domaine : il n'y a donc ni verrouillage du compte ni événement `4625` pendant cette recherche.
@@ -161,7 +164,7 @@ Le mode `5600` correspond à **NetNTLMv2**. Hashcat calcule localement la répon
 Lorsque le mot de passe est trouvé, l'afficher sans relancer tout le calcul :
 
 ```bash
-hashcat -m 5600 /home/kali/hash-netntlmv2.txt --show
+hashcat -m 5600 ~/hash-netntlmv2.txt --show
 ```
 
 Le résultat attendu dans ce laboratoire est `P@ssword1`. Cette récupération rapide ne signifie pas que NetNTLMv2 est toujours cassable : elle démontre qu'un condensat capturé associé à un mot de passe faible compromet le compte sans toucher au DC.
@@ -216,7 +219,7 @@ Conserver dans les notes privées du laboratoire :
 Supprimer ensuite la copie en clair du condensat de la machine Kali :
 
 ```bash
-shred -u /home/kali/hash-netntlmv2.txt
+shred -u ~/hash-netntlmv2.txt
 ```
 
 Fermer toutes les sessions d'audit. Ne pas changer le mot de passe à cette étape : il sera remplacé selon une méthode encadrée dans la partie 6. La partie 5 commence par la suppression du vecteur réseau qui a permis la capture.
