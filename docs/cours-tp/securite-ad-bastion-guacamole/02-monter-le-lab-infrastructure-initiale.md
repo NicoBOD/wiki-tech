@@ -37,19 +37,21 @@ status: publié
 
 | Zone | Nom logique | Sous-réseau | Passerelle | DHCP hyperviseur |
 |---|---|---|---|---|
-| **WAN** | Réseau NAT de sortie | `192.168.8.0/24` *(ou NAT de votre hyperviseur)* | `192.168.8.1` | Facultatif (IP statique sur `FW-BODAINE`) |
+| **WAN** | Réseau NAT de sortie | `192.168.8.0/24` *(ou NAT de votre hyperviseur)* | `192.168.8.1` *(VirtualBox, QEMU/KVM)* · `192.168.8.2` *(VMware Workstation)* | Facultatif (IP statique sur `FW-BODAINE`) |
 | **LAN** | `SECUAD-LAN` | `192.168.20.0/24` | `192.168.20.254` (`FW-BODAINE`) | **Désactivé** (assuré par `SRV-DC-01`) |
 | **DMZ** | `SECUAD-DMZ` | `172.16.20.0/24` | `172.16.20.254` (`FW-BODAINE`) | **Désactivé** (IP statiques) |
 
 === "VMware Workstation"
 
     1. Ouvrir **Edit > Virtual Network Editor** puis cliquer sur **Change Settings** (droits administrateur).
-    2. Vérifier le sous-réseau du réseau **VMnet8 (NAT)** (ex. `192.168.8.0/24`) : il servira de **WAN**.
+    2. Vérifier le sous-réseau et la passerelle du réseau **VMnet8 (NAT)** (bouton **NAT Settings**) : sous VMware Workstation, la machine hôte occupe la première adresse **`.1`** et la **passerelle NAT se trouve en `.2`** par défaut (par exemple `192.168.8.2`, contrairement à `.1` sous VirtualBox et QEMU/KVM).
     3. Cliquer sur **Add Network**, choisir **VMnet20** :
        - Type : **Host-only** ;
-       - Cocher *Connect a host virtual adapter* uniquement si besoin, **décocher** *Use local DHCP service* ;
+       - Cocher *Connect a host virtual adapter* uniquement si besoin, **décocher impérativement** *Use local DHCP service* : par défaut, le serveur DHCP de VMware prend la dernière adresse du réseau (**`.254`**), ce qui entrerait en conflit direct avec l'IP LAN de `FW-BODAINE` (`192.168.20.254`) en plus de concurrencer le DHCP de `SRV-DC-01` ;
        - Subnet IP : `192.168.20.0`, masque `255.255.255.0`.
-    4. Répéter l'opération pour **VMnet21** (DMZ) : type **Host-only**, **décocher** *Use local DHCP service*, Subnet IP `172.16.20.0`, masque `255.255.255.0`.
+    4. Répéter l'opération pour **VMnet21** (DMZ) : type **Host-only**, **décocher impérativement** *Use local DHCP service* (pour éviter le conflit sur `172.16.20.254`), Subnet IP `172.16.20.0`, masque `255.255.255.0`.
+
+    Référence : [Broadcom / VMware Workstation — Conventions DHCP et NAT pour l'attribution des adresses IP](https://techdocs.broadcom.com/fr/fr/vmware-cis/desktop-hypervisors/workstation-pro/25H2/using-vmware-workstation-pro/configuring-network-connections/assigning-ip-addresses-in-host-only-networks-and-nat-configurations/dhcp-conventions-for-assigning-ip-addresses-in-host-only-and-nat-networks.html).
 
 === "VirtualBox"
 
@@ -113,7 +115,7 @@ status: publié
 ### Installation pas à pas
 
 1. Accepter la licence (**Accept**), puis sélectionner **Install** (*Install pfSense*).
-2. **WAN (`em0`)** : passer *Interface Mode* sur **STATIC**, saisir `192.168.8.250/24` (adapter au sous-réseau NAT de votre hyperviseur), passerelle `192.168.8.1`, DNS `1.1.1.1`, puis **Continue**.
+2. **WAN (`em0`)** : passer *Interface Mode* sur **STATIC**, saisir `192.168.8.250/24` (adapter au sous-réseau NAT de l'hyperviseur), passerelle **`192.168.8.1`** sous VirtualBox / QEMU-KVM ou **`192.168.8.2`** sous VMware Workstation (où `.1` appartient à la machine hôte), DNS `1.1.1.1`, puis **Continue**.
 3. **LAN (`em1`)** : *Interface Mode* **STATIC**, adresse `192.168.20.254/24`, passer **DHCPD Enabled** sur **`false`** (le DHCP du LAN sera porté par `SRV-DC-01`), puis **Continue**.
 4. À l'écran *Active Subscription Validation*, choisir **Install CE**, valider **ZFS (GPT)** sur le disque `vtbd0` (`da0` / `ada0` selon l'hyperviseur), confirmer l'effacement, puis sélectionner **pfSense CE 2.9.2 (current)**.
 5. À la fin du téléchargement et de l'installation des paquets, **éjecter l'ISO** et redémarrer la VM.
@@ -374,7 +376,7 @@ Avant de passer à la partie 3, contrôler les cinq points suivants :
 1. **Pourquoi faut-il impérativement désactiver le serveur DHCP de l'hyperviseur et de pfSense sur le réseau `SECUAD-LAN` ?**
 
     ??? success "Réponse"
-        Dans un domaine Active Directory, les postes doivent recevoir **`192.168.20.10`** (`SRV-DC-01`) comme serveur DNS afin de résoudre les enregistrements SRV (`_ldap._tcp`, `_kerberos._tcp`) indispensables à la jonction et à l'authentification. Un second serveur DHCP concurrent distribuerait une mauvaise configuration DNS ou passerelle et provoquerait des pannes intermittentes.
+        Pour deux raisons : d'abord, dans un domaine Active Directory, les postes doivent recevoir **`192.168.20.10`** (`SRV-DC-01`) comme serveur DNS afin de résoudre les enregistrements SRV (`_ldap._tcp`, `_kerberos._tcp`) indispensables à la jonction et à l'authentification ; un second serveur DHCP distribuerait une mauvaise configuration DNS ou passerelle. Ensuite, sous **VMware Workstation**, le serveur DHCP virtuel s'attribue automatiquement la dernière adresse du réseau (`.254`), ce qui provoque un **conflit d'adresse IP** avec la passerelle LAN (`192.168.20.254`) et la passerelle DMZ (`172.16.20.254`) de `FW-BODAINE`.
 
 2. **Pourquoi décocher *Block private networks and loopback addresses* sur l'interface WAN de pfSense dans ce laboratoire ?**
 

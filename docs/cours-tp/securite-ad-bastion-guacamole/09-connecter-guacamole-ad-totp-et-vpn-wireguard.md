@@ -211,7 +211,7 @@ Vue `Interfaces > Assignments` sur `FW-BODAINE` une fois l'interface `WG_PRESTA`
 - **Action** : `Pass`, **Protocol** : `UDP`, **Source** : `Any`, **Destination** : `WAN address`, **Port** : **`51820`**, Description : `WG_PRESTA Entrant UDP 51820`.
 
 !!! warning "Point important en laboratoire (client sur le même sous-réseau WAN)"
-    Si votre poste externe de test partage le même sous-réseau NAT que l'interface WAN de pfSense (`192.168.8.0/24`), cliquer sur **Display Advanced** dans cette règle WAN et cocher **Disable reply-to**. Sans cette option, pfSense renvoie les paquets de réponse WireGuard à la passerelle WAN (`192.168.8.1`) au lieu de répondre directement au poste client (`192.168.8.50`).
+    Si votre poste externe de test partage le même sous-réseau NAT que l'interface WAN de pfSense (`192.168.8.0/24`), cliquer sur **Display Advanced** dans cette règle WAN et cocher **Disable reply-to**. Sans cette option, pfSense renvoie les paquets de réponse WireGuard à la passerelle WAN (`192.168.8.1` sous VirtualBox / QEMU-KVM, ou `192.168.8.2` sous VMware Workstation) au lieu de répondre directement au poste client (`192.168.8.50`).
 
 🛡️ **Dans Firewall > Rules > `WG_PRESTA`**, créer les **trois règles** dans cet ordre exact :
 
@@ -230,7 +230,7 @@ Règles pare-feu de l'interface `WG_PRESTA` sur `FW-BODAINE` : seul le port HTTP
 
 ## 4. Valider l'accès complet depuis un poste externe
 
-🐉 **Basculer la carte réseau de `KALI-01`** sur le réseau **WAN** (`NAT` / `default`) avec l'adresse **`192.168.8.50/24`** (passerelle `192.168.8.1`), afin de simuler le PC du prestataire à l'extérieur de l'école.
+🐉 **Basculer la carte réseau de `KALI-01`** sur le réseau **WAN** (`NAT` / `default`) avec l'adresse **`192.168.8.50/24`** (passerelle **`192.168.8.1`** sous VirtualBox / QEMU-KVM, ou **`192.168.8.2`** sous VMware Workstation), afin de simuler le PC du prestataire à l'extérieur de l'école.
 
 ### Créer la configuration cliente `/etc/wireguard/wg0.conf`
 
