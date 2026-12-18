@@ -13,6 +13,14 @@ Tous les TP se déroulent dans un **laboratoire virtuel** : les captures d'écra
 
 <div class="grid cards" markdown>
 
+- :material-shield-lock:{ .lg .middle } __Audit, durcissement Active Directory et bastion Apache Guacamole__
+
+    ---
+
+    Répondre de bout en bout à un incident Active Directory en laboratoire virtuel (3 jours) : analyse de la faille LLMNR/NetNTLMv2, audit **PingCastle** avant/après, durcissement par GPO et PowerShell (LLMNR/NBT-NS/mDNS, NTLMv2, SMB Signing, **Windows LAPS**, FGPP, **Tiering Model**, SSH/UFW), puis déploiement d'un bastion **Apache Guacamole 1.6.0** (Docker + Nginx HTTPS, **LDAPS**, **MFA TOTP**, enregistrement vidéo) derrière un **VPN WireGuard** sur pfSense.
+
+    [:octicons-arrow-right-24: Commencer le parcours](securite-ad-bastion-guacamole/index.md)
+
 - :material-robot:{ .lg .middle } __Formation agents IA : des chatbots aux équipes d'agents autonomes__
 
     ---

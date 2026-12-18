@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="680" viewBox="0 0 1100 680" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Architecture du lab — Audit AD, durcissement et bastion Apache Guacamole (École BODAINE)</title>
+  <desc id="d">Topologie réseau du laboratoire École BODAINE (domaine ad.bodaine.fr) : pfSense CE 2.9.2 (FW-BODAINE) relie le WAN (192.168.8.0/24) avec le poste prestataire externe en VPN WireGuard (10.10.20.0/24, UDP 51820), la DMZ (172.16.20.0/24) hébergeant le bastion Apache Guacamole 1.6.0 en HTTPS (SRV-BASTION-01, 172.16.20.10) et le LAN interne (192.168.20.0/24) comprenant SRV-DC-01 (192.168.20.10), SRV-METIER-01 (192.168.20.20), PC01 (DHCP) et KALI-01 (192.168.20.50).</desc>
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="680" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Titre -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">Architecture du laboratoire — École BODAINE (ad.bodaine.fr)</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" fill="#475569">Segmentation WAN / DMZ / LAN, durcissement Active Directory et accès prestataire tracé via WireGuard + Apache Guacamole</text>
+
+  <!-- Bande WAN -->
+  <rect x="35" y="72" width="1030" height="82" rx="12" fill="#fff7ed" stroke="#d97706" stroke-width="2"/>
+  <text x="55" y="96" font-size="14" font-weight="800" fill="#9a3412">WAN — 192.168.8.0/24 (accès Internet NAT)</text>
+  <text x="55" y="116" font-size="11.5" fill="#7c2d12">Sortie Internet des serveurs (mises à jour, paquets Docker/pfSense) et accès externe du prestataire</text>
+
+  <!-- Poste prestataire externe dans le WAN -->
+  <rect x="690" y="84" width="355" height="58" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="867" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">Poste prestataire externe (client WireGuard)</text>
+  <text x="867" y="126" text-anchor="middle" font-size="11.5" fill="#4c1d95">Tunnel VPN 10.10.20.2/32 → UDP 51820 · HTTPS 443 uniquement</text>
+
+  <!-- Flèche WAN -> pfSense -->
+  <line x1="360" y1="154" x2="360" y2="200" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-gray)"/>
+  <!-- Flèche VPN WireGuard -->
+  <path d="M 740 142 C 740 185, 480 168, 450 200" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arr-purple)"/>
+  <rect x="520" y="162" width="215" height="22" rx="11" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1"/>
+  <text x="627" y="177" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">Tunnel WireGuard 10.10.20.0/24</text>
+
+  <!-- Pare-feu pfSense -->
+  <rect x="200" y="202" width="320" height="106" rx="12" fill="#ecfeff" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="360" y="228" text-anchor="middle" font-size="16" font-weight="800" fill="#134e4a">FW-BODAINE (pfSense CE 2.9.2)</text>
+  <text x="360" y="248" text-anchor="middle" font-size="12" font-weight="600" fill="#0f766e">Pare-feu · Routage · NAT · Serveur WireGuard</text>
+  <text x="360" y="270" text-anchor="middle" font-size="11.5" fill="#0f172a">WAN : 192.168.8.250/24 · WireGuard : 10.10.20.1/24</text>
+  <text x="360" y="290" text-anchor="middle" font-size="11.5" fill="#0f172a">LAN : 192.168.20.254/24 · DMZ : 172.16.20.254/24</text>
+
+  <!-- Lien pfSense -> DMZ -->
+  <line x1="520" y1="255" x2="635" y2="255" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr-teal)"/>
+  <rect x="530" y="232" width="96" height="19" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1"/>
+  <text x="578" y="245" text-anchor="middle" font-size="10.5" font-weight="700" fill="#134e4a">TCP 443 only</text>
+
+  <!-- Zone DMZ -->
+  <rect x="640" y="196" width="425" height="156" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="660" y="220" font-size="14" font-weight="800" fill="#14532d">DMZ — 172.16.20.0/24 (zone isolée)</text>
+  <rect x="660" y="232" width="385" height="104" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="852" y="256" text-anchor="middle" font-size="15" font-weight="800" fill="#166534">SRV-BASTION-01 — 172.16.20.10/24</text>
+  <text x="852" y="276" text-anchor="middle" font-size="12" fill="#0f172a">Debian 13 · Docker Compose · Nginx Reverse Proxy HTTPS</text>
+  <text x="852" y="296" text-anchor="middle" font-size="11.5" fill="#475569">Apache Guacamole 1.6.0 · guacd 1.6.0 · MariaDB · Enregistrement vidéo</text>
+  <text x="852" y="316" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">Authentification AD (LDAP/LDAPS) + MFA TOTP obligatoire</text>
+
+  <!-- Flux autorisés DMZ -> LAN -->
+  <path d="M 852 352 L 852 378 L 410 378 L 410 398" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
+  <rect x="520" y="366" width="310" height="22" rx="11" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="675" y="381" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">DMZ → LAN filtré : RDP 3389 · SSH 22 · LDAP 389/636 · DNS 53</text>
+
+  <!-- Lien pfSense -> LAN -->
+  <line x1="360" y1="308" x2="360" y2="398" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+
+  <!-- Zone LAN -->
+  <rect x="35" y="400" width="1030" height="252" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="55" y="424" font-size="14" font-weight="800" fill="#1e3a8a">LAN Interne — 192.168.20.0/24 (Passerelle 192.168.20.254 · DNS/DHCP 192.168.20.10)</text>
+  <text x="55" y="442" font-size="11.5" fill="#1d4ed8">Réseau interne de l'École BODAINE — domaine Active Directory ad.bodaine.fr (NetBIOS : BODAINE)</text>
+
+  <!-- 4 VM du LAN -->
+  <!-- SRV-DC-01 -->
+  <rect x="55" y="460" width="235" height="170" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="55" y="460" width="235" height="26" rx="10" fill="#1d4ed8"/>
+  <text x="172" y="478" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">TIER 0 — Contrôleur de domaine</text>
+  <text x="172" y="508" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">SRV-DC-01</text>
+  <text x="172" y="528" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">192.168.20.10/24</text>
+  <text x="172" y="550" text-anchor="middle" font-size="11.5" fill="#334155">Windows Server 2025 Standard</text>
+  <text x="172" y="570" text-anchor="middle" font-size="11.5" fill="#475569">AD DS · DNS · DHCP (.100–.199)</text>
+  <text x="172" y="590" text-anchor="middle" font-size="11.5" fill="#475569">GPO · Windows LAPS · PingCastle</text>
+  <text x="172" y="612" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Accès RDP via Bastion (3389)</text>
+
+  <!-- SRV-METIER-01 -->
+  <rect x="308" y="460" width="235" height="170" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+  <rect x="308" y="460" width="235" height="26" rx="10" fill="#0284c7"/>
+  <text x="425" y="478" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">TIER 1 — Serveur métier Linux</text>
+  <text x="425" y="508" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">SRV-METIER-01</text>
+  <text x="425" y="528" text-anchor="middle" font-size="13" font-weight="700" fill="#0284c7">192.168.20.20/24</text>
+  <text x="425" y="550" text-anchor="middle" font-size="11.5" fill="#334155">Debian 13</text>
+  <text x="425" y="570" text-anchor="middle" font-size="11.5" fill="#475569">Données Scolarité / RH</text>
+  <text x="425" y="590" text-anchor="middle" font-size="11.5" fill="#475569">SSH durci (clé + UFW en P7)</text>
+  <text x="425" y="612" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Accès SSH via Bastion (22)</text>
+
+  <!-- PC01 -->
+  <rect x="561" y="460" width="235" height="170" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="561" y="460" width="235" height="26" rx="10" fill="#475569"/>
+  <text x="678" y="478" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">TIER 2 — Poste utilisateur</text>
+  <text x="678" y="508" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">PC01</text>
+  <text x="678" y="528" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">DHCP (192.168.20.100–199)</text>
+  <text x="678" y="550" text-anchor="middle" font-size="11.5" fill="#334155">Windows 11 Professionnel</text>
+  <text x="678" y="570" text-anchor="middle" font-size="11.5" fill="#475569">Membre du domaine ad.bodaine.fr</text>
+  <text x="678" y="590" text-anchor="middle" font-size="11.5" fill="#475569">Tests GPO, LLMNR, LAPS, Tiering</text>
+  <text x="678" y="612" text-anchor="middle" font-size="11" fill="#64748b">Comptes RH / R&amp;D / IT / Temporaire</text>
+
+  <!-- KALI-01 -->
+  <rect x="814" y="460" width="235" height="170" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="814" y="460" width="235" height="26" rx="10" fill="#dc2626"/>
+  <text x="931" y="478" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">POSTE AUDIT OFFENSIF</text>
+  <text x="931" y="508" text-anchor="middle" font-size="15" font-weight="800" fill="#991b1b">KALI-01</text>
+  <text x="931" y="528" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">192.168.20.50/24 (ou DHCP)</text>
+  <text x="931" y="550" text-anchor="middle" font-size="11.5" fill="#7f1d1d">Kali Linux 2025.3</text>
+  <text x="931" y="570" text-anchor="middle" font-size="11.5" fill="#991b1b">Responder · Hashcat · rockyou.txt</text>
+  <text x="931" y="590" text-anchor="middle" font-size="11.5" fill="#991b1b">NetExec (nxc) · Evil-WinRM</text>
+  <text x="931" y="612" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">Parties 3 &amp; 5 (puis test VPN en P9)</text>
+</svg>
