@@ -1,5 +1,5 @@
 ---
-title: "Chatbot, agent, agent proactif ou équipe d'agents : choisir le bon type d'IA pour son besoin"
+title: "Choisir son type d'IA"
 date: 2026-12-15
 author: Nicolas BODAINE
 tags:
@@ -23,19 +23,18 @@ status: publié
 # Choisir son type d'IA
 
 !!! abstract "Résumé"
-    Chatbot, agent avec harness, agent proactif, équipe d'agents : ces quatre familles ne s'opposent pas, elles s'empilent. Cet article les compare côte à côte, propose un **arbre de décision** pour savoir laquelle utiliser selon votre besoin, donne de nombreux exemples concrets et une **progression conseillée** pour un débutant, du premier chatbot jusqu'à l'équipe d'agents.
+    Chatbot, agent à la demande, agent proactif, équipe d'agents : ces quatre familles ne s'opposent pas, elles s'empilent. Cette page les compare côte à côte et situe à côté d'elles l'**automatisation à règles fixes**, qui n'est pas une IA. Elle propose un **arbre de décision** pour savoir quoi utiliser selon votre besoin, des exemples concrets, et une **progression conseillée** pour débuter, du premier chatbot jusqu'à l'équipe d'agents.
 
 | Propriété | Valeur |
 |-----------|--------|
 | Difficulté | Débutant — aucun prérequis |
-| Durée estimée | 20 min de lecture |
-| Module | Les familles d'IA du parcours [Formation agents IA](index.md) |
-| État des lieux | Décembre 2026 (les offres et les prix évoluent vite) |
-| Dernière mise à jour | 2026-12-15 |
+| Durée estimée | 15 min de lecture |
+| Module | Module 2, « Les agents », du parcours [Formation agents IA](index.md) |
+| Dernière mise à jour | 2026-12-17 |
 
 <!-- NOTE DE RÉDACTION — TP à intégrer plus tard
-- Exercice guidé : pour 10 besoins réels de l'apprenant, choisir la famille d'IA adaptée avec l'arbre de décision
-- Réaliser la même tâche (trier des factures) avec un chatbot, puis avec un agent, et comparer le temps passé
+- Exercice guidé : pour 10 besoins réels, choisir la famille d'IA adaptée avec l'arbre de décision
+- Réaliser la même tâche (trier des factures) avec un chatbot, puis avec un agent à la demande, et comparer le temps passé
 - Construire son « plan de progression » personnel sur 3 mois
 -->
 
@@ -47,46 +46,55 @@ status: publié
 Accroches :
 - « Chatbot, agent, agent proactif, équipe d'agents : comprenez tout en 45 secondes. »
 - « Les 4 niveaux de l'IA. Vous êtes à quel niveau ? »
-- « Chaque niveau ajoute une seule chose. Voici laquelle. »
-Message clé : chaque famille d'IA ajoute une capacité à la précédente : répondre, puis agir, puis prendre l'initiative, puis travailler en équipe.
+- « Chaque niveau ajoute surtout une chose. Voici laquelle. »
+Message clé : chaque famille d'IA ajoute surtout une capacité à la précédente : répondre, puis agir, puis prendre l'initiative, puis travailler en équipe.
 -->
 
-Les quatre familles d'IA de cette formation forment un **escalier** : chaque marche ajoute **une seule** capacité à la précédente.
-
-![Schéma en escalier des quatre familles d'IA : le chatbot répond (ChatGPT, Claude, Gemini, Vibe (ex-Le Chat)) ; l'agent avec harness agit sur demande (Claude Code, Codex, Antigravity, Kilo Code) ; l'agent proactif prend l'initiative (Hermes, Claude Duet, ChatGPT Dots, OpenClaw) ; l'équipe d'agents se répartit le travail (Multica, Paperclip) ; une flèche indique l'autonomie croissante](images/accueil/schema-quatre-familles-ia.svg){ loading=lazy }
-
-/// caption
-Répondre, agir, prendre l'initiative, travailler en équipe.
-///
+Les quatre familles d'IA de ce cours forment un **escalier** : chaque marche ajoute surtout **une** capacité à la précédente. Le schéma de cet escalier figure sur la [page d'accueil du parcours](index.md).
 
 | Famille | Ce qu'elle ajoute | En une phrase |
 |---|---|---|
 | [Chatbot](chatbots-ia-chatgpt-claude-gemini.md) | **Répondre** | Vous demandez, il répond |
-| [Agent avec harness](agents-ia-harness-claude-code-codex-antigravity.md) | **Agir** | Vous confiez une tâche, il la fait |
-| [Agent proactif](agents-ia-autonomes-proactifs-hermes-duet-dots.md) | **Prendre l'initiative** | Il travaille en continu et vient vers vous |
-| [Équipe d'agents](equipes-agents-ia-multica-paperclip.md) | **Se répartir le travail** | Plusieurs agents spécialisés se relisent et collaborent |
+| [Agent à la demande](agents-ia-harness-claude-code-codex-antigravity.md) | **Agir** | Vous confiez une tâche, il la fait |
+| [Agent proactif](agents-ia-autonomes-proactifs-hermes-duet-dots.md) | **Prendre l'initiative** | Il se met au travail à heure fixe ou quand un événement survient, et vient vers vous |
+| [Équipe d'agents](equipes-agents-ia-multica-paperclip.md) | **Se répartir le travail** | Plusieurs agents spécialisés se partagent un projet et se relisent |
 
-Ces familles **ne se remplacent pas** : la plupart des utilisateurs avancés se servent des quatre, chacune pour ce qu'elle fait de mieux.
+Ces familles **ne se remplacent pas**. On en utilise souvent plusieurs, chacune pour ce qu'elle fait le mieux.
 
 ## Le grand comparatif
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Le tableau qui résume toute l'IA en 2026. »
-- « Où tourne votre IA, combien elle coûte, qui la fabrique : le comparatif. »
-Message clé : les quatre familles diffèrent par ce qu'elles font, le niveau d'autonomie, l'endroit où elles tournent, le niveau technique requis et le coût.
+- « Le tableau qui résume les quatre familles d'IA. »
+- « Qui déclenche, où ça tourne, quel risque : le comparatif. »
+- « Et n8n dans tout ça ? Ce n'est pas un agent. »
+Message clé : les quatre familles diffèrent par ce qu'elles font, par ce qui les déclenche, par leur autonomie, par l'endroit où elles tournent, par le niveau technique requis et par le coût. L'automatisation à règles fixes est à part : elle n'interprète rien.
 -->
 
-| | Chatbot | Agent avec harness | Agent proactif | Équipe d'agents |
+Deux mots reviennent dans ce tableau : le **cloud**, c'est-à-dire les ordinateurs d'un fournisseur, que l'on joint par Internet ; et un **serveur**, un ordinateur allumé en permanence, auquel on accède à distance.
+
+| | Chatbot | Agent à la demande | Agent proactif | Équipe d'agents |
 |---|---|---|---|---|
-| **Ce qu'il fait** | Répond, rédige, explique | Réalise une tâche de bout en bout | Surveille, prépare, propose, agit en continu | Répartit, réalise et vérifie des projets entiers |
-| **Qui déclenche** | Vous, à chaque message | Vous, à chaque tâche | Lui-même (planning, événements) | Les tickets et la plateforme |
-| **Autonomie** | Aucune | Pendant la tâche | Permanente | Permanente et collective |
-| **Où il tourne** | Cloud du fournisseur | Votre PC (modèle dans le cloud) ou cloud | Cloud du fournisseur, ou votre PC ou serveur | Votre serveur ou hébergé |
-| **Exemples** | ChatGPT, Claude, Gemini, Vibe, Copilot | Claude Code, Codex, Antigravity, Kilo Code | Hermes, ChatGPT Dots, OpenClaw, Claude Duet | Multica, Paperclip |
-| **Niveau technique** | Aucun | Faible à moyen | Faible (cloud) à moyen (auto-hébergé) | Moyen à élevé |
-| **Coût typique** | Gratuit à ~20 €/mois | Inclus dans un abonnement ou à l'usage | Abonnement ou serveur + usage | Usage de plusieurs agents (plus élevé) |
-| **Risque principal** | Hallucinations | Modification de fichiers | Accès à vos données personnelles | Erreurs en cascade, coût |
+| **Ce qu'il fait** | Répond, rédige, explique | Réalise une tâche de bout en bout | Surveille, prépare, propose, agit dans le cadre fixé | Répartit, réalise et relit un projet entier |
+| **Qui déclenche** | Vous, à chaque message | Vous, à chaque tâche | Une horloge ou un événement | Une fiche de travail (un ticket) que vous créez, ou une horloge |
+| **Combien de temps il travaille seul** | Le temps d'une réponse | Le temps d'une tâche | En continu, dans le cadre que vous avez fixé | En continu, à plusieurs |
+| **Où il tourne** | Dans le cloud du fournisseur, le plus souvent | Le plus souvent sur votre ordinateur, avec le modèle dans le cloud | Dans le cloud du fournisseur, ou sur un serveur que vous gérez | Sur un serveur, le vôtre ou celui d'un service en ligne |
+| **Exemples** | ChatGPT, Claude, Gemini, Vibe, Copilot | Claude Code, Codex, Antigravity, Kilo Code | Hermes, OpenClaw, Claude Duet, ChatGPT Dots | Multica, Paperclip |
+| **Niveau technique** | Aucun | Faible à moyen | Faible (clés en main) à moyen (installé par vous) | Moyen à élevé |
+| **Coût** | Gratuit ou abonnement | Compris dans un abonnement, ou payé à l'usage | Abonnement, ou serveur et paiement à l'usage | L'usage de plusieurs agents : plus élevé |
+| **Risque principal** | Une réponse fausse, suivie sans vérification | Un fichier modifié ou supprimé par erreur | Un accès permanent à vos données ; une action faite sans vous | Des erreurs qui s'enchaînent d'un agent à l'autre ; le coût |
+
+Une solution voisine est souvent confondue avec un agent, alors que ce n'est pas une famille d'IA. Une **automatisation à règles fixes** applique une règle écrite à l'avance, par exemple : « si un mail contient le mot *facture*, range sa pièce jointe dans tel dossier ». Elle fait la même chose à chaque fois, sans modèle de langage. Un logiciel comme n8n sert à construire ce genre d'automatisation.
+
+| | Une IA (les quatre familles) | Automatisation à règles fixes |
+|---|---|---|
+| **Ce qu'elle fait** | Lit, comprend, choisit | Applique seule une règle écrite à l'avance, à l'identique ; elle ne décide de rien |
+| **Face à un cas imprévu** | S'adapte, peut se tromper | Ne s'adapte pas : la règle ne s'applique plus, ou s'applique à tort |
+| **Coût** | L'usage d'un modèle | En général faible et prévisible |
+| **Risque principal** | Une erreur d'interprétation | Une règle mal écrite, appliquée à chaque fois |
+| **Exemple** | Hermes, Claude Code | n8n |
+
+En pratique : si le travail est toujours exactement le même et ne demande aucune interprétation, une règle fixe suffit. Elle est plus prévisible et moins coûteuse qu'un agent. Dès qu'il faut lire, comprendre ou choisir, il faut un modèle. La différence est détaillée dans [Les actions proactives des agents IA](actions-proactives-agents-ia.md).
 
 ## L'arbre de décision
 
@@ -95,225 +103,184 @@ Accroches :
 - « 4 questions pour savoir de quelle IA vous avez besoin. »
 - « Arrêtez de tout faire avec ChatGPT. Posez-vous cette question. »
 - « Le test en 20 secondes pour choisir votre IA. »
-Message clé : quatre questions suffisent pour choisir : une réponse ? une tâche lancée par vous ? une surveillance continue ? plusieurs rôles ?
+Message clé : quatre questions suffisent pour choisir : une réponse ? un gros travail à plusieurs rôles ? une tâche lancée par vous ? un travail qui doit partir sans vous ?
 -->
 
-Pour chaque besoin, posez-vous ces questions **dans l'ordre**, et arrêtez-vous au premier « oui ». Une seule exception : si la tâche que vous lancez est en réalité un **gros projet** qui demande plusieurs rôles et des relectures, passez directement à la question 4.
+Pour chaque besoin, posez-vous ces questions **dans l'ordre**, et arrêtez-vous au premier « oui ».
 
-![Arbre de décision : si vous voulez seulement une réponse, un texte ou une explication, choisissez un chatbot (ChatGPT, Claude, Gemini, Vibe) ; sinon, si vous voulez qu'une tâche soit faite quand vous la lancez, un agent avec harness (Claude Code, Codex, Antigravity, Kilo Code) ; sinon, si l'IA doit surveiller et agir en continu sans que vous la sollicitiez, un agent proactif (Hermes, ChatGPT Dots, OpenClaw, Claude Duet) ; si le travail demande plusieurs rôles, des relectures et du parallélisme, une équipe d'agents (Multica, Paperclip)](images/choisir-son-type-agent-ia/schema-arbre-decision.svg){ loading=lazy }
+1. **Vous voulez seulement une réponse, un texte, une explication ?** → un **chatbot**.
+2. **C'est un gros travail, qui demande plusieurs rôles (concevoir, réaliser, relire) ?** → une **équipe d'agents**.
+3. **C'est une tâche précise, que vous lancez vous-même ?** → un **agent à la demande**.
+4. **Le travail doit partir sans vous, à heure fixe ou quand un événement survient ?** → un **agent proactif**.
+
+[![Arbre de décision en quatre questions, de haut en bas ; on s'arrête au premier oui. Vous voulez seulement une réponse, un texte ou une explication ? Oui : un chatbot (ChatGPT, Claude, Gemini, Vibe). Sinon, est-ce un gros travail qui demande plusieurs rôles (concevoir, réaliser, relire) ? Oui : une équipe d'agents (Multica, Paperclip). Sinon, est-ce une tâche précise que vous lancez vous-même ? Oui : un agent à la demande (Claude Code, Codex, Antigravity, Kilo Code). Sinon, le travail doit-il partir sans vous, à heure fixe ou quand un événement survient ? Oui : un agent proactif (Hermes, OpenClaw, Claude Duet, ChatGPT Dots), ou une automatisation à règles fixes si le travail est toujours exactement le même](images/choisir-son-type-agent-ia/schema-arbre-decision.svg){ loading=lazy }](images/choisir-son-type-agent-ia/schema-arbre-decision.svg "Ouvrir le schéma en grand")
 
 /// caption
-Commencez toujours par la famille la plus simple qui répond à votre besoin.
+Dans le doute, choisissez la famille la plus simple qui répond à votre besoin.
 ///
 
-1. **Je veux seulement une réponse, un texte, une explication ?** → un **chatbot**.
-2. **Je veux qu'une tâche ponctuelle soit faite, quand je la lance ?** → un **agent avec harness**.
-3. **Je veux que l'IA surveille et agisse en continu, sans la solliciter ?** → un **agent proactif**.
-4. **Le travail demande plusieurs rôles, des relectures, du parallélisme ?** → une **équipe d'agents**.
+Deux précisions :
+
+- **La question 2 vient tôt** parce qu'un gros projet se lance lui aussi « à la demande », alors qu'un seul agent n'y suffit pas. Si vous hésitez à répondre oui, répondez non : un seul agent suffit à la plupart des besoins.
+- **À la question 4**, demandez-vous encore si le travail est toujours exactement le même. Si c'est le cas, une automatisation à règles fixes fait l'affaire, sans agent.
 
 !!! tip "La règle de simplicité"
-    Choisissez toujours **la famille la plus simple** qui répond à votre besoin. Une équipe d'agents pour rédiger un mail, c'est comme affréter un camion pour poster une lettre : plus cher, plus lent et plus risqué.
+    Choisissez **la famille la plus simple** qui répond à votre besoin. Une équipe d'agents pour rédiger un mail, c'est comme affréter un camion pour poster une lettre : plus cher, plus lent et plus risqué.
 
-## Exemples de besoins : le chatbot suffit
-
-<!-- NOTE DE RÉDACTION — Vidéo
-Accroches :
-- « Ces 6 tâches n'ont pas besoin d'un agent IA. Un chatbot suffit. »
-- « Pas besoin de sortir l'artillerie lourde. »
-Message clé : pour écrire, comprendre, résumer ou apprendre, un chatbot est le bon outil : simple, rapide, souvent gratuit.
--->
-
-| Besoin | Pourquoi un chatbot |
-|---|---|
-| Rédiger un mail de réclamation | C'est un texte à produire, vous l'enverrez vous-même |
-| Comprendre un courrier des impôts | C'est une explication |
-| Résumer un rapport PDF de 60 pages | Il suffit de joindre le fichier |
-| Préparer une liste de courses pour la semaine | C'est une réponse |
-| Réviser un examen avec un quiz | C'est une conversation |
-| Trouver des idées de nom pour une boutique | C'est de la créativité, sans action |
-
-## Exemples de besoins : il faut un agent avec harness
+## Des exemples pour chaque famille
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Ces tâches, un chatbot ne peut pas les faire. Un agent, si. »
-- « Quand faut-il passer du chatbot à l'agent ? Voici 6 exemples. »
-Message clé : dès qu'il faut manipuler des fichiers, lancer des programmes ou produire quelque chose de concret, il faut un agent avec harness.
--->
-
-| Besoin | Pourquoi un agent |
-|---|---|
-| Renommer et ranger 500 photos par date | Il faut agir sur des fichiers |
-| Créer le site vitrine d'une association | Il faut écrire de nombreux fichiers et les tester |
-| Extraire les montants de 200 factures dans un tableau | Il faut ouvrir chaque fichier et produire un tableur |
-| Installer et configurer un logiciel sur un serveur | Il faut lancer des commandes |
-| Convertir un dossier de documents Word en PDF | Il faut manipuler des fichiers en série |
-| Corriger un bug dans une petite application | Il faut lire, modifier et tester le code |
-
-## Exemples de besoins : il faut un agent proactif
-
-<!-- NOTE DE RÉDACTION — Vidéo
-Accroches :
+- « Ces tâches n'ont pas besoin d'un agent IA. Un chatbot suffit. »
+- « Quand faut-il passer du chatbot à l'agent ? Voici des exemples. »
 - « Vous oubliez toujours de relancer vos clients ? Ce n'est pas un chatbot qu'il vous faut. »
-- « Les besoins qui reviennent chaque jour méritent un agent proactif. »
-Message clé : dès qu'un besoin revient régulièrement ou demande de surveiller quelque chose, un agent proactif s'en charge sans qu'on le lui redemande.
--->
-
-| Besoin | Pourquoi un agent proactif |
-|---|---|
-| Recevoir chaque matin le programme de la journée | C'est récurrent et planifié |
-| Être prévenu quand un mail important arrive | Il faut surveiller en continu |
-| Relancer les devis restés sans réponse depuis 7 jours | Il faut suivre et prendre l'initiative |
-| Surveiller le prix d'un billet de train | Il faut vérifier régulièrement |
-| Vérifier chaque nuit que la sauvegarde a fonctionné | C'est une tâche planifiée |
-| Lui envoyer un message vocal sur Telegram (en mains libres si vous conduisez) | Il faut un agent joignable par messagerie |
-
-## Exemples de besoins : il faut une équipe d'agents
-
-<!-- NOTE DE RÉDACTION — Vidéo
-Accroches :
 - « Quand un seul agent IA ne suffit plus. »
-- « Les projets qui demandent une vraie équipe d'IA. »
-Message clé : une équipe d'agents se justifie pour les projets longs, les travaux qui exigent relecture et contrôle qualité, ou les tâches nombreuses à mener en parallèle.
+Message clé : pour écrire, comprendre ou résumer, un chatbot suffit ; dès qu'il faut agir sur des fichiers ou lancer des commandes, il faut un agent à la demande ; un besoin qui revient ou une surveillance demande un agent proactif ; un projet long, à plusieurs rôles, justifie une équipe d'agents.
 -->
 
-| Besoin | Pourquoi une équipe |
-|---|---|
-| Développer et maintenir une application complète | Conception, code, tests, relecture : plusieurs rôles |
-| Produire chaque semaine des contenus pour 4 réseaux sociaux | Idées, rédaction, adaptation, relecture en parallèle |
-| Administrer un parc de serveurs | Surveillance, mises à jour, tests, documentation |
-| Gérer le support client d'une boutique en ligne | Tri, réponses, escalade, suivi |
-| Rédiger et vérifier une documentation de 50 pages | Rédaction en parallèle et relecture croisée |
+Voici des besoins courants, classés par famille. La dernière ligne rappelle qu'une IA n'est pas toujours nécessaire.
+
+| Besoin | Ce qu'il faut | Pourquoi |
+|---|---|---|
+| Rédiger un mail de réclamation | Chatbot | C'est un texte à produire ; vous l'envoyez vous-même |
+| Comprendre un courrier des impôts | Chatbot | C'est une explication |
+| Résumer un rapport de 60 pages | Chatbot | Il suffit de joindre le fichier |
+| Extraire les montants de 200 factures dans un tableau | Agent à la demande | Il faut ouvrir chaque fichier et produire un tableau |
+| Créer le site vitrine d'une association | Agent à la demande | Il faut écrire de nombreux fichiers et essayer le résultat |
+| Installer un logiciel sur un serveur | Agent à la demande | Il faut lancer des commandes |
+| Recevoir chaque matin l'essentiel de la journée à venir | Agent proactif | Le besoin revient chaque jour, et il faut choisir ce qui compte |
+| Relancer les devis restés sans réponse depuis 7 jours | Agent proactif | Il faut suivre les dossiers et rédiger une relance adaptée |
+| Être prévenu quand un mail important arrive | Agent proactif | Il faut surveiller la boîte et juger ce qui est important |
+| Développer et faire évoluer une application complète | Équipe d'agents | Conception, code, essais, relecture : plusieurs rôles |
+| Produire chaque semaine des contenus pour quatre réseaux sociaux | Équipe d'agents | Idées, rédaction, adaptation et relecture en parallèle |
+| Rédiger et vérifier une documentation de 50 pages | Équipe d'agents | Rédaction en parallèle et relecture croisée |
+| Copier chaque lundi dans un tableau les réponses d'un formulaire | Automatisation à règles fixes | Toujours la même opération, rien à interpréter |
 
 ## Les familles se combinent
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Le meilleur setup IA n'utilise pas un outil. Il en utilise quatre. »
+- « La meilleure installation IA n'utilise pas un seul logiciel. Elle en combine plusieurs. »
 - « Comment les 4 familles d'IA travaillent ensemble dans une même journée. »
-Message clé : les familles d'IA se combinent : un agent proactif peut lancer un agent avec harness, qui peut lui-même faire partie d'une équipe.
+Message clé : les familles d'IA se combinent : un agent proactif peut lancer un agent à la demande, qui peut lui-même faire partie d'une équipe.
 -->
 
-Dans la réalité, les frontières sont floues et les outils se combinent :
+Dans la réalité, les frontières sont floues et les familles se combinent :
 
-- un **agent proactif** peut démarrer un **agent avec harness** pour une tâche technique (Claude Duet peut lancer une session Claude Code) ;
-- une **équipe d'agents** est composée d'**agents avec harness** (Multica pilote Claude Code, Codex…) ;
-- un **chatbot** gagne des fonctions d'agent grâce aux connecteurs et aux modes « agent » ;
+- un **agent proactif** peut démarrer un **agent à la demande** pour une tâche technique (Claude Duet peut lancer Claude Code pour une tâche) ;
+- une **équipe d'agents** est faite d'agents à la demande qu'une plateforme coordonne (Multica fait travailler ensemble Claude Code, Codex et d'autres) ;
+- un **chatbot** qui cherche sur le web, ou qui utilise un connecteur (un module qui le relie à une autre application), fait déjà un peu le travail d'un agent ;
+- une **automatisation à règles fixes** peut confier une seule de ses étapes à un modèle, par exemple résumer un mail avant de le classer ;
 - et vous gardez le **chatbot** pour les questions rapides.
 
 !!! example "Une journée type d'une gérante de boutique en ligne"
     - 7 h : son **agent proactif** lui envoie sur Telegram le résumé des commandes de la nuit et deux réclamations à traiter.
     - 9 h : elle demande à son **chatbot** de reformuler une réponse délicate à une cliente.
-    - 11 h : elle confie à un **agent avec harness** la mise à jour des fiches produits du nouveau catalogue.
+    - 11 h : elle confie à un **agent à la demande** la mise à jour des fiches produits du nouveau catalogue.
     - Toute la semaine : une **équipe d'agents** prépare les publications des réseaux sociaux, qu'elle valide chaque vendredi.
 
 ## Les critères qui comptent aussi
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « Avant de choisir une IA, posez-vous ces 5 questions. »
-- « Le meilleur outil IA n'est pas forcément le plus puissant. »
-Message clé : au-delà du besoin, le choix dépend aussi de la confidentialité, du budget, du niveau technique, de la disponibilité en France et de l'écosystème que vous utilisez déjà.
+- « Avant de choisir une IA, posez-vous ces questions. »
+- « Le meilleur logiciel d'IA n'est pas forcément le plus puissant. »
+Message clé : au-delà du besoin, le choix dépend aussi de la confidentialité, du budget, du niveau technique, de ce que vous utilisez déjà, des règles de votre employeur et de la disponibilité des offres.
 -->
 
-Une fois la famille choisie, plusieurs outils sont possibles. Pour les départager :
+Une fois la famille choisie, plusieurs logiciels sont possibles. Pour les départager :
 
-- **Confidentialité** : vos données peuvent-elles partir dans le cloud d'une entreprise américaine ? Sinon, privilégiez l'auto-hébergement ou un modèle local (voir [Où tourne une IA](ou-tourne-une-ia-cloud-pc-serveur.md)).
-- **Budget** : gratuit, abonnement fixe ou paiement à l'usage ? (voir [Combien coûte une IA](combien-coute-une-ia-abonnements-api.md)).
-- **Niveau technique** : une application clé en main ou une installation sur un serveur ?
-- **Disponibilité en France** : certains services arrivent plus tard en Europe, ou y sont proposés avec d'autres conditions. Vérifiez sur le site officiel que le service et l'offre visés sont bien disponibles en France.
-- **Votre écosystème** : vous vivez dans Google (Gmail, Drive) ? Gemini s'y intègre naturellement, et Antigravity utilise le même compte Google. Dans Microsoft 365 ? Copilot. Déjà abonné à ChatGPT ? Codex et les Dots s'utilisent avec le même compte (les offres concernées sont indiquées sur le site d'OpenAI). Déjà abonné à Claude ? Claude Code et Claude Duet s'utilisent avec le même compte (offres concernées sur le site d'Anthropic).
+- **Confidentialité** : vos données peuvent-elles être envoyées dans le cloud d'un fournisseur ? Sinon, regardez du côté d'un logiciel installé sur une machine que vous contrôlez, ou d'un modèle installé sur votre ordinateur (voir [Où tourne une IA ?](ou-tourne-une-ia-cloud-pc-serveur.md)).
+- **Budget** : gratuit, abonnement fixe ou paiement à l'usage ? (voir [Combien coûte une IA ?](combien-coute-une-ia-abonnements-api.md)).
+- **Niveau technique** : une application prête à l'emploi, ou une installation à faire vous-même sur un serveur ?
+- **Ce que vous utilisez déjà** : vous utilisez surtout les services de Google (Gmail, Drive) ? Gemini s'y intègre, et Antigravity utilise le même compte Google. Vous travaillez avec Microsoft 365 ? Copilot. Vous êtes déjà abonné à ChatGPT ? Codex s'utilise avec le même compte. Déjà abonné à Claude ? Claude Code aussi.
+- **Au travail** : demandez ce que votre employeur autorise avant d'utiliser un logiciel d'IA avec des données de l'entreprise.
+- **Disponibilité** : toutes les offres ne sont pas proposées partout, ni aux mêmes conditions. Les offres, les prix et les pays de disponibilité changent souvent : voir [Repères du moment](reperes-prix-disponibilites.md).
 
-## La progression conseillée pour un débutant
+## La progression conseillée pour débuter
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
 - « Vous débutez en IA ? Voici par où commencer, et dans quel ordre. »
-- « Ne commencez pas par les agents autonomes. Commencez par là. »
+- « Ne commencez pas par les agents proactifs. Commencez par là. »
 - « Le plan en 4 étapes pour passer de ChatGPT à une équipe d'agents. »
-Message clé : commencez par un chatbot, passez à un agent avec harness sur des fichiers de test, puis à un agent proactif, et seulement ensuite aux équipes d'agents.
+Message clé : commencez par un chatbot, passez à un agent à la demande sur des fichiers de test, puis à un agent proactif, et seulement ensuite aux équipes d'agents.
 -->
 
-![Progression en quatre étapes : chatbot les premières semaines (écrire, comprendre, résumer, tester 2 ou 3 chatbots gratuitement) ; agent avec harness ensuite (Antigravity, Codex, Claude, Kilo Code, sur un dossier de test en validant chaque action) ; agent proactif une fois à l'aise (un Dot dans ChatGPT, Claude Duet ou Hermes sur un VPS, en commençant par un briefing quotidien) ; équipe d'agents pour les projets ambitieux (Multica, Paperclip, avec budgets et validation humaine) ; à chaque étape, ajouter skills, mémoire partagée, connexions aux applications et secrets](images/choisir-son-type-agent-ia/schema-progression-debutant.svg){ loading=lazy }
+[![Progression en quatre étapes, de gauche à droite : le chatbot, les premières semaines (écrire, comprendre, résumer, en essayer deux ou trois) ; l'agent à la demande, ensuite (Claude Code, Codex, Antigravity ou Kilo Code, sur un dossier de test, en validant chaque action) ; l'agent proactif, une fois à l'aise (un Dot dans ChatGPT, Claude Duet ou Hermes sur un serveur, en commençant par un seul rendez-vous quotidien) ; l'équipe d'agents, pour les projets ambitieux (Multica, Paperclip, avec des budgets et une validation humaine) ; à chaque étape, ajouter peu à peu les skills, la mémoire partagée, les connexions aux applications et la gestion des secrets](images/choisir-son-type-agent-ia/schema-progression-debutant.svg){ loading=lazy }](images/choisir-son-type-agent-ia/schema-progression-debutant.svg "Ouvrir le schéma en grand")
 
 /// caption
 Une marche à la fois : chaque étape prépare la suivante.
 ///
 
-1. **Le chatbot (les premières semaines)** : utilisez-en un tous les jours pour de vraies tâches. Testez-en deux ou trois gratuitement, puis choisissez votre préféré. Apprenez à formuler vos demandes et à vérifier les réponses.
-2. **L'agent avec harness (ensuite)** : installez une application comme Antigravity, Codex ou Claude, ou VS Code avec Kilo Code. Confiez-lui des tâches sur un **dossier de test**, en **validant chaque action**. Écrivez votre premier fichier de consignes.
-3. **L'agent proactif (une fois à l'aise)** : activez un Dot dans ChatGPT ou Claude Duet dans l'application Claude, ou installez Hermes sur un petit serveur. Commencez par **une seule** routine utile, comme le briefing du matin.
+1. **Le chatbot (les premières semaines)** : utilisez-en un tous les jours, pour de vraies tâches. Essayez-en deux ou trois, puis gardez celui qui vous convient. Apprenez à formuler vos demandes et à vérifier les réponses (voir [Bien demander et bien vérifier](bien-utiliser-ia-prompt-verification.md)).
+2. **L'agent à la demande (ensuite)** : installez l'un des logiciels présentés dans [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md). Confiez-lui des tâches sur un **dossier de test**, au cran 2 de l'échelle d'autonomie : il prépare, **vous validez chaque action**. Écrivez votre premier fichier d'instructions.
+3. **L'agent proactif (une fois à l'aise)** : essayez un agent proactif clés en main, si votre abonnement y donne accès (un Dot dans ChatGPT, ou Claude Duet, qui a sa propre application), ou installez Hermes sur un petit serveur. Commencez par **un seul** rendez-vous utile, comme le résumé du matin. Donnez-lui d'abord des accès en lecture seule, et gardez votre validation pour tout envoi.
 4. **L'équipe d'agents (pour les projets ambitieux)** : quand un projet dépasse ce qu'un agent seul peut faire, essayez Multica ou Paperclip, avec des budgets et une validation humaine.
 
-À chaque étape, ajoutez progressivement les « super-pouvoirs » présentés dans le module suivant : [les skills](skills-agents-ia.md), [la mémoire partagée](memoire-partagee-agents-ia.md), [les connexions aux applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md), [la gestion des secrets](secrets-agents-ia-openbao-infisical.md) et [la navigation web](agents-ia-navigateur-web.md).
+À chaque étape, ajoutez progressivement les équipements du module « Équiper un agent » : [les skills](skills-agents-ia.md), [la mémoire partagée](memoire-partagee-agents-ia.md), [les connexions aux applications](connecter-agent-ia-applications-mcp-api-oauth-cli.md), [la navigation web](agents-ia-navigateur-web.md) et [la gestion des secrets](secrets-agents-ia-openbao-infisical.md). Pour voir à quoi ressemble une installation complète, voir [La carte de l'atelier](carte-atelier-agents-ia.md).
 
-## Les erreurs de débutant à éviter
+## Les erreurs à éviter quand on débute
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « 5 erreurs que font tous les débutants avec les agents IA. »
+- « Les erreurs que l'on fait presque tous en débutant avec les agents IA. »
 - « J'ai fait toutes ces erreurs pour que vous n'ayez pas à les faire. »
-Message clé : vouloir aller trop vite, donner trop d'accès, ne pas vérifier et multiplier les abonnements sont les erreurs les plus fréquentes.
+Message clé : vouloir aller trop vite, donner trop d'accès ou trop d'autonomie, ne pas vérifier et multiplier les abonnements sont les erreurs les plus fréquentes.
 -->
 
 - **Brûler les étapes** : installer une équipe d'agents sans avoir compris comment travaille un agent seul.
-- **Donner tous les accès d'un coup** : boîte mail, Drive, banque… Commencez petit, élargissez ensuite.
-- **Ne pas vérifier** : un agent qui se trompe avec assurance reste dans l'erreur.
-- **Travailler sur des fichiers originaux** : faites toujours une copie ou une sauvegarde avant.
-- **Multiplier les abonnements** : un seul abonnement bien choisi suffit pour débuter.
-- **Suivre chaque nouveauté** : un nouvel outil sort chaque semaine. Maîtrisez-en un avant d'en essayer un autre.
+- **Donner tous les accès d'un coup** : boîte mail, documents, banque… Commencez petit, élargissez ensuite.
+- **Laisser trop d'autonomie trop tôt** : restez au cran 2 de l'échelle d'autonomie tant que vous ne connaissez pas bien l'agent.
+- **Ne pas vérifier** : un agent peut annoncer « c'est fait » alors que le résultat est faux ou incomplet. Ouvrez toujours le résultat.
+- **Travailler sur les fichiers originaux** : faites une copie ou une sauvegarde avant.
+- **Multiplier les abonnements** : un seul, bien choisi, suffit pour débuter.
+- **Courir après chaque nouveauté** : de nouveaux logiciels sortent sans cesse. Prenez-en un en main avant d'en essayer un autre.
 
 ## Aide-mémoire
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Accroches :
-- « La fiche à enregistrer pour ne plus jamais choisir la mauvaise IA. »
+- « La fiche à enregistrer pour ne plus choisir la mauvaise IA. »
 - « 4 familles, 4 questions, 4 réponses. »
-Message clé : une réponse → chatbot ; une tâche → agent ; une routine → agent proactif ; un projet à plusieurs rôles → équipe d'agents.
+Message clé : une réponse → chatbot ; une tâche → agent à la demande ; un besoin qui revient ou une surveillance → agent proactif ; un projet à plusieurs rôles → équipe d'agents ; toujours la même opération → règle fixe.
 -->
 
-| Votre besoin | La famille | Pour commencer |
+| Votre besoin | Ce qu'il faut | Pour commencer |
 |---|---|---|
 | Une **réponse** | Chatbot | ChatGPT, Claude, Gemini, Vibe |
-| Une **tâche** à réaliser | Agent avec harness | Antigravity, Codex, Claude Code, Kilo Code |
-| Une **routine** ou une **surveillance** | Agent proactif | ChatGPT Dots, Claude Duet, Hermes, OpenClaw |
+| Une **tâche** à réaliser | Agent à la demande | Claude Code, Codex, Antigravity, Kilo Code |
+| Un besoin qui **revient** ou une **surveillance** | Agent proactif | ChatGPT Dots, Claude Duet, Hermes, OpenClaw |
 | Un **projet** à plusieurs rôles | Équipe d'agents | Multica, Paperclip |
+| Toujours **la même opération**, sans rien interpréter | Automatisation à règles fixes | n8n |
 
-## Glossaire
-
-Famille d'IA
-:   Dans cette formation, l'une des quatre grandes catégories d'IA selon leur autonomie : chatbot, agent avec harness, agent proactif, équipe d'agents.
-
-Autonomie
-:   Capacité d'une IA à avancer sans intervention humaine à chaque étape.
-
-Arbre de décision
-:   Suite de questions à réponse oui/non qui mène à un choix.
-
-Écosystème
-:   Ensemble de services d'une même entreprise qui fonctionnent bien ensemble (par exemple Gmail, Drive et Gemini chez Google).
-
-Les principaux termes de la formation sont réunis dans [le glossaire complet](glossaire-ia.md).
+Les mots en pointillés affichent leur définition au survol ; toutes les définitions sont dans le [glossaire](glossaire-ia.md).
 
 ## Questions de révision
 
-1. Quelle capacité chaque famille ajoute-t-elle à la précédente ?
-2. Vous voulez qu'une IA vous prévienne chaque fois qu'un client laisse un avis négatif sur votre fiche d'établissement Google. Quelle famille choisir ?
-3. Vous voulez transformer 80 fichiers Excel en un seul tableau récapitulatif. Quelle famille choisir ?
-4. Pourquoi ne pas utiliser une équipe d'agents pour rédiger un simple mail ?
-5. Dans quel ordre un débutant devrait-il découvrir les quatre familles ?
+1. Quelle capacité chaque famille ajoute-t-elle surtout à la précédente ?
+2. Vous tenez un commerce. Vous voulez qu'à chaque avis négatif laissé sur la fiche en ligne de votre établissement, une IA vous prévienne et prépare une réponse adaptée au ton de l'avis. Que choisissez-vous ?
+3. Vous voulez réunir 80 fichiers de tableur en un seul tableau récapitulatif. Que choisissez-vous ?
+4. Chaque lundi, il faut copier dans un tableau les commandes reçues par un formulaire en ligne. Les colonnes sont toujours les mêmes. Faut-il un agent proactif ?
+5. Pourquoi ne pas utiliser une équipe d'agents pour rédiger un simple mail ?
+6. Repérez les erreurs dans ce projet : « Je débute. J'installe tout de suite une équipe d'agents, je lui donne accès à ma boîte mail et à mes comptes, je la laisse agir seule sur tout, et je regarderai le résultat à la fin du mois. »
 
 ??? success "Corrigé"
-    1. Le chatbot **répond** ; l'agent avec harness **agit** ; l'agent proactif **prend l'initiative** ; l'équipe d'agents **se répartit le travail**.
-    2. Un **agent proactif** : il faut surveiller en continu et vous prévenir sans que vous le demandiez.
-    3. Un **agent avec harness** : il faut ouvrir de nombreux fichiers et en produire un nouveau.
-    4. Parce que c'est disproportionné : plus cher, plus lent, plus complexe et plus risqué. Un chatbot suffit (règle de simplicité).
-    5. Chatbot, puis agent avec harness (sur des fichiers de test, en validant chaque action), puis agent proactif (une routine à la fois), puis équipe d'agents pour les projets ambitieux, avec des budgets et une validation humaine.
+    1. Le chatbot **répond** ; l'agent à la demande **agit** ; l'agent proactif **prend l'initiative** (il se met au travail à heure fixe ou quand un événement survient) ; l'équipe d'agents **se répartit le travail**.
+    2. Un **agent proactif** : le travail doit partir sans vous, à chaque nouvel avis, et il faut lire l'avis pour rédiger une réponse adaptée. Si vous vouliez seulement être prévenu, la notification du service lui-même suffirait : c'est la règle de simplicité.
+    3. Un **agent à la demande** : c'est une tâche précise que vous lancez vous-même, et il faut ouvrir de nombreux fichiers pour en produire un nouveau.
+    4. Non. L'opération est toujours la même et ne demande aucune interprétation : une **automatisation à règles fixes** suffit. Elle est plus prévisible et moins coûteuse qu'un agent.
+    5. Parce que c'est disproportionné : plus cher, plus lent, plus compliqué et plus risqué. Un chatbot suffit (règle de simplicité).
+    6. Quatre erreurs. Il brûle les étapes : une équipe d'agents avant d'avoir appris à travailler avec un seul agent. Il donne tous les accès d'un coup, au lieu de commencer petit. Il laisse une autonomie complète (le cran 4 de l'échelle, réservé à un environnement de test isolé) au lieu de valider chaque action. Il ne vérifie qu'à la fin du mois, alors qu'il faut contrôler le résultat de chaque tâche.
 
 ## Ressources
 
 - [Les chatbots IA](chatbots-ia-chatgpt-claude-gemini.md) — Rappel sur la première famille
-- [Les agents IA avec harness](agents-ia-harness-claude-code-codex-antigravity.md) — Rappel sur la deuxième famille
-- [Les agents IA autonomes et proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md) — Rappel sur la troisième famille
+- [Les agents à la demande](agents-ia-harness-claude-code-codex-antigravity.md) — Rappel sur la deuxième famille, et l'échelle d'autonomie
+- [Les agents proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md) — Rappel sur la troisième famille
 - [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md) — Rappel sur la quatrième famille
 - [CNIL — Intelligence artificielle](https://www.cnil.fr/fr/intelligence-artificielle) — Repères sur l'IA et les données personnelles
+
+Partie précédente : [Les équipes d'agents IA](equipes-agents-ia-multica-paperclip.md) · Partie suivante : [Où tourne une IA ?](ou-tourne-une-ia-cloud-pc-serveur.md)
+
+--8<-- "includes/formation-agents-ia-abreviations.md"

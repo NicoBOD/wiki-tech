@@ -17,7 +17,7 @@ Tous les TP se déroulent dans un **laboratoire virtuel** : les captures d'écra
 
     ---
 
-    Comprendre, sans aucun prérequis, la différence entre un chatbot (ChatGPT, Claude, Gemini), un agent avec harness (Claude Code, Codex, Antigravity), un agent autonome et proactif (Hermes, Claude Duet, ChatGPT Dots) et une équipe d'agents (Multica, Paperclip). Où ils tournent, ce qu'ils coûtent, comment leur donner des skills, une mémoire partagée, l'accès à vos applications et à vos secrets, et comment les utiliser en toute sécurité.
+    Un cours théorique en 6 modules et 21 pages (environ 7 h de lecture), sans prérequis technique. Comprendre ce qu'est un modèle de langage, bien demander et bien vérifier, puis distinguer un chatbot (ChatGPT, Claude, Gemini, Vibe), un agent à la demande (Claude Code, Codex, Antigravity, Kilo Code), un agent proactif (Hermes, Claude Duet, ChatGPT Dots) et une équipe d'agents (Multica, Paperclip). Où ils tournent, comment ils se paient, comment leur donner des skills, une mémoire partagée et l'accès à vos applications, comment garder vos secrets hors de la conversation, et les règles de sécurité à connaître avant de laisser un agent agir.
 
     [:octicons-arrow-right-24: Commencer le parcours](formation-agents-ia/index.md)
 

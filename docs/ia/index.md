@@ -9,7 +9,7 @@ Outils d'IA générative, LLMs locaux, agents autonomes et assistants.
 
 ## Formation pour débuter
 
-- [Formation agents IA : des chatbots aux équipes d'agents autonomes](../cours-tp/formation-agents-ia/index.md) — Parcours complet pour débutants : chatbots, agents avec harness, agents proactifs, équipes d'agents, skills, mémoire, connexions MCP/API/OAuth, secrets et sécurité.
+- [Formation agents IA : des chatbots aux équipes d'agents autonomes](../cours-tp/formation-agents-ia/index.md) — Parcours complet pour débutants : chatbots, agents à la demande, agents proactifs, équipes d'agents, skills, mémoire, connexions MCP/API/OAuth, secrets et sécurité.
 
 ## Outils & Déploiements Locaux
 
