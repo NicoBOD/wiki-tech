@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="520" viewBox="0 0 1040 520" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Modèle d'administration en couches (Tiering Model) — École BODAINE</title>
+  <desc id="d">Schéma des trois couches du modèle de tiering Active Directory : Tier 0 (SRV-DC-01, comptes adm-t0-*), Tier 1 (SRV-METIER-01, comptes adm-t1-*), Tier 2 (PC01, comptes adm-t2-*). Les flux d'administration restent strictement confinés à leur couche et les ouvertures de session des comptes supérieurs sont bloquées sur les couches inférieures via GPO.</desc>
+  <defs>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="1040" height="520" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="520" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">Modèle de Tiering Active Directory — Cloisonnement des privilèges</text>
+  <text x="520" y="54" text-anchor="middle" font-size="12" fill="#475569">Règle d'or : un compte d'administration de niveau N ne se connecte jamais sur une machine de niveau inférieur (N+1 ou N+2)</text>
+
+  <!-- TIER 0 -->
+  <rect x="45" y="78" width="690" height="120" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+  <rect x="45" y="78" width="145" height="120" rx="12" fill="#dc2626"/>
+  <text x="117" y="132" text-anchor="middle" font-size="20" font-weight="900" fill="#ffffff">TIER 0</text>
+  <text x="117" y="156" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fee2e2">Cœur de confiance</text>
+
+  <text x="210" y="106" font-size="14" font-weight="800" fill="#991b1b">Actifs critiques : SRV-DC-01, Active Directory, DNS, PKI, Bastion</text>
+  <text x="210" y="130" font-size="12" fill="#0f172a">• OU : <tspan font-weight="700">OU=Tier0,OU=Admin,DC=ad,DC=bodaine,DC=fr</tspan></text>
+  <text x="210" y="152" font-size="12" fill="#0f172a">• Compte dédié : <tspan font-weight="700">adm-t0-nicolas</tspan> (groupe <tspan font-weight="700">GG_Admins_T0</tspan> + <tspan font-weight="700">Protected Users</tspan>)</text>
+  <text x="210" y="174" font-size="12" fill="#7f1d1d">• Flag « Sensible et non délégable » activé · Mot de passe ≥ 16 car. (PSO dédiée)</text>
+
+  <!-- TIER 1 -->
+  <rect x="45" y="218" width="690" height="120" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2"/>
+  <rect x="45" y="218" width="145" height="120" rx="12" fill="#ea580c"/>
+  <text x="117" y="272" text-anchor="middle" font-size="20" font-weight="900" fill="#ffffff">TIER 1</text>
+  <text x="117" y="296" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffedd5">Serveurs métiers</text>
+
+  <text x="210" y="246" font-size="14" font-weight="800" fill="#9a3412">Serveurs applicatifs et données : SRV-METIER-01, fichiers, BDD</text>
+  <text x="210" y="270" font-size="12" fill="#0f172a">• OU : <tspan font-weight="700">OU=Tier1,OU=Admin</tspan> + <tspan font-weight="700">OU=Serveurs,OU=Ecole_BODAINE</tspan></text>
+  <text x="210" y="292" font-size="12" fill="#0f172a">• Compte dédié : <tspan font-weight="700">adm-t1-nicolas</tspan> (groupe <tspan font-weight="700">GG_Admins_T1</tspan>)</text>
+  <text x="210" y="314" font-size="12" fill="#7c2d12">• GPO Tier 1 : interdit la connexion des comptes Tier 0 et Tier 2 sur les serveurs</text>
+
+  <!-- TIER 2 -->
+  <rect x="45" y="358" width="690" height="120" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+  <rect x="45" y="358" width="145" height="120" rx="12" fill="#2563eb"/>
+  <text x="117" y="412" text-anchor="middle" font-size="20" font-weight="900" fill="#ffffff">TIER 2</text>
+  <text x="117" y="436" text-anchor="middle" font-size="11.5" font-weight="600" fill="#dbeafe">Postes utilisateurs</text>
+
+  <text x="210" y="386" font-size="14" font-weight="800" fill="#1e3a8a">Postes clients exposés (web, messagerie, USB) : PC01</text>
+  <text x="210" y="410" font-size="12" fill="#0f172a">• OU : <tspan font-weight="700">OU=Tier2,OU=Admin</tspan> + <tspan font-weight="700">OU=Postes,OU=Ecole_BODAINE</tspan></text>
+  <text x="210" y="432" font-size="12" fill="#0f172a">• Compte dédié : <tspan font-weight="700">adm-t2-claire</tspan> (groupe <tspan font-weight="700">GG_Admins_T2</tspan>, admin local postes)</text>
+  <text x="210" y="454" font-size="12" fill="#1d4ed8">• GPO Tier 2 : refuse l'ouverture de session (locale, RDP, réseau) à T0 et T1</text>
+
+  <!-- Panneau droit : barrières GPO -->
+  <rect x="765" y="78" width="235" height="400" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="882" y="108" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Barrières techniques (GPO)</text>
+
+  <!-- Interdit T0 -> T1/T2 -->
+  <rect x="783" y="128" width="199" height="96" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="882" y="150" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">✗ T0 interdit sur T1 et T2</text>
+  <text x="882" y="170" text-anchor="middle" font-size="11" fill="#7f1d1d">Refuser l'ouverture de session :</text>
+  <text x="882" y="186" text-anchor="middle" font-size="10.5" fill="#7f1d1d">locale · RDP · réseau · service · batch</text>
+  <text x="882" y="206" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">Empêche vol de hash T0 sur PC01</text>
+
+  <!-- Interdit T1 -> T2 -->
+  <rect x="783" y="242" width="199" height="96" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="882" y="264" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9a3412">✗ T1 interdit sur T2</text>
+  <text x="882" y="284" text-anchor="middle" font-size="11" fill="#7c2d12">Un poste compromis (phishing)</text>
+  <text x="882" y="300" text-anchor="middle" font-size="11" fill="#7c2d12">ne contient jamais de secret</text>
+  <text x="882" y="316" text-anchor="middle" font-size="11" fill="#7c2d12">d'administration des serveurs</text>
+
+  <!-- Comptes usuels -->
+  <rect x="783" y="356" width="199" height="104" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="882" y="378" text-anchor="middle" font-size="12.5" font-weight="800" fill="#14532d">✓ Comptes bureautiques</text>
+  <text x="882" y="398" text-anchor="middle" font-size="11" fill="#166534">nicolas.bodaine, claire.moreau</text>
+  <text x="882" y="414" text-anchor="middle" font-size="11" fill="#166534">restent des comptes standards</text>
+  <text x="882" y="432" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">Jamais membre d'Admins du domaine</text>
+
+  <text x="520" y="504" text-anchor="middle" font-size="11.5" fill="#475569">Référentiel : ANSSI — Recommandations relatives à l'administration sécurisée des SI reposant sur Active Directory</text>
+</svg>

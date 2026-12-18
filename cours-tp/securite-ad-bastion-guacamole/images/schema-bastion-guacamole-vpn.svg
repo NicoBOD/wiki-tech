@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="440" viewBox="0 0 1060 440" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <title id="t">Flux sécurisés du prestataire via VPN WireGuard et bastion Apache Guacamole</title>
+  <desc id="d">Diagramme de flux montrant le parcours obligatoire du prestataire externe : 1) tunnel WireGuard UDP 51820 vers FW-BODAINE ; 2) accès HTTPS 443 uniquement vers le reverse proxy Nginx de SRV-BASTION-01 en DMZ (accès direct VPN vers LAN bloqué) ; 3) authentification AD LDAP/LDAPS via svc-guacamole et MFA TOTP ; 4) ouverture de session RDP 3389 vers SRV-DC-01 ou SSH 22 vers SRV-METIER-01 par guacd avec enregistrement vidéo et typescript.</desc>
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="440" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="530" y="34" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">Architecture de traçabilité — VPN WireGuard + Bastion Apache Guacamole</text>
+  <text x="530" y="54" text-anchor="middle" font-size="12" fill="#475569">Double rupture protocolaire : aucun accès direct du prestataire au LAN interne, toutes les sessions sont enregistrées</text>
+
+  <!-- 1. Prestataire -->
+  <rect x="30" y="105" width="185" height="150" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="122" y="132" text-anchor="middle" font-size="14" font-weight="800" fill="#5b21b6">Prestataire externe</text>
+  <text x="122" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4c1d95">prestataire.backup</text>
+  <text x="122" y="176" text-anchor="middle" font-size="11" fill="#334155">1. Client WireGuard</text>
+  <text x="122" y="194" text-anchor="middle" font-size="11" fill="#334155">IP VPN : 10.10.20.2/32</text>
+  <text x="122" y="216" text-anchor="middle" font-size="11" fill="#334155">2. Navigateur web</text>
+  <text x="122" y="234" text-anchor="middle" font-size="11" fill="#334155">3. Code MFA TOTP</text>
+
+  <!-- Flèche 1 : WireGuard -->
+  <line x1="215" y1="168" x2="292" y2="168" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#ap)"/>
+  <text x="253" y="156" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">UDP 51820</text>
+  <text x="253" y="186" text-anchor="middle" font-size="10" fill="#6d28d9">WireGuard</text>
+
+  <!-- 2. pfSense -->
+  <rect x="298" y="105" width="165" height="150" rx="12" fill="#ecfeff" stroke="#0d9488" stroke-width="2"/>
+  <text x="380" y="132" text-anchor="middle" font-size="14" font-weight="800" fill="#134e4a">FW-BODAINE</text>
+  <text x="380" y="152" text-anchor="middle" font-size="11.5" fill="#0f766e">pfSense CE 2.9.2</text>
+  <text x="380" y="178" text-anchor="middle" font-size="11" fill="#0f172a">✓ VPN → DMZ : 443</text>
+  <text x="380" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">✗ VPN → LAN : BLOQUÉ</text>
+  <text x="380" y="220" text-anchor="middle" font-size="11" fill="#0f172a">✓ DMZ → LAN : ciblé</text>
+  <text x="380" y="238" text-anchor="middle" font-size="10.5" fill="#475569">(3389, 22, 389/636, 53)</text>
+
+  <!-- Flèche 2 : HTTPS -->
+  <line x1="463" y1="168" x2="532" y2="168" stroke="#16a34a" stroke-width="2.5" marker-end="url(#ag)"/>
+  <text x="497" y="156" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">TCP 443</text>
+  <text x="497" y="186" text-anchor="middle" font-size="10" fill="#15803d">HTTPS + WS</text>
+
+  <!-- 3. Bastion DMZ -->
+  <rect x="538" y="84" width="235" height="232" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+  <text x="655" y="108" text-anchor="middle" font-size="14" font-weight="800" fill="#14532d">SRV-BASTION-01 (DMZ)</text>
+  <text x="655" y="125" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">172.16.20.10/24</text>
+
+  <rect x="554" y="138" width="203" height="36" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="655" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Nginx HTTPS (TLS 1.2/1.3)</text>
+
+  <rect x="554" y="184" width="203" height="52" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="655" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">guacamole:1.6.0 + MariaDB</text>
+  <text x="655" y="222" text-anchor="middle" font-size="10.5" fill="#475569">LDAP AD + MFA TOTP + Historique</text>
+
+  <rect x="554" y="246" width="203" height="56" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.2"/>
+  <text x="655" y="266" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">guacd:1.6.0 (port 4822 interne)</text>
+  <text x="655" y="284" text-anchor="middle" font-size="10.5" fill="#166534">Relais RDP/SSH + /record (vidéo)</text>
+
+  <!-- Flèches 3 : DMZ -> LAN -->
+  <line x1="773" y1="150" x2="848" y2="150" stroke="#2563eb" stroke-width="2.2" marker-end="url(#ab)"/>
+  <text x="810" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">RDP 3389</text>
+  <text x="810" y="164" text-anchor="middle" font-size="10" fill="#1e40af">LDAP 389/636</text>
+
+  <line x1="773" y1="265" x2="848" y2="265" stroke="#2563eb" stroke-width="2.2" marker-end="url(#ab)"/>
+  <text x="810" y="255" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">SSH 22</text>
+  <text x="810" y="279" text-anchor="middle" font-size="10" fill="#1e40af">(clé + tracé)</text>
+
+  <!-- 4. Cibles LAN -->
+  <rect x="854" y="96" width="176" height="106" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="942" y="122" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">SRV-DC-01</text>
+  <text x="942" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">192.168.20.10</text>
+  <text x="942" y="164" text-anchor="middle" font-size="10.5" fill="#334155">RDP (NLA) + Auth LDAP</text>
+  <text x="942" y="182" text-anchor="middle" font-size="10.5" fill="#475569">Bind : svc-guacamole</text>
+
+  <rect x="854" y="218" width="176" height="96" rx="10" fill="#eff6ff" stroke="#0284c7" stroke-width="2"/>
+  <text x="942" y="244" text-anchor="middle" font-size="13.5" font-weight="800" fill="#075985">SRV-METIER-01</text>
+  <text x="942" y="264" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0284c7">192.168.20.20</text>
+  <text x="942" y="286" text-anchor="middle" font-size="10.5" fill="#334155">SSH (adminlab / clé)</text>
+  <text x="942" y="302" text-anchor="middle" font-size="10.5" fill="#475569">UFW : LAN + Bastion</text>
+
+  <!-- Flèche bloquée VPN -> LAN -->
+  <path d="M 380 255 L 380 356 L 942 356 L 942 320" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+  <rect x="470" y="344" width="380" height="24" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="660" y="360" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">✗ Tout accès direct VPN → LAN (RDP, SSH, SMB) est refusé par pfSense</text>
+
+  <!-- Légende bas -->
+  <rect x="30" y="388" width="1000" height="34" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="530" y="409" text-anchor="middle" font-size="11.5" fill="#334155">Preuves d'audit conservées : vidéos Guacamole (<tspan font-weight="700">/opt/guacamole/recordings</tspan>), journaux Nginx HTTPS, journaux pare-feu pfSense et journaux d'événements AD.</text>
+</svg>
