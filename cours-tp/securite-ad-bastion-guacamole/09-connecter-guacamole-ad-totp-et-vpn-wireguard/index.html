@@ -6215,6 +6215,12 @@
 <li>Saisir exactement <strong><code>GG_Prestataires</code></strong> (même casse que le groupe Active Directory !).</li>
 <li>Dans la section <strong>Connexions</strong>, cocher <strong><code>SRV-DC-01 (RDP Admin)</code></strong> et <strong><code>SRV-METIER-01 (SSH Admin)</code></strong>, ne cocher <strong>aucun</strong> privilège d'administration Guacamole, puis cliquer sur <strong>Enregistrer</strong>.</li>
 </ol>
+<figure>
+<p><img alt="Configuration du groupe miroir GG_Prestataires dans Apache Guacamole 1.6.0" loading="lazy" src="../images/p09-guacamole-groupes-ad.png" /></p>
+<figcaption>
+<p>Groupe miroir <code>GG_Prestataires</code> dans Apache Guacamole 1.6.0 : nom identique au groupe Active Directory, MFA TOTP conservé actif et aucune permission d'administration cochée (seules les connexions autorisées sont cochées plus bas).</p>
+</figcaption>
+</figure>
 <h3 id="importer-le-certificat-ldaps-dans-le-magasin-java-et-activer-ldap-totp">Importer le certificat LDAPS dans le magasin Java et activer LDAP + TOTP<a class="headerlink" href="#importer-le-certificat-ldaps-dans-le-magasin-java-et-activer-ldap-totp" title="Permanent link">&para;</a></h3>
 <p>🏰 <strong>Sur <code>SRV-BASTION-01</code></strong>, récupérer le certificat <code>dc01-ldaps.cer</code> (converti en PEM avec <code>openssl x509 -inform DER -in dc01-ldaps.cer -outform PEM -out /opt/guacamole/certs/dc01-ldaps.crt</code>), l'importer dans une copie du magasin <code>cacerts</code> Java de Guacamole :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/opt/guacamole/certs
@@ -6317,6 +6323,18 @@
 <li><strong>Allowed IPs</strong> : <strong><code>10.10.20.2 / 32</code></strong> ;</li>
 <li><strong>Save Peer</strong>, puis <strong>Apply Changes</strong>.</li>
 </ol>
+<figure>
+<p><img alt="Tunnel WireGuard tun_wg0 configuré sur pfSense CE 2.9.2" loading="lazy" src="../images/p09-pfsense-wireguard-tunnel.png" /></p>
+<figcaption>
+<p>Vue <code>VPN &gt; WireGuard &gt; Tunnels</code> sur <code>FW-BODAINE</code> : le tunnel <code>tun_wg0</code> écoute sur <code>UDP 51820</code>, est rattaché à l'interface <code>WG_PRESTA (opt2)</code> et référence un pair autorisé.</p>
+</figcaption>
+</figure>
+<figure>
+<p><img alt="Assignation des quatre interfaces WAN, LAN, DMZ et WG_PRESTA dans pfSense" loading="lazy" src="../images/p02-pfsense-interfaces.png" /></p>
+<figcaption>
+<p>Vue <code>Interfaces &gt; Assignments</code> sur <code>FW-BODAINE</code> une fois l'interface <code>WG_PRESTA</code> assignée au tunnel <code>tun_wg0</code> aux côtés de <code>WAN</code>, <code>LAN</code> et <code>DMZ</code>.</p>
+</figcaption>
+</figure>
 <h3 id="appliquer-les-regles-pare-feu-strictes-wan-et-wg_presta">Appliquer les règles pare-feu strictes (WAN et <code>WG_PRESTA</code>)<a class="headerlink" href="#appliquer-les-regles-pare-feu-strictes-wan-et-wg_presta" title="Permanent link">&para;</a></h3>
 <p>🛡️ <strong>Dans Firewall &gt; Rules &gt; WAN</strong>, ajouter :</p>
 <ul>

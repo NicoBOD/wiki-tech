@@ -6389,6 +6389,12 @@
 </tr>
 </tbody>
 </table>
+<figure>
+<p><img alt="Règles pare-feu strictes sur l'interface DMZ dans pfSense CE 2.9.2" loading="lazy" src="../images/p08-pfsense-regles-dmz.png" /></p>
+<figcaption>
+<p>Règles pare-feu DMZ sur <code>FW-BODAINE</code> : seuls les flux explicites depuis <code>172.16.20.10</code> vers <code>SRV-DC-01</code> (RDP/LDAPS) et <code>SRV-METIER-01</code> (SSH) sont autorisés avant la règle de blocage vers le LAN.</p>
+</figcaption>
+</figure>
 <div class="admonition tip">
 <p class="admonition-title">Vérifier les ports autorisés et bloqués depuis <code>SRV-BASTION-01</code></p>
 <p>Depuis <code>SRV-BASTION-01</code>, tester que <code>192.168.20.10:3389</code> et <code>192.168.20.20:22</code> répondent, tandis que <code>192.168.20.10:445</code> (SMB) est bien bloqué par pfSense.</p>
@@ -6412,6 +6418,18 @@
 <li>Nom d'enregistrement : <strong><code>${GUAC_USERNAME}-${GUAC_DATE}-${GUAC_TIME}</code></strong> ;</li>
 <li>Cocher <strong>Créer automatiquement le chemin d'enregistrement</strong> et <strong>Inclure les événements clés</strong>.</li>
 </ul>
+<figure>
+<p><img alt="Paramètres réseau et sécurité NLA de la connexion RDP SRV-DC-01 dans Guacamole" loading="lazy" src="../images/p08-guacamole-connexion-rdp.png" /></p>
+<figcaption>
+<p>Configuration réseau et sécurité RDP dans Apache Guacamole 1.6.0 : adresse <code>192.168.20.10:3389</code>, mode <code>NLA (Network Level Authentication)</code> et case <em>Ignorer le certificat du serveur</em> cochée en environnement de laboratoire.</p>
+</figcaption>
+</figure>
+<figure>
+<p><img alt="Paramètres d'enregistrement d'écran avec /record/${HISTORY_UUID} dans Guacamole" loading="lazy" src="../images/p08-guacamole-enregistrement-params.png" /></p>
+<figcaption>
+<p>Paramétrage de l'enregistrement d'écran dans Guacamole : chemin <code>/record/${HISTORY_UUID}</code>, création automatique du dossier et capture des événements clavier.</p>
+</figcaption>
+</figure>
 <h3 id="connexion-2-srv-metier-01-ssh-admin">Connexion 2 — <code>SRV-METIER-01 (SSH Admin)</code><a class="headerlink" href="#connexion-2-srv-metier-01-ssh-admin" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Protocole</strong> : <code>SSH</code> ;</li>
