@@ -18,18 +18,18 @@
         <link rel="prev" href="../">
       
       
-        <link rel="next" href="../qui-fait-quoi-anthropic-openai-google-open-source/">
+        <link rel="next" href="../bien-utiliser-ia-prompt-verification/">
       
       
         
       
       
       <link rel="icon" href="../../../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
-        <title>Comprendre l'IA générative : modèle, LLM, prompt, token et contexte - Wiki Tech — NicoBOD</title>
+        <title>Comprendre l'IA générative : modèle de langage (LLM), token et contexte - Wiki Tech — NicoBOD</title>
       
     
     
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -82,7 +82,7 @@
     <!-- Twitter Card : la grande image et l'image elle-même sont      -->
     <!-- héritées des balises og:image générées par le plugin social.  -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Comprendre l'IA générative : modèle, LLM, prompt, token et contexte — Wiki Tech — NicoBOD">
+    <meta name="twitter:title" content="Comprendre l'IA générative : modèle de langage (LLM), token et contexte — Wiki Tech — NicoBOD">
     <meta name="twitter:description" content="Wiki technique personnel — systèmes, réseaux, cloud, cybersécurité, IA, automatisation, cours et travaux pratiques">
   
 
@@ -140,7 +140,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Comprendre l'IA générative : modèle, LLM, prompt, token et contexte
+              Comprendre l'IA générative : modèle de langage (LLM), token et contexte
             
           </span>
         </div>
@@ -1608,8 +1608,6 @@
       
         
       
-        
-      
     
     
     
@@ -1635,7 +1633,7 @@
   <span class="md-ellipsis">
     
   
-    Les bases de l'IA
+    Comprendre l'IA
   
 
     
@@ -1651,7 +1649,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Les bases de l'IA
+    Comprendre l'IA
   
 
           </label>
@@ -1680,7 +1678,7 @@
   <span class="md-ellipsis">
     
   
-    Comprendre l'IA générative : modèle, prompt et token
+    Comprendre l'IA générative : modèle, token et contexte
   
 
     
@@ -1705,7 +1703,7 @@
   <span class="md-ellipsis">
     
   
-    Comprendre l'IA générative : modèle, prompt et token
+    Comprendre l'IA générative : modèle, token et contexte
   
 
     
@@ -1777,22 +1775,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#le-llm-le-cerveau-des-chatbots-et-des-agents" class="md-nav__link">
+  <a href="#le-modele-de-langage-le-cerveau-des-chatbots-et-des-agents" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Le LLM, le cerveau des chatbots et des agents
+        Le modèle de langage, le « cerveau » des chatbots et des agents
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Le LLM, le cerveau des chatbots et des agents">
+    <nav class="md-nav" aria-label="Le modèle de langage, le « cerveau » des chatbots et des agents">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#comment-un-llm-apprend" class="md-nav__link">
+  <a href="#comment-un-modele-apprend" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Comment un LLM apprend
+        Comment un modèle apprend
       
     </span>
   </a>
@@ -1805,15 +1803,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#comment-un-llm-fabrique-une-reponse" class="md-nav__link">
+  <a href="#comment-un-modele-fabrique-une-reponse" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Comment un LLM fabrique une réponse
+        Comment un modèle fabrique une réponse
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Comment un LLM fabrique une réponse">
+    <nav class="md-nav" aria-label="Comment un modèle fabrique une réponse">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1827,50 +1825,11 @@
   
 </li>
         
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#les-hallucinations-quand-lia-invente" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Les hallucinations : quand l'IA invente
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#le-prompt-ce-que-vous-demandez-a-lia" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Le prompt : ce que vous demandez à l'IA
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Le prompt : ce que vous demandez à l&#39;IA">
-      <ul class="md-nav__list">
-        
           <li class="md-nav__item">
-  <a href="#les-ingredients-dun-bon-prompt" class="md-nav__link">
+  <a href="#deux-consequences-pour-vous" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Les ingrédients d'un bon prompt
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#le-prompt-systeme-les-consignes-que-vous-ne-voyez-pas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Le prompt système : les consignes que vous ne voyez pas
+        Deux conséquences pour vous
       
     </span>
   </a>
@@ -1911,22 +1870,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#la-fenetre-de-contexte-la-memoire-de-travail" class="md-nav__link">
+  <a href="#le-contexte-et-la-fenetre-de-contexte" class="md-nav__link">
     <span class="md-ellipsis">
       
-        La fenêtre de contexte : la mémoire de travail
+        Le contexte et la fenêtre de contexte
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="La fenêtre de contexte : la mémoire de travail">
+    <nav class="md-nav" aria-label="Le contexte et la fenêtre de contexte">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#ce-que-cela-explique" class="md-nav__link">
+  <a href="#quand-le-contexte-deborde" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Ce que cela explique
+        Quand le contexte déborde
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contexte-fenetre-de-contexte-memoire-ne-pas-confondre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contexte, fenêtre de contexte, mémoire : ne pas confondre
       
     </span>
   </a>
@@ -1935,6 +1905,28 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pas-seulement-du-texte-images-son-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pas seulement du texte : images, son, fichiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#petit-modele-grand-modele-mode-reflexion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Petit modèle, grand modèle, mode réflexion
+      
+    </span>
+  </a>
   
 </li>
       
@@ -2011,17 +2003,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ce-que-les-llm-font-bien-et-moins-bien" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ce que les LLM font bien… et moins bien
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#du-modele-a-lagent-ce-qui-change" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2037,17 +2018,6 @@
     <span class="md-ellipsis">
       
         Aide-mémoire
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#glossaire" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Glossaire
       
     </span>
   </a>
@@ -2092,14 +2062,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../qui-fait-quoi-anthropic-openai-google-open-source/" class="md-nav__link">
+      <a href="../bien-utiliser-ia-prompt-verification/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Qui fait quoi : Anthropic, OpenAI, Google et l'open source
+    Bien demander et bien vérifier : prompt, hallucinations, biais
   
 
     
@@ -2127,49 +2097,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../ou-tourne-une-ia-cloud-pc-serveur/" class="md-nav__link">
+      <a href="../chatbots-ia-chatgpt-claude-gemini/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Où tourne une IA : cloud, PC ou serveur
-  
-
-    
-  </span>
-  
-  
-    
-  
-  
-    <span class="md-status md-status--publié"></span>
-  
-
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../combien-coute-une-ia-abonnements-api/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Combien coûte une IA : abonnements, API et local
+    Les chatbots : ChatGPT, Claude, Gemini, Vibe
   
 
     
@@ -2215,6 +2150,66 @@
       
         
       
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../agents-ia-harness-claude-code-codex-antigravity/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les agents
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
         
       
     
@@ -2237,14 +2232,14 @@
   
   
   
-    <a href="../chatbots-ia-chatgpt-claude-gemini/" class="md-nav__link">
+    <a href="../ou-tourne-une-ia-cloud-pc-serveur/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    Les familles d'IA
+    Le paysage : où, combien, qui
   
 
     
@@ -2310,7 +2305,7 @@
   <span class="md-ellipsis">
     
   
-    Les super-pouvoirs des agents
+    Équiper un agent
   
 
     
@@ -2401,6 +2396,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -2428,7 +2429,7 @@
   <span class="md-ellipsis">
     
   
-    Sécurité et limites
+    Pour finir
   
 
     
@@ -2443,41 +2444,6 @@
   
 
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../glossaire-ia/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Glossaire de l'IA
-  
-
-    
-  </span>
-  
-  
-    
-  
-  
-    <span class="md-status md-status--publié"></span>
-  
-
-  
-
-      </a>
     </li>
   
 
@@ -5737,22 +5703,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#le-llm-le-cerveau-des-chatbots-et-des-agents" class="md-nav__link">
+  <a href="#le-modele-de-langage-le-cerveau-des-chatbots-et-des-agents" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Le LLM, le cerveau des chatbots et des agents
+        Le modèle de langage, le « cerveau » des chatbots et des agents
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Le LLM, le cerveau des chatbots et des agents">
+    <nav class="md-nav" aria-label="Le modèle de langage, le « cerveau » des chatbots et des agents">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#comment-un-llm-apprend" class="md-nav__link">
+  <a href="#comment-un-modele-apprend" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Comment un LLM apprend
+        Comment un modèle apprend
       
     </span>
   </a>
@@ -5765,15 +5731,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#comment-un-llm-fabrique-une-reponse" class="md-nav__link">
+  <a href="#comment-un-modele-fabrique-une-reponse" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Comment un LLM fabrique une réponse
+        Comment un modèle fabrique une réponse
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Comment un LLM fabrique une réponse">
+    <nav class="md-nav" aria-label="Comment un modèle fabrique une réponse">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5787,50 +5753,11 @@
   
 </li>
         
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#les-hallucinations-quand-lia-invente" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Les hallucinations : quand l'IA invente
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#le-prompt-ce-que-vous-demandez-a-lia" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Le prompt : ce que vous demandez à l'IA
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Le prompt : ce que vous demandez à l&#39;IA">
-      <ul class="md-nav__list">
-        
           <li class="md-nav__item">
-  <a href="#les-ingredients-dun-bon-prompt" class="md-nav__link">
+  <a href="#deux-consequences-pour-vous" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Les ingrédients d'un bon prompt
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#le-prompt-systeme-les-consignes-que-vous-ne-voyez-pas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Le prompt système : les consignes que vous ne voyez pas
+        Deux conséquences pour vous
       
     </span>
   </a>
@@ -5871,22 +5798,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#la-fenetre-de-contexte-la-memoire-de-travail" class="md-nav__link">
+  <a href="#le-contexte-et-la-fenetre-de-contexte" class="md-nav__link">
     <span class="md-ellipsis">
       
-        La fenêtre de contexte : la mémoire de travail
+        Le contexte et la fenêtre de contexte
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="La fenêtre de contexte : la mémoire de travail">
+    <nav class="md-nav" aria-label="Le contexte et la fenêtre de contexte">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#ce-que-cela-explique" class="md-nav__link">
+  <a href="#quand-le-contexte-deborde" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Ce que cela explique
+        Quand le contexte déborde
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contexte-fenetre-de-contexte-memoire-ne-pas-confondre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contexte, fenêtre de contexte, mémoire : ne pas confondre
       
     </span>
   </a>
@@ -5895,6 +5833,28 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pas-seulement-du-texte-images-son-fichiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pas seulement du texte : images, son, fichiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#petit-modele-grand-modele-mode-reflexion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Petit modèle, grand modèle, mode réflexion
+      
+    </span>
+  </a>
   
 </li>
       
@@ -5971,17 +5931,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ce-que-les-llm-font-bien-et-moins-bien" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ce que les LLM font bien… et moins bien
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#du-modele-a-lagent-ce-qui-change" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5997,17 +5946,6 @@
     <span class="md-ellipsis">
       
         Aide-mémoire
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#glossaire" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Glossaire
       
     </span>
   </a>
@@ -6118,7 +6056,7 @@
         <a href="./" class="md-path__link">
           
   <span class="md-ellipsis">
-    Les bases de l'IA
+    Comprendre l'IA
   </span>
 
         </a>
@@ -6201,10 +6139,11 @@
 <!-- ============================================================ -->
 
 <h1 id="comprendre-lia-generative">Comprendre l'IA générative<a class="headerlink" href="#comprendre-lia-generative" title="Permanent link">&para;</a></h1>
+<p><img alt="Module 1, Comprendre l'IA : une personne pose une question et un modèle lui répond mot après mot." src="../images/ouvertures/ouverture-module-1.svg" /></p>
 <div class="admonition abstract">
 <p class="admonition-title">Résumé</p>
-<p>Avant de parler d'agents, il faut comprendre la pièce centrale de toutes les IA dont on parle aujourd'hui : le <strong>modèle de langage</strong> (LLM). Cet article explique simplement ce qu'est l'IA générative, comment un LLM fabrique une réponse, ce que sont un <strong>prompt</strong>, un <strong>token</strong> et la <strong>fenêtre de contexte</strong>, et pourquoi il ne faut pas confondre le <strong>modèle</strong>, le <strong>produit</strong> et l'<strong>interface</strong>.</p>
-<p>À la fin, vous saurez lire sans vous perdre une phrase comme « Claude Code utilise un modèle Claude avec une fenêtre de contexte d'un million de tokens ».</p>
+<p>Avant de parler d'agents, il faut comprendre la pièce centrale de toutes les IA dont on parle aujourd'hui : le <strong>modèle de langage</strong> (<abbr title="Large Language Model : modèle de langage, le programme qui produit les réponses d'une IA.">LLM</abbr>). Cette page explique simplement ce qu'est l'IA générative, comment un modèle fabrique une réponse, ce que sont un <strong><abbr title="Petit morceau de texte, souvent une partie de mot : l'unité de mesure des IA.">token</abbr></strong>, le <strong>contexte</strong> et la <strong><abbr title="Taille maximale de ce que le modèle peut lire en une fois, mesurée en tokens.">fenêtre de contexte</abbr></strong>, pourquoi il existe des petits et des grands modèles, et pourquoi il ne faut pas confondre le <strong>modèle</strong>, le <strong>produit</strong> et l'<strong>interface</strong>.</p>
+<p>À la fin, vous saurez lire sans vous perdre une phrase comme « Claude Code utilise un modèle Claude avec une <abbr title="Taille maximale de ce que le modèle peut lire en une fois, mesurée en tokens.">fenêtre de contexte</abbr> d'un million de <abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr> ».</p>
 </div>
 <table>
 <thead>
@@ -6224,57 +6163,48 @@
 </tr>
 <tr>
 <td>Module</td>
-<td>Les bases de l'IA du parcours <a href="../">Formation agents IA</a></td>
-</tr>
-<tr>
-<td>État des lieux</td>
-<td>Décembre 2026 (les offres et les prix évoluent vite)</td>
+<td>Module 1, « Comprendre l'IA », du parcours <a href="../">Formation agents IA</a></td>
 </tr>
 <tr>
 <td>Dernière mise à jour</td>
-<td>2026-12-15</td>
+<td>2026-12-17</td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h2 id="pourquoi-commencer-par-la">Pourquoi commencer par là<a class="headerlink" href="#pourquoi-commencer-par-la" title="Permanent link">&para;</a></h2>
-<p>ChatGPT, Claude, Gemini, Claude Code, Codex, Hermes, Multica… Ces noms désignent des choses très différentes : certaines discutent avec vous, d'autres travaillent seules pendant des heures, d'autres encore pilotent des équipes entières d'agents.</p>
-<p>Pourtant, <strong>toutes reposent sur la même pièce centrale</strong> : un <strong>modèle de langage</strong>, souvent appelé <strong>LLM</strong>. Comprendre cette pièce, c'est comprendre :</p>
+<p>ChatGPT, Claude, Gemini, Claude Code, Codex, Hermes, Multica… Ces noms désignent des choses très différentes : certaines discutent avec vous, d'autres travaillent pendant des heures sur une tâche, d'autres encore font travailler plusieurs agents ensemble.</p>
+<p>Pourtant, <strong>toutes reposent sur la même pièce centrale</strong> : un <strong>modèle de langage</strong>, souvent appelé <strong><abbr title="Large Language Model : modèle de langage, le programme qui produit les réponses d'une IA.">LLM</abbr></strong>. Comprendre cette pièce, c'est comprendre :</p>
 <ul>
-<li>pourquoi une IA peut écrire un mail parfait… et inventer une information fausse avec le même aplomb ;</li>
+<li>pourquoi une IA peut écrire un bon mail… et inventer une information fausse sur le même ton assuré ;</li>
 <li>pourquoi elle « oublie » parfois le début d'une longue conversation ;</li>
-<li>pourquoi les prix sont exprimés en « tokens » ;</li>
+<li>pourquoi son usage se compte en « <abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr> » ;</li>
 <li>pourquoi un même modèle peut se retrouver dans dix produits différents.</li>
 </ul>
-<div class="admonition info">
-<p class="admonition-title">Analogie</p>
-<p>Le modèle de langage, c'est le <strong>moteur</strong>. Les chatbots, les agents et les équipes d'agents sont des <strong>véhicules</strong> différents construits autour de ce moteur : une citadine, une camionnette de livraison, une flotte de camions. Le moteur ne suffit pas à rouler, mais sans lui rien n'avance.</p>
-</div>
 <h2 id="quest-ce-que-lintelligence-artificielle">Qu'est-ce que l'intelligence artificielle ?<a class="headerlink" href="#quest-ce-que-lintelligence-artificielle" title="Permanent link">&para;</a></h2>
 <p>L'<strong>intelligence artificielle</strong> (IA) regroupe toutes les techniques qui permettent à une machine de réaliser des tâches qu'on associe à l'intelligence humaine : reconnaître un visage, comprendre une phrase, traduire, jouer aux échecs, conduire…</p>
 <p>Vous en utilisez depuis longtemps sans le savoir :</p>
 <ul>
 <li>le <strong>filtre anti-spam</strong> de votre messagerie ;</li>
 <li>la <strong>reconnaissance de visages</strong> qui range vos photos ;</li>
-<li>les <strong>suggestions</strong> de films ou de musique ;</li>
-<li>le <strong>clavier</strong> de votre téléphone qui propose le mot suivant.</li>
+<li>les <strong>suggestions</strong> de films ou de musique.</li>
 </ul>
 <p>Ces IA « classiques » <strong>reconnaissent</strong> ou <strong>classent</strong> des choses : ce mail est-il un spam ? Ce visage est-il celui de votre fille ?</p>
 <h3 id="lia-generative-une-ia-qui-cree">L'IA générative : une IA qui crée<a class="headerlink" href="#lia-generative-une-ia-qui-cree" title="Permanent link">&para;</a></h3>
-<p>L'<strong>IA générative</strong> est une famille d'IA qui <strong>produit du contenu nouveau</strong> : du texte, des images, de la musique, de la voix, de la vidéo, du code informatique. C'est elle qui a explosé fin 2022 avec l'arrivée de ChatGPT.</p>
+<p>L'<strong>IA générative</strong> est une famille d'IA qui <strong>produit du contenu nouveau</strong> : du texte, des images, de la musique, de la voix, de la vidéo, du code informatique. C'est elle que le grand public a découverte avec ChatGPT.</p>
 <table>
 <thead>
 <tr>
 <th>Type d'IA générative</th>
 <th>Ce qu'elle produit</th>
-<th>Exemples d'outils</th>
+<th>Exemples</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Texte</td>
 <td>Réponses, mails, résumés, articles, code</td>
-<td>ChatGPT, Claude, Gemini, Vibe</td>
+<td>ChatGPT, Claude, Gemini, Vibe (ex-Le Chat, de Mistral AI)</td>
 </tr>
 <tr>
 <td>Image</td>
@@ -6293,228 +6223,271 @@
 </tr>
 </tbody>
 </table>
-<p>Dans ce parcours, on s'intéresse surtout à l'IA qui <strong>comprend et produit du texte</strong>, parce que c'est elle qui sert de « cerveau » aux agents.</p>
-<h2 id="le-llm-le-cerveau-des-chatbots-et-des-agents">Le LLM, le cerveau des chatbots et des agents<a class="headerlink" href="#le-llm-le-cerveau-des-chatbots-et-des-agents" title="Permanent link">&para;</a></h2>
-<p><strong>LLM</strong> est l'abréviation anglaise de <em>Large Language Model</em>, en français <strong>grand modèle de langage</strong>.</p>
+<p>Dans ce parcours, on s'intéresse surtout à l'IA qui <strong>lit et produit du texte</strong>, parce que c'est elle qui fait fonctionner les chatbots et les agents.</p>
+<h2 id="le-modele-de-langage-le-cerveau-des-chatbots-et-des-agents">Le modèle de langage, le « cerveau » des chatbots et des agents<a class="headerlink" href="#le-modele-de-langage-le-cerveau-des-chatbots-et-des-agents" title="Permanent link">&para;</a></h2>
+<p><strong><abbr title="Large Language Model : modèle de langage, le programme qui produit les réponses d'une IA.">LLM</abbr></strong> est l'abréviation anglaise de <em>Large Language Model</em>, en français <strong>grand modèle de langage</strong>. Dans ce cours, on dira le plus souvent « modèle de langage », ou « modèle » tout court.</p>
 <ul>
-<li><strong>Modèle</strong> : c'est un programme mathématique, concrètement un très gros fichier qui contient des milliards de nombres appelés <strong>paramètres</strong>.</li>
-<li><strong>De langage</strong> : il est spécialisé dans le langage humain (et les langages informatiques).</li>
-<li><strong>Grand</strong> : il a été entraîné sur une quantité gigantesque de textes (livres, sites web, code, articles…) et contient énormément de paramètres.</li>
+<li><strong>Modèle</strong> : c'est un très gros fichier de nombres, réglés pendant l'entraînement. C'est avec ces nombres que la réponse est calculée.</li>
+<li><strong>De langage</strong> : il est spécialisé dans le langage humain (et dans les langages informatiques).</li>
+<li><strong>Grand</strong> : il a été entraîné sur une quantité gigantesque de textes (livres, sites web, articles, code informatique).</li>
 </ul>
-<h3 id="comment-un-llm-apprend">Comment un LLM apprend<a class="headerlink" href="#comment-un-llm-apprend" title="Permanent link">&para;</a></h3>
-<p>L'apprentissage d'un LLM se fait en deux grandes étapes, réalisées par l'entreprise qui le fabrique, avant que vous ne l'utilisiez :</p>
-<ol>
-<li><strong>Le pré-entraînement</strong> : le modèle lit des milliards de pages et apprend, à force d'exercices, à deviner la suite d'un texte. C'est l'étape la plus longue et la plus coûteuse (des milliers de puces spécialisées pendant des semaines ou des mois).</li>
-<li><strong>L'ajustement</strong> : on lui apprend ensuite à se comporter en assistant utile, à suivre des instructions, à refuser les demandes dangereuses, souvent avec l'aide d'humains qui notent ses réponses.</li>
-</ol>
-<p>Une fois entraîné, le modèle est <strong>figé</strong> : il n'apprend plus rien de lui-même en discutant avec vous. Ce qu'il « sait » s'arrête à une date appelée <strong>date de coupure des connaissances</strong>. Pour connaître l'actualité, il doit faire une <strong>recherche web</strong>, et c'est le produit qui lui fournit cet outil.</p>
 <div class="admonition info">
 <p class="admonition-title">Analogie</p>
-<p>Un LLM ressemble à un étudiant qui aurait lu toute une bibliothèque, puis qu'on aurait enfermé dans une pièce sans téléphone ni journal. Il connaît énormément de choses, mais rien de ce qui s'est passé depuis qu'il est entré dans la pièce, sauf si vous lui passez des documents sous la porte.</p>
+<p>On dit souvent que le modèle est le <strong>cerveau</strong> des chatbots et des agents. L'image est commode, et ce cours la reprend. Gardez seulement en tête de quel cerveau il s'agit : un cerveau qui <strong>devine la suite d'un texte</strong>, pas un cerveau qui sait.</p>
 </div>
-<h2 id="comment-un-llm-fabrique-une-reponse">Comment un LLM fabrique une réponse<a class="headerlink" href="#comment-un-llm-fabrique-une-reponse" title="Permanent link">&para;</a></h2>
-<p>Le principe de base est étonnamment simple : un LLM <strong>prédit la suite d'un texte</strong>, un petit morceau à la fois.</p>
+<h3 id="comment-un-modele-apprend">Comment un modèle apprend<a class="headerlink" href="#comment-un-modele-apprend" title="Permanent link">&para;</a></h3>
+<p>Le modèle est fabriqué par une entreprise, avant que vous ne l'utilisiez. Il a appris en lisant d'énormes quantités de textes et en s'exerçant, des milliards de fois, à deviner la suite. Puis on lui a appris à se comporter en assistant : suivre des instructions, répondre poliment, refuser les demandes dangereuses.</p>
+<p>Une fois entraîné, le modèle est <strong>figé</strong> : il n'apprend plus rien en discutant avec vous. Deux conséquences :</p>
+<ul>
+<li>Ce qu'il « sait » s'arrête à une date, appelée <strong><abbr title="Date où s'arrête ce que le modèle a appris ; il peut ignorer ce qui est sorti depuis.">date de coupure</abbr></strong>. Pour connaître l'actualité, il faut une <strong>recherche web</strong>, et c'est l'application qui la fait pour lui.</li>
+<li>Quand une application semble « se souvenir » de vous, ce n'est pas le modèle qui a appris : c'est l'application qui a gardé des notes et qui les lui redonne à lire. On y revient plus bas.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Analogie</p>
+<p>Un modèle de langage ressemble à un étudiant qui aurait lu toute une bibliothèque, puis qu'on aurait enfermé dans une pièce sans téléphone ni journal. Il connaît énormément de choses, mais rien de ce qui s'est passé depuis qu'il est entré dans la pièce, sauf si vous lui passez des documents sous la porte.</p>
+</div>
+<h2 id="comment-un-modele-fabrique-une-reponse">Comment un modèle fabrique une réponse<a class="headerlink" href="#comment-un-modele-fabrique-une-reponse" title="Permanent link">&para;</a></h2>
+<p>Le principe de base est étonnamment simple : un modèle de langage <strong>prédit la suite d'un texte</strong>, un petit morceau à la fois. Le clavier de votre téléphone fait la même chose, en beaucoup plus simple, quand il propose le mot suivant.</p>
 <figure>
-<p><img alt="Schéma : le début de phrase « Pour faire une pâte à crêpes, il faut de la farine, des œufs et du… » entre dans le modèle de langage, qui propose les suites possibles avec leur probabilité : lait 82 %, sucre 9 %, beurre 6 %, sel 3 %. « lait » est ajouté au texte, puis le modèle recommence pour le mot suivant." loading="lazy" src="../images/comprendre-ia-generative-llm/schema-prediction-mot-suivant.svg" /></p>
+<p><a href="../images/comprendre-ia-generative-llm/schema-prediction-mot-suivant.svg" title="Ouvrir le schéma en grand"><img alt="Schéma : le début de phrase « Pour faire une pâte à crêpes, il faut de la farine, des œufs et du… » entre dans le modèle de langage, qui propose les suites possibles avec leur probabilité : lait 82 %, sucre 9 %, beurre 6 %, sel 3 %. « lait » est ajouté au texte, puis le modèle recommence pour le mot suivant." loading="lazy" src="../images/comprendre-ia-generative-llm/schema-prediction-mot-suivant.svg" /></a></p>
 <figcaption>
-<p>Un LLM complète le texte morceau par morceau, en boucle, jusqu'à la fin de la réponse.</p>
+<p>Un modèle complète le texte morceau par morceau, en boucle, jusqu'à la fin de la réponse.</p>
 </figcaption>
 </figure>
 <p>Concrètement :</p>
 <ol>
-<li>Le modèle lit tout le texte qu'on lui donne (votre question, l'historique, les documents…).</li>
+<li>Le modèle lit tout le texte qu'on lui donne (votre question, le début de la conversation, les documents joints…).</li>
 <li>Il calcule, pour chaque suite possible, une <strong>probabilité</strong>.</li>
-<li>Il en choisit une (souvent la plus probable, avec un peu de hasard pour varier).</li>
+<li>Il en choisit une : souvent la plus probable, avec un peu de hasard pour varier.</li>
 <li>Il ajoute ce morceau au texte… et recommence.</li>
 </ol>
 <p>C'est pour cela que les réponses s'affichent <strong>progressivement</strong> à l'écran : vous voyez le modèle écrire en direct.</p>
+<div class="admonition note">
+<p class="admonition-title">La même question, deux réponses différentes</p>
+<p>À cause de ce peu de hasard, la même question posée deux fois peut recevoir <strong>deux réponses différentes</strong> : une autre tournure, un autre plan, parfois une autre conclusion. Ce n'est pas une panne. C'est aussi un bon moyen de contrôle : si deux essais se contredisent sur un fait, aucun des deux n'est fiable sans vérification. Et s'ils concordent, ce n'est pas encore une preuve : un modèle peut répéter deux fois la même erreur.</p>
+</div>
 <h3 id="alors-une-ia-comprend-elle">Alors, une IA « comprend »-elle ?<a class="headerlink" href="#alors-une-ia-comprend-elle" title="Permanent link">&para;</a></h3>
-<p>C'est un débat ouvert. Ce qui est sûr, c'est qu'à force de prédire la suite de milliards de textes, les LLM ont développé des capacités impressionnantes : raisonner sur un problème, résumer, traduire, écrire du code, expliquer une notion à un enfant de 8 ans… Les modèles récents peuvent aussi <strong>« réfléchir » avant de répondre</strong> : ils écrivent d'abord un brouillon de raisonnement (parfois visible, parfois caché) avant de rédiger la réponse finale.</p>
-<p>Retenez surtout la conséquence pratique : un LLM produit un texte <strong>plausible</strong>, qui est <strong>très souvent juste</strong>… mais pas toujours.</p>
-<h2 id="les-hallucinations-quand-lia-invente">Les hallucinations : quand l'IA invente<a class="headerlink" href="#les-hallucinations-quand-lia-invente" title="Permanent link">&para;</a></h2>
-<p>Puisqu'un LLM produit la suite <strong>la plus plausible</strong>, il lui arrive de produire une information <strong>plausible mais fausse</strong> : une date inexacte, un article de loi qui n'existe pas, une citation inventée, un lien vers une page imaginaire. On appelle cela une <strong>hallucination</strong>.</p>
-<div class="admonition example">
-<p class="admonition-title">Exemple concret</p>
-<p>Un étudiant demande à un chatbot trois références de livres sur l'histoire de sa ville. Le chatbot répond avec trois titres, trois auteurs et trois années de parution… dont deux n'ont jamais existé. Les titres « sonnent juste », c'est tout.</p>
-</div>
-<p>Les hallucinations ont fortement diminué avec les modèles récents, surtout quand l'IA peut <strong>chercher sur le web</strong> ou <strong>lire vos documents</strong>, mais elles n'ont pas disparu.</p>
-<div class="admonition warning">
-<p class="admonition-title">La bonne habitude</p>
-<p>Plus une information est <strong>importante</strong> (santé, argent, droit, sécurité), plus vous devez la <strong>vérifier</strong> à la source. Demandez à l'IA ses sources, puis ouvrez-les.</p>
-</div>
-<h2 id="le-prompt-ce-que-vous-demandez-a-lia">Le prompt : ce que vous demandez à l'IA<a class="headerlink" href="#le-prompt-ce-que-vous-demandez-a-lia" title="Permanent link">&para;</a></h2>
-<p>Le <strong>prompt</strong> (prononcez « prompte ») est le texte que vous envoyez à l'IA : votre question, votre consigne, votre demande. En français, on peut simplement dire <strong>consigne</strong> ou <strong>requête</strong>.</p>
-<p>Comparez :</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Prompt vague</label><label for="__tabbed_1_2">Prompt précis</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<blockquote>
-<p>Écris un mail à mon propriétaire.</p>
-</blockquote>
-<p>L'IA doit tout deviner : le sujet, le ton, la longueur. Le résultat sera générique.</p>
-</div>
-<div class="tabbed-block">
-<blockquote>
-<p>Écris un mail court et poli à mon propriétaire, M. Durand. Le chauffe-eau est en panne depuis lundi. Je lui demande d'envoyer un plombier cette semaine. Ton cordial mais ferme. Termine par mes disponibilités : le matin avant 9 h ou après 18 h.</p>
-</blockquote>
-<p>L'IA a tout ce qu'il lui faut : le destinataire, le contexte, l'objectif, le ton et le format.</p>
-</div>
-</div>
-</div>
-<h3 id="les-ingredients-dun-bon-prompt">Les ingrédients d'un bon prompt<a class="headerlink" href="#les-ingredients-dun-bon-prompt" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>Ingrédient</th>
-<th>Question à se poser</th>
-<th>Exemple</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Rôle / contexte</strong></td>
-<td>Qui suis-je, quelle est la situation ?</td>
-<td>« Je suis artisan plombier, je travaille seul. »</td>
-</tr>
-<tr>
-<td><strong>Objectif</strong></td>
-<td>Qu'est-ce que je veux obtenir ?</td>
-<td>« Je veux relancer un client qui n'a pas payé. »</td>
-</tr>
-<tr>
-<td><strong>Contraintes</strong></td>
-<td>Ton, longueur, choses à éviter ?</td>
-<td>« Ton aimable, 5 lignes maximum. »</td>
-</tr>
-<tr>
-<td><strong>Format</strong></td>
-<td>Sous quelle forme ?</td>
-<td>« Donne-moi deux versions. »</td>
-</tr>
-<tr>
-<td><strong>Exemples</strong></td>
-<td>Ai-je un modèle à imiter ?</td>
-<td>« Voici un mail que j'aime bien : … »</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition tip">
-<p class="admonition-title">Astuce</p>
-<p>N'hésitez pas à <strong>discuter</strong> : si la première réponse ne convient pas, dites ce qui ne va pas (« plus court », « moins formel », « ajoute le prix »). L'IA corrige en tenant compte de tout l'échange.</p>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">Attention à ce que vous mettez dans un prompt</p>
-<p>Avec un chatbot en ligne, tout ce que vous écrivez ou joignez est envoyé chez le fournisseur. N'y collez pas de <strong>mots de passe</strong>, de <strong>codes bancaires</strong> ni de <strong>données personnelles sensibles</strong> (santé, documents d'identité) sur vous ou sur d'autres personnes. Les règles détaillées sont dans <a href="../securite-limites-agents-ia/">Sécurité et limites des agents IA</a>.</p>
-</div>
-<h3 id="le-prompt-systeme-les-consignes-que-vous-ne-voyez-pas">Le prompt système : les consignes que vous ne voyez pas<a class="headerlink" href="#le-prompt-systeme-les-consignes-que-vous-ne-voyez-pas" title="Permanent link">&para;</a></h3>
-<p>Avant même votre message, le produit envoie au modèle des <strong>instructions cachées</strong> : c'est le <strong>prompt système</strong>. Il explique au modèle qui il est (« Tu es Claude, un assistant… »), quelle date on est, quels outils il peut utiliser, quelles règles respecter. C'est l'une des raisons pour lesquelles un même modèle se comporte différemment selon le produit dans lequel il est utilisé.</p>
-<h2 id="le-token-lunite-de-mesure-des-ia">Le token : l'unité de mesure des IA<a class="headerlink" href="#le-token-lunite-de-mesure-des-ia" title="Permanent link">&para;</a></h2>
-<p>Un LLM ne découpe pas le texte en mots, mais en <strong>tokens</strong> (en français, on dit parfois « jetons »). Un token est un <strong>petit morceau de texte</strong> : un mot court, une partie de mot, un signe de ponctuation, un espace.</p>
+<p>C'est un débat ouvert. Ce qui est sûr, c'est qu'à force de prédire la suite de milliards de textes, les modèles sont devenus capables de résumer, de traduire, d'écrire du code, de dérouler un raisonnement ou d'expliquer une notion à un enfant de 8 ans.</p>
+<p>Retenez surtout la conséquence pratique : un modèle produit un texte <strong>plausible</strong>, qui est <strong>très souvent juste</strong>… mais pas toujours.</p>
+<h3 id="deux-consequences-pour-vous">Deux conséquences pour vous<a class="headerlink" href="#deux-consequences-pour-vous" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Il peut inventer.</strong> Une suite plausible n'est pas forcément vraie : une date inexacte, une citation fabriquée, un livre qui n'existe pas. On appelle cela une <strong><abbr title="Information fausse mais crédible, inventée par le modèle.">hallucination</abbr></strong>, et c'est la raison pour laquelle on vérifie ce qui compte.</li>
+<li><strong>Votre demande compte.</strong> Le texte que vous envoyez au modèle s'appelle le <strong><abbr title="La demande que vous envoyez à l'IA.">prompt</abbr></strong>. Comme le modèle complète ce qu'il reçoit, une demande précise donne une meilleure réponse qu'une demande vague.</li>
+</ul>
+<p>Ces deux sujets ont leur propre page, la suivante : <a href="../bien-utiliser-ia-prompt-verification/">Bien demander et bien vérifier</a>.</p>
+<h2 id="le-token-lunite-de-mesure-des-ia">Le <abbr title="Petit morceau de texte, souvent une partie de mot : l'unité de mesure des IA.">token</abbr> : l'unité de mesure des IA<a class="headerlink" href="#le-token-lunite-de-mesure-des-ia" title="Permanent link">&para;</a></h2>
+<p>Un modèle ne découpe pas le texte en mots, mais en <strong><abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr></strong>. Un <abbr title="Petit morceau de texte, souvent une partie de mot : l'unité de mesure des IA.">token</abbr> est un <strong>petit morceau de texte</strong> : un mot court, une partie de mot, un signe de ponctuation, un espace.</p>
 <table>
 <thead>
 <tr>
 <th>Texte</th>
-<th>Découpage possible en tokens</th>
+<th>Découpage possible en <abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>« Bonjour »</td>
-<td><code>Bonjour</code> → 1 token</td>
+<td><code>Bonjour</code> → 1 <abbr title="Petit morceau de texte, souvent une partie de mot : l'unité de mesure des IA.">token</abbr></td>
 </tr>
 <tr>
 <td>« chauffe-eau »</td>
-<td><code>ch</code> <code>auffe</code> <code>-</code> <code>eau</code> → plusieurs tokens</td>
+<td><code>ch</code> <code>auffe</code> <code>-</code> <code>eau</code> → 4 <abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr> dans cet exemple</td>
 </tr>
 <tr>
 <td>« 2026 »</td>
-<td><code>202</code> <code>6</code> → souvent 1 ou 2 tokens</td>
+<td><code>202</code> <code>6</code> → 2 <abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr> dans cet exemple</td>
 </tr>
 </tbody>
 </table>
-<p>Le découpage exact dépend de chaque modèle. Pour vous faire une idée :</p>
-<ul>
-<li><strong>1 token ≈ 4 caractères</strong> en anglais, soit environ <strong>¾ de mot</strong> ; en français, les tokens sont un peu plus courts (souvent 3 à 4 caractères) ;</li>
-<li><strong>1 000 tokens ≈ 700 à 750 mots</strong> en anglais, plutôt 600 à 700 mots en français ;</li>
-<li>une page de roman ≈ 400 à 500 tokens.</li>
-</ul>
-<h3 id="pourquoi-les-tokens-comptent-pour-vous">Pourquoi les tokens comptent pour vous<a class="headerlink" href="#pourquoi-les-tokens-comptent-pour-vous" title="Permanent link">&para;</a></h3>
-<p>Les tokens servent à mesurer trois choses très concrètes :</p>
+<p>Le découpage exact dépend de chaque modèle. Un seul repère suffit : selon le modèle, <strong>1 000 <abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr> représentent environ 550 à 750 mots en anglais, un peu moins en français</strong>.</p>
+<h3 id="pourquoi-les-tokens-comptent-pour-vous">Pourquoi les <abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr> comptent pour vous<a class="headerlink" href="#pourquoi-les-tokens-comptent-pour-vous" title="Permanent link">&para;</a></h3>
+<p>Les <abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr> servent à mesurer trois choses très concrètes :</p>
 <ol>
-<li><strong>La taille de la mémoire de travail</strong> du modèle (la fenêtre de contexte, juste en dessous).</li>
-<li><strong>Le prix</strong> quand on paie à l'usage : on paie les tokens <strong>envoyés</strong> (entrée) et les tokens <strong>produits</strong> (sortie). Voir <a href="../combien-coute-une-ia-abonnements-api/">Combien coûte une IA</a>.</li>
-<li><strong>Les limites d'usage</strong> des abonnements : quand une application vous dit « vous avez atteint votre limite, revenez dans 3 heures », c'est souvent une histoire de tokens consommés.</li>
+<li><strong>La place disponible</strong> pour ce que le modèle lit (la <abbr title="Taille maximale de ce que le modèle peut lire en une fois, mesurée en tokens.">fenêtre de contexte</abbr>, juste en dessous).</li>
+<li><strong>Le coût</strong> quand on paie à l'usage : on paie les <abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr> <strong>envoyés</strong> au modèle (entrée) et les <abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr> qu'il <strong>produit</strong> (sortie). Voir <a href="../combien-coute-une-ia-abonnements-api/">Combien coûte une IA</a>.</li>
+<li><strong>Les limites d'usage</strong> des abonnements : quand une application vous dit « vous avez atteint votre limite, revenez dans quelques heures », c'est souvent une histoire de <abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr> consommés.</li>
 </ol>
-<h2 id="la-fenetre-de-contexte-la-memoire-de-travail">La fenêtre de contexte : la mémoire de travail<a class="headerlink" href="#la-fenetre-de-contexte-la-memoire-de-travail" title="Permanent link">&para;</a></h2>
-<p>À chaque fois que vous envoyez un message, le modèle ne relit pas « ses souvenirs » : il reçoit <strong>un grand paquet de texte</strong> qui contient tout ce dont il a besoin, et il répond à partir de ce paquet. Ce paquet s'appelle la <strong>fenêtre de contexte</strong> (ou simplement <strong>contexte</strong>).</p>
+<h2 id="le-contexte-et-la-fenetre-de-contexte">Le contexte et la <abbr title="Taille maximale de ce que le modèle peut lire en une fois, mesurée en tokens.">fenêtre de contexte</abbr><a class="headerlink" href="#le-contexte-et-la-fenetre-de-contexte" title="Permanent link">&para;</a></h2>
+<p>À chaque fois que vous envoyez un message, le modèle ne consulte pas « ses souvenirs ». L'application lui envoie <strong>un grand paquet de texte</strong>, et il répond à partir de ce paquet, sans rien d'autre. Deux mots à ne pas confondre :</p>
+<ul>
+<li>le <strong>contexte</strong> : ce que le modèle lit à cet instant, c'est-à-dire le contenu du paquet ;</li>
+<li>la <strong><abbr title="Taille maximale de ce que le modèle peut lire en une fois, mesurée en tokens.">fenêtre de contexte</abbr></strong> : la <strong>taille maximale</strong> du contexte, mesurée en <abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr>. Elle dépend du modèle.</li>
+</ul>
 <figure>
-<p><img alt="Schéma : la fenêtre de contexte contient, de haut en bas, les instructions du produit (prompt système), la mémoire et les préférences, les documents joints, l'historique de la conversation et votre nouveau message. À droite, hors de la fenêtre, ce qui est oublié : les plus vieux messages d'une très longue discussion, vos autres conversations, et ce qui s'est passé après l'entraînement du modèle." loading="lazy" src="../images/comprendre-ia-generative-llm/schema-fenetre-contexte.svg" /></p>
+<p><a href="../images/comprendre-ia-generative-llm/schema-fenetre-contexte.svg" title="Ouvrir le schéma en grand"><img alt="Schéma : le contexte, limité par la fenêtre de contexte, contient de haut en bas les instructions de l'application (prompt système), la mémoire et les préférences, les documents joints, le début de la conversation et votre nouveau message. À droite, hors du contexte, ce que le modèle ne voit pas : les plus vieux messages d'une très longue discussion, vos autres conversations, et ce qui s'est passé après son entraînement." loading="lazy" src="../images/comprendre-ia-generative-llm/schema-fenetre-contexte.svg" /></a></p>
 <figcaption>
-<p>La fenêtre de contexte : le modèle ne « voit » que ce qui est à l'intérieur.</p>
+<p>Le modèle ne « voit » que ce qui est dans son contexte.</p>
 </figcaption>
 </figure>
-<p>La taille de cette fenêtre se mesure en <strong>tokens</strong>. Selon les modèles, elle va de quelques dizaines de milliers de tokens à <strong>plus d'un million</strong> (l'équivalent de plusieurs romans).</p>
-<h3 id="ce-que-cela-explique">Ce que cela explique<a class="headerlink" href="#ce-que-cela-explique" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>L'oubli dans les longues conversations</strong> : quand la fenêtre est pleine, le produit doit retirer ou résumer les plus anciens messages. Le modèle « oublie » alors des détails du début.</li>
-<li><strong>Les conversations séparées</strong> : par défaut, une nouvelle conversation repart d'une fenêtre vide. Le modèle ne se souvient pas de ce que vous avez dit hier… sauf si le produit a une fonction de <strong>mémoire</strong> qui remet automatiquement des informations dans la fenêtre.</li>
-<li><strong>L'intérêt de joindre des documents</strong> : un document joint entre dans la fenêtre, et le modèle peut alors s'appuyer dessus au lieu de deviner.</li>
-</ul>
+<p>Dans ce paquet, il y a votre nouveau message, mais aussi le début de la conversation, les documents que vous avez joints, et des instructions que l'application ajoute sans vous les montrer (le <em><abbr title="Instructions que l'application envoie au modèle avant votre message, sans vous les montrer.">prompt système</abbr></em>, expliqué à la page suivante).</p>
+<p>Selon les modèles, la <abbr title="Taille maximale de ce que le modèle peut lire en une fois, mesurée en tokens.">fenêtre de contexte</abbr> va de quelques dizaines de milliers de <abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr> à <strong>plus d'un million</strong> (l'équivalent de plusieurs romans).</p>
 <div class="admonition info">
 <p class="admonition-title">Analogie</p>
-<p>La fenêtre de contexte, c'est le <strong>plan de travail</strong> d'un cuisinier. Il ne peut cuisiner qu'avec ce qui est posé dessus. Un plan de travail plus grand permet de préparer des recettes plus complexes, mais s'il déborde, il faut ranger quelque chose pour faire de la place.</p>
+<p>Le contexte, c'est ce qui est posé sur le <strong>plan de travail</strong> d'un cuisinier : il ne peut cuisiner qu'avec cela. La <abbr title="Taille maximale de ce que le modèle peut lire en une fois, mesurée en tokens.">fenêtre de contexte</abbr>, c'est la taille du plan de travail. Un plan plus grand permet des recettes plus complexes, mais s'il déborde, il faut ranger quelque chose pour faire de la place.</p>
 </div>
-<div class="admonition tip">
-<p class="admonition-title">Pour aller plus loin</p>
-<p>La <strong>mémoire partagée</strong> entre plusieurs agents et plusieurs appareils (fichiers <code>AGENTS.md</code>, coffres Obsidian synchronisés avec GitHub…) est expliquée dans <a href="../memoire-partagee-agents-ia/">La mémoire partagée des agents IA</a>.</p>
-</div>
-<h2 id="modele-produit-interface-ne-plus-confondre">Modèle, produit, interface : ne plus confondre<a class="headerlink" href="#modele-produit-interface-ne-plus-confondre" title="Permanent link">&para;</a></h2>
-<p>C'est <strong>la</strong> confusion la plus fréquente chez les débutants, et elle rend tout le reste incompréhensible. Le même nom peut désigner trois choses différentes.</p>
+<h3 id="quand-le-contexte-deborde">Quand le contexte déborde<a class="headerlink" href="#quand-le-contexte-deborde" title="Permanent link">&para;</a></h3>
+<p>Une longue conversation grossit à chaque message. Quand elle approche de la taille de la fenêtre, l'application doit faire de la place : elle <strong>retire</strong> les messages les plus anciens, ou les <strong>remplace par un résumé</strong>.</p>
 <figure>
-<p><img alt="Schéma en trois étages. En haut, l'interface : là où vous tapez ou parlez (site web, appli mobile, appli de bureau, terminal, Telegram ou WhatsApp). Au milieu, le produit : le service construit autour du modèle, qui ajoute compte, historique, mémoire, fichiers, outils et connexions (appli Claude, ChatGPT, Gemini, Vibe, Claude Code, Codex). En bas, le modèle (LLM) : le cerveau qui calcule la réponse (modèles Claude, GPT, Gemini, Mistral, Llama, Qwen). Votre question descend de l'interface vers le modèle, la réponse remonte." loading="lazy" src="../images/comprendre-ia-generative-llm/schema-modele-produit-interface.svg" /></p>
+<p><a href="../images/comprendre-ia-generative-llm/schema-contexte-qui-deborde.svg" title="Ouvrir le schéma en grand"><img alt="Schéma en trois états, de gauche à droite. Premier état : la fenêtre de contexte est à moitié vide, la conversation tient largement. Deuxième état : la fenêtre est pleine, il n'y a plus de place pour un nouveau message. Troisième état : les premiers messages ont été remplacés par un petit bloc « résumé », ce qui libère de la place mais fait perdre des détails du début." loading="lazy" src="../images/comprendre-ia-generative-llm/schema-contexte-qui-deborde.svg" /></a></p>
+<figcaption>
+<p>Quand le contexte déborde, les premiers messages sont retirés ou résumés : des détails se perdent.</p>
+</figcaption>
+</figure>
+<p>Un résumé garde l'essentiel et perd des détails. C'est ce qui explique plusieurs comportements :</p>
+<ul>
+<li><strong>L'oubli dans les longues conversations</strong> : une précision donnée au début (« ne me tutoie pas », « je cuisine pour quatre ») peut ne plus être dans le contexte deux heures plus tard.</li>
+<li><strong>Les conversations séparées</strong> : une nouvelle conversation repart d'un contexte presque vide. Le modèle ne sait pas ce que vous avez dit hier, sauf si l'application a une fonction de <strong>mémoire</strong>.</li>
+<li><strong>L'intérêt de joindre des documents</strong> : un document joint entre dans le contexte, et le modèle peut s'appuyer dessus au lieu de deviner.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Astuce</p>
+<p>Si une longue conversation commence à « perdre le fil », ouvrez-en une nouvelle et redonnez en quelques lignes ce qui compte. C'est souvent plus efficace que d'insister.</p>
+</div>
+<h3 id="contexte-fenetre-de-contexte-memoire-ne-pas-confondre">Contexte, <abbr title="Taille maximale de ce que le modèle peut lire en une fois, mesurée en tokens.">fenêtre de contexte</abbr>, mémoire : ne pas confondre<a class="headerlink" href="#contexte-fenetre-de-contexte-memoire-ne-pas-confondre" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mot</th>
+<th>Ce que c'est</th>
+<th>Combien de temps cela dure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Contexte</strong></td>
+<td>Ce que le modèle lit à cet instant</td>
+<td>Le temps d'une réponse : il est recomposé à chaque message</td>
+</tr>
+<tr>
+<td><strong>Fenêtre de contexte</strong></td>
+<td>La taille maximale du contexte, en <abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr></td>
+<td>Fixe pour un modèle donné</td>
+</tr>
+<tr>
+<td><strong>Mémoire</strong> d'une application</td>
+<td>Des notes que l'application conserve sur vous et replace dans le contexte</td>
+<td>D'une conversation à l'autre, tant que vous ne les effacez pas</td>
+</tr>
+</tbody>
+</table>
+<p>En pratique : le modèle ne retient rien par lui-même. Tout ce qu'il « sait » de vous à un instant donné est écrit dans son contexte, parce que vous l'avez dit dans la conversation ou parce que l'application l'y a remis. La mémoire des chatbots est présentée dans <a href="../chatbots-ia-chatgpt-claude-gemini/">Les chatbots IA</a>, celle des agents dans <a href="../memoire-partagee-agents-ia/">La mémoire partagée des agents IA</a>.</p>
+<h2 id="pas-seulement-du-texte-images-son-fichiers">Pas seulement du texte : images, son, fichiers<a class="headerlink" href="#pas-seulement-du-texte-images-son-fichiers" title="Permanent link">&para;</a></h2>
+<p>Les premiers modèles de langage ne lisaient que du texte. Les modèles récents sont <strong>multimodaux</strong> : ils acceptent plusieurs sortes de contenus.</p>
+<table>
+<thead>
+<tr>
+<th>Vous donnez…</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Une <strong>image</strong></td>
+<td>La photo d'un ticket de caisse, la capture d'écran d'un message d'erreur, un schéma dessiné à la main</td>
+</tr>
+<tr>
+<td>Un <strong>fichier</strong></td>
+<td>Un PDF, un tableau de chiffres, un document de plusieurs pages</td>
+</tr>
+<tr>
+<td>Du <strong>son</strong></td>
+<td>Une question posée à voix haute, un enregistrement à transcrire</td>
+</tr>
+</tbody>
+</table>
+<p>Dans l'autre sens, la réponse peut être un texte, mais aussi une image ou une voix. Selon les cas, c'est le modèle lui-même qui la produit, ou bien l'application qui fait appel à un autre modèle, spécialisé dans l'image ou dans la voix. Pour vous, tout se passe dans la même fenêtre.</p>
+<p>Deux choses à savoir :</p>
+<ul>
+<li>une image ou un enregistrement occupent eux aussi de la place dans le contexte, souvent bien plus qu'une phrase ;</li>
+<li>un modèle peut <strong>mal lire</strong> une image (une écriture manuscrite, un petit chiffre dans un tableau, un texte flou), comme il peut se tromper sur un texte. Contrôlez les montants et les dates qu'il en tire.</li>
+</ul>
+<h2 id="petit-modele-grand-modele-mode-reflexion">Petit modèle, grand modèle, mode réflexion<a class="headerlink" href="#petit-modele-grand-modele-mode-reflexion" title="Permanent link">&para;</a></h2>
+<p>Un fabricant ne propose pas un seul modèle, mais une <strong>gamme en plusieurs tailles</strong>. Les noms changent d'un fabricant à l'autre et d'une année à l'autre, mais la logique reste la même : un petit modèle rapide, un grand modèle plus capable et plus lent. Par exemple, chez Anthropic, les noms Opus, Sonnet et Haiku désignent trois tailles, de la plus grande à la plus petite ; d'autres noms s'ajoutent parfois à la gamme. Ailleurs, des mots comme <em>mini</em>, <em>flash</em> ou <em>lite</em> dans le nom d'un modèle signalent en général une petite taille.</p>
+<p>À cela s'ajoute un réglage : le <strong>mode réflexion</strong> (appelé aussi « raisonnement », ou <em>thinking</em> en anglais). Quand il est activé, le modèle rédige d'abord un brouillon de raisonnement, parfois visible, parfois caché, puis sa réponse. Certaines applications l'activent toutes seules quand la question semble difficile.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Petit modèle</th>
+<th>Grand modèle</th>
+<th>Mode réflexion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ce que c'est</strong></td>
+<td>La version allégée de la gamme</td>
+<td>La version la plus capable</td>
+<td>Un réglage : le modèle raisonne au brouillon avant de répondre</td>
+</tr>
+<tr>
+<td><strong>Vitesse</strong></td>
+<td>Rapide</td>
+<td>Plus lent</td>
+<td>Encore plus lent : de quelques secondes à plusieurs minutes</td>
+</tr>
+<tr>
+<td><strong>Consommation</strong></td>
+<td>Faible</td>
+<td>Élevée</td>
+<td>Plus élevée : le brouillon compte aussi en <abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr></td>
+</tr>
+<tr>
+<td><strong>Bon pour</strong></td>
+<td>Reformuler, traduire, résumer un texte court, répondre à une question simple</td>
+<td>Un long texte nuancé, un document complexe, du code</td>
+<td>Un problème à plusieurs étapes : un calcul, une comparaison, un plan, la recherche d'une erreur</td>
+</tr>
+</tbody>
+</table>
+<p>En pratique : commencez avec le réglage proposé par défaut. Passez au grand modèle, ou activez le mode réflexion, quand la réponse reste superficielle ou se trompe sur un problème à étapes. Le mode réflexion aide sur ce genre de problème ; il ne garantit pas une réponse juste. Et comme les grands modèles consomment davantage, les abonnements en limitent souvent l'usage (voir <a href="../combien-coute-une-ia-abonnements-api/">Combien coûte une IA</a>).</p>
+<h2 id="modele-produit-interface-ne-plus-confondre">Modèle, produit, interface : ne plus confondre<a class="headerlink" href="#modele-produit-interface-ne-plus-confondre" title="Permanent link">&para;</a></h2>
+<p>Ces trois mots sont souvent pris l'un pour l'autre, d'autant qu'un même nom peut désigner les trois. Les distinguer rend la suite plus facile.</p>
+<figure>
+<p><a href="../images/comprendre-ia-generative-llm/schema-modele-produit-interface.svg" title="Ouvrir le schéma en grand"><img alt="Schéma en trois étages. En haut, l'interface : là où vous tapez ou parlez (site web, appli mobile, appli de bureau, terminal, Telegram ou WhatsApp). Au milieu, le produit : le service construit autour du modèle, qui ajoute compte, historique, mémoire, fichiers, outils et connexions (appli Claude, ChatGPT, Gemini, Vibe, Claude Code, Codex). En bas, le modèle (LLM) : le cerveau qui calcule la réponse (modèles Claude, GPT, Gemini, Mistral, Llama, Qwen). Votre question descend de l'interface vers le modèle, la réponse remonte." loading="lazy" src="../images/comprendre-ia-generative-llm/schema-modele-produit-interface.svg" /></a></p>
 <figcaption>
 <p>Trois étages : le modèle calcule, le produit organise, l'interface affiche.</p>
 </figcaption>
 </figure>
 <h3 id="le-modele">Le modèle<a class="headerlink" href="#le-modele" title="Permanent link">&para;</a></h3>
-<p>Le <strong>modèle</strong> est le cerveau : le LLM lui-même. Il ne fait qu'une chose : recevoir du texte et produire du texte. Il n'a ni compte utilisateur, ni historique, ni bouton « joindre un fichier ».</p>
-<p>Exemples : les modèles <strong>Claude</strong> (Opus, Sonnet, Haiku) d'Anthropic, les modèles <strong>GPT</strong> d'OpenAI, les modèles <strong>Gemini</strong> de Google, les modèles de <strong>Mistral AI</strong>, les modèles ouverts <strong>Llama</strong>, <strong>Qwen</strong>, <strong>DeepSeek</strong>, <strong>Gemma</strong>…</p>
+<p>Le <strong>modèle</strong> est le cerveau : le <abbr title="Large Language Model : modèle de langage, le programme qui produit les réponses d'une IA.">LLM</abbr> lui-même. Il reçoit du texte (et, pour les modèles récents, des images ou du son) et produit une réponse. Il n'a ni compte utilisateur, ni historique, ni bouton « joindre un fichier ».</p>
+<p>Exemples : les modèles <strong>Claude</strong> d'Anthropic, les modèles <strong>GPT</strong> d'OpenAI, les modèles <strong>Gemini</strong> de Google, les modèles de <strong>Mistral AI</strong>, les <abbr title="Modèles dont le fichier se télécharge et peut tourner sur votre propre matériel.">modèles ouverts</abbr> <strong>Llama</strong>, <strong>Qwen</strong>, <strong>DeepSeek</strong>, <strong>Gemma</strong>…</p>
 <h3 id="le-produit">Le produit<a class="headerlink" href="#le-produit" title="Permanent link">&para;</a></h3>
-<p>Le <strong>produit</strong> est le service construit autour du modèle. C'est lui qui ajoute tout ce qui rend le modèle utilisable :</p>
+<p>Le <strong>produit</strong> est le service construit autour du modèle : une application, le plus souvent. C'est lui qui ajoute tout ce qui rend le modèle utilisable :</p>
 <ul>
 <li>votre <strong>compte</strong> et votre <strong>abonnement</strong> ;</li>
 <li>l'<strong>historique</strong> des conversations ;</li>
 <li>la <strong>mémoire</strong> de vos préférences ;</li>
 <li>la possibilité de <strong>joindre des fichiers</strong>, de <strong>chercher sur le web</strong>, de <strong>générer des images</strong> ;</li>
-<li>les <strong>outils</strong> et les <strong>connexions</strong> à vos applications (Gmail, Google Drive…).</li>
+<li>les <strong>connexions</strong> à vos autres applications (votre messagerie, votre agenda…).</li>
 </ul>
-<p>Exemples : l'application <strong>ChatGPT</strong> (qui utilise les modèles GPT), l'application <strong>Claude</strong> (modèles Claude), <strong>Gemini</strong> (modèles Gemini), <strong>Vibe</strong> (modèles Mistral), mais aussi <strong>Claude Code</strong>, <strong>Codex</strong> ou <strong>Hermes</strong>, qui sont des produits d'un autre genre : des agents.</p>
+<p>Exemples : l'application <strong>ChatGPT</strong> (qui utilise les modèles GPT), l'application <strong>Claude</strong> (modèles Claude), <strong>Gemini</strong> (modèles Gemini), <strong>Vibe</strong> (modèles Mistral). <strong>Claude Code</strong>, <strong>Codex</strong> ou <strong>Hermes</strong> sont aussi des produits, mais d'un autre genre : ils permettent au modèle d'agir, et pas seulement de répondre. La fin de cette page les situe.</p>
 <h3 id="linterface">L'interface<a class="headerlink" href="#linterface" title="Permanent link">&para;</a></h3>
-<p>L'<strong>interface</strong> est l'endroit où vous utilisez le produit : un <strong>site web</strong>, une <strong>application mobile</strong>, une <strong>application de bureau</strong> (Windows, Mac), un <strong>terminal</strong> (une fenêtre noire où l'on tape des commandes), une <strong>extension</strong> dans un logiciel, ou même une <strong>messagerie</strong> comme Telegram ou WhatsApp.</p>
+<p>L'<strong>interface</strong> est l'endroit où vous utilisez le produit : un <strong>site web</strong>, une <strong>application mobile</strong>, une <strong>application de bureau</strong> (Windows, Mac), un <strong><abbr title="Fenêtre où l'on tape des commandes au lieu de cliquer.">terminal</abbr></strong> (une fenêtre où l'on tape des commandes, c'est-à-dire des ordres écrits, au lieu de cliquer), une <strong>extension</strong> (un module ajouté à un logiciel), ou même une <strong>messagerie</strong> comme Telegram ou WhatsApp.</p>
 <div class="admonition example">
 <p class="admonition-title">Exemple concret</p>
 <p>« J'utilise Claude Code dans VS Code avec Claude Opus » se lit ainsi :</p>
 <ul>
-<li><strong>Claude Opus</strong> = le <strong>modèle</strong> (le cerveau) ;</li>
-<li><strong>Claude Code</strong> = le <strong>produit</strong> (un agent qui sait lire et modifier des fichiers) ;</li>
-<li><strong>VS Code</strong> = l'<strong>interface</strong> (l'éditeur de code dans lequel il s'affiche).</li>
+<li><strong>Claude Opus</strong> = le <strong>modèle</strong> (le cerveau, ici dans sa grande taille) ;</li>
+<li><strong>Claude Code</strong> = le <strong>produit</strong> (le programme qui permet au modèle de lire et de modifier des fichiers) ;</li>
+<li><strong>VS Code</strong> = l'<strong>interface</strong> (un éditeur de code, c'est-à-dire un logiciel pour écrire des programmes, dans lequel Claude Code s'affiche).</li>
 </ul>
 </div>
 <h3 id="un-modele-plusieurs-produits-un-produit-plusieurs-modeles">Un modèle, plusieurs produits ; un produit, plusieurs modèles<a class="headerlink" href="#un-modele-plusieurs-produits-un-produit-plusieurs-modeles" title="Permanent link">&para;</a></h3>
 <p>Les combinaisons sont nombreuses :</p>
 <ul>
-<li>un même modèle Claude alimente l'application Claude, Claude Code, Claude Duet… mais aussi des produits d'autres entreprises (par exemple des assistants de code comme Kilo Code ou Cursor) ;</li>
-<li>un même produit peut proposer plusieurs modèles : Kilo Code, Hermes ou OpenClaw vous laissent choisir entre des modèles d'Anthropic, d'OpenAI, de Google ou des modèles ouverts.</li>
+<li>un même modèle Claude fait fonctionner l'application Claude, Claude Code, Claude Duet… mais aussi des produits d'autres entreprises, comme Kilo Code ;</li>
+<li>un même produit peut proposer plusieurs modèles : Kilo Code, Hermes ou OpenClaw vous laissent choisir entre des modèles d'Anthropic, d'OpenAI, de Google ou des <abbr title="Modèles dont le fichier se télécharge et peut tourner sur votre propre matériel.">modèles ouverts</abbr>.</li>
 </ul>
-<p>C'est pour cela que la question « quelle est la meilleure IA ? » n'a pas de réponse simple : on compare parfois des modèles, parfois des produits, parfois des interfaces.</p>
-<h2 id="modele-ferme-modele-ouvert">Modèle fermé, modèle ouvert<a class="headerlink" href="#modele-ferme-modele-ouvert" title="Permanent link">&para;</a></h2>
-<p>Les modèles se répartissent en deux grandes catégories.</p>
+<p>C'est pour cela que la question « quelle est la meilleure IA ? » n'a pas de réponse simple : on compare parfois des modèles, parfois des produits, parfois des interfaces. La page <a href="../qui-fait-quoi-anthropic-openai-google-open-source/">Qui fait quoi</a> range les principaux noms.</p>
+<h2 id="modele-ferme-modele-ouvert">Modèle fermé, <abbr title="Modèle dont le fichier se télécharge et peut tourner sur votre propre matériel.">modèle ouvert</abbr><a class="headerlink" href="#modele-ferme-modele-ouvert" title="Permanent link">&para;</a></h2>
+<p>Les modèles se répartissent en deux grandes catégories. Tout dépend d'une question : le fichier du modèle sort-il de chez son fabricant ?</p>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>Modèle <strong>fermé</strong> (propriétaire)</th>
-<th>Modèle <strong>ouvert</strong> (<em>open weight</em>)</th>
+<th>Modèle <strong>fermé</strong></th>
+<th>Modèle <strong>ouvert</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -6525,8 +6498,8 @@
 </tr>
 <tr>
 <td>Comment l'utiliser</td>
-<td>Via le produit ou l'API du fabricant, sur Internet</td>
-<td>Sur votre PC, votre serveur, ou chez un hébergeur de votre choix</td>
+<td>Par l'application du fabricant, ou par un accès réservé aux programmes (une <abbr title="Porte d'entrée d'un service réservée aux programmes.">API</abbr>), toujours par Internet</td>
+<td>Sur votre ordinateur, ou sur un serveur : un ordinateur allumé en permanence, à vous, ou loué chez l'hébergeur de votre choix (une entreprise qui loue des serveurs)</td>
 </tr>
 <tr>
 <td>Exemples</td>
@@ -6536,70 +6509,39 @@
 <tr>
 <td>Points forts</td>
 <td>Souvent les plus performants, rien à installer</td>
-<td>Confidentialité, indépendance, pas d'abonnement obligatoire</td>
+<td>Vos données peuvent rester chez vous, indépendance, pas d'abonnement obligatoire</td>
 </tr>
 <tr>
 <td>Points faibles</td>
 <td>Dépendance au fabricant, données envoyées chez lui</td>
-<td>Demande du matériel puissant pour les gros modèles</td>
+<td>Les grands modèles demandent un ordinateur puissant</td>
 </tr>
 </tbody>
 </table>
+<p>En pratique : pour débuter, vous utiliserez surtout des modèles fermés, à travers leurs applications. Les <abbr title="Modèles dont le fichier se télécharge et peut tourner sur votre propre matériel.">modèles ouverts</abbr> prennent de l'intérêt quand la confidentialité ou l'indépendance passent avant tout.</p>
 <div class="admonition note">
-<p class="admonition-title">Open source ou open weight ?</p>
-<p>On dit souvent « modèle open source » par abus de langage. En réalité, la plupart des modèles ouverts sont <strong>open weight</strong> : on peut télécharger le modèle (ses « poids », c'est-à-dire ses paramètres) et l'utiliser, mais on n'a pas forcément accès à tout ce qui a servi à le fabriquer (données d'entraînement, code d'entraînement), et la licence peut imposer des conditions.</p>
+<p class="admonition-title">Ouvert ne veut pas dire « <abbr title="Logiciel au code public, que sa licence permet à chacun d'utiliser, de modifier et de redistribuer.">open source</abbr> »</p>
+<p>Vous lirez souvent qu'un tel modèle est « <abbr title="Logiciel au code public, que sa licence permet à chacun d'utiliser, de modifier et de redistribuer.">open source</abbr> ». Ce cours dit <strong><abbr title="Modèle dont le fichier se télécharge et peut tourner sur votre propre matériel.">modèle ouvert</abbr></strong>, car on peut télécharger le modèle et s'en servir sans avoir forcément accès à tout ce qui a servi à le fabriquer, et ses conditions d'utilisation (sa licence) peuvent imposer des limites. La différence est expliquée dans <a href="../qui-fait-quoi-anthropic-openai-google-open-source/">Qui fait quoi</a>.</p>
 </div>
-<p>Pour voir où et comment ces modèles tournent, lisez <a href="../ou-tourne-une-ia-cloud-pc-serveur/">Où tourne une IA</a>. Pour un premier essai concret d'un modèle ouvert sur votre machine, le wiki propose <a href="../../../ia/installer-utiliser-ollama-llm-local/">Installer et utiliser Ollama pour exécuter des LLM en local</a>.</p>
-<h2 id="ce-que-les-llm-font-bien-et-moins-bien">Ce que les LLM font bien… et moins bien<a class="headerlink" href="#ce-que-les-llm-font-bien-et-moins-bien" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Les LLM sont très bons pour…</th>
-<th>Ils sont moins fiables pour…</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Rédiger et reformuler (mails, courriers, posts)</td>
-<td>Citer des faits précis sans source (dates, chiffres, lois)</td>
-</tr>
-<tr>
-<td>Résumer un long document</td>
-<td>Faire des calculs complexes « de tête » (sans outil de calcul)</td>
-</tr>
-<tr>
-<td>Expliquer une notion simplement</td>
-<td>Connaître l'actualité (sans recherche web)</td>
-</tr>
-<tr>
-<td>Traduire</td>
-<td>Savoir ce qu'ils ne savent pas (ils répondent même quand ils ignorent)</td>
-</tr>
-<tr>
-<td>Trouver des idées, structurer un plan</td>
-<td>Garder en tête une très longue conversation sans rien oublier</td>
-</tr>
-<tr>
-<td>Écrire et corriger du code</td>
-<td>Prendre des décisions à votre place sur des sujets sensibles</td>
-</tr>
-</tbody>
-</table>
-<p>La bonne nouvelle : la plupart des faiblesses de la colonne de droite se corrigent en <strong>donnant des outils</strong> au modèle (recherche web, calculatrice, accès à vos documents). C'est exactement ce que font les <strong>agents</strong>, présentés dans <a href="../agents-ia-harness-claude-code-codex-antigravity/">Les agents IA avec harness</a>.</p>
+<p>Pour voir où et comment ces modèles tournent, lisez <a href="../ou-tourne-une-ia-cloud-pc-serveur/">Où tourne une IA</a>. Pour un premier essai concret d'un <abbr title="Modèle dont le fichier se télécharge et peut tourner sur votre propre matériel.">modèle ouvert</abbr> sur votre machine, le wiki propose <a href="../../../ia/installer-utiliser-ollama-llm-local/">Installer et utiliser Ollama pour exécuter des <abbr title="Large Language Model : modèle de langage, le programme qui produit les réponses d'une IA.">LLM</abbr> en local</a>.</p>
 <h2 id="du-modele-a-lagent-ce-qui-change">Du modèle à l'agent : ce qui change<a class="headerlink" href="#du-modele-a-lagent-ce-qui-change" title="Permanent link">&para;</a></h2>
-<p>Un modèle seul ne fait que <strong>produire du texte</strong>. Pour qu'il <strong>agisse</strong> (envoyer un mail, modifier un fichier, remplir un formulaire), il faut le placer dans un programme qui :</p>
+<p>Un modèle seul ne fait que <strong>produire une réponse</strong>. Il ne peut ni envoyer un mail, ni modifier un fichier, ni remplir un formulaire. Pour qu'il <strong>agisse</strong>, il faut le brancher sur un programme qui :</p>
 <ol>
-<li>lui donne des <strong>outils</strong> (lire un fichier, chercher sur le web, cliquer dans un navigateur…) ;</li>
-<li>exécute réellement les actions qu'il demande ;</li>
+<li>lui propose des <strong>outils</strong>, c'est-à-dire des actions possibles (lire un fichier, chercher sur le web, cliquer dans un navigateur…) ;</li>
+<li>exécute réellement l'action que le modèle a choisie ;</li>
 <li>lui renvoie le résultat, pour qu'il décide de la suite ;</li>
 <li>recommence jusqu'à ce que la tâche soit terminée.</li>
 </ol>
-<p>Ce programme s'appelle un <strong>harness</strong> (harnais) et l'ensemble forme un <strong>agent IA</strong>. C'est tout le sujet de la suite du parcours :</p>
+<p>Ce programme s'appelle un <strong>harness</strong> (le mot anglais pour « harnais »). Si le modèle est le cerveau, le harness, ce sont <strong>les mains</strong>. Dans le schéma à trois étages vu plus haut, il se range à l'étage du produit : Claude Code, Codex et Hermes sont des harness. Le modèle et le harness, ensemble, forment un <strong>agent IA</strong> :</p>
+<blockquote>
+<p><strong>modèle (il décide) + harness (il exécute) = agent</strong></p>
+</blockquote>
+<p>C'est tout le sujet de la suite du parcours, qui présente quatre familles :</p>
 <ul>
-<li><a href="../chatbots-ia-chatgpt-claude-gemini/">Les chatbots IA</a> : le modèle qui répond ;</li>
-<li><a href="../agents-ia-harness-claude-code-codex-antigravity/">Les agents IA avec harness</a> : le modèle qui agit quand on lui demande ;</li>
-<li><a href="../agents-ia-autonomes-proactifs-hermes-duet-dots/">Les agents autonomes et proactifs</a> : le modèle qui prend l'initiative ;</li>
-<li><a href="../equipes-agents-ia-multica-paperclip/">Les équipes d'agents</a> : plusieurs agents qui se répartissent le travail.</li>
+<li><a href="../chatbots-ia-chatgpt-claude-gemini/">Les chatbots IA</a> : vous posez une question, il répond ;</li>
+<li><a href="../agents-ia-harness-claude-code-codex-antigravity/">Les agents à la demande</a> : vous confiez une tâche, il agit jusqu'à la terminer ;</li>
+<li><a href="../agents-ia-autonomes-proactifs-hermes-duet-dots/">Les agents proactifs</a> : il se met au travail à une heure fixée ou quand un événement se produit, sans attendre votre message ;</li>
+<li><a href="../equipes-agents-ia-multica-paperclip/">Les équipes d'agents</a> : plusieurs agents se répartissent le travail.</li>
 </ul>
 <h2 id="aide-memoire">Aide-mémoire<a class="headerlink" href="#aide-memoire" title="Permanent link">&para;</a></h2>
 <table>
@@ -6615,24 +6557,32 @@
 <td>Une IA qui crée du contenu nouveau (texte, image, son, vidéo)</td>
 </tr>
 <tr>
-<td><strong>LLM</strong></td>
-<td>Grand modèle de langage : le « cerveau » qui comprend et produit du texte</td>
+<td><strong>Modèle de langage (<abbr title="Large Language Model : modèle de langage, le programme qui produit les réponses d'une IA.">LLM</abbr>)</strong></td>
+<td>Le « cerveau » des chatbots et des agents : il devine la suite d'un texte, il ne « sait » pas</td>
 </tr>
 <tr>
-<td><strong>Prompt</strong></td>
-<td>La consigne que vous donnez à l'IA</td>
+<td><strong>Date de coupure</strong></td>
+<td>La date où s'arrête ce que le modèle a appris ; ensuite, il est figé</td>
 </tr>
 <tr>
-<td><strong>Token</strong></td>
-<td>Petit morceau de texte (≈ ¾ de mot en anglais, un peu moins en français) : l'unité de mesure des IA</td>
+<td><strong><abbr title="Petit morceau de texte, souvent une partie de mot : l'unité de mesure des IA.">Token</abbr></strong></td>
+<td>Petit morceau de texte (souvent une partie de mot) : l'unité de mesure des IA</td>
+</tr>
+<tr>
+<td><strong>Contexte</strong></td>
+<td>Ce que le modèle lit à cet instant</td>
 </tr>
 <tr>
 <td><strong>Fenêtre de contexte</strong></td>
-<td>Tout ce que le modèle peut lire à un instant donné</td>
+<td>La taille maximale du contexte, en <abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr></td>
 </tr>
 <tr>
-<td><strong>Hallucination</strong></td>
-<td>Une information fausse mais crédible inventée par l'IA</td>
+<td><strong>Multimodal</strong></td>
+<td>Se dit d'un modèle qui lit aussi des images, des fichiers ou du son</td>
+</tr>
+<tr>
+<td><strong>Mode réflexion</strong></td>
+<td>Le modèle raisonne au brouillon avant de répondre : plus lent, utile pour un problème à étapes</td>
 </tr>
 <tr>
 <td><strong>Modèle / produit / interface</strong></td>
@@ -6640,60 +6590,43 @@
 </tr>
 <tr>
 <td><strong>Modèle ouvert</strong></td>
-<td>Un modèle téléchargeable que l'on peut faire tourner chez soi</td>
+<td>Un modèle téléchargeable, que l'on peut faire tourner chez soi</td>
+</tr>
+<tr>
+<td><strong>Harness</strong></td>
+<td>Le programme qui exécute ce que le modèle décide ; modèle + harness = agent</td>
 </tr>
 </tbody>
 </table>
-<h2 id="glossaire">Glossaire<a class="headerlink" href="#glossaire" title="Permanent link">&para;</a></h2>
-<dl>
-<dt>IA générative</dt>
-<dd>Famille d'intelligences artificielles capables de produire du contenu nouveau : texte, images, son, vidéo, code.</dd>
-<dt>LLM (grand modèle de langage)</dt>
-<dd>Programme entraîné sur d'immenses quantités de texte pour comprendre et produire du langage. C'est le « cerveau » des chatbots et des agents.</dd>
-<dt>Paramètres</dt>
-<dd>Les milliards de nombres qui constituent un modèle et qui sont réglés pendant son entraînement.</dd>
-<dt>Date de coupure des connaissances</dt>
-<dd>Date au-delà de laquelle le modèle n'a rien appris pendant son entraînement.</dd>
-<dt>Prompt</dt>
-<dd>Consigne ou question envoyée à l'IA.</dd>
-<dt>Prompt système</dt>
-<dd>Instructions cachées envoyées par le produit au modèle avant vos messages.</dd>
-<dt>Token</dt>
-<dd>Petit morceau de texte utilisé par les modèles pour lire et écrire ; sert à mesurer la taille d'un texte, le contexte et le prix.</dd>
-<dt>Fenêtre de contexte</dt>
-<dd>Quantité maximale de texte (en tokens) que le modèle peut prendre en compte à un instant donné.</dd>
-<dt>Hallucination</dt>
-<dd>Réponse fausse mais présentée de façon crédible par une IA.</dd>
-<dt>Modèle ouvert (<em>open weight</em>)</dt>
-<dd>Modèle dont le fichier peut être téléchargé et exécuté sur son propre matériel.</dd>
-</dl>
-<p>Retrouvez les principaux termes du parcours dans <a href="../glossaire-ia/">le glossaire complet</a>.</p>
+<p>Les mots en pointillés affichent leur définition au survol ; toutes les définitions sont dans le <a href="../glossaire-ia/">glossaire</a>.</p>
 <h2 id="questions-de-revision">Questions de révision<a class="headerlink" href="#questions-de-revision" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Quelle est la différence entre l'IA « classique » d'un filtre anti-spam et l'IA générative ?</li>
-<li>Expliquez avec vos mots comment un LLM produit une réponse.</li>
-<li>Vous discutez depuis deux heures avec un chatbot et il semble avoir oublié ce que vous lui avez dit au début. Quelle notion explique ce phénomène ?</li>
+<li>Expliquez avec vos mots comment un modèle de langage produit une réponse. Pourquoi la même question, posée deux fois, peut-elle recevoir deux réponses différentes ?</li>
+<li>Vous discutez depuis deux heures avec un chatbot. Au début, vous lui avez demandé de ne proposer que des recettes sans gluten ; il vient d'en proposer une à base de farine de blé. Que s'est-il passé, et que faites-vous ?</li>
 <li>Dans la phrase « j'utilise ChatGPT sur mon téléphone avec un modèle GPT », identifiez le modèle, le produit et l'interface.</li>
-<li>Citez deux avantages et un inconvénient d'un modèle ouvert par rapport à un modèle fermé.</li>
+<li>Vous avez deux demandes : (a) reformuler un mail de trois lignes sur un ton plus aimable ; (b) comparer trois offres de crédit qui n'ont ni la même durée, ni le même taux, ni les mêmes frais. Pour laquelle un petit modèle rapide suffit-il ? Pour laquelle le mode réflexion est-il utile ? Pourquoi ?</li>
+<li>Repérez l'erreur : « Mon chatbot apprend de nos conversations : plus je lui parle, plus son modèle devient intelligent. »</li>
 </ol>
 <details class="success">
 <summary>Corrigé</summary>
 <ol>
 <li>Le filtre anti-spam <strong>classe</strong> des messages (spam ou pas spam) ; l'IA générative <strong>crée</strong> du contenu nouveau (un texte, une image…).</li>
-<li>Le modèle lit tout le texte qu'il reçoit, calcule la probabilité de chaque suite possible, choisit un petit morceau de texte (un token), l'ajoute à la suite et recommence jusqu'à la fin de la réponse.</li>
-<li>La <strong>fenêtre de contexte</strong> : quand elle est pleine, les plus anciens messages en sortent ou sont résumés, et le modèle ne les « voit » plus.</li>
+<li>Le modèle lit tout le texte qu'il reçoit, calcule la probabilité de chaque suite possible, choisit un petit morceau de texte (un <abbr title="Petit morceau de texte, souvent une partie de mot : l'unité de mesure des IA.">token</abbr>), l'ajoute et recommence jusqu'à la fin de la réponse. Comme ce choix comporte un peu de hasard, deux essais ne prennent pas exactement le même chemin : la tournure, le plan et parfois la conclusion changent.</li>
+<li>La conversation a grossi jusqu'à approcher la taille de la <strong><abbr title="Taille maximale de ce que le modèle peut lire en une fois, mesurée en tokens.">fenêtre de contexte</abbr></strong>. L'application a retiré ou résumé les premiers messages, et la demande « sans gluten » n'est plus dans le <strong>contexte</strong> : le modèle ne la voit plus. Redonnez-la, ou ouvrez une nouvelle conversation en rappelant en quelques lignes ce qui compte.</li>
 <li>Modèle : <strong>GPT</strong> ; produit : <strong>ChatGPT</strong> ; interface : l'<strong>application mobile</strong> sur le téléphone.</li>
-<li>Avantages : confidentialité (les données peuvent rester chez soi), indépendance vis-à-vis du fabricant, pas d'abonnement obligatoire. Inconvénient : il faut du matériel puissant pour faire tourner les gros modèles, et ils sont souvent un peu moins performants que les meilleurs modèles fermés.</li>
+<li>(a) Le petit modèle suffit : reformuler un texte court est une tâche simple, et la réponse arrive vite. (b) Le mode réflexion est utile : c'est un problème à plusieurs étapes (calculer le coût de chaque offre, puis comparer), où une réponse écrite d'un seul jet se trompe plus facilement. Dans les deux cas, les chiffres qui comptent se vérifient.</li>
+<li>Le modèle est <strong>figé</strong> après son entraînement : il n'apprend rien en discutant. Si le chatbot semble se souvenir de vous, c'est que l'application a une fonction de mémoire : elle garde des notes et les replace dans le contexte. Le modèle, lui, reste le même.</li>
 </ol>
 </details>
 <h2 id="ressources">Ressources<a class="headerlink" href="#ressources" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="https://platform.claude.com/docs/fr/models/overview">Anthropic — Présentation des modèles Claude</a> — Les familles de modèles Claude et leurs fenêtres de contexte</li>
-<li><a href="https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens">OpenAI — Qu'est-ce qu'un token ?</a> — Explication officielle des tokens (en anglais)</li>
-<li><a href="https://platform.openai.com/tokenizer">OpenAI Tokenizer</a> — Outil en ligne pour voir comment un texte est découpé en tokens</li>
-<li><a href="https://aistudio.google.com/docs/prompting-strategies">Google — Prompt design strategies</a> — Conseils pour rédiger de bons prompts (en anglais)</li>
-<li><a href="https://www.cnil.fr/fr/intelligence-artificielle">CNIL — Intelligence artificielle</a> — Ressources de la CNIL sur l'IA et les données personnelles</li>
+<li><a href="https://platform.claude.com/docs/fr/models/overview">Anthropic — Présentation des modèles Claude</a> — Les tailles de modèles Claude et leurs fenêtres de contexte</li>
+<li><a href="https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens">OpenAI — Qu'est-ce qu'un <abbr title="Petit morceau de texte, souvent une partie de mot : l'unité de mesure des IA.">token</abbr> ?</a> — Explication officielle des <abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr> (en anglais)</li>
+<li><a href="https://platform.openai.com/tokenizer">OpenAI Tokenizer</a> — Pour voir comment un texte est découpé en <abbr title="Petits morceaux de texte, souvent des parties de mots : l'unité de mesure des IA.">tokens</abbr></li>
+<li><a href="https://www.cnil.fr/fr/intelligence-artificielle"><abbr title="Commission nationale de l'informatique et des libertés : l'autorité française de protection des données.">CNIL</abbr> — Intelligence artificielle</a> — Ressources de la <abbr title="Commission nationale de l'informatique et des libertés : l'autorité française de protection des données.">CNIL</abbr> sur l'IA et les données personnelles</li>
 </ul>
+<p>Partie précédente : <a href="../">Accueil de la formation</a> · Partie suivante : <a href="../bien-utiliser-ia-prompt-verification/">Bien demander et bien vérifier</a></p>
 
 
 
@@ -6751,13 +6684,13 @@
         
         
           
-          <a href="../qui-fait-quoi-anthropic-openai-google-open-source/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Qui fait quoi : Anthropic, OpenAI, Google et l&#39;open source">
+          <a href="../bien-utiliser-ia-prompt-verification/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Bien demander et bien vérifier : prompt, hallucinations, biais">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Suivant
               </span>
               <div class="md-ellipsis">
-                Qui fait quoi : Anthropic, OpenAI, Google et l'open source
+                Bien demander et bien vérifier : prompt, hallucinations, biais
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -6833,7 +6766,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.instant.prefetch", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.path", "navigation.indexes", "navigation.prune", "navigation.footer", "search.highlight", "search.suggest", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.action.edit", "content.action.view", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.instant.prefetch", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.path", "navigation.indexes", "navigation.prune", "navigation.footer", "search.highlight", "search.suggest", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "content.action.edit", "content.action.view", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
