@@ -45,11 +45,11 @@ status: publié
 
     1. Ouvrir **Edit > Virtual Network Editor** puis cliquer sur **Change Settings** (droits administrateur).
     2. Vérifier le sous-réseau et la passerelle du réseau **VMnet8 (NAT)** (bouton **NAT Settings**) : sous VMware Workstation, la machine hôte occupe la première adresse **`.1`** et la **passerelle NAT se trouve en `.2`** par défaut (par exemple `192.168.8.2`, contrairement à `.1` sous VirtualBox et QEMU/KVM).
-    3. Cliquer sur **Add Network**, choisir **VMnet20** :
+    3. Cliquer sur **Add Network**, choisir **VMnet12** :
        - Type : **Host-only** ;
        - Cocher *Connect a host virtual adapter* uniquement si besoin, **décocher impérativement** *Use local DHCP service* : par défaut, le serveur DHCP de VMware prend la dernière adresse du réseau (**`.254`**), ce qui entrerait en conflit direct avec l'IP LAN de `FW-BODAINE` (`192.168.20.254`) en plus de concurrencer le DHCP de `SRV-DC-01` ;
        - Subnet IP : `192.168.20.0`, masque `255.255.255.0`.
-    4. Répéter l'opération pour **VMnet21** (DMZ) : type **Host-only**, **décocher impérativement** *Use local DHCP service* (pour éviter le conflit sur `172.16.20.254`), Subnet IP `172.16.20.0`, masque `255.255.255.0`.
+    4. Répéter l'opération pour **VMnet13** (DMZ) : type **Host-only**, **décocher impérativement** *Use local DHCP service* (pour éviter le conflit sur `172.16.20.254`), Subnet IP `172.16.20.0`, masque `255.255.255.0`.
 
     Référence : [Broadcom / VMware Workstation — Conventions DHCP et NAT pour l'attribution des adresses IP](https://techdocs.broadcom.com/fr/fr/vmware-cis/desktop-hypervisors/workstation-pro/25H2/using-vmware-workstation-pro/configuring-network-connections/assigning-ip-addresses-in-host-only-networks-and-nat-configurations/dhcp-conventions-for-assigning-ip-addresses-in-host-only-and-nat-networks.html).
 

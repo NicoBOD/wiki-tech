@@ -113,8 +113,8 @@ Architecture complète du lab : pare-feu pfSense (FW-BODAINE) reliant le WAN (19
     Créer deux réseaux dédiés dans **Edit > Virtual Network Editor** (en tant qu'administrateur) :
 
     - **WAN** : **VMnet8 (NAT)** existant. Sous VMware Workstation, l'interface virtuelle de la machine hôte reçoit **`.1`** et la **passerelle NAT est en `.2`** (par exemple `192.168.8.2`, contrairement à `.1` sous VirtualBox et QEMU/KVM) ; adapter l'IP WAN et la passerelle de `FW-BODAINE` si le sous-réseau diffère de `192.168.8.0/24`.
-    - **LAN** : **VMnet20**, type **Host-only**, sous-réseau `192.168.20.0/24`, **décocher impérativement** *Use local DHCP service* (évite à la fois un DHCP concurrent de `SRV-DC-01` et le conflit d'IP `.254` avec `FW-BODAINE`).
-    - **DMZ** : **VMnet21**, type **Host-only** (ou *LAN Segment*), sous-réseau `172.16.20.0/24`, **décocher impérativement** *Use local DHCP service* (évite le conflit d'IP `.254` avec `FW-BODAINE`).
+    - **LAN** : **VMnet12**, type **Host-only**, sous-réseau `192.168.20.0/24`, **décocher impérativement** *Use local DHCP service* (évite à la fois un DHCP concurrent de `SRV-DC-01` et le conflit d'IP `.254` avec `FW-BODAINE`).
+    - **DMZ** : **VMnet13**, type **Host-only** (ou *LAN Segment*), sous-réseau `172.16.20.0/24`, **décocher impérativement** *Use local DHCP service* (évite le conflit d'IP `.254` avec `FW-BODAINE`).
 
 === "VirtualBox"
 
