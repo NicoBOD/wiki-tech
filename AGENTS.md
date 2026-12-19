@@ -1,6 +1,6 @@
 # AGENTS.md — Contrat de développement de `wiki-tech`
 
-> **Source unique de vérité** pour tous les agents IA (`Lead-Architect`, `Builder`, `Reviewer-Merger`) et les humains intervenant sur `NicoBOD/wiki-tech` (wiki public `https://wiki.bodaine.fr`).
+> **Source unique de vérité** pour tous les agents IA (`Architecte`, `Codeur`, `Relecteur`) et les humains intervenant sur `NicoBOD/wiki-tech` (wiki public `https://wiki.bodaine.fr`).
 >
 > **Règles d'or :**
 > 1. **Toujours en français** : contenus du wiki, commits, descriptions de PR et commentaires de revue.
@@ -68,9 +68,9 @@
   * Worktree isolé, branche `feat/<ticket-id>-<slug>` ou `fix/<ticket-id>-<slug>`, jamais de push direct sur `main` ni sur `gh-pages`, jamais de `git push --force` (`--force-with-lease` uniquement après rebase).
   * Commits *Conventional Commits* en français ; inclure `Closes <TICKET-ID>`.
 * **Rôles Multica :**
-  * **`Lead-Architect` (Spec) :** lit `AGENTS.md` + `mkdocs.yml`, vérifie la structure de navigation et les liens internes, rédige la spec sans modifier de fichiers.
-  * **`Builder` (Build) :** rédige/édite en worktree isolé, valide `.venv/bin/mkdocs build --strict` + `playwright-mcp` si rendu visuel impacté (max 5 essais sinon `Blocked`), ouvre la PR. Ne fusionne jamais.
-  * **`Reviewer-Merger` (Code Review & Merge auto) :** aucun commit de code, vérifie CI `ci.yml` verte, absence de fuite d'info privée et qualité éditoriale, publie `[Review #N/3]`. Si `≥ 1 [Blocker]` et `N < 3` → `Build` ; si `N >= 3` → `Blocked` ; si `0 [Blocker]` et CI verte → `gh pr merge --squash --delete-branch` (publication auto `wiki.bodaine.fr` + webhook GitHub → `Done`).
+  * **`Architecte` (Spec) :** lit `AGENTS.md` + `mkdocs.yml`, vérifie la structure de navigation et les liens internes, rédige la spec sans modifier de fichiers.
+  * **`Codeur` (Build) :** rédige/édite en worktree isolé, valide `.venv/bin/mkdocs build --strict` + `playwright-mcp` si rendu visuel impacté (max 5 essais sinon `Blocked`), ouvre la PR. Ne fusionne jamais.
+  * **`Relecteur` (Code Review & Merge auto) :** aucun commit de code, vérifie CI `ci.yml` verte, absence de fuite d'info privée et qualité éditoriale, publie `[Review #N/3]`. Si `≥ 1 [Blocker]` et `N < 3` → `Build` ; si `N >= 3` → `Blocked` ; si `0 [Blocker]` et CI verte → `gh pr merge --squash --delete-branch` (publication auto `wiki.bodaine.fr` + webhook GitHub → `Done`).
 
 ---
 
