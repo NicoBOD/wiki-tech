@@ -34,7 +34,7 @@ Ce fichier outille les étapes **2 (atomiser)**, **4 (construire la requête)**,
 
 | Catégorie | Exemples typiques | Autorité de vérification |
 |-----------|-------------------|--------------------------|
-| **Numéros de port** | `51820`, `5201`, `2049`, `11434`, `8080` | `iana.org` (cf. §4) |
+| **Numéros de port** | `51820`, `5201`, `2049`, `11434`, `8080` | `iana.org` pour un port enregistré ; doc officielle du projet pour un port par défaut applicatif (cf. §4) |
 | **Flags / options de commande** | `rsync -a`, `nmap -sS`, `ssh -J`, `git pull --rebase` | man page / doc CLI (cf. §3) |
 | **Chemins de fichiers** | `/etc/ssh/sshd_config`, `/etc/netplan/*.yaml`, `/etc/sudoers.d/` | doc projet / man page section 5 |
 | **Valeurs par défaut** | préfixe tmux `Ctrl-b`, `proxy_read_timeout 60s`, port Ollama `11434` | doc projet (jamais supposée, cf. §8) |
@@ -147,7 +147,7 @@ Pour `aws`, `az`, `gcloud` :
 
 ## 4. Ports & RFC
 
-### 4.1 Tout numéro de port se confirme sur `iana.org`
+### 4.1 Tout numéro de port se confirme : `iana.org` + doc du projet
 
 Le **Service Name and Transport Protocol Port Number Registry** de l'IANA est l'**autorité absolue** : numéro, nom de service, **protocole de transport** (TCP/UDP), plage (well-known 0-1023 / registered 1024-49151 / dynamic 49152-65535).
 
@@ -158,7 +158,9 @@ Le **Service Name and Transport Protocol Port Number Registry** de l'IANA est l'
 !!! example "Port : assignation IANA vs défaut projet"
     - WireGuard : **UDP 51820** est le défaut documenté par le projet (`wireguard.com`) ; confirmer le protocole **UDP** (UDP-only).
     - Ollama : **11434/TCP** est le défaut documenté (`ollama.com`) — à ne pas confondre avec Open WebUI (**8080**).
-    - iperf3 : **5201** ; NFSv4 : **2049**. Chacun se confirme, jamais ne se devine.
+    - iperf3 : **5201** est le défaut documenté par le projet (`software.es.net/iperf`) — dans le registre IANA, 5201 est assigné à un autre service : ne pas rejeter ce défaut pour autant.
+    - NFSv4 : **2049**, port enregistré : se confirme sur `iana.org`.
+    - Chacun se confirme, jamais ne se devine.
 
 ### 4.2 Toute RFC se vérifie sur `rfc-editor.org`
 

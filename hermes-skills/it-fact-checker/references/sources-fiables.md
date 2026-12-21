@@ -2,17 +2,17 @@
 
 > Référentiel des sources autoritatives. Consulter pour attribuer la bonne autorité à une affirmation et écarter les sources non fiables.
 
-Ce fichier est appelé par l'étape **2 (classer par domaine & attribuer l'autorité)** et l'étape **3 (construire la recherche de preuve)** du workflow `it-fact-checker`. Il fixe la hiérarchie des sources (Tiers), la liste des domaines bannis (denylist) et les règles d'attribution d'autorité.
+Ce fichier est appelé par l'étape **3 (classer & attribuer l'autorité)** et l'étape **4 (construire la requête)** du workflow `it-fact-checker`. Il fixe la hiérarchie des sources (Tiers), la liste des domaines bannis (denylist) et les règles d'attribution d'autorité.
 
 **Principe central** : un fait technique (port, flag, valeur par défaut, syntaxe, numéro de RFC) ne se valide que sur du **Tier 1** (normes/autorités) ou du **Tier 2** (doc officielle du projet/éditeur). Le **Tier 3** corrobore et contextualise ; il ne tranche jamais seul. Tout ce qui n'est ni Tier 1 ni Tier 2 est de la corroboration, et la **denylist** ne sert jamais de preuve. Si la seule justification est la mémoire du modèle ou une source Tier 3 → verdict **⚪ Inconnu**, jamais 🟢.
 
 ## Table des matières
 
-1. [Tier 1 — Normalisation, état et autorités](#tier-1-normalisation-tat-et-autorits)
-2. [Tier 2 — Documentation officielle éditeurs/projets](#tier-2-documentation-officielle-diteursprojets)
-3. [Tier 3 — Experts, bases de menaces, vulgarisation FR](#tier-3-experts-bases-de-menaces-vulgarisation-fr)
-4. [Denylist — sources interdites en preuve primaire](#denylist-sources-interdites-en-preuve-primaire)
-5. [Règles d'autorité (synthèse normative)](#rgles-dautorit-synthse-normative)
+1. [Tier 1 — Normalisation, état et autorités](#tier-1--normalisation-état-et-autorités)
+2. [Tier 2 — Documentation officielle éditeurs/projets](#tier-2--documentation-officielle-éditeursprojets)
+3. [Tier 3 — Experts, bases de menaces, vulgarisation FR](#tier-3--experts-bases-de-menaces-vulgarisation-fr)
+4. [Denylist — sources interdites en preuve primaire](#denylist--sources-interdites-en-preuve-primaire)
+5. [Règles d'autorité (synthèse normative)](#règles-dautorité-synthèse-normative)
 6. [Rappel de discipline](#rappel-de-discipline)
 
 ---
@@ -76,6 +76,10 @@ Ce fichier est appelé par l'étape **2 (classer par domaine & attribuer l'autor
 | Postman | `learning.postman.com` | Collections, environnements, scripts pre-request/test. | Fonctionnalités **cloud/équipe payantes** présentées comme gratuites/locales. |
 | VS Code | `code.visualstudio.com` | Remote-SSH : prérequis serveur, réglages. | Prérequis serveur (glibc, accès SSH) omis ; confusion avec Remote-Containers/WSL. |
 | Git SCM | `git-scm.com` | Site officiel + Pro Book + man pages git : syntaxe, options, comportements par défaut. | `pull` = fetch+merge (sauf `--rebase`/config) ; branche par défaut `main` vs `master` selon version. |
+| Lynis (CISOfy) | `cisofy.com` | Doc officielle de l'outil d'audit Lynis : `lynis audit system`, contrôles. | Sens exact d'un contrôle Lynis ; options de la version installée. |
+| Nmap | `nmap.org` | Doc officielle (Reference Guide, man page) : flags de scan, phases, types. | **`-sS` SYN ≠ `-sT` connect** ; beaucoup d'options hallucinées. |
+| CrowdSec | `docs.crowdsec.net` | Doc officielle : config, scénarios, bouncers. | Syntaxe `cscli` selon la version ; **logique ≠ Fail2ban**. |
+| GnuPG | `gnupg.org` | Projet officiel GnuPG : `gpg`, gestion de clés, algos. | Version (`gpg` vs `gpg2`, options renommées) ; algos par défaut. |
 
 !!! note "Docs hébergées ailleurs mais officielles"
     Certaines docs de projets vivent sur des hébergeurs tiers tout en étant **officielles** : `cloudinit.readthedocs.io` (cloud-init), `eff-certbot.readthedocs.io` (Certbot), le wiki/les releases du dépôt GitHub officiel d'un projet (ex. `github.com/ollama/ollama`, `github.com/tmux/tmux/wiki`). Elles restent du Tier 2 **si** elles sont le dépôt/le rendu officiel du projet — pas un miroir tiers (voir denylist).
@@ -91,11 +95,7 @@ Ce fichier est appelé par l'étape **2 (classer par domaine & attribuer l'autor
 | CVE Program (MITRE) | `cve.org` | Catalogue officiel d'attribution des identifiants `CVE-AAAA-NNNNN` + description de référence. | Confirmer l'existence/le libellé d'un CVE ; **recouper le score avec NVD (Tier 1)**. |
 | MITRE ATT&CK | `attack.mitre.org` | Tactiques/techniques adverses (ID `Txxxx`). | Nommer correctement une technique ; vérifier l'ID et qu'il n'est pas déprécié/renommé. |
 | CISA | `cisa.gov` | Agence US cyber : Known Exploited Vulnerabilities (KEV), advisories. | Corroborer l'**exploitation active** ; complément US du CERT-FR. |
-| Lynis (CISOfy) | `cisofy.com` | Doc de l'outil d'audit Lynis : `lynis audit system`, contrôles. | Sens d'un contrôle Lynis ; corroborer une recommandation de durcissement. |
-| Nmap | `nmap.org` | Reference Guide (Gordon Lyon) : flags de scan, phases, types. | Vérifier un flag de scan ; **`-sS` SYN ≠ `-sT` connect**. Beaucoup d'options hallucinées. |
-| CrowdSec | `docs.crowdsec.net` | Config, scénarios, bouncers. | Comprendre la logique CrowdSec ; **logique ≠ Fail2ban**. |
 | Arch Wiki | `wiki.archlinux.org` | Réf. Linux experte de haute qualité (LUKS, AppArmor, systemd, GPG). | Détails/syntaxe ; **TOUJOURS recouper la man page Tier 2** avant de publier un fait. |
-| GnuPG | `gnupg.org` | Projet officiel GnuPG : `gpg`, gestion de clés, algos. | Tier 2/3 selon usage ; vérifier la version (`gpg` vs `gpg2`, options renommées). |
 | IT-Connect | `it-connect.fr` | Vulgarisation FR de qualité (Linux/Windows/réseau/sécurité). | **Contexte pédagogique uniquement.** JAMAIS pour un port/flag/valeur par défaut/norme. |
 | Korben | `korben.info` | Vulgarisation FR (découverte d'outils, actualité). | **Repérage et contexte uniquement.** Aucune autorité sur la syntaxe ou les normes. |
 

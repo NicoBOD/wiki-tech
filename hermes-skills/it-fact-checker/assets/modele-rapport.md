@@ -10,7 +10,7 @@
 
 !!! abstract "Contexte de vérification"
     - **Source / fichier vérifié** : `docs/<domaine>/<fichier>.md` (ou titre du brouillon LLM)
-    - **Date de consultation** : 2026-06-29 *(repère de fraîcheur — réutiliser la date du jour ; sur un sujet versionné, cette date n'atteste que de l'état constaté ce jour-là, à re-vérifier ensuite)*
+    - **Date de consultation** : <AAAA-MM-JJ> *(repère de fraîcheur — réutiliser la date du jour ; sur un sujet versionné, cette date n'atteste que de l'état constaté ce jour-là, à re-vérifier ensuite)*
     - **OS / version cible** : Ubuntu 24.04 LTS *(défaut du wiki ; préciser une autre cible si l'auteur l'indique)*
     - **Domaine(s) concerné(s)** : <Systèmes / Réseaux / Cloud / Cybersécurité / IA / Automatisation / Logiciels / Debug / Astuces>
     - **Affirmations analysées** : <N> (numérotées A1 … A`<N>`)
