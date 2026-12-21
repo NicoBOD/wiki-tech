@@ -123,12 +123,12 @@ La discipline humaine ne suffit jamais : le cloisonnement doit être **imposé t
 1. Créer une GPO nommée **`GPO-Tier2-Restrictions`** et la lier à **`OU=Postes,OU=Ecole_BODAINE,DC=ad,DC=bodaine,DC=fr`**.
 2. Éditer la GPO et naviguer vers :
    *Configuration ordinateur > Stratégies > Paramètres Windows > Paramètres de sécurité > Stratégies locales > Attribution des droits utilisateur*.
-3. Ajouter les trois groupes **`BODAINE\GG_Admins_T0`**, **`BODAINE\GG_Admins_T1`** et **`BODAINE\Admins du domaine`** dans les **cinq** paramètres de refus suivants :
-   - **Refuser l'ouverture de session locale** (`SeDenyInteractiveLogonRight`) ;
-   - **Refuser l'ouverture de session par les services Bureau à distance** (`SeDenyRemoteInteractiveLogonRight`) ;
-   - **Refuser l'accès à cet ordinateur depuis le réseau** (`SeDenyNetworkLogonRight`) ;
-   - **Refuser l'ouverture de session en tant que tâche** (`SeDenyBatchLogonRight`) ;
-   - **Refuser l'ouverture de session en tant que service** (`SeDenyServiceLogonRight`).
+3. Ajouter les trois groupes **`BODAINE\GG_Admins_T0`**, **`BODAINE\GG_Admins_T1`** et **`BODAINE\Admins du domaine`** dans les **cinq** paramètres d'interdiction suivants :
+    - **Interdire l'ouverture d'une session locale** (`SeDenyInteractiveLogonRight`) ;
+    - **Interdire l'ouverture de session par les services Bureau à distance** (`SeDenyRemoteInteractiveLogonRight`) ;
+    - **Interdire l'accès à cet ordinateur à partir du réseau** (`SeDenyNetworkLogonRight`) ;
+    - **Interdire l'ouverture de session en tant que tâche** (`SeDenyBatchLogonRight`) ;
+    - **Interdire l'ouverture de session en tant que service** (`SeDenyServiceLogonRight`).
 
 ### Vérifier l'application sur `PC01`
 
