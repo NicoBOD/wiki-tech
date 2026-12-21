@@ -1,6 +1,7 @@
 /* ==============================================
    Wiki Tech — Custom Theme
    Turquoise: #11948e | Bleu foncé: #022f33
+   Turquoise foncé (texte sur fond clair, RGAA AA) : #0c6e69
    ============================================== */
 
 /* --- Mode clair (default) --- */
@@ -10,7 +11,8 @@
   --md-primary-fg-color--dark:  #011d20;
   --md-accent-fg-color:         #11948e;
   --md-accent-fg-color--transparent: rgba(17, 148, 142, 0.1);
-  --md-typeset-a-color:         #11948e;
+  /* #0c6e69 : 6,09:1 sur blanc (#11948e n'atteignait que 3,72:1) */
+  --md-typeset-a-color:         #0c6e69;
 }
 
 /* --- Mode sombre (slate) --- */
@@ -41,8 +43,12 @@
 
 /* --- Navigation sidebar active indicator --- */
 .md-nav__item--active > .md-nav__link {
-  color: #11948e;
+  color: #0c6e69; /* 6,09:1 sur blanc */
   font-weight: 700;
+}
+
+[data-md-color-scheme="slate"] .md-nav__item--active > .md-nav__link {
+  color: #15b8b1; /* 5,85:1 sur #022f33 */
 }
 
 /* --- Footer --- */
@@ -112,6 +118,12 @@
   box-shadow: 0 4px 12px rgba(17, 148, 142, 0.25);
 }
 
+/* --- Scrollbar (Firefox) --- */
+html {
+  scrollbar-color: #11948e transparent;
+  scrollbar-width: thin;
+}
+
 /* --- Scrollbar (webkit) --- */
 ::-webkit-scrollbar-thumb {
   background-color: #11948e;
@@ -150,7 +162,7 @@
   font-feature-settings: "liga" 0;
 }
 
-/* Images : coins arrondis + transition douce pour la lightbox */
+/* Images : coins arrondis (captures d'écran, zoom glightbox) */
 .md-typeset img:not(.twemoji):not([src$=".svg"]) {
   border-radius: 6px;
 }
