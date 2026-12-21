@@ -37,7 +37,7 @@ Ce wiki centralise mes notes techniques, découvertes, résolutions de problème
 
     ---
 
-    Azure, AWS, GCP, Infrastructure as Code (Terraform, Bicep) et conteneurs.
+    Azure, AWS, GCP, Infrastructure as Code et conteneurs.
 
     [:octicons-arrow-right-24: Consulter](cloud/index.md)
 

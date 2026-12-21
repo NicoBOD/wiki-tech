@@ -89,31 +89,45 @@ hooks:
 plugins:
   - search:
       lang: fr
-      separator: '[\s\-,:!=\[\]()"/]+|(?!\b)(?=[A-Z][a-z])|\.(?!\d)|&[lg]t;'
+      separator: '[\s\-,:!=\[\]()"/]+|(?<!\b)(?=[A-Z][a-z])|\.(?!\d)|&[lg]t;'
   - tags
   # Métadonnées par dossier via .meta.yml (réduit la duplication)
   - meta
-  # git-revision-date-localized: plugin requis pour mkdocs.yml, mais ne peut pas être installé dans cet environnement
-  # social
+  # Dates de création / dernière mise à jour depuis l'historique Git
+  # (nécessite fetch-depth: 0 en CI).
+  - git-revision-date-localized:
+      type: date
+      locale: fr
+      enable_creation_date: true
+      fallback_to_build_date: true
+  # Social cards : pose og:type/title/description/image/url et l'image
+  # utilisée par twitter:card (cf. overrides/main.html).
+  # Actif seulement en CI (GitHub Actions définit CI=true), où les
+  # bibliothèques système (cairo, pngquant) sont installées : un build local
+  # sans ces dépendances reste possible sans désactiver le plugin.
+  - social:
+      enabled: !ENV [CI, false]
   # Auto-héberge les ressources externes (images, polices) au build :
   # aucune requête vers des tiers, conformité RGPD, robustesse.
   - privacy
-  # Zoom / lightbox au clic sur les images (captures d'écran) — désactivé (plugin externe)
-  # - glightbox
-  # RSS — désactivé (plugin externe)
-  # - rss:
-  #     match_path: "(systemes|reseaux|cloud|cybersecurite|ia|automatisation|logiciels|debug|astuces|cours-tp)/.*"
-  #     date_from_meta:
-  #       as_creation: date
-  #     categories:
-  #       - tags
-  # Compresse PNG/JPG au build (pngquant + pillow), sources intactes — désactivé (plugin externe)
-  # - optimize
-  # Minification HTML — désactivé (plugin externe)
-  # - minify:
-  #     minify_html: true
-  #     htmlmin_opts:
-  #       remove_comments: true
+  # Zoom / lightbox au clic sur les images (captures d'écran)
+  - glightbox
+  - rss:
+      match_path: "(systemes|reseaux|cloud|cybersecurite|ia|automatisation|logiciels|debug|astuces|cours-tp)/.*"
+      date_from_meta:
+        as_creation: date
+      categories:
+        - tags
+  # Compresse PNG/JPG au build (pngquant + pillow), sources intactes.
+  # Actif seulement en CI, comme social (pngquant requis).
+  - optimize:
+      enabled: !ENV [CI, false]
+  # Minification HTML : retire aussi les commentaires <!-- BLOC: ... -->
+  # des pages publiées.
+  - minify:
+      minify_html: true
+      htmlmin_opts:
+        remove_comments: true
 
 nav:
   - Accueil: index.md

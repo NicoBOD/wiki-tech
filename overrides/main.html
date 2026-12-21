@@ -1,14 +1,16 @@
 {% extends "base.html" %}
 
 {% block extrahead %}
+  {{ super() }}
   {% if page %}
-    {% set title = page.meta.get("title", page.title) %}
+    {# « or » plutôt qu'une valeur par défaut : couvre aussi un title: vide #}
+    {% set title = page.meta.get("title") or page.title %}
     {% if not page.is_homepage %}
       {% set full_title = title ~ " — " ~ config.site_name %}
     {% else %}
       {% set full_title = config.site_name %}
     {% endif %}
-    {% set description = page.meta.get("description", config.site_description) %}
+    {% set description = page.meta.get("description") or config.site_description %}
 
     <!-- SEO -->
     <meta name="author" content="Nicolas BODAINE">
