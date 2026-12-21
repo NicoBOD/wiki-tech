@@ -2,7 +2,7 @@
 
 > Guide par domaine. Consulter pour les **sources prioritaires**, des **requêtes `site:` prêtes à l'emploi** et les **hallucinations IA récurrentes** selon le thème de l'affirmation.
 
-Ce fichier est appelé par l'étape **2 (classer par domaine & attribuer l'autorité)** et l'étape **3 (construire la recherche de preuve)** du workflow `it-fact-checker`. Pour chaque affirmation : repérer son domaine ci-dessous, prendre la **source prioritaire** indiquée, lancer une **requête `site:`** type, puis vérifier le fait contre le texte officiel en gardant à l'esprit la liste des **pièges** propres à ce domaine.
+Ce fichier est appelé par l'étape **3 (classer & attribuer l'autorité)** et l'étape **4 (construire la requête)** du workflow `it-fact-checker`. Pour chaque affirmation : repérer son domaine ci-dessous, prendre la **source prioritaire** indiquée, lancer une **requête `site:`** type, puis vérifier le fait contre le texte officiel en gardant à l'esprit la liste des **pièges** propres à ce domaine.
 
 **Discipline rappelée** (détaillée dans `sources-fiables.md`) : un fait (port, flag, valeur par défaut, syntaxe, norme) se valide uniquement sur **Tier 1** (normes/autorités) ou **Tier 2** (doc officielle projet/éditeur). Le **Tier 3** corrobore, ne tranche jamais seul. Sans source officielle → **⚪ Inconnu**, jamais comblé par la mémoire du modèle. **Ne jamais inventer d'URL** : domaines racines réels + requête `site:` quand l'URL profonde est incertaine.
 
@@ -55,7 +55,7 @@ tmux default prefix Ctrl-b site:man7.org
     - **Flags `rsync` inventés/mal expliqués.** `-a` = `-rlptgoD` (archive) ; `--delete` est destructeur ; le **slash final** sur la source change le résultat (`src/` copie le contenu, `src` copie le dossier). Vérifier la formulation exacte dans `rsync.1`.
     - **`umask` confondu avec `chmod`.** `umask 022` ne « met » pas `644` : c'est un **masque soustractif** (fichiers `666 & ~022 = 644`, répertoires `777 & ~022 = 755`). Ne pas présenter une valeur d'umask comme un mode `chmod`.
     - **Ordre LVM inversé.** L'agrandissement va `lvextend` **puis** `resize2fs` (ext4) ou `xfs_growfs` (XFS) — souvent donné dans l'ordre inverse. **XFS ne se réduit pas** : toute « réduction XFS » est une hallucination.
-    - **NFS/Samba — ports & options.** NFSv4 = **2049 uniquement** (confirmer sur `iana.org`) ; Samba n'est pas « un seul port ». `no_root_squash` est souvent mal compris (il **désactive** l'écrasement du root distant).
+    - **NFS/Samba — ports & options.** NFSv4 = **2049 uniquement** (port enregistré : confirmer sur `iana.org`) ; Samba n'est pas « un seul port ». `no_root_squash` est souvent mal compris (il **désactive** l'écrasement du root distant).
     - **Préfixe `tmux`.** Le préfixe par défaut est **`Ctrl-b`**, pas `Ctrl-a` (ça c'est `screen`, ou un `tmux.conf` personnalisé).
 
 ---
@@ -99,7 +99,7 @@ service names and port numbers registry site:iana.org
 
 !!! warning "Réseaux — pièges fréquents"
     - **VLAN 802.1Q mal attribué.** C'est une norme **IEEE** (`standards.ieee.org`), **jamais** une RFC IETF. L'attribution à une RFC est une hallucination d'autorité classique.
-    - **Ports inventés.** WireGuard est **UDP 51820** par défaut (et **UDP-only** — pas de TCP) ; `iperf3` écoute sur **5201** ; NFSv4 sur 2049. Confirmer **chaque** port sur `iana.org`, jamais de mémoire.
+    - **Ports inventés.** WireGuard est **UDP 51820** par défaut (et **UDP-only** — pas de TCP) ; `iperf3` écoute sur **5201** ; NFSv4 sur 2049. Confirmer **chaque** port, jamais de mémoire : sur `iana.org` pour un port **enregistré** (NFSv4 2049), sur la **doc officielle du projet (Tier 2)** pour un **port par défaut applicatif** non enregistré à l'IANA (WireGuard 51820, iperf3 5201 — le registre IANA attribue 5201 à un autre service et laisse 51820 non assigné).
     - **`PersistentKeepalive`.** 25 s est une valeur **conseillée** (NAT/pare-feu), **pas un défaut** : par défaut il est désactivé (`0`). Ne pas présenter 25 s comme la valeur par défaut.
     - **Mélange iptables / nftables.** Une règle nft ne s'écrit pas avec la syntaxe iptables (`-A POSTROUTING …`). Vérifier table/chaîne/hook/priorité dans le wiki `netfilter.org`.
     - **Clés Netplan hallucinées.** Indentation/renderer fantaisistes ; surtout **`gateway4` est DÉPRÉCIÉ** au profit de `routes:` (route par défaut). Une conf « vraie en 2019 » est aujourd'hui 🔴/🟠.
@@ -163,12 +163,13 @@ cloud-config header required first line site:cloudinit.readthedocs.io
 | Tier 1 | NIST | `nist.gov` | SP 800-63B (mots de passe/MFA), SP 800-131A (algos), SP 800-52 (TLS). |
 | Tier 1 | NVD | `nvd.nist.gov` | Score **CVSS**, versions affectées d'un CVE. |
 | Tier 2 | man-pages | `man7.org` | `sudoers.5`, `pam_pwquality` / `pwquality.conf.5`, `cryptsetup.8` (LUKS), outils `apparmor`. |
-| Tier 3 | Nmap | `nmap.org` | Reference Guide : types/flags de scan. |
-| Tier 3 | Lynis (CISOfy) | `cisofy.com` | Contrôles d'audit `lynis audit system`. |
-| Tier 3 | CrowdSec | `docs.crowdsec.net` | Scénarios, bouncers (logique ≠ Fail2ban). |
+| Tier 2 | Nmap | `nmap.org` | Reference Guide : types/flags de scan. |
+| Tier 2 | Lynis (CISOfy) | `cisofy.com` | Contrôles d'audit `lynis audit system`. |
+| Tier 2 | CrowdSec | `docs.crowdsec.net` | Scénarios, bouncers (logique ≠ Fail2ban). |
 | Tier 2 | Let's Encrypt + Certbot | `letsencrypt.org`, `certbot.eff.org` | CA (rate limits, validité) **vs** client Certbot (commandes/plugins). Doc Certbot = `certbot.eff.org` (pas la page d'accueil `eff.org`). |
 | Tier 3 | CVE / ATT&CK | `cve.org`, `attack.mitre.org` | Description de CVE, ID de technique — recouper NVD. |
-| Tier 3 | GnuPG, Arch Wiki | `gnupg.org`, `wiki.archlinux.org` | `gpg`, LUKS, AppArmor — recouper la man page. |
+| Tier 2 | GnuPG | `gnupg.org` | `gpg`, gestion de clés, algos (vérifier la version). |
+| Tier 3 | Arch Wiki | `wiki.archlinux.org` | LUKS, AppArmor — recouper la man page. |
 
 ### Requêtes `site:` types
 
@@ -189,7 +190,7 @@ CVE-2024-XXXXX CVSS score affected versions site:nvd.nist.gov
 ### Pièges / hallucinations IA récurrentes
 
 !!! danger "Cybersécurité — pièges fréquents (impact sécurité réel)"
-    - **Recommandations mots de passe périmées.** **NIST SP 800-63B** déconseille la **rotation périodique forcée** et la **complexité imposée** (classes de caractères) ; il privilégie la **longueur** et le filtrage par dictionnaire. Un LLM ressort souvent l'ancienne doctrine (90 jours, majuscule + chiffre + spécial) — c'est aujourd'hui 🔴/🟠. Recouper aussi `cyber.gouv.fr`.
+    - **Recommandations mots de passe périmées.** **NIST SP 800-63B** déconseille la **rotation périodique forcée** et la **complexité imposée** (classes de caractères) ; il privilégie la **longueur** et le filtrage par dictionnaire. Un LLM ressort souvent l'ancienne doctrine (90 jours, majuscule + chiffre + spécial) — présentée comme recommandation actuelle, c'est 🔴. Recouper aussi `cyber.gouv.fr`.
     - **Algorithmes dépréciés présentés comme sûrs.** **SHA-1, RSA-1024, DES/3DES** sont déconseillés (NIST SP 800-131A). Vérifier les tailles de clés et l'algo avant de valider une commande `gpg`/`cryptsetup`/TLS.
     - **Syntaxe `sudoers` dangereuse/fausse.** Toujours éditer via **`visudo`** (validation de syntaxe) ; placement des règles (la dernière qui matche gagne) ; `NOPASSWD` mal posé ouvre une faille. Vérifier dans `sudoers.5`.
     - **Rate limits Let's Encrypt hallucinés.** Nombre de certificats par période, fenêtres, validité (**90 jours**) **changent** : re-vérifier la page **datée** sur `letsencrypt.org`, ne jamais citer un chiffre de mémoire.
@@ -311,7 +312,7 @@ Postman pre-request script environment variable cloud vs local site:learning.pos
 ### Pièges / hallucinations IA récurrentes
 
 !!! warning "Logiciels — pièges fréquents"
-    - **Champ `version:` Compose présenté comme requis.** Il est **OBSOLÈTE** dans la **Compose Specification** actuelle (toléré mais ignoré, et déconseillé). Une affirmation « il faut mettre `version: '3.8'` en haut » est aujourd'hui 🔴/🟠 — hallucination très fréquente.
+    - **Champ `version:` Compose présenté comme requis.** Il est **OBSOLÈTE** dans la **Compose Specification** actuelle (toléré mais ignoré, et déconseillé). Une affirmation « il faut mettre `version: '3.8'` en haut » est 🔴 — hallucination très fréquente.
     - **`docker-compose` (v1) vs `docker compose` (v2).** Le binaire à tiret **v1 est EOL** ; la commande actuelle est le **plugin v2** (`docker compose`, sans tiret). Des commandes v1 données comme actuelles sont datées.
     - **Volumes : bind mount vs volume nommé + ordre.** `-v /host:/conteneur` (bind mount) ≠ `-v monvolume:/conteneur` (volume nommé) ; l'ordre est **`source:cible`** — souvent inversé.
     - **Git : comportement par défaut faux.** `git pull` = **fetch + merge** sauf si `--rebase`/`pull.rebase` est configuré ; la **branche par défaut** est `main` ou `master` **selon la version/config** (`init.defaultBranch`) — ne pas affirmer l'un sans vérifier.
