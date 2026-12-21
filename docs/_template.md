@@ -1,6 +1,7 @@
 ---
 title: Titre de la note
-date: 2026-05-02
+description: Une phrase qui résume la note (SEO et aperçus de partage)
+date: AAAA-MM-JJ
 author: Nicolas BODAINE
 tags:
   - tag1
@@ -16,6 +17,8 @@ status: brouillon | publié
 <!-- (index.md) du dossier correspondant (ex: docs/cloud/index.md) -->
 <!-- afin de référencer ce nouvel article et permettre aux         -->
 <!-- visiteurs de le trouver et de cliquer dessus !                -->
+<!-- Ajoutez-la AUSSI dans la section nav: de mkdocs.yml : sinon   -->
+<!-- `mkdocs build --strict` échoue (omitted_files).               -->
 <!-- ============================================================ -->
 
 # Titre de la note
