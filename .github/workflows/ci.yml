@@ -3,18 +3,23 @@ name: Validation build
 # Vérifie que le site se construit sans erreur AVANT d'arriver sur main.
 # Le build --strict échoue sur les liens internes cassés, les références
 # manquantes et les avertissements de configuration.
+# Déclenché uniquement sur les PR (plus de double build push + pull_request)
+# et à la demande depuis l'onglet Actions.
 on:
   pull_request:
-  push:
-    branches-ignore:
-      - main
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+# Un nouveau push sur la PR annule le build précédent devenu inutile.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -35,7 +40,7 @@ jobs:
       # Cache des social cards (plugin social) et des images compressées
       # (plugin optimize) pour éviter de tout régénérer à chaque run.
       - name: Cache MkDocs (.cache)
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache
           key: mkdocs-cache-${{ hashFiles('docs/**', 'mkdocs.yml') }}

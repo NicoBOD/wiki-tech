@@ -19,13 +19,13 @@ concurrency:
 
 jobs:
   linkcheck:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Vérifier les liens
         id: lychee
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           # On accepte 403, 429 et 999 : de nombreux sites (dont LinkedIn)
           # renvoient ces codes aux robots ou en cas de limite de débit sans
@@ -61,15 +61,29 @@ jobs:
             --exclude 'github\.com/[^/]+/[^/]+/pkgs/container/'
             --exclude 'aka\.ms/myrecoverykey'
             --exclude 'chiark\.greenend\.org\.uk/~sgtatham/putty/'
+            --exclude-path 'docs/_template.md'
             'docs/**/*.md'
             'README.md'
           # N'échoue pas le job : le résultat est remonté via une issue.
           fail: false
 
+      # Recherche l'issue « liens cassés » déjà ouverte : sans ce numéro,
+      # l'action suivante créerait une nouvelle issue à chaque exécution.
+      - name: Retrouver l'issue ouverte existante
+        id: issue
+        if: steps.lychee.outputs.exit_code != 0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          numero=$(gh issue list --repo "$GITHUB_REPOSITORY" --label "liens-cassés" --state open \
+            --json number --jq 'sort_by(.number) | last | .number // ""')
+          echo "number=$numero" >> "$GITHUB_OUTPUT"
+
       - name: Ouvrir / mettre à jour une issue si des liens sont cassés
         if: steps.lychee.outputs.exit_code != 0
-        uses: peter-evans/create-issue-from-file@v6
+        uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6.1.0
         with:
+          issue-number: ${{ steps.issue.outputs.number }}
           title: "🔗 Liens cassés détectés par lychee"
           content-filepath: ./lychee/out.md
           labels: maintenance, liens-cassés
