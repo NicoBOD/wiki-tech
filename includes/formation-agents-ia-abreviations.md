@@ -27,7 +27,7 @@
 *[sous-agent]: Second agent lancé par le premier pour une partie du travail ; il ne lui rend qu'un résumé.
 *[sous-agents]: Agents lancés par l'agent principal pour une partie du travail ; ils ne lui rendent qu'un résumé.
 *[bac à sable]: Environnement isolé, où une erreur ne touche pas vos vrais fichiers.
-*[injection de prompt]: Texte caché dans un mail, un fichier ou une page web, écrit pour que le modèle le prenne pour un ordre.
+*[injection de prompt]: Texte placé dans un mail, un fichier ou une page web, souvent caché, et écrit pour que le modèle le prenne pour un ordre.
 *[moindre privilège]: Principe de sécurité : ne donner que les droits nécessaires à la tâche.
 *[coffre-fort de secrets]: Logiciel qui range chiffrés les secrets des programmes et décide qui peut lire ou écrire chacun.
 *[coffres-forts de secrets]: Logiciels qui rangent chiffrés les secrets des programmes et décident qui peut les lire ou les écrire.

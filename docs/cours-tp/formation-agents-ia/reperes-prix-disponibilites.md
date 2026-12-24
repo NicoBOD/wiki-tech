@@ -25,7 +25,7 @@ status: publié
 # Repères du moment : prix, disponibilités, changements récents
 
 !!! warning "Cette page est la seule du cours qui se périme"
-    **Mise à jour : 17 décembre 2026.** Les prix, les formules, les pays de disponibilité et les noms des produits changent souvent. Vérifiez toujours sur les sites officiels, dont les liens sont en bas de page, avant de vous abonner ou d'installer quoi que ce soit.
+    **Mise à jour : 17 décembre 2026**, avec quelques lignes corrigées le 24 décembre 2026. Les prix, les formules, les pays de disponibilité et les noms des produits changent souvent. Vérifiez toujours sur les sites officiels, dont les liens sont en bas de page, avant de vous abonner ou d'installer quoi que ce soit.
 
 !!! abstract "Résumé"
     Les autres pages du cours expliquent des principes, qui changent peu. Celle-ci rassemble ce qui change : les **formules d'abonnement** et leurs prix, les **conditions d'accès** aux agents, les prix du **paiement à l'usage**, les produits **renommés ou arrêtés**, et quelques **dates** utiles. Les prix, les conditions d'accès, les dates et les changements de nom ont été relevés sur les pages officielles citées en bas de page, à la date ci-dessus. Quand une information ne vient que de la presse, c'est écrit sur la ligne.
@@ -64,11 +64,11 @@ status: publié
 | Gratuit | 0 € | Usage limité ; accès limité à Codex sur ordinateur |
 | Go | 8 € par mois | Des limites plus hautes ; cette formule peut afficher des publicités |
 | Plus | 23 € par mois | La formule standard : Codex sur ordinateur, sur le web et sur téléphone ; les Dots |
-| Pro | À partir de 103 € par mois | Trois niveaux d'usage au choix (Pro 100, Pro 200, Pro 500) |
+| Pro | À partir de 103 € par mois | Trois niveaux d'usage au choix, vendus 100 $, 200 $ ou 500 $ par mois aux États-Unis |
 | Business | 25 $ par utilisateur et par mois (20 $ avec un engagement annuel) | Pour les équipes |
 | Enterprise | Sur devis | Pour les grandes organisations |
 
-La page officielle affiche ces prix en euros et ne dit pas s'ils comprennent les taxes. Elle ne donne que le premier prix de la formule Pro : le montant des deux niveaux supérieurs se lit au moment de choisir. Le prix de la formule Business vient du centre d'aide d'OpenAI.
+La page officielle affiche ces prix en euros et ne dit pas s'ils comprennent les taxes. Elle ne donne que le premier prix de la formule Pro ; les trois montants en dollars viennent de la [documentation d'OpenAI](https://learn.chatgpt.com/docs/pricing). Le prix de la formule Business vient du centre d'aide d'OpenAI.
 
 ### Claude (Anthropic)
 
@@ -89,7 +89,7 @@ Anthropic affiche ses prix en dollars et précise qu'ils ne comprennent pas les 
 |---|---|---|
 | Gratuit | 0 € | Usage limité |
 | Google AI Plus | 4,99 € par mois | Des limites deux fois plus hautes que la formule gratuite |
-| Google AI Pro | 21,99 € par mois | La formule standard ; des limites plus hautes dans Antigravity ; de l'espace de stockage |
+| Google AI Pro | 21,99 € par mois | La formule standard : des limites quatre fois plus hautes que la formule gratuite ; des limites plus hautes dans Antigravity ; de l'espace de stockage |
 | Google AI Ultra | 99,99 € ou 219,99 € par mois | Deux niveaux, pour un usage intensif |
 
 ### Vibe (Mistral AI)
@@ -98,6 +98,7 @@ Anthropic affiche ses prix en dollars et précise qu'ils ne comprennent pas les 
 |---|---|---|
 | Gratuit | 0 € | Messages et sessions de code limités ; plus de 100 connecteurs |
 | Pro | 17,99 € TTC par mois (14,99 € HT) | La formule standard : plus de messages, le mode Code au quotidien |
+| Max | 74,99 $ HT par mois (prix lu en dollars) | Cinq fois l'usage de Pro, et un accès prioritaire aux heures de pointe |
 | Team | 29,99 € TTC par utilisateur et par mois (24,99 € HT) | Pour les équipes |
 | Enterprise | Sur devis | Pour les grandes organisations |
 
@@ -140,15 +141,16 @@ Prix de l'API d'Anthropic, par million de tokens, hors taxes :
 | Modèle | Tokens envoyés | Tokens produits |
 |---|---|---|
 | Claude Haiku 5.5 (le plus petit) | À partir de 0,10 $ | À partir de 0,50 $ |
-| Claude Sonnet 5.5 | 2 $ | 10 $ |
-| Claude Opus 5.5 | 4 $ | 20 $ |
+| Claude Sonnet 5.6 | 2 $ | 10 $ |
+| Claude Opus 5.6 | 4 $ | 20 $ |
 | Claude Fable 5.2 (le plus grand) | 8 $ | 40 $ |
 
-Ces quatre modèles ont une fenêtre de contexte d'un million de tokens. Entre le plus petit et le plus grand, le prix est multiplié par 80. Les prix des API d'OpenAI, de Google et de Mistral se lisent sur leurs pages officielles, citées plus bas.
+Ces quatre modèles ont une fenêtre de contexte d'un million de tokens. Le prix de Haiku 5.5 dépend de la longueur de la demande : au-delà de 100 000 tokens, il passe à 0,50 $ et 2,50 $. Pour une demande courte, le plus grand modèle coûte donc 80 fois plus cher que le plus petit ; pour une demande longue, 16 fois plus. Les prix des API d'OpenAI, de Google et de Mistral se lisent sur leurs pages officielles, citées plus bas.
 
 | Autre dépense | Ordre de grandeur |
 |---|---|
-| **Intermédiaire OpenRouter** | Les modèles sont au prix du fournisseur ; des frais de 5,5 % s'ajoutent à chaque achat de crédits par carte, avec un minimum de 0,80 $ |
+| **Crédit d'API compris dans un abonnement** | Claude Max (100 $ par mois), Ultra (200 $) et Team (20 $ par siège standard) ; ChatGPT Pro (100, 200 ou 500 $ selon le niveau) et Business (20 $ par siège standard). Il faut l'activer soi-même. Claude Pro et ChatGPT Plus n'y donnent pas droit. Chez Anthropic, le crédit non utilisé est perdu à la fin du mois |
+| **Intermédiaire OpenRouter** | Les modèles sont au prix du fournisseur ; des frais s'ajoutent à chaque achat de crédits : 5,5 % en formule Standard, 8 % en formule Business |
 | **Petit serveur loué (VPS)** | Quelques euros par mois. Exemple relevé : 4,57 € TTC par mois (3,81 € HT) pour la première offre de VPS d'OVHcloud |
 | **Logiciels pour un modèle local** | Ollama et LM Studio sont gratuits ; on paie le matériel et l'électricité |
 
@@ -175,7 +177,7 @@ Microsoft Agent Framework, dont la version 1.0 date du 3 avril 2026, prend la su
 | Produit | Ce qui s'est passé | À la place |
 |---|---|---|
 | **Roo Code** | Arrêté le 15 mai 2026, d'après son dépôt de code, qui est archivé | Kilo Code en est issu |
-| **Sora** (OpenAI, vidéo) | Arrêt annoncé le 24 mars 2026, d'après la presse | D'autres générateurs de vidéo, par exemple Veo, Runway ou Kling |
+| **Sora** (OpenAI, vidéo) | Arrêt annoncé le 24 mars 2026 ; application fermée le 26 avril 2026. La fermeture de l'API était prévue pour le 24 septembre 2026 | D'autres générateurs de vidéo, par exemple Veo, Runway ou Kling |
 | **ChatGPT Atlas** (navigateur d'OpenAI) | Retiré, selon le centre d'aide d'OpenAI ; le 9 août 2026 d'après la presse | D'après la presse, un navigateur intégré à l'application ChatGPT et une extension pour Chrome |
 | **« Mode agent » de ChatGPT** | N'est plus proposé, selon le centre d'aide d'OpenAI | L'onglet Work de ChatGPT, avec son navigateur dans le cloud |
 
@@ -209,6 +211,7 @@ Le **règlement européen sur l'IA** (règlement (UE) 2024/1689) s'applique par 
 | Entrée en vigueur | 1er août 2024 |
 | Usages interdits | 2 février 2025 |
 | Règles pour les modèles d'IA à usage général | 2 août 2025 |
+| Interdiction des systèmes qui créent des images intimes sans consentement ou des contenus d'abus sexuels sur des enfants | 2 décembre 2026 |
 | Obligations de transparence | 2 août 2026 ; jusqu'au 2 décembre 2026 pour le marquage des contenus générés par les systèmes déjà sur le marché |
 | Systèmes à haut risque | 2 décembre 2027 et 2 août 2028, dates repoussées par le règlement (UE) 2026/1744 |
 
@@ -244,7 +247,9 @@ Le **règlement européen sur l'IA** (règlement (UE) 2024/1689) s'applique par 
 - [Anthropic — Les modèles Claude](https://platform.claude.com/docs/en/about-claude/models/overview) — Prix par million de tokens (en anglais)
 - [Tarifs de l'API OpenAI](https://openai.com/api/pricing/) — Prix à l'usage d'OpenAI
 - [Tarifs de l'API Gemini](https://ai.google.dev/gemini-api/docs/pricing?hl=fr) — Prix à l'usage de Google
-- [OpenRouter — Questions fréquentes](https://openrouter.ai/docs/faq) — Frais sur les achats de crédits (en anglais)
+- [Anthropic — crédits d'API des abonnés](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers) — Formules concernées et montants (en anglais)
+- [OpenAI — crédits d'API des abonnés](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions) — Formules concernées et montants (en anglais)
+- [OpenRouter — Tarifs](https://openrouter.ai/pricing) — Frais sur les achats de crédits (en anglais)
 - [OVHcloud — VPS](https://www.ovhcloud.com/fr/vps/) — Prix des serveurs privés virtuels
 
 **Changements de nom et arrêts**

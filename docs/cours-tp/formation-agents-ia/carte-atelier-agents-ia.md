@@ -31,7 +31,7 @@ status: publié
 | Difficulté | Débutant — à lire après les autres pages du parcours |
 | Durée estimée | 25 min de lecture |
 | Module | Module 6, « Pour finir », du parcours [Formation agents IA](index.md) |
-| Dernière mise à jour | 2026-12-17 |
+| Dernière mise à jour | 2026-12-24 |
 
 <!-- NOTE DE RÉDACTION — TP à intégrer plus tard
 - Installer plusieurs harness sur le poste de travail (Claude Code, Codex, Antigravity, Kilo Code)
@@ -101,7 +101,7 @@ Le poste de travail, c'est votre ordinateur. On y installe un ou plusieurs **har
 
 Pourquoi en installer plusieurs ?
 
-- Chacun donne accès aux modèles d'un fabricant différent, et Kilo Code laisse choisir le modèle.
+- Claude Code, Codex et Antigravity donnent d'abord accès aux modèles de leur fabricant ; Kilo Code laisse choisir le modèle.
 - Quand l'un atteint la limite d'utilisation de votre abonnement, vous continuez avec un autre.
 - Vous pouvez faire relire par l'un le travail de l'autre : un second avis, donné par un autre modèle, peut repérer une erreur que le premier a laissée passer.
 - Vous dépendez moins d'un seul fournisseur.

@@ -33,7 +33,7 @@ status: publié
 | Difficulté | Débutant — aucun prérequis |
 | Durée estimée | 20 min de lecture |
 | Module | Module 1, « Comprendre l'IA », du parcours [Formation agents IA](index.md) |
-| Dernière mise à jour | 2026-12-17 |
+| Dernière mise à jour | 2026-12-24 |
 
 <!-- NOTE DE RÉDACTION — TP à intégrer plus tard
 - Comparer deux formulations d'un même prompt (vague / précise) et noter la différence de résultat
@@ -254,7 +254,7 @@ Message clé : Un contenu protégé le reste quand on le donne à une IA, un con
 
 Texte, image, musique : l'IA générative touche à des contenus que quelqu'un a créés. Trois points de prudence suffisent pour débuter. Ils ne remplacent pas un conseil juridique, surtout pour un usage commercial.
 
-**Ce que vous donnez à l'IA.** Un article, un livre, une photo ou une chanson restent protégés quand vous les collez dans une conversation. Faire résumer un article pour le comprendre est une chose. Republier ce résumé, la traduction d'un livre ou une photo retouchée en est une autre : les droits de l'auteur s'appliquent toujours.
+**Ce que vous donnez à l'IA.** Un article, un livre, une photo ou une chanson restent protégés quand vous les collez dans une conversation. Faire résumer un article pour le comprendre est une chose. Publier la traduction d'un livre, une photo retouchée ou un résumé qui reprend des phrases de l'article en est une autre : il faut en principe l'accord de l'auteur.
 
 **Ce que vous obtenez.** Un texte généré peut reprendre de près un texte existant. Une image peut imiter le style d'un artiste, un personnage ou un logo connus, surtout si vous l'avez demandé (« dans le style de… »). Savoir à qui appartient un contenu généré, et s'il est lui-même protégé, reste discuté et dépend des pays. Les conditions d'utilisation du service disent ce que vous pouvez en faire.
 
@@ -269,7 +269,7 @@ Texte, image, musique : l'IA générative touche à des contenus que quelqu'un a
 Accroches :
 - « Ce que vous écrivez à un chatbot ne reste pas sur votre ordinateur. »
 - « 5 choses à ne jamais coller dans ChatGPT. »
-- « Remplacez les noms par "Client A". Dix secondes, et le risque disparaît presque. »
+- « Remplacez les noms par "Client A". Dix secondes, et le risque baisse déjà. »
 Message clé : Avec un chatbot en ligne, tout ce que vous écrivez ou joignez part chez le fournisseur : pas de secrets, pas de données sensibles, pas de données d'autres personnes sans y être autorisé.
 -->
 
