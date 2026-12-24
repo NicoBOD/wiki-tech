@@ -35,7 +35,7 @@ status: publié
 | Difficulté | Débutant — aucun prérequis |
 | Durée estimée | 35 min de lecture |
 | Module | Module 2, « Les agents », du parcours [Formation agents IA](index.md) |
-| Dernière mise à jour | 2026-12-17 |
+| Dernière mise à jour | 2026-12-24 |
 
 <!-- NOTE DE RÉDACTION — TP à intégrer plus tard
 - Installer VS Code sur Windows puis l'extension Kilo Code, et lui confier une première tâche
@@ -95,7 +95,7 @@ La suite du cours s'appuie sur cette équation :
 | **Harness** | Le programme installé autour du modèle : « les mains » | Il **exécute** : il fait réellement l'action, puis renvoie le résultat au modèle | Claude Code, Codex, Antigravity, Kilo Code |
 | **Agent** | Les deux réunis | Il mène une tâche jusqu'au bout | Claude Code branché sur un modèle Claude |
 
-En pratique : **Claude** est un modèle, **Claude Code** est un harness, et Claude Code branché sur un modèle Claude forme un agent. Par raccourci, on dit souvent « l'agent Claude Code » : on désigne alors le harness et son modèle ensemble. Il en va de même pour Codex avec les modèles GPT d'OpenAI, et pour Antigravity avec les modèles Gemini de Google.
+En pratique : **Claude** est un modèle, **Claude Code** est un harness, et Claude Code branché sur un modèle Claude forme un agent. Par raccourci, on dit souvent « l'agent Claude Code » : on désigne alors le harness et son modèle ensemble. Il en va de même pour Codex avec les modèles GPT d'OpenAI, et pour Antigravity, d'abord avec les modèles Gemini de Google.
 
 Cette équation vaut pour toutes les familles d'agents : les agents proactifs et les équipes d'agents des pages suivantes ont eux aussi un harness.
 
@@ -277,7 +277,7 @@ Message clé : Antigravity est la plateforme de Google conçue pour faire travai
 | Caractéristique | Détail |
 |---|---|
 | **Entreprise** | Google |
-| **Modèles utilisés** | Gemini |
+| **Modèles utilisés** | Gemini ; des modèles Claude aussi, avec certaines formules payantes |
 | **Interfaces** | Application de bureau (Windows, macOS, Linux), éditeur de code (Antigravity IDE), ligne de commande (Antigravity CLI), extensions pour d'autres éditeurs de code |
 | **Compte nécessaire** | Un compte Google |
 
@@ -323,7 +323,7 @@ Message clé : Claude Code, Codex, Antigravity et Kilo Code sont quatre harness 
 | | Claude Code | Codex | Antigravity | Kilo Code |
 |---|---|---|---|---|
 | **Fabricant** | Anthropic | OpenAI | Google | Kilo (open source) |
-| **Modèles** | Claude | GPT | Gemini | Au choix, y compris sur votre ordinateur |
+| **Modèles** | Claude | GPT | Gemini, et des modèles Claude avec certaines formules payantes | Au choix, y compris sur votre ordinateur |
 | **Interfaces** | Terminal, éditeur de code, application, web | Terminal, éditeur de code, application, cloud | Application, éditeur de code, terminal | Éditeur de code, terminal |
 | **Compte nécessaire** | Abonnement Claude ou clé API | Compte ChatGPT ou clé API | Compte Google | Compte Kilo, clé API ou modèle local |
 | **Fichier d'instructions** | `CLAUDE.md` ; à défaut, `AGENTS.md` | `AGENTS.md` | `AGENTS.md` ou `GEMINI.md` | `AGENTS.md` |

@@ -30,7 +30,7 @@ status: publié
 | Difficulté | Débutant — aucun prérequis |
 | Durée estimée | Page de référence, à consulter au besoin |
 | Module | Module 6, « Pour finir », du parcours [Formation agents IA](index.md) |
-| Dernière mise à jour | 2026-12-17 |
+| Dernière mise à jour | 2026-12-24 |
 
 <!-- NOTE DE RÉDACTION — Vidéo
 Format série « Un mot d'IA par jour » : une vidéo de 20-30 s par terme du glossaire.
@@ -307,7 +307,7 @@ Identité
 :   Dans un coffre-fort de secrets, le compte d'une personne ou d'un programme, avec ses propres droits. Voir [Les secrets et les agents IA](secrets-agents-ia-openbao-infisical.md).
 
 Injection de prompt
-:   Texte caché dans un mail, un fichier ou une page web, écrit pour que le modèle le prenne pour un ordre. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
+:   Texte placé dans un mail, un fichier ou une page web, souvent caché, et écrit pour que le modèle le prenne pour un ordre. Voir [Sécurité et limites des agents IA](securite-limites-agents-ia.md).
 
 Instruction
 :   Pour une tâche planifiée : le texte, écrit en français, que l'agent reçoit à chaque réveil et qui dit quoi faire. Voir [Les agents proactifs](agents-ia-autonomes-proactifs-hermes-duet-dots.md).

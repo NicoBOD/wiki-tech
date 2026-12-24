@@ -34,7 +34,7 @@ status: publié
 | Difficulté | Débutant — aucun prérequis |
 | Durée estimée | 20 min de lecture |
 | Module | Module 3, « Le paysage : où, combien, qui », du parcours [Formation agents IA](index.md) |
-| Dernière mise à jour | 2026-12-17 |
+| Dernière mise à jour | 2026-12-24 |
 
 <!-- NOTE DE RÉDACTION — TP à intégrer plus tard
 - Créer un compte développeur chez un fournisseur de modèles et générer une clé API
@@ -139,7 +139,9 @@ Pour utiliser une API, il faut une **clé API** : une longue suite de caractère
     L'abonnement, c'est un forfait téléphonique. L'API, c'est le paiement à la minute : économique si vous appelez peu, coûteux si vous laissez la ligne ouverte toute la nuit.
 
 !!! warning "L'abonnement et l'API se paient séparément"
-    Chez la plupart des fournisseurs, ce sont deux facturations distinctes. L'abonnement à un chatbot ne donne pas de crédit pour l'API du même fournisseur, et un crédit d'API n'ouvre pas l'application du chatbot. Si vous branchez un logiciel sur un modèle avec une clé API (Hermes ou Kilo Code, par exemple), sa consommation s'ajoute donc au prix de votre abonnement.
+    Chez la plupart des fournisseurs, ce sont deux facturations distinctes : une formule standard ne paie pas l'usage de l'API, et un crédit d'API n'ouvre pas l'application du chatbot. Si vous branchez un logiciel sur un modèle avec une clé API (Hermes ou Kilo Code, par exemple), sa consommation s'ajoute donc au prix de votre abonnement.
+
+    Il y a une exception : certaines formules plus chères comprennent un crédit d'API chaque mois, qu'il faut activer soi-même. Voir [Repères du moment](reperes-prix-disponibilites.md).
 
 ### Comment se calcule la facture
 
@@ -330,7 +332,7 @@ Message clé : Gratuit pour découvrir, abonnement pour l'usage quotidien, paiem
 | **Gratuit** | Rien | Découvrir | Les limites de messages et de fonctions |
 | **Abonnement standard** | Un prix fixe par mois | La plupart des gens | Les limites d'usage par période |
 | **Abonnement intensif** | Un prix fixe, plusieurs fois plus élevé | Usage professionnel quotidien, agents | Ne le prendre que si la formule standard ne suffit plus |
-| **À l'usage (API)** | Les tokens consommés | Logiciels branchés sur un modèle, petites automatisations | Se paie à part de l'abonnement ; fixer une limite de dépense, protéger la clé |
+| **À l'usage (API)** | Les tokens consommés | Logiciels branchés sur un modèle, petites automatisations | Se paie le plus souvent à part de l'abonnement ; fixer une limite de dépense, protéger la clé |
 | **Local** | Le matériel et l'électricité | Confidentialité, indépendance | Il faut un ordinateur puissant |
 | **Serveur loué pour un agent** | Le loyer, plus l'usage du modèle | Un assistant permanent | Sécuriser le serveur, surveiller la consommation |
 

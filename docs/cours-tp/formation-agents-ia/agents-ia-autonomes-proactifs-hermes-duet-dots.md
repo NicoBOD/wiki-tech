@@ -34,7 +34,7 @@ status: publié
 | Difficulté | Débutant — aucun prérequis |
 | Durée estimée | 20 min de lecture |
 | Module | Module 2, « Les agents », du parcours [Formation agents IA](index.md) |
-| Dernière mise à jour | 2026-12-17 |
+| Dernière mise à jour | 2026-12-24 |
 
 <!-- NOTE DE RÉDACTION — TP à intégrer plus tard
 - Louer un petit VPS, s'y connecter en SSH et y installer Hermes Agent
@@ -303,7 +303,7 @@ C'est vous qui écrivez, dans les instructions du Dot, ce qu'il peut faire seul 
     - **Hermes Agent** et **OpenClaw** sont les deux références open source.
     - **Google** (l'agent de l'application Gemini) et **Meta** (Muse) proposent eux aussi des agents proactifs clés en main.
     - **Vibe (ex-Le Chat)**, de Mistral AI, a un mode « Work » qui enchaîne des tâches en plusieurs étapes dans vos applications (mails, agenda, documents) et sait les lancer à heure fixe.
-    - **Microsoft** propose aux entreprises clientes de Microsoft 365 un agent personnel construit sur OpenClaw, annoncé sous le nom de Scout.
+    - **Microsoft** propose aux entreprises clientes de Microsoft 365 un agent personnel construit sur OpenClaw : Autopilot (ex-Scout).
     - Une tâche qui se déroule de la même façon à chaque fois n'a pas besoin d'un agent : une automatisation à règles fixes suffit. La différence est expliquée dans [Les actions proactives des agents IA](actions-proactives-agents-ia.md).
 
 ## Clés en main ou à héberger soi-même : le comparatif

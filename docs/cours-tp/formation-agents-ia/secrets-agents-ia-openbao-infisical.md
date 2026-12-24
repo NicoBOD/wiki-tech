@@ -35,7 +35,7 @@ status: publié
 | Difficulté | Débutant — aucun prérequis |
 | Durée estimée | 20 min de lecture |
 | Module | Module 4, « Équiper un agent », du parcours [Formation agents IA](index.md) |
-| Dernière mise à jour | 2026-12-17 |
+| Dernière mise à jour | 2026-12-24 |
 
 <!-- NOTE DE RÉDACTION — TP à intégrer plus tard
 - Installer un gestionnaire de mots de passe pour ses propres comptes (KeePassXC ou Bitwarden)
@@ -295,11 +295,12 @@ En pratique : les deux appliquent le même principe, et le choix dépend surtout
 
 ### Agent Vault, l'intermédiaire d'Infisical, et ses réserves
 
-**Agent Vault** est l'intermédiaire que propose Infisical : l'agent envoie ses demandes sans clé, et Agent Vault ajoute la clé pour les services que vous avez autorisés. Son éditeur indique lui-même trois réserves :
+**Agent Vault** est l'intermédiaire que propose Infisical : l'agent envoie ses demandes sans clé, et Agent Vault ajoute la clé pour les services que vous avez autorisés. Son éditeur indique lui-même deux réserves :
 
-- il est encore **en préversion** : ses fonctions peuvent changer ;
-- **ce n'est pas un bac à sable** : il ne limite pas ce que l'agent peut faire par ailleurs sur la machine ;
+- il est encore **en préversion** : ses fonctions et son prix peuvent changer ;
 - il ne protège une clé **que si l'agent ne peut pas le contourner**.
+
+Il ne remplace pas non plus un bac à sable : il ajoute des clés aux demandes, il ne limite pas ce que l'agent fait par ailleurs sur la machine.
 
 Il est donc prévu pour des agents qui tournent dans un environnement que vous maîtrisez, un serveur par exemple, plutôt que directement sur votre ordinateur de travail.
 

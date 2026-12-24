@@ -34,7 +34,7 @@ status: publié
 | Difficulté | Débutant — aucun prérequis |
 | Durée estimée | 20 min de lecture |
 | Module | Module 6, « Pour finir », du parcours [Formation agents IA](index.md) |
-| Dernière mise à jour | 2026-12-17 |
+| Dernière mise à jour | 2026-12-24 |
 
 <!-- NOTE DE RÉDACTION — TP à intégrer plus tard
 - Régler l'autonomie d'un agent à la demande (Claude Code, Codex, Antigravity, Kilo Code) sur le cran 2 : « il prépare, vous validez »
@@ -220,7 +220,7 @@ Si vous êtes une entreprise, une association ou un indépendant, vos mails et v
 
 ### Le règlement européen sur l'IA
 
-L'Union européenne a adopté un **règlement sur l'intelligence artificielle** (en anglais, l'*AI Act*). Il classe les usages de l'IA selon leur niveau de risque : quelques usages sont interdits, les usages dits à haut risque (recrutement, crédit, éducation…) sont soumis à des exigences renforcées, et des obligations de **transparence** s'appliquent notamment aux chatbots et aux contenus générés. Une personne doit savoir qu'elle échange avec une IA, et un contenu généré ou truqué par une IA doit être signalé.
+L'Union européenne a adopté un **règlement sur l'intelligence artificielle** (en anglais, l'*AI Act*). Il classe les usages de l'IA selon leur niveau de risque : quelques usages sont interdits, les usages dits à haut risque (recrutement, crédit, éducation…) sont soumis à des exigences renforcées, et des obligations de **transparence** s'appliquent notamment aux chatbots et aux contenus générés. Une personne doit savoir qu'elle échange avec une IA, et certains contenus produits par une IA doivent être signalés, en particulier les images, les sons et les vidéos truqués qui passent pour vrais.
 
 Ses obligations s'appliquent **par étapes**, étalées sur plusieurs années. Elles pèsent sur les organisations qui fournissent l'IA et sur celles qui l'utilisent dans un cadre professionnel. Un particulier qui se sert d'une IA pour une activité strictement personnelle n'a pas d'obligation au titre de ce texte ; les logiciels qu'il utilise et leurs fournisseurs, eux, y restent soumis.
 

@@ -35,7 +35,7 @@ status: publié
 | Difficulté | Débutant — aucun prérequis |
 | Durée estimée | 20 min de lecture |
 | Module | Module 1, « Comprendre l'IA », du parcours [Formation agents IA](index.md) |
-| Dernière mise à jour | 2026-12-17 |
+| Dernière mise à jour | 2026-12-24 |
 
 <!-- NOTE DE RÉDACTION — TP à intégrer plus tard
 - Installer l'application Claude sur Windows et sur téléphone, créer un compte
@@ -75,10 +75,10 @@ Accroches :
 - « ChatGPT, Claude, Gemini, Vibe : qui est derrière chacun ? »
 - « Il existe un ChatGPT français. Vous le connaissez ? »
 - « 5 chatbots, 5 entreprises. Le récap en 40 secondes. »
-Message clé : chaque grand chatbot appartient à une entreprise différente, qui fabrique aussi le modèle qui le fait fonctionner.
+Message clé : chaque grand chatbot appartient à une entreprise différente, qui fabrique le plus souvent aussi le modèle qui le fait fonctionner.
 -->
 
-Chaque chatbot est fabriqué par une entreprise, qui développe aussi le modèle de langage qui tourne derrière :
+Chaque chatbot est proposé par une entreprise. Le plus souvent, elle développe aussi le modèle de langage qui tourne derrière ; Copilot fait exception, car il s'appuie en grande partie sur les modèles d'une autre entreprise :
 
 | Chatbot | Entreprise | Pays de l'entreprise | Famille de modèles |
 |---|---|---|---|
@@ -116,7 +116,7 @@ Les grands chatbots existent sous trois formes, toutes reliées au même compte 
 
 === "Sur l'ordinateur"
 
-    Des applications de bureau existent, pour la plupart d'entre eux, sur Windows et Mac. Elles s'ouvrent avec un raccourci clavier, peuvent regarder une fenêtre ou une capture d'écran, et évitent de chercher l'onglet parmi vingt autres.
+    Des applications de bureau existent, pour la plupart d'entre eux, sur Windows et Mac. Selon le service, elles s'ouvrent avec un raccourci clavier ou peuvent regarder une fenêtre que vous leur montrez. Et elles évitent de chercher l'onglet parmi vingt autres.
 
 Comme tout est rangé dans votre compte, une conversation commencée sur l'ordinateur se poursuit sur le téléphone.
 
@@ -161,7 +161,7 @@ C'est l'usage le plus courant. Un chatbot écrit vite, dans le ton que vous lui 
 
 !!! example "Exemples concrets"
     - Un **artisan** : « Rédige un devis clair pour la pose de 30 m² de carrelage, avec un ton professionnel et chaleureux. »
-    - Un **parent** : « Écris un mot pour l'école : mon fils sera absent jeudi pour un rendez-vous médical. »
+    - Un **parent** : « Écris un mot pour l'école : mon fils sera absent jeudi matin pour un rendez-vous. »
     - Une **gérante de boutique** : « Propose 5 publications Instagram pour annoncer les soldes, avec des émojis. »
     - Un **retraité** : « Reformule cette lettre de réclamation à mon fournisseur d'énergie pour qu'elle soit ferme mais polie. »
     - Une **étudiante** : « Traduis ce mail en anglais professionnel pour mon stage. »
@@ -444,7 +444,7 @@ Les mots en pointillés affichent leur définition au survol ; toutes les défin
 ??? success "Corrigé"
     1. Non. Le chatbot tourne dans le cloud de l'entreprise : sans connexion Internet, la question ne peut pas lui parvenir. (Seul un chatbot installé sur l'ordinateur, par exemple avec Ollama, fonctionnerait hors ligne.)
     2. Un chatbot utilise déjà des outils : la recherche web, la lecture des fichiers joints, les connecteurs. Quand il cherche sur le web, il enchaîne même plusieurs étapes (chercher, lire, chercher encore), ce qui forme une petite boucle. La différence avec un agent est une affaire de degré : nombre d'outils, longueur de la boucle, accès à vos fichiers.
-    3. Le chatbot va **expliquer** comment faire, mais il ne rangera rien lui-même : il n'a pas accès aux dossiers de l'ordinateur. Pour que le rangement soit fait, il faut un **agent à la demande**, qui agit sur les fichiers, comme Claude Code, Codex ou Antigravity.
+    3. Dans une conversation ordinaire, le chatbot va **expliquer** comment faire, mais il ne rangera rien lui-même : il n'a pas accès aux dossiers de l'ordinateur. Pour que le rangement soit fait, il faut un **agent à la demande**, qui agit sur les fichiers, comme Claude Code, Codex ou Antigravity.
     4. Un **projet** : elle y dépose son catalogue comme document de référence et y écrit ses instructions permanentes (« mes clients sont des particuliers, ton chaleureux, pas de jargon »). Chaque nouvelle conversation du projet part avec ces éléments.
     5. Il envoie des données de l'entreprise, et des données personnelles de clients, chez un fournisseur, par un compte que l'employeur ne maîtrise pas. Il devrait demander ce que l'entreprise autorise, utiliser le compte professionnel s'il en existe un, ou faire ce tri sans chatbot.
     6. Vous relisez dans le contrat les clauses qu'il a citées, pour vérifier qu'elles disent bien cela. Vous parcourez le reste : un résumé peut avoir oublié une clause. Pour les points qui vous engagent (durée, dépôt de garantie, charges, congé), vous faites confirmer par une personne compétente avant de signer.
