@@ -45,7 +45,16 @@ Sans VLAN, toutes les machines d'un switch sont dans le même domaine de diffusi
 | Un poste change de service | Tirer ou déplacer un câble | Une commande |
 | Un service sur plusieurs étages | Deux câbles entre les étages | Un seul câble, en trunk |
 
+![Un switch avec deux VLAN, à gauche, équivaut à deux switchs séparés, à droite](images/schema-vlan-deux-switchs.svg){ loading=lazy }
+/// caption
+Un seul boîtier, deux réseaux qui ne se voient pas
+///
+
 Un VLAN se reconnaît à son **numéro**, de 1 à 4094. Règle pratique : **un VLAN = un réseau IP**. Ici, le VLAN 10 utilise `192.168.10.0/24` et le VLAN 20 `192.168.20.0/24`.
+
+Quand deux switchs portent les mêmes VLAN, un seul câble suffit entre eux, à condition de ne pas mélanger les trames. Ce câble partagé s'appelle un **trunk**. Avant d'y envoyer une trame, le switch y ajoute une **étiquette** (*tag*) avec le numéro du VLAN. Le switch d'en face la lit, choisit les bons ports, puis la retire. La norme qui décrit cette étiquette est **802.1Q**, écrite `dot1Q` dans les commandes.
+
+Comparaison : deux services mettent leur courrier dans le même sac. Une pastille de couleur sur chaque lettre permet de refaire les deux piles à l'arrivée.
 
 ![Le port d'accès ne transporte pas d'étiquette, le trunk en ajoute une par VLAN](images/schema-trunk-8021q.svg){ loading=lazy }
 /// caption
@@ -120,6 +129,25 @@ show vlan brief
 
 Le résultat doit montrer les ports Fa0/1 à Fa0/10 en face de `COMPTA`, et Fa0/11 à Fa0/20 en face de `TECHNIQUE`. Fa0/21 à Fa0/24, Gi0/1 et Gi0/2 restent dans le VLAN 1.
 
+```text
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/21, Fa0/22, Fa0/23, Fa0/24
+                                                Gig0/1, Gig0/2
+10   COMPTA                           active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10
+20   TECHNIQUE                        active    Fa0/11, Fa0/12, Fa0/13, Fa0/14
+                                                Fa0/15, Fa0/16, Fa0/17, Fa0/18
+                                                Fa0/19, Fa0/20
+```
+
+| Commande | Rôle |
+|---|---|
+| `vlan 10`, puis `name COMPTA` | Crée le VLAN 10 et lui donne un nom |
+| `switchport mode access` | Réserve le port à un appareil terminal : il ne deviendra jamais un trunk |
+| `switchport access vlan 10` | Range le port dans le VLAN 10 |
+
 !!! tip "`interface range`"
     Cette commande configure plusieurs ports à la fois. Attention à l'espace de chaque côté du tiret : `0/1 - 10`.
 
@@ -179,7 +207,16 @@ Port        Vlans in spanning tree forwarding state and not pruned
 Gig0/1      1,10,20
 ```
 
-Attendre une trentaine de secondes, puis tester :
+Les quatre blocs se lisent dans l'ordre :
+
+1. le port est bien en trunk (`trunking`), avec son VLAN natif ;
+2. les VLAN **autorisés** sur ce câble ;
+3. ceux qui sont autorisés **et** créés sur ce switch ;
+4. ceux qui **passent vraiment** en ce moment.
+
+Par défaut, tous les VLAN sont autorisés. Packet Tracer l'écrit `1-1005` ; un vrai switch affiche `1-4094`.
+
+Juste après la commande, le quatrième bloc affiche `none` : le switch vérifie d'abord qu'il n'y a pas de boucle. Attendre une trentaine de secondes, relancer `show interfaces trunk`, puis tester :
 
 | Test | Résultat attendu |
 |---|---|
@@ -202,16 +239,16 @@ Vlan    Mac Address       Type        Ports
 Ce tableau est un extrait : une adresse de `SW2` lui-même apparaît aussi sur Gig0/1, dans plusieurs VLAN.
 
 !!! info "Les trunks qui se créent tout seuls : DTP"
-    En configurant seulement `SW1`, on constate que `SW2` passe aussi en trunk. C'est le protocole **DTP** : les switchs Cisco négocient. C'est pratique, mais dangereux : un pirate branché sur une prise peut négocier un trunk et accéder à **tous** les VLAN. La section suivante désactive cette négociation.
+    En configurant seulement `SW1`, on constate que `SW2` passe aussi en trunk. C'est le protocole **DTP** : les switchs Cisco négocient. C'est pratique, mais dangereux : un pirate branché sur une prise peut négocier un trunk et accéder à **tous** les VLAN. Deux réglages l'empêchent : `switchport mode access` sur les prises des postes, déjà fait pour Fa0/1 à Fa0/20, et `switchport nonegotiate` sur le trunk, fait dans la section suivante. Les ports encore libres (Fa0/21 à Fa0/24 et Gi0/2) restent ouverts à la négociation : la [partie 12](12-securiser-les-ports.md#4-fermer-les-prises-inutilisees) montre comment les fermer.
 
 ## 5. Sécuriser le trunk
 
 Quatre réglages, à faire sur **les deux** switchs :
 
-1. un **VLAN natif** dédié et inutilisé (999), au lieu du VLAN 1 ;
-2. une **liste** des VLAN autorisés ;
-3. la fin de la **négociation** DTP ;
-4. un VLAN d'**administration** (99) pour l'adresse IP des switchs.
+1. un **VLAN natif** dédié et inutilisé, 999 au lieu de 1 : `switchport trunk native vlan 999`. C'est le VLAN des trames qui circulent **sans** étiquette ;
+2. une **liste** des VLAN autorisés : `switchport trunk allowed vlan …` ;
+3. la fin de la **négociation** DTP : `switchport nonegotiate` ;
+4. un VLAN d'**administration**, 99, qui porte l'adresse IP du switch : `interface vlan 99`. Il remplace `Vlan1`, utilisé dans la [partie 5](05-configurer-un-switch.md).
 
 === "SW1"
 

@@ -48,6 +48,8 @@ Pour être joint, un appareil a besoin d'adresses. Il en utilise deux, et la dif
 | Portée | Utile **seulement sur le réseau local** | Utile **d'un réseau à l'autre** |
 | Qui s'en sert ? | Le **switch** | Le **routeur** |
 
+Un **bit** est la plus petite information possible : 0 ou 1. L'écriture **hexadécimale** compte avec seize signes, de `0` à `9` puis de `A` à `F`. C'est pourquoi une adresse MAC contient des lettres.
+
 !!! info "Une adresse MAC peut-elle changer ?"
     Elle est attribuée à la fabrication, mais le système d'exploitation peut en **présenter une autre**. Les téléphones le font d'ailleurs souvent sur le Wi-Fi, pour protéger la vie privée. Une adresse MAC n'est donc **pas une preuve d'identité** : il faudra s'en souvenir dans la partie sur la [sécurité des ports](12-securiser-les-ports.md).
 
@@ -57,6 +59,8 @@ Pour être joint, un appareil a besoin d'adresses. Il en utilise deux, et la dif
 ## 2. Le modèle OSI, pour savoir qui fait quoi
 
 Le **modèle OSI** découpe la communication en sept couches. Chaque couche a une seule mission et s'appuie sur celle du dessous. Il ne sert pas à configurer un équipement : il sert à **situer un problème** et à parler le même langage entre techniciens.
+
+Deux mots de vocabulaire. Un **protocole** est un ensemble de règles communes pour dialoguer : IP, TCP, ARP… « Couche 2 », « niveau 2 » et « L2 » (*layer 2*) veulent dire la même chose.
 
 ![Les sept couches du modèle OSI, avec le hub en couche 1, le switch en couche 2 et le routeur en couche 3](images/schema-modele-osi.svg){ loading=lazy }
 /// caption
@@ -81,12 +85,20 @@ Quand un programme envoie des données, chaque couche ajoute **sa propre envelop
 Le nom du message change à chaque couche : segment, puis paquet, puis trame
 ///
 
+Le **FCS**, à la fin de la trame, est une somme de contrôle : si elle est fausse à l'arrivée, la trame est abîmée et jetée.
+
 | Couche | Nom du message | Adresses écrites sur l'enveloppe |
 |---|---|---|
 | 4 | **Segment** (TCP) ou datagramme (UDP) | Port source, port destination |
 | 3 | **Paquet** | IP source, IP destination |
 | 2 | **Trame** | MAC source, MAC destination |
 | 1 | Bits | Aucune : c'est un signal |
+
+!!! warning "Le mot « port » a deux sens"
+    - **Port physique** : la prise où l'on branche le câble, comme `Fa0/1`. C'est celui du switch.
+    - **Numéro de port** (couche 4) : un nombre qui désigne un **programme** dans la machine. L'adresse IP mène à l'immeuble, le numéro de port indique l'appartement. Un site web répond sur le port 80 (HTTP) ou 443 (HTTPS), SSH sur le port 22.
+
+    **TCP** vérifie que tout est arrivé et renvoie ce qui manque (web, SSH). **UDP** envoie sans vérifier, ce qui est plus léger (voix, DHCP).
 
 Un **switch** lit l'enveloppe extérieure (la trame) et ne l'ouvre pas. Un **routeur** ouvre la trame, lit le paquet, puis le remet dans une **nouvelle trame**. C'est la vraie différence entre les deux.
 
@@ -105,6 +117,8 @@ Le hub n'est plus installé aujourd'hui. On l'étudie parce qu'il montre, par co
 ## 4. Le switch : il livre au bon port
 
 Le **switch** (commutateur) ressemble à un hub, mais il **réfléchit**. Il tient une **table d'adresses MAC**, aussi appelée table CAM, qui répond à une seule question : *derrière quel port se trouve cette adresse MAC ?*
+
+Chaque port a un nom. `Fa0/1` se lit *FastEthernet* 0/1 (100 Mbit/s) et `Gi0/1` *GigabitEthernet* 0/1 (1 Gbit/s). Le dernier nombre est le numéro de la prise ; le `0` désigne le bloc de ports. Certains affichages écrivent `Gig0/1` : c'est le même port.
 
 Il la remplit **tout seul**, avec deux règles :
 
@@ -148,7 +162,7 @@ Un switch **non administrable** fonctionne dès qu'on le branche, mais ne se rè
 
 ## 5. Le routeur : il relie des réseaux
 
-Un **routeur** possède plusieurs interfaces, et **chacune est dans un réseau différent**. Quand un paquet arrive, il lit l'adresse IP de destination et consulte sa **table de routage** : *pour atteindre ce réseau, par quelle sortie passer ?*
+Un **routeur** possède plusieurs **interfaces** : ce sont ses prises réseau, avec chacune sa propre adresse IP. **Chacune est dans un réseau différent**. Quand un paquet arrive, il lit l'adresse IP de destination et consulte sa **table de routage** : *pour atteindre ce réseau, par quelle sortie passer ?*
 
 S'il connaît le réseau, il envoie le paquet par la bonne interface. S'il ne le connaît pas et n'a pas de route par défaut, il **jette** le paquet et prévient l'expéditeur.
 
@@ -245,6 +259,15 @@ La [partie 10](10-switch-niveau-3-relais-dhcp.md) en configure un.
 Les trois rôles, côte à côte
 ///
 
+### La partie en une carte
+
+Refermer la page et redire à voix haute chaque branche, puis vérifier ici.
+
+![Carte mentale : hub, switch, routeur, switch de niveau 3, adresse MAC, adresse IP](images/carte-roles.svg){ loading=lazy }
+/// caption
+Carte mentale de la partie
+///
+
 ## 10. S'entraîner
 
 ### Exercice 1 : quel équipement ?
@@ -320,3 +343,4 @@ Partie suivante : [2. Comprendre l'adresse IP et le masque](02-adresse-ip-et-mas
 *[NAT]: Network Address Translation : traduction d'adresses
 *[DHCP]: Dynamic Host Configuration Protocol : distribution automatique d'adresses IP
 *[ONT]: Optical Network Terminal : boîtier qui termine la fibre chez le client
+*[VPN]: Virtual Private Network : liaison chiffrée entre deux sites ou vers un poste

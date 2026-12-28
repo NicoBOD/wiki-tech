@@ -218,6 +218,13 @@ Le port de confiance est celui **qui mène au vrai serveur**. Il n'est donc pas 
     end
     ```
 
+| Commande | Rôle |
+|---|---|
+| `ip dhcp snooping trust` | Ce port mène au vrai serveur : ses réponses sont acceptées |
+| `ip dhcp snooping` | Active la protection sur le switch |
+| `ip dhcp snooping vlan 10,20` | Choisit les VLAN surveillés |
+| `no ip dhcp snooping information option` | Empêche le switch d'ajouter une note (l'« option 82 ») dans les demandes. Un routeur Cisco serveur DHCP refuse par défaut les demandes ainsi modifiées |
+
 Contrôler :
 
 - 🖥️ sur `PC1` et `PC4`, `ipconfig /renew` donne toujours une adresse ;
@@ -228,7 +235,7 @@ Contrôler :
 
 ## 6. Filtrer entre les VLAN avec une ACL
 
-Le routage inter-VLAN laisse tout passer. Règle voulue : **le service technique (VLAN 20) ne doit pas atteindre le réseau d'administration (VLAN 99)**. Le reste ne change pas.
+Le routage inter-VLAN laisse tout passer. Règle voulue : **le service technique (VLAN 20) ne doit pas atteindre le réseau d'administration (VLAN 99)**. Les échanges avec le VLAN 10 ne changent pas.
 
 Ouvrir [`09-inter-vlan-corrige.pkt`](fichiers/09-inter-vlan-corrige.pkt).
 
@@ -254,9 +261,15 @@ ip access-group PROTEGE-ADMIN in
 end
 ```
 
+![Le paquet est comparé à chaque ligne, de haut en bas ; la première qui correspond décide](images/schema-lecture-acl.svg){ loading=lazy }
+/// caption
+La lecture d'une ACL, ligne par ligne
+///
+
 | Élément | Lecture |
 |---|---|
 | `deny ip SOURCE DESTINATION` | Interdire tout, de ce réseau vers cet autre |
+| `192.168.20.0 0.0.0.255` | Tout le réseau `192.168.20.0/24`. `0.0.0.255` est un **masque générique**, un masque à l'envers : `0` = ce nombre doit être identique, `255` = peu importe |
 | `permit ip any any` | Autoriser le reste. **Sans cette ligne, le VLAN 20 n'aurait plus accès à rien** |
 | `in` | Contrôler les paquets qui **entrent** dans le routeur par cette sous-interface |
 
@@ -267,6 +280,8 @@ end
 | 🖥️ `PC2` → `192.168.99.2` | ❌ `Reply from 192.168.20.254: Destination host unreachable.` |
 | 🖥️ `PC2` → `PC1` (`192.168.10.11`) | ✅ |
 | 🖥️ `PC1` → `192.168.99.2` | ✅ La règle ne vise que le VLAN 20 |
+
+Ici, `Destination host unreachable` ne veut **pas** dire « pas de route ». `R1` connaît le VLAN 99, mais l'ACL lui interdit de transmettre. Devant ce message, vérifier donc la route, **puis** les ACL du routeur qui répond.
 
 🌐 `show access-lists` compte les paquets de chaque ligne :
 
@@ -279,7 +294,26 @@ Extended IP access list PROTEGE-ADMIN
 
 C'est la meilleure façon de savoir quelle règle agit.
 
+!!! warning "Cette ACL ferme les deux sens"
+    Elle ne garde pas la mémoire des échanges. Si `SW1` (VLAN 99) appelle `PC2` (VLAN 20), la demande passe, mais la **réponse** de `PC2` part du VLAN 20 vers le VLAN 99 : elle correspond à la ligne `deny` et elle est jetée. Le ping de `SW1` vers `192.168.20.12` échoue donc aussi. Un vrai pare-feu, lui, se souvient de la demande et laisse revenir la réponse.
+
 Maquette : [`12-acl-corrige.pkt`](fichiers/12-acl-corrige.pkt).
+
+### 6.4 Viser un seul service
+
+Une ACL étendue peut aussi regarder le **numéro de port** ([partie 1](01-comprendre-les-roles.md)) :
+
+```text
+deny tcp 192.168.20.0 0.0.0.255 host 192.168.99.2 eq 23
+```
+
+| Morceau | Lecture |
+|---|---|
+| `tcp` | Seulement le trafic TCP ; `ip` voudrait dire « tout » |
+| `host 192.168.99.2` | Une seule machine, sans masque |
+| `eq 23` | Dont le port de destination est égal (*equal*) à 23 |
+
+En clair : « interdire au VLAN 20 d'ouvrir une session Telnet sur `SW1` ». Ports utiles : 22 (SSH), 23 (Telnet), 80 (HTTP), 443 (HTTPS).
 
 !!! tip "Où placer une ACL ?"
     Une ACL **étendue** (source **et** destination) se place au plus près de la **source** : on arrête le trafic interdit avant qu'il ne traverse le réseau. Une ACL **standard** (source seulement) se place au plus près de la **destination**, sinon elle bloque trop de choses.
@@ -296,6 +330,8 @@ Un téléphone IP est branché sur Fa0/2, et le PC derrière le téléphone. Que
 ### Exercice 2 : remplacement d'un PC
 
 `PC2` est en panne et remplacé par un neuf. Le port se coupe. Donner la procédure propre.
+
+Indice : `mac-address sticky` a écrit l'ancienne adresse quelque part.
 
 ??? success "Réponse"
     Il faut effacer l'ancienne adresse apprise, puis rallumer le port :

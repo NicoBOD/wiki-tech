@@ -57,6 +57,19 @@ S'arrêter au premier test qui échoue : la panne est là
 | Tous les VLAN entre eux | L'interface du routeur, le trunk vers lui |
 | Une seule destination | Les routes, dans les deux sens, ou la destination elle-même |
 
+### Un diagnostic complet, pour exemple
+
+Plainte : « `PC3` n'accède plus au serveur `172.16.0.20`. »
+
+| Test depuis `PC3` | Résultat | Ce que l'on en déduit |
+|---|---|---|
+| `ping 192.168.10.11` (voisin) | Réponse | Câble, port, VLAN et trunk entre switchs : bons |
+| `ping 192.168.10.254` (passerelle) | Réponse | Lien vers `R1` et sous-interface : bons |
+| `ping 192.168.20.12` (autre VLAN) | Réponse | Passerelle de `PC3` et routage de `R1` : bons |
+| `ping 172.16.0.20` (serveur) | `Reply from 192.168.10.254: Destination host unreachable` | C'est `R1` qui répond : **il** n'a pas de route |
+
+Quatre tests ont suffi pour désigner un seul équipement. `show ip route` sur `R1` confirme qu'il manque `172.16.0.0/24`. Correction : `ip route 172.16.0.0 255.255.255.0 10.0.12.2`, puis refaire **les quatre** tests.
+
 ### Les commandes d'enquête
 
 | Équipement | Commandes |
@@ -67,6 +80,15 @@ S'arrêter au premier test qui échoue : la panne est là
 
 !!! warning "Règle du jeu"
     Ne pas ouvrir la fenêtre graphique **Config** des équipements, et ne pas comparer avec la maquette saine avant d'avoir cherché. Dans la vraie vie, il n'y a pas de maquette saine.
+
+### La partie en une carte
+
+À garder sous les yeux pendant toute la partie.
+
+![Carte mentale du dépannage : cerner, câble, VLAN, adresse, route, corriger](images/carte-depannage.svg){ loading=lazy }
+/// caption
+Carte mentale de la partie
+///
 
 ## 2. Le réseau en bon état
 

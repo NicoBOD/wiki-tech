@@ -77,6 +77,8 @@ Tous les TP se déroulent dans un **laboratoire virtuel** : les captures d'écra
 
     [:octicons-arrow-right-24: Commencer le parcours](switch-routeur/index.md)
 
+    [:material-file-pdf-box: Télécharger le cours en PDF (151 pages)](switch-routeur/fichiers/switch-routeur.pdf){ download="switch-routeur.pdf" }
+
 - :material-test-tube:{ .lg .middle } __Les tests en informatique__
 
     ---

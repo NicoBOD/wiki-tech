@@ -48,6 +48,16 @@ Un masque à 255 garde la partie réseau, un masque à 0 laisse la place aux mac
 
 Le masque `255.255.255.0` s'écrit aussi **`/24`**, car il contient 24 bits à 1 en partant de la gauche. Les deux écritures disent la même chose.
 
+Un **bit** vaut 0 ou 1. Chaque `255` du masque représente 8 bits à 1. Il suffit donc de les compter :
+
+| Écriture | Masque | Partie réseau | Partie machine |
+|---|---|---|---|
+| `/8` | `255.0.0.0` | Le premier nombre | Les trois autres |
+| `/16` | `255.255.0.0` | Les deux premiers | Les deux derniers |
+| `/24` | `255.255.255.0` | Les trois premiers | Le dernier |
+
+« Appliquer le masque » veut dire : garder les nombres placés en face d'un `255`, et remplacer par 0 ceux placés en face d'un `0`.
+
 ## 2. Les quatre adresses à trouver dans un réseau
 
 Pour le réseau `192.168.10.0/24` :
@@ -76,6 +86,11 @@ La règle : **on applique le masque aux deux adresses. Si les parties réseau so
 | `172.16.5.1` | `172.16.9.1` | `/24` | `172.16.5` | `172.16.9` | **Non** |
 
 Les deux dernières lignes montrent les mêmes adresses avec deux masques différents : **c'est le masque qui décide**, pas la ressemblance entre les adresses.
+
+![Même partie réseau : la trame va directement au voisin. Sinon : elle va à la passerelle.](images/schema-voisin-ou-passerelle.svg){ loading=lazy }
+/// caption
+La question que se pose un PC avant chaque envoi
+///
 
 !!! success "C'est exactement ce que fait un PC"
     Avant chaque envoi, le PC applique **son** masque à l'adresse de destination :
@@ -107,6 +122,8 @@ Dans un masque, les 1 sont **toujours à gauche** et les 0 à droite. Il n'y a d
 | `/29` | `248` | `11111000` | 8 | 6 |
 | `/30` | `252` | `11111100` | 4 | 2 |
 
+Chaque bit ajouté au masque coupe le réseau en deux. Dans l'autre sens, un `/23` (`255.255.254.0`) réunit **deux** `/24` voisins : 512 adresses, 510 machines. Exemple : `10.10.20.0/23` va de `10.10.20.0` à `10.10.21.255`.
+
 ### 4.1 La méthode du « nombre magique »
 
 Elle évite presque tout le binaire. Exemple avec `192.168.1.77/26` :
@@ -117,6 +134,13 @@ Elle évite presque tout le binaire. Exemple avec `192.168.1.77/26` :
 4. Placer 77 : il est entre 64 et 128. Le réseau est donc **`192.168.1.64/26`**.
 5. La diffusion est juste avant le bloc suivant : 128 − 1 = **`192.168.1.127`**.
 6. Les machines vont de **`.65`** à **`.126`**, soit 62 adresses.
+
+Le même calcul, vu en entier, sur le réseau `192.168.10.0/24` coupé en blocs de 64 :
+
+![Un réseau /24 coupé en quatre réseaux /26 : .0, .64, .128 et .192](images/schema-decoupage-26.svg){ loading=lazy }
+/// caption
+Un /24 contient quatre /26 : chacun a son adresse de réseau et sa diffusion
+///
 
 !!! tip "Pourquoi un /30 entre deux routeurs ?"
     Une liaison entre deux routeurs n'a besoin que de **deux** adresses. Un `/30` en offre exactement deux : aucune adresse n'est gaspillée, et personne d'autre ne peut s'ajouter sur ce lien. C'est ce qu'utilise la [partie 7](07-routes-statiques.md).
@@ -131,12 +155,22 @@ Elle évite presque tout le binaire. Exemple avec `192.168.1.77/26` :
 | `127.0.0.0/8` | **Bouclage** : la machine se parle à elle-même (`127.0.0.1`) |
 | `169.254.0.0/16` | **APIPA** : adresse que le PC s'invente quand aucun serveur DHCP ne répond |
 | `255.255.255.255` | Diffusion sur le réseau local |
-| `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24` | Réservées à la **documentation** ; utilisées dans la partie sur le NAT |
+| `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24` | Réservées à la **documentation** ; les deux dernières servent dans la partie sur le NAT |
+| `198.18.0.0/15` | Réservée aux **tests** de matériel réseau ; sert aussi dans la partie sur le NAT |
 
 Une adresse **privée** est libre d'usage dans n'importe quelle entreprise ou maison, mais elle ne circule **pas** sur Internet. Pour sortir, il faut la traduire : c'est le [NAT](13-sortir-vers-internet-nat.md).
 
 !!! info "Et les classes A, B et C ?"
     À l'origine, le masque se déduisait du premier nombre : classe A (1 à 126) en `/8`, classe B (128 à 191) en `/16`, classe C (192 à 223) en `/24`. Ce système gaspillait énormément d'adresses. Il est remplacé depuis 1993 par la notation `/nn`, appelée **CIDR**. On rencontre encore ces mots, mais **on se fie toujours au masque écrit**, jamais à la classe.
+
+### La partie en une carte
+
+Refermer la page et redire à voix haute chaque branche, puis vérifier ici.
+
+![Carte mentale : adresse, masque, quatre adresses à trouver, voisins, adresses privées](images/carte-adresse-ip.svg){ loading=lazy }
+/// caption
+Carte mentale de la partie
+///
 
 ## 6. Exercices
 
@@ -210,7 +244,7 @@ Quel est le **plus petit** réseau (donc le plus grand `/nn`) qui convient ? Ne 
     2. 51 → **`/26`** (62 adresses).
     3. 26 → **`/27`** (30 adresses).
     4. 15 → **`/27`** aussi : un `/28` n'offre que 14 adresses, il en manque une pour le routeur. C'est le piège classique.
-    5. 2 → **`/30`**.
+    5. 2 → **`/30`**. Entre deux routeurs, un `/31` est aussi permis par une règle spéciale (RFC 3021), mais le `/30` reste le choix classique.
 
 ### Exercice 5 : chercher l'erreur
 
@@ -250,6 +284,8 @@ L'entreprise reçoit `192.168.50.0/24`. Elle veut **quatre réseaux de même tai
 
 Avec `192.168.60.0/24`, créer quatre réseaux de tailles différentes : 100 machines, 50 machines, 20 machines, et une liaison entre deux routeurs. Commencer par **le plus grand**.
 
+Pour chaque besoin : choisir dans le tableau de la section 4 le plus petit bloc qui suffit, le placer **juste après** le bloc précédent, puis recommencer.
+
 ??? success "Réponse"
     | Besoin | Réseau | Plage utilisable | Diffusion |
     |---|---|---|---|
@@ -272,7 +308,7 @@ Avec `192.168.60.0/24`, créer quatre réseaux de tailles différentes : 100 mac
     1. À séparer la partie réseau de la partie machine, donc à savoir qui est voisin de qui.
     2. Deux adresses sont réservées : la première désigne le réseau, la dernière est l'adresse de diffusion.
     3. Le PC attendait une adresse d'un serveur DHCP et **n'a rien reçu**. Il faut chercher du côté du câble, du VLAN ou du serveur DHCP.
-    4. Il ne peut pas la joindre directement, donc il ne sort jamais de son réseau.
+    4. En principe, il ne peut pas la joindre, donc il ne sort pas de son réseau. Certains systèmes, et Packet Tracer dans certains cas, tolèrent l'erreur et cherchent quand même la passerelle avec ARP. Ne jamais compter dessus : la passerelle doit être dans le réseau du PC.
     5. Non. Le premier croit le second voisin. Le second, avec son `/25`, se croit dans `192.168.1.128/25` et considère `.10` comme étranger : il répondra par sa passerelle, ou pas du tout. Des masques différents dans un même réseau sont une erreur.
 
 ---

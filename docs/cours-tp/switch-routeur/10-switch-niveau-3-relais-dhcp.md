@@ -153,6 +153,9 @@ end
 
 Les passerelles existent, mais `MLS1` se comporte encore comme un simple switch.
 
+!!! info "Pas de `no shutdown`, pas de `exit` ?"
+    Seule `Vlan1` est éteinte au départ. Les autres SVI s'allument seules, dès que leur VLAN existe et qu'un port actif le transporte. Et taper `interface vlan 20` depuis l'interface précédente suffit : `exit` n'est pas obligatoire entre deux interfaces.
+
 ## 5. Activer le routage
 
 🔀 Une seule ligne :
@@ -276,6 +279,11 @@ La demande DHCP est une **diffusion**. Elle atteint `MLS1`, qui, comme tout équ
 
 `MLS1` peut recevoir la demande et la **transmettre directement** au serveur. La commande se place sur l'interface **du VLAN des clients** :
 
+![MLS1 reçoit la diffusion du PC et l'envoie directement au serveur DHCP d'un autre VLAN](images/schema-relais-dhcp.svg){ loading=lazy }
+/// caption
+Le relais transforme une diffusion en message adressé au serveur
+///
+
 🔀 Sur `MLS1` :
 
 ```text
@@ -376,6 +384,15 @@ Que se passe-t-il si `MLS1` tombe en panne ? Que ferait une entreprise pour s'en
 
 ??? success "Réponse"
     Tout s'arrête entre les VLAN, et même entre les deux switchs d'accès. On installe **deux** switchs de niveau 3, qui partagent une passerelle virtuelle grâce à un protocole comme **HSRP** (Cisco) ou **VRRP** (standard). Avec deux chemins entre les switchs, il faut aussi se protéger des boucles : c'est l'objet de la [partie suivante](11-boucles-spanning-tree.md).
+
+### La partie en une carte
+
+Cette carte rassemble les parties 8, 9 et 10. Redire chaque branche à voix haute, puis vérifier ici.
+
+![Carte mentale des VLAN : pourquoi, port d'accès, trunk, routage, DHCP, vérification](images/carte-vlan.svg){ loading=lazy }
+/// caption
+Carte mentale de la partie
+///
 
 ## 9. Questions de révision
 

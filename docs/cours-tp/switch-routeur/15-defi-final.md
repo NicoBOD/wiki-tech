@@ -47,6 +47,8 @@ Le réseau à construire
 
 Maquette de départ, câblée et vierge : [`15-defi-depart.pkt`](fichiers/15-defi-depart.pkt).
 
+Rien n'est réglé, **ni les équipements, ni les machines** : `SRV1` et `PC4` attendent leur adresse, leur masque et leur passerelle ; `PC1`, `PC2` et `PC3` sont à passer en DHCP.
+
 ### 1.1 Les réseaux
 
 | Réseau | VLAN | Nom | Adresse | Passerelle | Attribution |

@@ -124,7 +124,7 @@ Trois résultats, trois situations :
 | `192.168.20.11` | `Destination host unreachable` | `R1` **ne connaît pas** ce réseau et le dit |
 
 !!! success "Lire les deux messages d'échec : le meilleur réflexe du parcours"
-    - **`Destination host unreachable`** : un routeur a répondu qu'il **n'a pas de route**. Son adresse est écrite devant : c'est **lui** qu'il faut corriger.
+    - **`Destination host unreachable`** : l'équipement dont l'adresse est écrite devant ne peut pas transmettre le message. Si c'est un routeur, il lui manque une **route** ; plus rarement, une règle de filtrage bloque le passage ([partie 12](12-securiser-les-ports.md)). C'est **lui** qu'il faut examiner. Sur un vrai PC Windows, l'adresse affichée peut être celle du PC lui-même : il n'a pas trouvé son voisin ou sa passerelle avec ARP.
     - **`Request timed out`** : silence. Le message s'est perdu à l'aller **ou au retour**. Penser d'abord à la **route de retour**.
 
 ## 4. Relier le siège et l'agence
@@ -159,6 +159,11 @@ Le message a changé ! `R1` sait maintenant où aller. Mais…
 ### 4.2 Le retour
 
 `PC2` reçoit la demande et répond à `192.168.10.11`. Il confie sa réponse à `R2`, qui ne connaît pas `192.168.10.0` : il la jette.
+
+![L'aller arrive jusqu'à PC2, le retour est jeté par R2, qui ne connaît pas le réseau du siège](images/schema-aller-retour.svg){ loading=lazy }
+/// caption
+L'aller réussit, le retour se perd : le ping échoue quand même
+///
 
 🌐 Sur `R2` :
 
@@ -280,6 +285,17 @@ Quand plusieurs routes conviennent, le routeur applique ces règles **dans l'ord
 2. à précision égale, **la plus petite distance administrative** ;
 3. à distance égale, **la plus petite métrique**.
 
+**Exemple.** Un paquet part vers `192.168.30.11`. Le routeur connaît quatre routes :
+
+| Route | Convient ? | Pourquoi |
+|---|:---:|---|
+| `0.0.0.0/0` par A | ✅ | Convient à tout |
+| `192.168.0.0/16` par B | ✅ | L'adresse commence par `192.168` |
+| `192.168.30.0/24` par C | ✅ | L'adresse commence par `192.168.30` |
+| `192.168.20.0/24` par D | ❌ | Autre réseau |
+
+Trois routes conviennent. La plus précise est `/24` : le paquet part par **C**. La distance n'est même pas regardée ; elle départage seulement deux routes vers le **même** réseau, avec le **même** masque.
+
 | Origine de la route | Distance |
 |---|---|
 | Réseau branché directement | 0 |
@@ -370,7 +386,7 @@ show ip route static
 S    192.168.30.0/24 [5/0] via 10.0.13.2
 ```
 
-La route de secours a pris la place, seule. 🖥️ `PC1` joint toujours `PC3`, avec `TTL=126` : un routeur de moins.
+La route de secours a pris la place, seule. 🖥️ `PC1` joint toujours `PC3`. La preuve est dans `tracert 192.168.30.11` : le deuxième saut est maintenant `10.0.13.2`, et il y a un routeur de moins. Le `TTL=126` du ping, lui, était déjà là avant la panne : il compte les routeurs traversés par la **réponse**, et `R3` répondait déjà par le lien direct.
 
 🌐 Rallumer le lien : `interface gigabitEthernet 0/1`, puis `no shutdown`. La route `[1/0]` revient d'elle-même.
 
@@ -400,7 +416,7 @@ Un quatrième site, `192.168.40.0/24`, est branché sur un routeur `R4`, relié 
 Réaliser l'exercice 1 dans Packet Tracer. Les trois interfaces de `R3` sont prises si le lien de secours est actif : que faire ?
 
 ??? success "Réponse"
-    Le plus simple est de repartir de `07-routes-corrige.pkt` : Gi0/2 de `R3` y est libre, après avoir retiré le câble du lien de secours. Sur un vrai routeur, on ajouterait une carte d'extension. Configurer Gi0/2 de `R3` en `10.0.34.1/30`, puis `R4`. Contrôle : `tracert 192.168.40.11` depuis `PC1` montre quatre routeurs.
+    Le plus simple est de repartir de `07-routes-corrige.pkt` : Gi0/2 de `R3` y est libre, après avoir retiré le câble du lien de secours. Sur un vrai routeur, on ajouterait une carte d'extension. Ajouter un routeur `2911` (`R4`), un switch et un PC (`PC4`). `R3` Gi0/2 : `10.0.34.1/30`. `R4` Gi0/1 : `10.0.34.2/30`, relié à `R3` par un câble croisé. `R4` Gi0/0 : `192.168.40.254/24`, relié au switch par un câble droit. `PC4` : `192.168.40.11/24`, passerelle `192.168.40.254`. Taper ensuite les routes de l'exercice 1. Contrôle : `tracert 192.168.40.11` depuis `PC1` montre quatre routeurs.
 
 ### Exercice 3 : résumer
 
@@ -415,6 +431,15 @@ Sur la maquette corrigée, ajouter sur `R2` : `ip route 0.0.0.0 0.0.0.0 10.0.23.
 
 ??? success "Réponse"
     `R3` renvoie vers `R2` (sa route par défaut), et `R2` renvoie vers `R3`. Les deux adresses alternent jusqu'à 30 sauts. Le TTL finit par arrêter chaque paquet. Interrompre avec ++ctrl+c++, puis enlever la route : `no ip route 0.0.0.0 0.0.0.0 10.0.23.2`.
+
+### La partie en une carte
+
+Refermer la page et redire à voix haute chaque branche, puis vérifier ici.
+
+![Carte mentale du routeur : rôle, interfaces, table de routage, choix d'une route](images/carte-routeur.svg){ loading=lazy }
+/// caption
+Carte mentale de la partie
+///
 
 ## 9. Questions de révision
 

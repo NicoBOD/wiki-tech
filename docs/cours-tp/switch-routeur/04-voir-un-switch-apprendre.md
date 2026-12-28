@@ -77,7 +77,7 @@ FastEthernet0 Connection:(default port)
    Subnet Mask.....................: 255.255.255.0
 ```
 
-La ligne **Physical Address** est l'adresse MAC. Faire de même sur les trois autres PC et remplir ce tableau sur une feuille :
+La ligne **Physical Address** est l'adresse MAC. Lire celle du bloc **FastEthernet0** : plus bas, un bloc **Bluetooth Connection** en montre une autre, à ignorer. Les lignes IPv6 ne servent pas non plus ici ; `::` y signifie « vide ». Faire de même sur les trois autres PC et remplir ce tableau sur une feuille :
 
 | PC | Adresse MAC | Port du switch |
 |---|---|---|
@@ -88,7 +88,7 @@ La ligne **Physical Address** est l'adresse MAC. Faire de même sur les trois au
 
 ## 3. Vider puis lire la table MAC
 
-🔀 Cliquer sur `SW1`, onglet **CLI**, appuyer sur ++enter++ pour obtenir l'invite, puis taper :
+🔀 Cliquer sur `SW1`, onglet **CLI**, puis appuyer sur ++enter++. Le switch affiche `Switch>` : c'est l'**invite**, elle ne se tape pas. Taper seulement ce qui la suit, puis ++enter++ à chaque ligne :
 
 ```text
 Switch>enable
@@ -154,6 +154,15 @@ Vlan    Mac Address       Type        Ports
 
 Comparer avec le tableau de la section 2 : la première adresse est celle de `PC1`, la seconde celle de `PC3`. `PC2` **n'apparaît pas**, car il n'a pas parlé.
 
+Avant le premier ping, `PC1` ne connaît que l'adresse IP de `PC3`. Il demande donc son adresse MAC à tout le monde. C'est le protocole **ARP** :
+
+![ARP : la question est diffusée à tous, la réponse revient à une seule machine](images/schema-arp.svg){ loading=lazy }
+/// caption
+La question est criée à tous, la réponse ne va qu'à celui qui l'a posée
+///
+
+Ne pas confondre les deux tables :
+
 | Table | Où ? | Elle relie |
 |---|---|---|
 | `arp -a` | Dans le **PC** | Une adresse **IP** à une adresse **MAC** |
@@ -190,7 +199,7 @@ Vlan    Mac Address       Type        Ports
 Pour `SW1`, `PC4` est « quelque part derrière Gig0/1 ». Il ne sait pas qu'il y a un autre switch, et n'a pas besoin de le savoir. Pour `SW2`, **plusieurs adresses MAC sont derrière le même port** Gig0/1 : `PC1`, `PC2` et le switch `SW1` lui-même.
 
 !!! tip "Un réflexe de dépannage"
-    Un port avec **une** adresse MAC mène à un poste. Un port avec **plusieurs** adresses MAC mène à un autre switch, ou à un hub caché sous un bureau. En suivant les ports de switch en switch, on retrouve physiquement une machine à partir de son adresse MAC.
+    Un port avec **une** adresse MAC mène à un poste. Un port avec **plusieurs** adresses MAC mène le plus souvent à un autre switch. Ce peut être aussi une borne Wi-Fi, un téléphone IP avec un PC derrière lui, un serveur de machines virtuelles, ou un hub caché sous un bureau. En suivant les ports de switch en switch, on retrouve physiquement une machine à partir de son adresse MAC.
 
 ## 5. Voir l'inondation
 
@@ -281,10 +290,12 @@ Un utilisateur se plaint, et on ne connaît que son adresse IP : `192.168.1.14`.
 
 ### Exercice 3 : deux machines, une adresse
 
-Donner à `PC2` la même adresse IP que `PC1` (`192.168.1.11`). Depuis `PC3`, `arp -d` puis `ping 192.168.1.11`. Qui répond ? Pourquoi est-ce grave ?
+Dans **IP Configuration**, donner à `PC2` la même adresse IP que `PC1` (`192.168.1.11`), puis passer au champ suivant. Que fait Packet Tracer ? Que se passerait-il sur un réseau où personne ne vérifie ?
 
 ??? success "Réponse"
-    L'un des deux, et on ne peut pas prévoir lequel : les deux répondent à la question ARP. En entreprise, un conflit d'adresses donne des pannes intermittentes, très difficiles à comprendre. Le switch, lui, ne voit rien d'anormal : il ne lit pas les adresses IP. Remettre `192.168.1.12` sur `PC2`.
+    Packet Tracer refuse : il affiche `This address is already used in the network` et **vide** l'adresse et le masque de `PC2`. Remettre `192.168.1.12` et `255.255.255.0`.
+
+    Beaucoup de vrais systèmes font aussi ce contrôle, mais pas tous les appareils (imprimantes, caméras, vieux équipements). Sans contrôle, les deux machines répondent à la même question ARP, et on ne peut pas prévoir laquelle recevra les messages. Résultat : des pannes intermittentes, très difficiles à comprendre. Le switch, lui, ne voit rien d'anormal : il ne lit pas les adresses IP.
 
 ## 9. Questions de révision
 
