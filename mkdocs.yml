@@ -120,8 +120,14 @@ plugins:
         - tags
   # Compresse PNG/JPG au build (pngquant + pillow), sources intactes.
   # Actif seulement en CI, comme social (pngquant requis).
+  # cache: false → ne pas réactiver sans vérifier le plugin : quand une image
+  # est déjà dans .cache, il peut la modifier avant de l'avoir retirée de la
+  # liste des fichiers, et le build échoue au hasard (« ValueError: … not in
+  # collection », vu avec mkdocs-material 9.8.3). Les images sont donc
+  # recompressées à chaque build.
   - optimize:
       enabled: !ENV [CI, false]
+      cache: false
   # Minification HTML : retire aussi les commentaires <!-- BLOC: ... -->
   # des pages publiées.
   - minify:
