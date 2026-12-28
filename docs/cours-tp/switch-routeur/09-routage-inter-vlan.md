@@ -124,6 +124,13 @@ GigabitEthernet0/0.99  192.168.99.254  YES manual up                    up
 
 `show ip route` affiche trois réseaux `C`, un par sous-interface. Aucune route statique n'est nécessaire.
 
+### Le trajet d'un message entre deux VLAN
+
+![Le message monte de SW1 vers R1 avec l'étiquette 10, puis redescend avec l'étiquette 20](images/schema-trajet-inter-vlan.svg){ loading=lazy }
+/// caption
+Le même câble sert à l'aller vers le routeur et au retour, avec deux étiquettes différentes
+///
+
 ## 5. Les passerelles des PC
 
 | PC | Passerelle |
@@ -173,10 +180,17 @@ L'échange tient en quatre messages, que l'on retient avec le mot **DORA** :
 
 | Étape | Qui parle ? | En clair |
 |---|---|---|
-| **D**iscover | PC, en diffusion | « Y a-t-il un serveur DHCP ? » |
-| **O**ffer | Serveur | « Je propose `192.168.10.100` » |
-| **R**equest | PC, en diffusion | « D'accord, je prends celle-là » |
-| **A**cknowledge | Serveur | « C'est noté, elle est à toi pour un certain temps » |
+| <strong>D</strong>iscover | PC, en diffusion | « Y a-t-il un serveur DHCP ? » |
+| <strong>O</strong>ffer | Serveur | « Je propose `192.168.10.100` » |
+| <strong>R</strong>equest | PC, en diffusion | « D'accord, je prends celle-là » |
+| <strong>A</strong>cknowledge | Serveur | « C'est noté, elle est à toi pour un certain temps » |
+
+L'adresse est donc **prêtée**, pas donnée. La durée de ce prêt s'appelle le **bail** (*lease*). Le PC le renouvelle tout seul avant la fin.
+
+![Les quatre messages DHCP entre un PC et un serveur : Discover, Offer, Request, Acknowledge](images/schema-dhcp-dora.svg){ loading=lazy }
+/// caption
+Quatre messages, et le PC a son adresse
+///
 
 ### 6.1 Configurer le routeur
 
@@ -199,7 +213,9 @@ end
 ```
 
 - `excluded-address` réserve les adresses à **ne pas distribuer** : la passerelle, les serveurs, les imprimantes ;
-- un `pool` par réseau. `R1` choisit le bon d'après la sous-interface qui reçoit la demande.
+- un `pool` par réseau. `R1` choisit le bon d'après la sous-interface qui reçoit la demande ;
+- `network` indique le réseau dans lequel piocher les adresses ;
+- `default-router` est la **passerelle** transmise aux PC. Il ne change rien au routage de `R1`.
 
 Les PC recevront des adresses de `.100` à `.199`.
 

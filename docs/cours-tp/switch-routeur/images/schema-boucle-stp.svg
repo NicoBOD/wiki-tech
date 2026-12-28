@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="370" viewBox="0 0 960 370" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14">
+<title>Une boucle, sans et avec Spanning Tree</title>
+<defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1565c0"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef6c00"/></marker><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs>
+<rect width="960" height="370" fill="#ffffff"/>
+<rect x="15" y="14" width="455" height="342" rx="12" fill="#fafafa" stroke="#c62828" stroke-width="1.5"/>
+<text x="242" y="40" text-anchor="middle" font-size="14.5" fill="#c62828" font-weight="bold">Sans Spanning Tree : la diffusion tourne sans fin</text>
+<line x1="195" y1="122" x2="115" y2="232" stroke="#c62828" stroke-width="3.5" marker-end="url(#r)"/>
+<line x1="147" y1="262" x2="337" y2="262" stroke="#c62828" stroke-width="3.5" marker-end="url(#r)"/>
+<line x1="370" y1="232" x2="285" y2="122" stroke="#c62828" stroke-width="3.5" marker-end="url(#r)"/>
+<text x="242" y="190" text-anchor="middle" font-size="14" fill="#c62828" font-weight="bold">copies à l’infini</text>
+<text x="242" y="335" text-anchor="middle" font-size="13.5" fill="#c62828" font-weight="bold">Réseau saturé en quelques secondes</text>
+<g transform="translate(242,100)"><rect x="-40" y="-20" width="80" height="40" rx="5" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+<path d="M-26,-7 L22,-7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/><path d="M26,7 L-22,7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/>
+</g>
+<text x="242" y="72" text-anchor="middle" font-size="13" fill="#263238" font-weight="bold">SW1</text>
+<g transform="translate(105,255)"><rect x="-40" y="-20" width="80" height="40" rx="5" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+<path d="M-26,-7 L22,-7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/><path d="M26,7 L-22,7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/>
+</g>
+<text x="105" y="293" text-anchor="middle" font-size="13" fill="#263238" font-weight="bold">SW2</text>
+<g transform="translate(380,255)"><rect x="-40" y="-20" width="80" height="40" rx="5" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+<path d="M-26,-7 L22,-7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/><path d="M26,7 L-22,7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/>
+</g>
+<text x="380" y="293" text-anchor="middle" font-size="13" fill="#263238" font-weight="bold">SW3</text>
+<rect x="490" y="14" width="455" height="342" rx="12" fill="#fafafa" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="717" y="40" text-anchor="middle" font-size="14.5" fill="#2e7d32" font-weight="bold">Avec Spanning Tree : un lien est mis en réserve</text>
+<line x1="690" y1="122" x2="595" y2="232" stroke="#2e7d32" stroke-width="3.5" marker-end="url(#g)"/>
+<line x1="745" y1="122" x2="840" y2="232" stroke="#2e7d32" stroke-width="3.5" marker-end="url(#g)"/>
+<line x1="622" y1="255" x2="813" y2="255" stroke="#90a4ae" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="790" y="247" text-anchor="middle" font-size="20" fill="#c62828" font-weight="bold">✕</text>
+<text x="705" y="285" text-anchor="middle" font-size="13" fill="#c62828" font-weight="bold">bloqué, prêt à servir</text>
+<text x="717" y="335" text-anchor="middle" font-size="13.5" fill="#2e7d32" font-weight="bold">Un seul chemin actif, un chemin de secours</text>
+<g transform="translate(717,100)"><rect x="-40" y="-20" width="80" height="40" rx="5" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+<path d="M-26,-7 L22,-7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/><path d="M26,7 L-22,7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/>
+</g>
+<text x="717" y="72" text-anchor="middle" font-size="13" fill="#263238" font-weight="bold">SW1 (racine)</text>
+<g transform="translate(580,255)"><rect x="-40" y="-20" width="80" height="40" rx="5" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+<path d="M-26,-7 L22,-7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/><path d="M26,7 L-22,7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/>
+</g>
+<text x="580" y="293" text-anchor="middle" font-size="13" fill="#263238" font-weight="bold">SW2</text>
+<g transform="translate(855,255)"><rect x="-40" y="-20" width="80" height="40" rx="5" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+<path d="M-26,-7 L22,-7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/><path d="M26,7 L-22,7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/>
+</g>
+<text x="855" y="293" text-anchor="middle" font-size="13" fill="#263238" font-weight="bold">SW3</text>
+</svg>

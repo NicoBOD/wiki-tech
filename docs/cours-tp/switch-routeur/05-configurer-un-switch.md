@@ -60,7 +60,7 @@ Dans la vraie vie, cet onglet correspond à un PC relié au port **console** du 
 
 ### 2.1 Les modes
 
-Cisco IOS range les commandes dans des **modes**. Une commande tapée dans le mauvais mode est refusée. Le texte affiché avant le curseur, l'**invite**, indique toujours le mode.
+Cisco IOS range les commandes dans des **modes**. Une commande tapée dans le mauvais mode est en général refusée. Exception pratique : depuis un sous-mode, on peut ouvrir directement un autre sous-mode, par exemple taper `interface vlan 20` sans faire `exit`. Le texte affiché avant le curseur, l'**invite**, indique toujours le mode.
 
 ![Les quatre modes de Cisco IOS et les commandes pour passer de l'un à l'autre](images/schema-modes-ios.svg){ loading=lazy }
 /// caption
@@ -106,12 +106,24 @@ Et **`no`** devant une commande l'annule : `no shutdown`, `no hostname`, `no ip 
 | `% Ambiguous command` | Abréviation trop courte | Écrire quelques lettres de plus |
 | `Translating "xxx"...domain server` | Mot inconnu pris pour un nom de machine | Attendre, ou ++ctrl+shift+6++ ; `no ip domain-lookup` évite cela |
 
+!!! info "Un `%` n'est pas toujours une erreur"
+    Le switch écrit aussi ce qui lui arrive, parfois au milieu d'une frappe :
+
+    ```text
+    %SYS-5-CONFIG_I: Configured from console by console
+    %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to up
+    ```
+
+    Ce sont des **informations** : « la configuration a été modifiée », « ce port vient de s'allumer ». Une erreur, elle, suit aussitôt la commande et contient `Invalid`, `Incomplete` ou `Ambiguous`. Si un message coupe la saisie, continuer à taper : rien n'est perdu.
+
 !!! tip "Taper une commande `show` sans quitter la configuration"
     `do` permet de lancer une commande du mode privilégié depuis n'importe quel mode de configuration : `SW1(config)#do show ip interface brief`.
 
 ## 3. Donner un nom et protéger les accès
 
 🔀 Sur `SW1`. Les commandes sont données **sans l'invite** : taper chaque ligne, puis ++enter++.
+
+Les blocs des sections 3 à 5 **s'enchaînent**. À partir de 3.2, chacun commence avec l'invite `SW1(config)#`. Si l'invite affiche `SW1#`, retaper d'abord `configure terminal`. Si elle affiche `SW1>`, taper `enable`, puis `configure terminal`.
 
 ### 3.1 Le nom
 
@@ -158,7 +170,7 @@ exit
 
 ## 4. Donner une adresse au switch pour l'administrer
 
-Un switch de niveau 2 n'a pas besoin d'adresse IP pour transmettre des trames. Elle sert à **se connecter dessus** depuis un PC. On ne la met pas sur un port, mais sur une interface virtuelle, `Vlan1`.
+Un switch de niveau 2 n'a pas besoin d'adresse IP pour transmettre des trames. Elle sert à **se connecter dessus** depuis un PC. On ne la met pas sur un port, mais sur une interface virtuelle, `Vlan1`. Les VLAN sont expliqués dans la [partie 8](08-vlan-et-trunk.md). Pour l'instant, retenir ceci : tous les ports d'un switch neuf sont dans le VLAN 1. Une adresse posée sur `Vlan1` est donc joignable depuis n'importe lequel d'entre eux.
 
 ```text
 interface vlan 1
@@ -186,7 +198,7 @@ Reply from 192.168.1.2: bytes=32 time<1ms TTL=255
 
 ## 5. Ouvrir un accès à distance chiffré (SSH)
 
-**Telnet** envoie tout en clair, mot de passe compris. **SSH** chiffre l'échange. SSH a besoin d'un nom de machine, d'un nom de domaine et d'une paire de clés.
+**Telnet** envoie tout en clair, mot de passe compris. **SSH** chiffre l'échange. SSH a besoin d'un nom de machine, d'un nom de domaine et d'une paire de clés. La clé **privée** reste secrète dans le switch, la clé **publique** est donnée à tous. Avec la première, le switch **signe** ; avec la seconde, le PC **vérifie** qu'il parle au bon switch. Comparaison : un cachet que lui seul possède, mais que chacun sait reconnaître. Le nom complet, `SW1.lab.lan`, sert à nommer cette paire de clés.
 
 ```text
 ip domain-name lab.lan
@@ -215,7 +227,7 @@ exit
 end
 ```
 
-Les lignes **vty** sont les portes d'entrée à distance. `transport input ssh` refuse Telnet.
+Les lignes **vty** sont les portes d'entrée à distance. `0 15` les règle toutes d'un coup, de la ligne 0 à la ligne 15 : seize connexions possibles en même temps. `transport input ssh` refuse Telnet.
 
 🖥️ Depuis `PC1`, **Command Prompt** (l'option est la lettre **l** de *login*) :
 
@@ -231,7 +243,7 @@ Password:
 SW1#exit
 ```
 
-Le mot de passe ne s'affiche **pas du tout** pendant la frappe, même pas avec des étoiles.
+Le mot de passe ne s'affiche **pas du tout** pendant la frappe, même pas avec des étoiles. Le premier est celui du compte `adminlab`, le second celui de `enable secret`. Ils sont identiques dans ce lab ; en entreprise, ils doivent être différents.
 
 ## 6. Sauvegarder
 
@@ -255,6 +267,11 @@ Appuyer sur ++enter++ à la question. `write memory`, ou `wr`, fait la même cho
 
 !!! danger "L'oubli le plus fréquent"
     Une modification prend effet tout de suite, on croit donc qu'elle est acquise. Sans sauvegarde, une coupure de courant efface tout. **Terminer chaque TP par une sauvegarde sur chaque équipement**, puis par **File > Save** dans Packet Tracer.
+
+![copy running-config startup-config enregistre la configuration, relue au démarrage](images/schema-sauvegarde.svg){ loading=lazy }
+/// caption
+La configuration qui tourne doit être copiée pour survivre à un redémarrage
+///
 
 ## 7. Contrôler son travail
 
@@ -354,6 +371,15 @@ Depuis `PC1`, taper `telnet 192.168.1.2`. Qu'observe-t-on ? Pourquoi est-ce une 
 
 ??? success "Réponse"
     La connexion est fermée immédiatement, à cause de `transport input ssh`. Avec Telnet, une personne placée au bon endroit du réseau lirait le mot de passe en clair.
+
+### La partie en une carte
+
+Refermer la page et redire à voix haute chaque branche, puis vérifier ici.
+
+![Carte mentale du switch : rôle, table MAC, modes, administration, vérification](images/carte-switch.svg){ loading=lazy }
+/// caption
+Carte mentale de la partie
+///
 
 ## 9. Questions de révision
 

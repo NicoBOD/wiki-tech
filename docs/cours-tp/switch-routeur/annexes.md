@@ -65,6 +65,8 @@ status: publié
 | Listes d'accès | — | `show access-lists` |
 | Voisins Cisco | `show cdp neighbors` | `show cdp neighbors` |
 
+**CDP** est un protocole Cisco : chaque équipement annonce son nom et son port à ses voisins directs. `show cdp neighbors` dit donc quel équipement se trouve au bout de chaque câble, sans quitter son écran.
+
 ### 1.3 Configurer
 
 | Besoin | Commandes |
@@ -161,9 +163,10 @@ Réglages habituels chez Cisco : 9600 bauds, 8 bits de données, pas de parité,
 |---|---|---|
 | Démarrage | Quelques secondes | Plusieurs minutes |
 | Configuration précédente | Jamais | Souvent : l'équipement a déjà servi |
-| Câble croisé | À choisir soi-même | Inutile sur la plupart des équipements récents |
+| Câble croisé | Obligatoire seulement entre deux PC | Inutile sur la plupart des équipements récents |
 | Clé SSH | 1024 bits acceptés | 2048 bits au minimum |
 | Commandes | Une partie d'IOS | Toutes, selon la version et la licence |
+| `ping` vers un voisin absent | `Request timed out` | Souvent `Destination host unreachable`, avec l'adresse **du PC lui-même** : la recherche ARP a échoué |
 
 ### 3.3 Remettre un switch Cisco à zéro
 
@@ -195,31 +198,49 @@ Les notions sont identiques partout ; seul le vocabulaire change.
 
 | Terme | Définition |
 |---|---|
+| **802.1Q** (`dot1Q`) | Norme qui décrit l'étiquette des trames sur un trunk |
 | **ACL** | Liste de règles qui autorisent ou interdisent du trafic |
 | **Adresse IP** | Adresse d'une machine dans un réseau, choisie par l'administrateur ou par DHCP |
 | **Adresse MAC** | Adresse d'une carte réseau, utile seulement sur le réseau local |
 | **ARP** | Protocole qui trouve l'adresse MAC correspondant à une adresse IP |
+| **Bail** (*lease*) | Durée pendant laquelle une adresse DHCP est prêtée |
+| **Bit / octet** | Un bit vaut 0 ou 1 ; un octet est un groupe de 8 bits |
 | **BPDU** | Message échangé par les switchs pour le Spanning Tree |
 | **Broadcast** (diffusion) | Message envoyé à toutes les machines du réseau local |
+| **CLI** | Ligne de commande d'un équipement |
+| **Couche / niveau / L2, L3** | Étage du modèle OSI ; les trois mots sont équivalents |
 | **DHCP** | Protocole qui distribue les adresses IP |
 | **Domaine de diffusion** | Zone où une diffusion est reçue par tous |
 | **DTP** | Protocole Cisco qui négocie les trunks |
-| **Inondation** (*flooding*) | Envoi d'une trame par tous les ports, faute de connaître le destinataire |
+| **EtherChannel** | Plusieurs câbles réunis en un seul lien |
+| **Étiquette** (*tag*) | Numéro de VLAN ajouté à une trame sur un trunk |
+| **ICMP** | Protocole utilisé par `ping` |
+| **Inondation** (*flooding*) | Envoi d'une trame par tous les ports, sauf celui d'entrée, faute de connaître le destinataire |
+| **Interface** | Prise réseau d'un équipement, réelle ou virtuelle |
+| **Invite** (*prompt*) | Texte affiché avant le curseur, qui indique le mode |
+| **IOS** | Système des équipements Cisco |
 | **Masque** | Sépare la partie réseau et la partie machine d'une adresse IP |
+| **Masque générique** (*wildcard*) | Masque inversé des listes d'accès : `0` = identique, `255` = peu importe |
 | **NAT / PAT** | Remplacement d'une adresse IP par une autre / par une seule adresse partagée |
 | **Paquet** | Message de couche 3, avec des adresses IP |
 | **Passerelle** | Adresse du routeur dans le réseau d'un PC |
+| **Port** | Prise d'un équipement, **ou** numéro qui désigne un programme (80 = HTTP) |
 | **Prochain saut** | Routeur voisin auquel confier un paquet |
+| **Protocole** | Règles communes pour dialoguer |
+| **Relais DHCP** | Fonction qui transmet les demandes DHCP vers un serveur situé dans un autre réseau |
 | **Route par défaut** | Route utilisée quand aucune autre ne convient |
 | **Sous-interface** | Interface virtuelle d'un routeur, dédiée à un VLAN |
 | **Spanning Tree** | Protocole qui bloque les boucles entre switchs |
+| **SSH / Telnet** | Accès à distance à un équipement, chiffré / en clair |
 | **SVI** | Interface virtuelle d'un switch dans un VLAN |
 | **Table de routage** | Dans un routeur : réseau → sortie |
 | **Table MAC** | Dans un switch : adresse MAC → port |
+| **TCP / UDP** | Protocoles de couche 4 : avec / sans vérification de l'arrivée |
 | **Trame** | Message de couche 2, avec des adresses MAC |
 | **Trunk** | Lien qui transporte plusieurs VLAN |
 | **TTL** | Compteur diminué par chaque routeur, qui évite les paquets éternels |
 | **VLAN** | Réseau local virtuel, isolé des autres sur le même switch |
+| **VLAN natif** | VLAN des trames qui circulent sans étiquette sur un trunk |
 
 ---
 

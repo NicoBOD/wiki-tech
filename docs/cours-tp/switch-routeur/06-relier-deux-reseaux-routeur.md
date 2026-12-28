@@ -157,6 +157,13 @@ L       192.168.20.254/32 is directly connected, GigabitEthernet0/1
 
 Personne n'a écrit ces routes : le routeur les a créées seul, dès que ses interfaces ont eu une adresse et sont passées à `up`.
 
+Le reste de l'affichage, ligne par ligne :
+
+- `Codes: L - local, C - connected…` : la légende des lettres, en tête de l'écran réel et retirée ici ;
+- `Gateway of last resort is not set` : pas encore de route par défaut (voir la [partie 7](07-routes-statiques.md)) ;
+- `… is variably subnetted…`, sans lettre au début : un simple **titre** de groupe, pas une route ;
+- `/32` : un masque `255.255.255.255`, donc **une seule adresse**, celle du routeur.
+
 | Lettre | Sens | Exemple |
 |---|---|---|
 | `C` (*connected*) | Un réseau branché directement sur le routeur | `192.168.10.0/24` par Gi0/0 |
@@ -208,7 +215,7 @@ Reply from 192.168.20.11: bytes=32 time<1ms TTL=127
 Les pertes du début viennent des recherches ARP, une de chaque côté du routeur.
 
 !!! info "Le TTL compte les routeurs"
-    Le **TTL** (*Time To Live*) est un compteur que chaque routeur diminue de 1. Entre voisins, `PC1` recevait `TTL=128`. Ici, il reçoit **`TTL=127`** : un routeur a été traversé. Le TTL évite qu'un paquet perdu tourne sans fin : à 0, il est jeté.
+    Le **TTL** (*Time To Live*) est un compteur que chaque routeur diminue de 1. Entre voisins, `PC1` recevait `TTL=128`. Ici, il reçoit **`TTL=127`** : un routeur a été traversé. Le TTL évite qu'un paquet perdu tourne sans fin : à 0, il est jeté. Dans Packet Tracer, les PC partent de 128 et les équipements Cisco de 255. `TTL=255` vient donc d'un switch ou d'un routeur sans intermédiaire.
 
 ## 6. Suivre le chemin et trouver les preuves
 
@@ -225,7 +232,7 @@ C:\>tracert 192.168.20.20
 Trace complete.
 ```
 
-Le premier saut est la passerelle, le second est le serveur. Une étoile isolée est une réponse arrivée trop tard, sans gravité.
+Chaque ligne est une étape, testée **trois fois** : d'où les trois temps. Le premier saut est la passerelle, le second est le serveur. Une étoile isolée est une réponse arrivée trop tard, sans gravité.
 
 ### 6.2 Les adresses MAC s'arrêtent au routeur
 
@@ -349,7 +356,7 @@ Depuis `PC1`, **Desktop > Web Browser**, ouvrir `http://192.168.20.20`. Dans que
     1. Un routeur Cisco démarre avec ses interfaces éteintes. Il faut `no shutdown` sur chacune.
     2. `C` : réseau directement branché. `L` : adresse propre du routeur sur cette interface.
     3. Celle de sa passerelle, l'interface Gi0/0 de `R1`.
-    4. Trois : 128 − 125.
+    4. Trois : 128 − 125. Le compte porte sur le chemin de la **réponse**, en général le même qu'à l'aller.
     5. La passerelle n'est pas renseignée sur `PC1`, l'autre interface du routeur est éteinte, ou la destination n'a pas de passerelle.
     6. Une table MAC associe des adresses à des ports de commutation. Le routeur n'en a pas ici : il utilise une table de routage et une table ARP.
 

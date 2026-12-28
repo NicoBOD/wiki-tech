@@ -35,7 +35,7 @@ status: publié
 
 ## 1. Pourquoi une boucle est-elle si grave ?
 
-Un switch envoie une **diffusion** par tous ses ports, sauf celui d'entrée. Avec trois switchs en triangle, la diffusion fait le tour, revient, repart… et chaque tour en crée de nouvelles copies. C'est une **tempête de diffusion** (*broadcast storm*).
+Un switch envoie une **diffusion** par tous ses ports, sauf celui d'entrée. Avec trois switchs en triangle, la diffusion fait le tour, revient, repart… et ne s'arrête jamais. Chaque nouvelle diffusion s'ajoute aux précédentes, et les PC reçoivent les mêmes messages sans fin. C'est une **tempête de diffusion** (*broadcast storm*).
 
 Un paquet IP perdu est arrêté par son TTL. Une **trame** Ethernet n'a **pas de TTL** : rien ne l'arrête, sauf débrancher un câble.
 
@@ -45,15 +45,20 @@ Un paquet IP perdu est arrêté par son TTL. Une **trame** Ethernet n'a **pas de
 | Table MAC instable | La même adresse saute d'un port à l'autre |
 | Processeur du switch saturé | On ne peut même plus l'administrer |
 
-Cause la plus fréquente : un utilisateur qui rebranche un câble libre… dans une autre prise du même mur.
+Cause fréquente : un utilisateur qui rebranche un câble libre… dans une autre prise du même mur.
 
 ## 2. La solution : Spanning Tree
 
-Le protocole **STP** construit un arbre sans boucle, en trois temps :
+Des petits messages, les **BPDU**, circulent toutes les 2 secondes entre les switchs. Grâce à eux, le protocole **STP** construit un arbre sans boucle, en trois temps :
 
 1. les switchs élisent un **switch racine** (*root bridge*) : celui qui a le plus petit **identifiant**, formé de la priorité, puis de l'adresse MAC ;
 2. chaque autre switch garde son **meilleur chemin** vers la racine ;
-3. les ports en trop sont **bloqués**, mais restent à l'écoute, prêts à servir.
+3. il reste un lien en trop, qui n'est le meilleur chemin de personne. Un seul de ses deux ports reste ouvert : celui du switch **le plus proche de la racine** ; à égalité, celui du switch au **plus petit identifiant**. L'autre port est **bloqué**, mais reste à l'écoute, prêt à servir.
+
+![Sans Spanning Tree la diffusion tourne sans fin, avec Spanning Tree un lien est bloqué](images/schema-boucle-stp.svg){ loading=lazy }
+/// caption
+Le lien en trop n'est pas perdu : il attend, prêt à servir
+///
 
 | Rôle du port | Sens | État |
 |---|---|---|
@@ -134,7 +139,7 @@ SW2#show spanning-tree
     | `SW3` | | | | | |
 
 !!! question "Laisser le hasard décider, est-ce gênant ?"
-    Oui. La plus petite adresse MAC appartient souvent au switch le plus **ancien**. Tout le trafic passerait alors par l'appareil le plus lent du réseau. On choisit donc soi-même la racine.
+    Oui. La plus petite adresse MAC appartient souvent au switch le plus **ancien**. Une grande partie du trafic passerait alors par l'appareil le plus lent du réseau. On choisit donc soi-même la racine.
 
 ## 5. Choisir la racine
 
@@ -164,6 +169,24 @@ Attendre une trentaine de secondes, puis 🔀 `show spanning-tree` :
 | `SW2` | 28673 | Port `Root` : Gi0/1 |
 | `SW3` | 32769 | Port `Root` : Gi0/1, port bloqué : **Gi0/2** |
 
+**D'où viennent ces nombres ?** Les autres switchs ayant gardé 32768, `root primary` règle la priorité à 24576 et `root secondary` à 28672. Le switch y ajoute le numéro du VLAN, ici 1. **Le plus petit gagne.**
+
+**Pourquoi ce lien, et ce port ?** Refaire le calcul à la main :
+
+| Depuis | Chemin direct vers `SW1` | Chemin par l'autre switch | Choix |
+|---|:---:|:---:|---|
+| `SW2` | **4** | 4 + 4 = 8 | Gi0/1 |
+| `SW3` | **4** | 4 + 4 = 8 | Gi0/1 |
+
+Le lien `SW2` – `SW3` n'est le meilleur chemin de personne : c'est lui qui est en trop. À ses deux bouts, le coût est le même (4). L'identifiant départage : 28673 pour `SW2` contre 32769 pour `SW3`. Le port de `SW2` reste ouvert, celui de `SW3` se bloque.
+
+![SW1 est la racine, le port Gi0/2 de SW3 est bloqué, les autres ports transmettent](images/schema-stp-roles.svg){ loading=lazy }
+/// caption
+Le rôle de chaque port après le choix de la racine
+///
+
+Le contrôle, sur `SW3` :
+
 ```text
 SW3#show spanning-tree
 Interface        Role Sts Cost      Prio.Nbr Type
@@ -192,7 +215,7 @@ Le lien bloqué est maintenant celui entre `SW2` et `SW3` : le plus éloigné de
 
 3. 🖥️ Observer : des `Request timed out`, puis les réponses reviennent.
 
-    La coupure dure **une quarantaine de secondes** : Gi0/2 de `SW3` passe de `BLK` à `LIS` (écoute), puis `LRN` (apprentissage), et enfin `FWD`. On peut suivre ces états avec `show spanning-tree` sur `SW3`.
+    La coupure dure **une quarantaine de secondes** dans Packet Tracer. Le calcul donne 30 secondes, deux phases de 15 secondes ; le simulateur en ajoute quelques-unes. Si la panne a lieu plus loin, sur un lien que `SW3` ne voit pas tomber, le switch attend d'abord 20 secondes de plus (*Max Age*), soit 50 secondes. Ici, Gi0/2 de `SW3` passe de `BLK` à `LIS` (écoute), puis `LRN` (apprentissage), et enfin `FWD`. On peut suivre ces états avec `show spanning-tree` sur `SW3`.
 
 4. 🔀 Rallumer le lien : `interface gigabitEthernet 0/2`, puis `no shutdown`.
 5. 🖥️ Arrêter le ping avec ++ctrl+c++.
@@ -261,7 +284,7 @@ Si la coupure dure encore longtemps, l'un des trois switchs est resté en `proto
 
 ## 8. EtherChannel : deux liens actifs en même temps
 
-Avec STP, le second câble entre deux switchs ne sert à rien tant que tout va bien. **EtherChannel** réunit plusieurs câbles en **un seul lien logique** : STP n'y voit pas de boucle, les débits s'ajoutent, et la perte d'un câble ne coupe rien.
+Avec STP, le second câble entre deux switchs ne sert à rien tant que tout va bien. **EtherChannel** réunit plusieurs câbles en **un seul lien logique** : STP n'y voit pas de boucle, les échanges se répartissent entre les câbles, et la perte d'un câble ne coupe pas le lien. Attention : un même échange entre deux machines passe toujours par le même câble. Deux liens de 1 Gbit/s servent donc mieux plusieurs PC à la fois, mais ne doublent pas la vitesse d'une seule copie de fichier.
 
 | | Deux câbles avec STP | EtherChannel |
 |---|---|---|
@@ -269,7 +292,10 @@ Avec STP, le second câble entre deux switchs ne sert à rien tant que tout va b
 | Perte d'un câble | Bascule | Le reste continue |
 | Condition | Aucune | Mêmes réglages sur tous les ports du groupe |
 
-Sur deux switchs reliés par Gi0/1 **et** Gi0/2, taper sur chacun :
+!!! warning "Ne pas taper ces commandes sur la maquette en triangle"
+    Gi0/1 et Gi0/2 y mènent à deux switchs **différents**. Cette section se lit d'abord, puis se pratique dans l'[exercice 3](#exercice-3-monter-un-etherchannel), sur une nouvelle maquette.
+
+Quand deux switchs sont reliés par Gi0/1 **et** Gi0/2, taper sur chacun :
 
 ```text
 configure terminal

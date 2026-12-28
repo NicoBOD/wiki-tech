@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14">
+<title>Rôles des ports après le choix de la racine</title>
+<defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1565c0"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef6c00"/></marker><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs>
+<rect width="960" height="440" fill="#ffffff"/>
+<line x1="480" y1="85" x2="200" y2="330" stroke="#2e7d32" stroke-width="4"/>
+<line x1="480" y1="85" x2="760" y2="330" stroke="#2e7d32" stroke-width="4"/>
+<line x1="200" y1="330" x2="760" y2="330" stroke="#c62828" stroke-width="3" stroke-dasharray="7 5"/>
+<g transform="translate(480,85)"><rect x="-40" y="-20" width="80" height="40" rx="5" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+<path d="M-26,-7 L22,-7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/><path d="M26,7 L-22,7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/>
+</g>
+<text x="480" y="39" text-anchor="middle" font-size="15" fill="#263238" font-weight="bold">SW1 : racine</text>
+<text x="480" y="56" text-anchor="middle" font-size="12.5" fill="#263238">priorité 24577</text>
+<g transform="translate(200,330)"><rect x="-40" y="-20" width="80" height="40" rx="5" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+<path d="M-26,-7 L22,-7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/><path d="M26,7 L-22,7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/>
+</g>
+<text x="200" y="372" text-anchor="middle" font-size="15" fill="#263238" font-weight="bold">SW2</text>
+<text x="200" y="389" text-anchor="middle" font-size="12.5" fill="#263238">priorité 28673</text>
+<g transform="translate(760,330)"><rect x="-40" y="-20" width="80" height="40" rx="5" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+<path d="M-26,-7 L22,-7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/><path d="M26,7 L-22,7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/>
+</g>
+<text x="760" y="372" text-anchor="middle" font-size="15" fill="#263238" font-weight="bold">SW3</text>
+<text x="760" y="389" text-anchor="middle" font-size="12.5" fill="#263238">priorité 32769</text>
+<rect x="349" y="125" width="98" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="398" y="137" text-anchor="middle" font-size="13" fill="#2e7d32">Gi0/1 : Desg</text>
+<rect x="513" y="125" width="98" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="562" y="137" text-anchor="middle" font-size="13" fill="#2e7d32">Gi0/2 : Desg</text>
+<rect x="213" y="250" width="98" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="262" y="262" text-anchor="middle" font-size="13" fill="#2e7d32">Gi0/1 : Root</text>
+<rect x="649" y="250" width="98" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="698" y="262" text-anchor="middle" font-size="13" fill="#2e7d32">Gi0/1 : Root</text>
+<rect x="269" y="310" width="98" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="318" y="322" text-anchor="middle" font-size="13" fill="#2e7d32">Gi0/2 : Desg</text>
+<rect x="545" y="310" width="159" height="18" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="624" y="322" text-anchor="middle" font-size="13" fill="#c62828">Gi0/2 : Altn, BLOQUÉ</text>
+<rect x="305" y="189" width="50" height="16" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="330" y="200" text-anchor="middle" font-size="12" fill="#455a64">coût 4</text>
+<rect x="605" y="189" width="50" height="16" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="630" y="200" text-anchor="middle" font-size="12" fill="#455a64">coût 4</text>
+<text x="480" y="425" text-anchor="middle" font-size="13.5" fill="#455a64" font-weight="bold">Le lien SW2 – SW3 est en trop. SW2 a la plus petite priorité : son port reste ouvert, celui de SW3 se bloque.</text>
+</svg>

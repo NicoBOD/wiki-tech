@@ -30,7 +30,7 @@ status: publié
 !!! abstract "Résumé"
     À quoi sert un switch ? À quoi sert un routeur ? Ce parcours y répond en partant de zéro, puis fait **construire, configurer et dépanner** de vrais réseaux d'entreprise dans le simulateur gratuit Cisco Packet Tracer.
 
-    Il contient deux cours, des travaux pratiques guidés pas à pas, huit pannes à trouver seul et un défi final. Chaque TP fournit une maquette de départ, les résultats attendus, une aide « si ça ne marche pas » et une maquette corrigée : il se suit **en autonomie**.
+    Il contient deux cours, des travaux pratiques guidés pas à pas, huit pannes à trouver seul et un défi final. Les TP fournissent une maquette de départ, les résultats attendus et un corrigé, et le plus souvent une aide « si ça ne marche pas » : le parcours se suit **en autonomie**.
 
 | Propriété | Valeur |
 |-----------|--------|
@@ -38,6 +38,10 @@ status: publié
 | Version décrite | Cisco Packet Tracer 9.0 |
 | Organisation | Travail individuel, sur un PC avec Packet Tracer et un compte Cisco gratuit |
 | Dernière mise à jour | 2026-12-28 |
+
+[:material-file-pdf-box: Télécharger le cours complet en PDF (151 pages · 1,8 Mo)](fichiers/switch-routeur.pdf){ .md-button .md-button--primary download="switch-routeur.pdf" }
+
+*Support complet hors ligne : cours, travaux pratiques, schémas, cartes mentales et corrigés regroupés à la fin.*
 
 ![Hub : il répète tout. Switch : il livre au bon port. Routeur : il relie des réseaux.](images/schema-roles-equipements.svg){ loading=lazy }
 /// caption
@@ -58,6 +62,13 @@ Les trois rôles que ce parcours apprend à distinguer
 - distribuer les adresses avec DHCP et relier un réseau privé à Internet avec le NAT ;
 - protéger un réseau contre les boucles et les appareils non autorisés ;
 - trouver une panne avec méthode.
+
+## Le parcours en une carte
+
+![Carte mentale : comprendre, le switch, le routeur, les VLAN, aller plus loin, s'éprouver](images/carte-parcours.svg){ loading=lazy }
+/// caption
+Six étapes, de la théorie au défi final
+///
 
 ## Plan du parcours
 
@@ -113,7 +124,7 @@ Dans les blocs de commandes, l'invite (`SW1#`, `C:\>`) est affichée seulement q
 
 ## Adresses utilisées
 
-La règle est la même partout : la passerelle termine par **`.254`**, et le troisième nombre rappelle le numéro du VLAN.
+La règle est la même dans tous les réseaux de l'entreprise : la passerelle termine par **`.254`** (seul l'Internet simulé de la partie 13 utilise `.1`), et le troisième nombre rappelle le numéro du VLAN.
 
 | Réseau | Usage |
 |---|---|
@@ -133,6 +144,8 @@ La règle est la même partout : la passerelle termine par **`.254`**, et le tro
 |---|---|---|
 | Accès console et SSH des switchs | `adminlab` | `TutoReseau-Lab!` |
 | Mode privilégié (`enable`) | — | `TutoReseau-Lab!` |
+
+Ces comptes existent seulement après la partie 5 et dans le corrigé du défi (partie 15). Les autres équipements s'ouvrent **sans mot de passe**.
 
 !!! warning "Mot de passe public"
     Il est écrit ici pour que chacun puisse suivre à l'identique. Ne jamais l'utiliser sur un vrai équipement.

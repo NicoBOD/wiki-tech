@@ -58,7 +58,7 @@ Les zones utiles de la fenêtre. Les couleurs dépendent du thème choisi
 
 | N° | Zone | À quoi elle sert |
 |:---:|---|---|
-| 1 | Barre d'outils | Enregistrer, annuler, zoomer, **supprimer** un objet (la gomme), ajouter une note |
+| 1 | Barre d'outils | Enregistrer, annuler, zoomer, **supprimer** un objet (l'icône ⌫, appelée « gomme » dans ce parcours : cliquer dessus, puis sur l'objet ; ++esc++ pour reprendre la souris normale), ajouter une note |
 | 2 | Espace de travail | Le plan où l'on pose les appareils |
 | 3 | Familles d'appareils | Routeurs, switchs, hubs, terminaux (*End Devices*), câbles (l'**éclair**) |
 | 4 | Modèles | Les appareils de la famille choisie |
@@ -78,7 +78,7 @@ Deux petits triangles **verts** apparaissent aux extrémités du câble : la lia
     - **Droit** (*Copper Straight-Through*, trait plein) : entre deux appareils de **familles différentes**, comme PC ↔ switch ou switch ↔ routeur.
     - **Croisé** (*Copper Cross-Over*, pointillés) : entre deux appareils de **même famille**, comme PC ↔ PC, switch ↔ switch, routeur ↔ routeur, et aussi PC ↔ routeur.
 
-    La plupart des équipements récents s'adaptent seuls (fonction *Auto-MDIX*). Packet Tracer reste plus strict : prendre le bon câble évite des voyants rouges inexpliqués.
+    La plupart des équipements récents s'adaptent seuls (fonction *Auto-MDIX*), et Packet Tracer aussi avec les switchs `2960` et les routeurs `2911`. Seule exception ici : entre **deux PC**, un câble droit laisse les voyants **rouges**. Choisir le bon câble reste une bonne habitude, car du matériel ancien peut l'exiger.
 
 ### 3.2 Donner une adresse IP
 
@@ -123,6 +123,8 @@ Ping statistics for 192.168.1.20:
     Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
 ```
 
+Chaque ligne `Reply from` est une réponse : 32 octets reçus, en moins d'une milliseconde. Le `TTL` est expliqué dans la [partie 6](06-relier-deux-reseaux-routeur.md). Le bilan compte les messages envoyés, reçus et perdus.
+
 !!! failure "Si le ping ne répond pas"
     - Triangles **rouges** : mauvais câble ou mauvais port. Supprimer le câble avec la gomme et recommencer.
     - `Request timed out` : relire les deux adresses et les deux masques. Une faute de frappe est la cause la plus fréquente.
@@ -165,7 +167,7 @@ Faire d'abord un ping normal dans chaque réseau. Les PC et le switch se connais
 ### 4.3 Regarder passer les messages avec le hub
 
 1. 🧰 En bas à droite, cliquer sur **Simulation**. Le panneau de simulation s'ouvre.
-2. 🧰 Cliquer sur **Show All/None** pour tout décocher, puis sur **Edit Filters** et cocher seulement **ICMP** (le protocole du ping).
+2. 🧰 Cliquer sur **Show All/None** pour tout décocher, puis sur **Edit Filters** et cocher seulement **ICMP** (le protocole du ping), dans l'onglet **IPv4**. Contrôle : la zone **Visible Events** n'affiche plus que `ICMP`. Un ping envoie quatre messages à la suite : observer le premier aller-retour suffit.
 3. 🖥️ Sur `PC1`, taper `ping 192.168.1.13`. Rien ne bouge : en mode Simulation, le temps est arrêté.
 4. 🧰 Cliquer sur le bouton **avancer d'un pas** (▶| ) et observer. Une enveloppe part de `PC1` vers `HUB1`.
 5. 🧰 Avancer encore : le hub envoie **trois** enveloppes, vers `PC2`, `PC3` **et** `PC4`.
@@ -179,8 +181,9 @@ Le hub répète le message partout : trois enveloppes pour un seul destinataire
 
 ### 4.4 La même chose avec le switch
 
-1. 🖥️ Sur `PC5`, taper `ping 192.168.2.13`.
-2. 🧰 Avancer pas à pas.
+1. 🧰 Repasser en **Realtime** quelques secondes, le temps que le ping de `PC1` se termine, puis revenir en **Simulation**.
+2. 🖥️ Sur `PC5`, taper `ping 192.168.2.13`.
+3. 🧰 Avancer pas à pas.
 
 ![Simulation : le switch envoie l'enveloppe à PC7 seulement](images/03-simulation-switch.png){ loading=lazy }
 /// caption
@@ -209,10 +212,10 @@ Reprendre les deux PC de la section 3. Donner à `PC1` l'adresse `192.168.2.20` 
 
 ### Exercice 2 : la diffusion
 
-Sur la maquette hub/switch, en mode Simulation avec seulement **ARP** coché : sur `PC5`, taper `arp -d` puis `ping 192.168.2.13`. Combien d'enveloppes sortent du switch pour la première requête ? Pourquoi ?
+Sur la maquette hub/switch, en mode Simulation avec seulement **ARP** coché : sur `PC5`, taper `arp -d` (oublier les adresses MAC apprises), puis `ping 192.168.2.13`. Combien d'enveloppes sortent du switch pour la première requête ? Pourquoi ?
 
 ??? success "Réponse"
-    **Trois.** Après `arp -d`, `PC5` a oublié l'adresse MAC de `PC7`. Il la demande à **tout le monde** : c'est une diffusion, à l'adresse MAC `FFFF.FFFF.FFFF`. Un switch transmet une diffusion sur tous ses ports. La réponse, elle, revient par un seul port.
+    **Trois.** Après `arp -d`, `PC5` a oublié l'adresse MAC de `PC7`. Il la demande à **tout le monde** : c'est une diffusion, à l'adresse MAC `FFFF.FFFF.FFFF`. Un switch transmet une diffusion sur tous ses ports, sauf celui par lequel elle est entrée. La réponse, elle, revient par un seul port.
 
 ### Exercice 3 : écouter ses voisins
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="350" viewBox="0 0 960 350" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14">
+<title>Le trajet entre deux VLAN avec un routeur</title>
+<defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1565c0"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef6c00"/></marker><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs>
+<rect width="960" height="350" fill="#ffffff"/>
+<g transform="translate(480,60)"><circle r="27" fill="#e1bee7" stroke="#6a1b9a" stroke-width="2"/><path d="M-16,0 L-4,0 M16,0 L4,0 M0,-4 L0,-17 M0,4 L0,17" stroke="#6a1b9a" stroke-width="3"/><path d="M-9,-5 L-3,0 L-9,5 M9,-5 L3,0 L9,5 M-5,-12 L0,-18 L5,-12 M-5,12 L0,18 L5,12" fill="none" stroke="#6a1b9a" stroke-width="2.5"/></g>
+<text x="545" y="48" text-anchor="start" font-size="15" fill="#263238" font-weight="bold">R1</text>
+<text x="545" y="66" text-anchor="start" font-size="12.5" fill="#263238">Gi0/0.10 et Gi0/0.20</text>
+<g transform="translate(480,200)"><rect x="-40" y="-20" width="80" height="40" rx="5" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+<path d="M-26,-7 L22,-7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/><path d="M26,7 L-22,7" stroke="#1565c0" stroke-width="2.5" marker-end="url(#b)"/>
+</g>
+<text x="480" y="240" text-anchor="middle" font-size="14" fill="#263238" font-weight="bold">SW1</text>
+<g transform="translate(130,250)"><rect x="-24" y="-20" width="48" height="32" rx="4" fill="#eceff1" stroke="#546e7a" stroke-width="2"/><rect x="-19" y="-15" width="38" height="22" fill="#90caf9"/><path d="M-6,12 L6,12 L10,20 L-10,20 z" fill="#546e7a"/></g>
+<text x="130" y="286" text-anchor="middle" font-size="14" fill="#263238" font-weight="bold">PC1 (VLAN 10)</text>
+<text x="130" y="302" text-anchor="middle" font-size="12" fill="#263238" font-family="Consolas, monospace">192.168.10.11</text>
+<g transform="translate(830,250)"><rect x="-24" y="-20" width="48" height="32" rx="4" fill="#eceff1" stroke="#546e7a" stroke-width="2"/><rect x="-19" y="-15" width="38" height="22" fill="#90caf9"/><path d="M-6,12 L6,12 L10,20 L-10,20 z" fill="#546e7a"/></g>
+<text x="830" y="286" text-anchor="middle" font-size="14" fill="#263238" font-weight="bold">PC2 (VLAN 20)</text>
+<text x="830" y="302" text-anchor="middle" font-size="12" fill="#263238" font-family="Consolas, monospace">192.168.20.12</text>
+<line x1="162" y1="242" x2="436" y2="204" stroke="#1565c0" stroke-width="3" marker-end="url(#b)"/>
+<line x1="466" y1="178" x2="466" y2="92" stroke="#1565c0" stroke-width="3" marker-end="url(#b)"/>
+<line x1="494" y1="92" x2="494" y2="178" stroke="#2e7d32" stroke-width="3" marker-end="url(#g)"/>
+<line x1="524" y1="204" x2="798" y2="242" stroke="#2e7d32" stroke-width="3" marker-end="url(#g)"/>
+<text x="270" y="200" text-anchor="middle" font-size="13.5" fill="#1565c0" font-weight="bold">1. Vers la passerelle</text>
+<text x="452" y="130" text-anchor="end" font-size="13.5" fill="#1565c0" font-weight="bold">2. Étiquette 10</text>
+<text x="508" y="146" text-anchor="start" font-size="13.5" fill="#2e7d32" font-weight="bold">3. R1 change de VLAN : étiquette 20</text>
+<text x="700" y="200" text-anchor="middle" font-size="13.5" fill="#2e7d32" font-weight="bold">4. Livraison</text>
+<text x="480" y="335" text-anchor="middle" font-size="13.5" fill="#455a64" font-weight="bold">Le message monte et redescend par le même câble : c’est le routage « sur un bâton » (router-on-a-stick).</text>
+</svg>

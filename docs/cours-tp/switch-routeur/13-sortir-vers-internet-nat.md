@@ -49,6 +49,8 @@ status: publié
 Le PAT distingue les échanges grâce aux numéros de port
 ///
 
+Chaque PC choisit au hasard un numéro de port de départ. Sur le schéma, les deux ont pris le même : 1025. Derrière une seule adresse publique, les réponses se confondraient. `R1` garde donc 1025 pour l'un, donne 1024 à l'autre, et le note dans sa table.
+
 Cisco utilise quatre mots pour décrire une traduction :
 
 | Terme | En clair | Dans ce TP |
@@ -153,7 +155,7 @@ end
 
 | Ligne | Rôle |
 |---|---|
-| `access-list 1 permit …` | Qui a le droit d'être traduit : le réseau `192.168.10.0/24` |
+| `access-list 1 permit …` | Qui a le droit d'être traduit : le réseau `192.168.10.0/24`. Cette liste d'accès ne bloque rien : elle sert seulement à **désigner** des machines. Le `1` est son nom ; ce format court ne regarde que l'adresse source |
 | `ip nat inside source … overload` | Traduire vers l'adresse de Gi0/1 ; `overload` = tous derrière la même |
 | `ip nat inside` / `outside` | De quel côté se trouve chaque interface |
 
@@ -179,7 +181,7 @@ icmp 203.0.113.2:5     192.168.10.11:5    198.51.100.10:5    198.51.100.10:5
 icmp 203.0.113.2:6     192.168.10.11:6    198.51.100.10:6    198.51.100.10:6
 ```
 
-La colonne **Inside global** est la même partout : `203.0.113.2`. Le nombre après les deux-points distingue chaque échange. Quand la réponse revient pour `203.0.113.2:5`, `R1` lit la ligne et la remet à `192.168.10.11`.
+La colonne **Inside global** est la même partout : `203.0.113.2`. Le nombre après les deux-points distingue chaque échange. Pour une page web, c'est le numéro de port. Un ping n'a pas de port : `R1` utilise à la place un numéro inscrit dans le message ICMP. Quand la réponse revient pour `203.0.113.2:5`, `R1` lit la ligne et la remet à `192.168.10.11`.
 
 🖥️ Depuis `PC1`, ouvrir aussi `http://198.51.100.10` dans **Desktop > Web Browser**, puis relire la table : une ligne **tcp** vers le port 80 apparaît.
 
@@ -192,7 +194,7 @@ La colonne **Inside global** est la même partout : `203.0.113.2`. Le nombre apr
 
 🧰 Constater d'abord : depuis `PCEXT`, le navigateur n'arrive pas à afficher `http://203.0.113.2`.
 
-🌐 Sur `R1`, une **redirection de port** :
+🌐 Sur `R1`, une **redirection de port**. La commande se lit de gauche à droite : le protocole, puis l'adresse et le port **internes**, puis l'adresse et le port **publics** :
 
 ```text
 configure terminal
@@ -271,6 +273,15 @@ Chercher l'adresse IP de son propre ordinateur (`ipconfig` ou `ip a`), puis son 
 
 ??? success "Réponse"
     La première est privée, donnée par la box. La seconde est celle de la box sur Internet. La box fait du PAT, comme `R1`. Chez certains opérateurs, une **seconde** traduction a lieu dans leur propre réseau (CGNAT) : l'adresse publique est alors partagée entre plusieurs clients.
+
+### La partie en une carte
+
+Cette carte rassemble les parties 11, 12 et 13.
+
+![Carte mentale : Spanning Tree, EtherChannel, port-security, DHCP snooping, ACL, NAT](images/carte-aller-plus-loin.svg){ loading=lazy }
+/// caption
+Carte mentale de la partie
+///
 
 ## 8. Questions de révision
 
