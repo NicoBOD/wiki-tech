@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14">
+<title>Méthode de dépannage par pings successifs</title>
+<defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1565c0"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef6c00"/></marker><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs>
+<rect width="960" height="430" fill="#ffffff"/>
+<rect x="40" y="20" width="250" height="52" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="165" y="52" text-anchor="middle" font-size="14.5" fill="#263238" font-weight="bold">1. Câble et port</text>
+<text x="310" y="52" text-anchor="start" font-size="13" fill="#263238">voyant vert ? port non « shutdown » ?</text>
+<text x="640" y="52" text-anchor="start" font-size="13" fill="#1b5e20" font-family="Consolas, monospace">show interfaces status</text>
+<line x1="165" y1="72" x2="165" y2="87" stroke="#1565c0" stroke-width="4"/>
+<rect x="40" y="87" width="250" height="52" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="165" y="119" text-anchor="middle" font-size="14.5" fill="#263238" font-weight="bold">2. Adresse du PC</text>
+<text x="310" y="119" text-anchor="start" font-size="13" fill="#263238">IP, masque, passerelle corrects ?</text>
+<text x="640" y="119" text-anchor="start" font-size="13" fill="#1b5e20" font-family="Consolas, monospace">ipconfig</text>
+<line x1="165" y1="139" x2="165" y2="154" stroke="#1565c0" stroke-width="4"/>
+<rect x="40" y="154" width="250" height="52" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="165" y="186" text-anchor="middle" font-size="14.5" fill="#263238" font-weight="bold">3. Voisin du même réseau</text>
+<text x="310" y="186" text-anchor="start" font-size="13" fill="#263238">même switch, même VLAN ?</text>
+<text x="640" y="186" text-anchor="start" font-size="13" fill="#1b5e20" font-family="Consolas, monospace">ping voisin · show vlan brief</text>
+<line x1="165" y1="206" x2="165" y2="221" stroke="#1565c0" stroke-width="4"/>
+<rect x="40" y="221" width="250" height="52" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="165" y="253" text-anchor="middle" font-size="14.5" fill="#263238" font-weight="bold">4. Passerelle</text>
+<text x="310" y="253" text-anchor="start" font-size="13" fill="#263238">trunk, sous-interface, port du routeur ?</text>
+<text x="640" y="253" text-anchor="start" font-size="13" fill="#1b5e20" font-family="Consolas, monospace">ping passerelle · show interfaces trunk</text>
+<line x1="165" y1="273" x2="165" y2="288" stroke="#1565c0" stroke-width="4"/>
+<rect x="40" y="288" width="250" height="52" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="165" y="320" text-anchor="middle" font-size="14.5" fill="#263238" font-weight="bold">5. Autre réseau</text>
+<text x="310" y="320" text-anchor="start" font-size="13" fill="#263238">route aller ET route retour ?</text>
+<text x="640" y="320" text-anchor="start" font-size="13" fill="#1b5e20" font-family="Consolas, monospace">ping distant · show ip route</text>
+<line x1="165" y1="340" x2="165" y2="355" stroke="#1565c0" stroke-width="4"/>
+<rect x="40" y="355" width="250" height="52" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="165" y="387" text-anchor="middle" font-size="14.5" fill="#263238" font-weight="bold">6. Service</text>
+<text x="310" y="387" text-anchor="start" font-size="13" fill="#263238">le serveur a-t-il une passerelle ? le service tourne-t-il ?</text>
+<text x="640" y="387" text-anchor="start" font-size="13" fill="#1b5e20" font-family="Consolas, monospace">tracert · navigateur</text>
+</svg>
