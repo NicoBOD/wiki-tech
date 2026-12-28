@@ -15,7 +15,7 @@ status: publié
 # Tendances et métier
 
 !!! abstract "Résumé"
-    La virtualisation continue d'évoluer : les **conteneurs** et **Kubernetes** deviennent la norme pour les applications, le **calcul en périphérie** (*edge computing*) rapproche les serveurs des données, les **fonctions réseau** des opérateurs sont virtualisées, les **cartes graphiques** se partagent entre VM pour l'intelligence artificielle, et le rachat de VMware a rebattu les cartes du marché. Cette partie présente ces tendances avec des chiffres sourcés, puis s'interroge sur leurs **conséquences pour les métiers** de l'informatique, et pour le **TSSR** en particulier.
+    La virtualisation continue d'évoluer : les **conteneurs** et **Kubernetes** deviennent la norme pour les applications, le **calcul en périphérie** (*edge computing*) rapproche les serveurs des données, les **fonctions réseau** des opérateurs sont virtualisées, les **cartes graphiques** se partagent entre VM pour l'intelligence artificielle, et le rachat de VMware a rebattu les cartes du marché. Cette partie présente ces tendances avec des chiffres sourcés, puis s'interroge sur leurs **conséquences pour les métiers** de l'informatique, en particulier ceux des **systèmes et réseaux**.
 
     Elle se termine par un **débat** et par la construction d'un **plan de compétences et de veille** personnel.
 
@@ -29,7 +29,7 @@ status: publié
 
 ---
 
-<!-- NOTE DE RÉDACTION (non affichée) : faits de faits-jours3-5.md §13 : CNCF Annual Cloud Native Survey publiée le 20/01/2026 (Kubernetes en production chez 82 % des utilisateurs de conteneurs) ; AWS Lambda annoncé le 13/11/2014 ; edge : pas de définition normative unique (NIST SP 500-325, ETSI MEC) ; NVIDIA vGPU (Proxmox VE pris en charge depuis vGPU 18) ; confidential computing (CCC, AMD SEV, Intel TDX) ; AIE : ~415 TWh en 2024, ~945 TWh projetés en 2030 ; heise / CloudBolt février 2026 : 86 % réduisent leur usage de VMware, 4 % l'ont entièrement remplacé ; REAC TSSR 2026 (cloud, cybersécurité, virtualisation). -->
+<!-- NOTE DE RÉDACTION (non affichée) : faits de faits-jours3-5.md §13 : CNCF Annual Cloud Native Survey publiée le 20/01/2026 (Kubernetes en production chez 82 % des utilisateurs de conteneurs) ; AWS Lambda annoncé le 13/11/2014 ; edge : pas de définition normative unique (NIST SP 500-325, ETSI MEC) ; NVIDIA vGPU (Proxmox VE pris en charge depuis vGPU 18) ; confidential computing (CCC, AMD SEV, Intel TDX) ; AIE : ~415 TWh en 2024, ~945 TWh projetés en 2030 ; heise / CloudBolt février 2026 : 86 % réduisent leur usage de VMware, 4 % l'ont entièrement remplacé. -->
 
 ## 1. Les grandes tendances
 
@@ -79,16 +79,16 @@ Depuis le rachat par Broadcom (fin 2023) et le passage aux abonnements, beaucoup
 | Le matériel coûte à l'achat | Le cloud coûte **chaque mois** : surveiller et optimiser les dépenses (*FinOps*) |
 | La sécurité, c'est le pare-feu | Sécuriser les **comptes**, les **hyperviseurs**, les consoles cloud et la **chaîne d'automatisation** |
 
-### 2.2 Ce que cela veut dire pour un TSSR
+### 2.2 Ce que cela veut dire pour les métiers des systèmes et réseaux
 
-Le référentiel du titre TSSR place la virtualisation et le cloud au cœur du métier (« exploiter des serveurs dans une infrastructure virtualisée », sur site ou dans le cloud), aux côtés de la cybersécurité. Les compétences qui comptent :
+La virtualisation et le cloud sont au cœur du métier : on exploite des serveurs virtualisés, sur site ou dans le cloud, et on les sécurise. Les compétences qui comptent :
 
 - **Linux et la ligne de commande** : Proxmox VE, les conteneurs et la plupart des clouds reposent sur Linux ;
 - **les scripts et l'automatisation** (bash, PowerShell, puis Ansible), comme le script de personnalisation de la [partie 5](05-virtualiser-des-serveurs.md) ;
 - **le réseau** : commutateurs virtuels, VLAN, routage, NAT, pare-feu ;
 - **le stockage et la sauvegarde** : NAS, SAN, iSCSI, règle 3-2-1 ;
 - **la sécurité** : comptes à privilèges, authentification multifacteur, mises à jour des hyperviseurs ;
-- **la documentation** et la **veille technologique**, que le référentiel demande explicitement.
+- **la documentation** et la **veille technologique**.
 
 ## 3. 💬 Débat : « Dans dix ans, plus besoin de techniciens systèmes et réseaux ? »
 
@@ -119,7 +119,7 @@ Remplir ce tableau pour soi-même, puis le garder pour la suite de la formation.
 3. Qu'apporte l'informatique confidentielle par rapport à une VM classique ?
 4. Que sont une VNF et une CNF ?
 5. Pourquoi la maîtrise de plusieurs hyperviseurs est-elle devenue un atout depuis 2023 ?
-6. Citer trois compétences qui prennent de l'importance pour un TSSR.
+6. Citer trois compétences qui prennent de l'importance dans les métiers des systèmes et réseaux.
 
 ??? success "Corrigé"
     1. Un **orchestrateur** libre qui déploie, répartit et surveille des conteneurs sur un ensemble de serveurs. Les VM restent utiles : isolation plus forte, systèmes différents (Windows et Linux), applications non conteneurisées ; et Kubernetes lui-même tourne souvent sur des VM.
@@ -136,7 +136,6 @@ Remplir ce tableau pour soi-même, puis le garder pour la suite de la formation.
 - [CNCF — Enquête annuelle Cloud Native 2025](https://www.cncf.io/announcements/2026/01/20/kubernetes-established-as-the-de-facto-operating-system-for-ai-as-production-use-hits-82-in-2025-cncf-annual-cloud-native-survey/) — l'adoption de Kubernetes (en anglais).
 - [AIE — Energy and AI](https://www.iea.org/reports/energy-and-ai) — la consommation électrique des centres de données (en anglais).
 - [Confidential Computing Consortium](https://confidentialcomputing.io/) — le consortium de la Linux Foundation sur l'informatique confidentielle (en anglais).
-- [France Compétences — Titre TSSR (RNCP 37682)](https://www.francecompetences.fr/recherche/rncp/37682/) — les compétences du titre.
 - Partie précédente : [Le cloud : IaaS, PaaS, SaaS](15-le-cloud.md) · Partie suivante : [Défi final](17-defi-final.md).
 
 *[CNCF]: Cloud Native Computing Foundation
@@ -147,7 +146,6 @@ Remplir ce tableau pour soi-même, puis le garder pour la suite de la formation.
 *[AIE]: Agence internationale de l'énergie
 *[TWh]: térawattheure, un milliard de kilowattheures
 *[IA]: intelligence artificielle
-*[TSSR]: Technicien supérieur systèmes et réseaux
 *[V2V]: Virtual to Virtual — migration d'une VM entre hyperviseurs
 *[CERT-FR]: centre gouvernemental de veille et de réponse aux attaques informatiques
 *[VM]: Virtual Machine — machine virtuelle

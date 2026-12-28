@@ -84,7 +84,7 @@ Le vocabulaire d'iSCSI :
 - la **cible** (*target*) est le serveur de stockage qui partage les disques ;
 - l'**initiateur** (*initiator*) est le client qui s'y connecte ;
 - une **LUN** (*Logical Unit Number*) est un disque présenté par la cible ;
-- un **IQN** (*iSCSI Qualified Name*) est le nom unique d'une cible ou d'un initiateur, de la forme `iqn.AAAA-MM.domaine-inversé:nom`, par exemple `iqn.2026-11.lab.tssr:stockage`.
+- un **IQN** (*iSCSI Qualified Name*) est le nom unique d'une cible ou d'un initiateur, de la forme `iqn.AAAA-MM.domaine-inversé:nom`, par exemple `iqn.2026-11.test.lab:stockage`.
 
 ## 2. TP : préparer la VM de stockage
 
@@ -96,7 +96,7 @@ Le vocabulaire d'iSCSI :
 
 ### 2.2 Personnaliser la VM et lui donner son adresse
 
-1. 🖥️ Démarrer `stockage` et se connecter en `tssr` dans la console de Workstation.
+1. 🖥️ Démarrer `stockage` et se connecter en `adminlab` dans la console de Workstation.
 2. 🐧 **stockage** : donner son identité au clone :
 
     ```bash
@@ -180,7 +180,7 @@ Le vocabulaire d'iSCSI :
 
 !!! success "Vérifier son lab"
     - Sur `web1`, `findmnt /mnt/partage` affiche la source `10.10.10.20:/srv/partage` et le type `nfs4` : le client a choisi automatiquement **NFS version 4** (`findmnt -o SOURCE,FSTYPE,OPTIONS /mnt/partage` détaille `vers=4.2`).
-    - Sur `stockage`, `cat /srv/partage/test.txt` affiche `écrit depuis web1`, et `ls -l /srv/partage` montre le fichier appartenant à `tssr` : sur le serveur, c'est un **fichier ordinaire**, dans un système de fichiers que gère le serveur.
+    - Sur `stockage`, `cat /srv/partage/test.txt` affiche `écrit depuis web1`, et `ls -l /srv/partage` montre le fichier appartenant à `adminlab` : sur le serveur, c'est un **fichier ordinaire**, dans un système de fichiers que gère le serveur.
 
 ### 3.3 Monter le partage automatiquement
 
@@ -210,9 +210,9 @@ On utilise **targetcli**, l'outil qui pilote la cible iSCSI intégrée au noyau 
 ```bash
 sudo apt install -y targetcli-fb
 sudo targetcli /backstores/block create name=lun0 dev=/dev/sdb
-sudo targetcli /iscsi create iqn.2026-11.lab.tssr:stockage
-sudo targetcli /iscsi/iqn.2026-11.lab.tssr:stockage/tpg1/luns create /backstores/block/lun0
-sudo targetcli /iscsi/iqn.2026-11.lab.tssr:stockage/tpg1/acls create iqn.2026-11.lab.tssr:web1
+sudo targetcli /iscsi create iqn.2026-11.test.lab:stockage
+sudo targetcli /iscsi/iqn.2026-11.test.lab:stockage/tpg1/luns create /backstores/block/lun0
+sudo targetcli /iscsi/iqn.2026-11.test.lab:stockage/tpg1/acls create iqn.2026-11.test.lab:web1
 sudo targetcli saveconfig
 sudo targetcli ls
 systemctl is-enabled rtslib-fb-targetctl
@@ -223,12 +223,12 @@ Ces commandes, dans l'ordre :
 1. déclarent le disque `/dev/sdb` comme **espace de stockage** (*backstore*) nommé `lun0` ;
 2. créent la **cible** iSCSI et son IQN ; targetcli ajoute automatiquement un **portail** qui écoute sur toutes les adresses, port **3260** ;
 3. exposent `lun0` comme **LUN 0** de cette cible ;
-4. créent une **ACL** (liste de contrôle d'accès) : seul un initiateur qui se présente sous le nom `iqn.2026-11.lab.tssr:web1` pourra se connecter (un filtre sur le nom, sans mot de passe : voir la question 4 de révision) ;
+4. créent une **ACL** (liste de contrôle d'accès) : seul un initiateur qui se présente sous le nom `iqn.2026-11.test.lab:web1` pourra se connecter (un filtre sur le nom, sans mot de passe : voir la question 4 de révision) ;
 5. enregistrent la configuration dans `/etc/rtslib-fb-target/saveconfig.json`, que le service `rtslib-fb-targetctl` recharge à chaque démarrage ;
 6. vérifient que ce service est bien **activé** au démarrage : la réponse doit être `enabled` (c'est le cas après l'installation de `targetcli-fb` ; sinon, `sudo systemctl enable rtslib-fb-targetctl`).
 
 !!! success "Vérifier son lab"
-    `sudo targetcli ls` affiche l'arbre de la configuration : `lun0` sous `backstores/block` avec `[/dev/sdb (10.0GiB) write-thru activated]`, la cible `iqn.2026-11.lab.tssr:stockage`, son ACL `iqn.2026-11.lab.tssr:web1` avec `[Mapped LUNs: 1]`, et le portail `0.0.0.0:3260`. La commande `ss -ltn | grep 3260` montre le port en écoute.
+    `sudo targetcli ls` affiche l'arbre de la configuration : `lun0` sous `backstores/block` avec `[/dev/sdb (10.0GiB) write-thru activated]`, la cible `iqn.2026-11.test.lab:stockage`, son ACL `iqn.2026-11.test.lab:web1` avec `[Mapped LUNs: 1]`, et le portail `0.0.0.0:3260`. La commande `ss -ltn | grep 3260` montre le port en écoute.
 
 ### 4.2 Côté client : se connecter à la cible
 
@@ -241,7 +241,7 @@ Ces commandes, dans l'ordre :
 2. 🐧 **web1** : donner à l'initiateur le nom autorisé par l'ACL. Le fichier `/etc/iscsi/initiatorname.iscsi` contient un nom généré au hasard (`iqn.1993-08.org.debian:01:…`) ; le remplacer, puis redémarrer le service :
 
     ```bash
-    echo "InitiatorName=iqn.2026-11.lab.tssr:web1" | sudo tee /etc/iscsi/initiatorname.iscsi
+    echo "InitiatorName=iqn.2026-11.test.lab:web1" | sudo tee /etc/iscsi/initiatorname.iscsi
     sudo systemctl restart iscsid
     ```
 
@@ -268,7 +268,7 @@ Ces commandes, dans l'ordre :
     ```
 
 !!! success "Vérifier son lab"
-    - La découverte répond `10.10.10.20:3260,1 iqn.2026-11.lab.tssr:stockage`, et la connexion se termine par `Login to [iface: default, target: iqn.2026-11.lab.tssr:stockage, portal: 10.10.10.20,3260] successful.`
+    - La découverte répond `10.10.10.20:3260,1 iqn.2026-11.test.lab:stockage`, et la connexion se termine par `Login to [iface: default, target: iqn.2026-11.test.lab:stockage, portal: 10.10.10.20,3260] successful.`
     - `lsblk` affiche un disque de **10G** dont la colonne `TRAN` (transport) vaut `iscsi`, le fabricant `LIO-ORG` et le modèle `lun0` : pour `web1`, c'est un **disque**, pas un partage.
     - `df -h /mnt/iscsi` affiche un système de fichiers d'environ **9,8G**, géré par `web1` lui-même.
 
@@ -317,7 +317,7 @@ Ces commandes, dans l'ordre :
 ??? success "Corrigé"
     1. Un **NAS** partage des **fichiers** sur le réseau local, avec NFS ou SMB : c'est lui qui gère le système de fichiers, et plusieurs clients lisent les mêmes fichiers. Un **SAN** partage des **blocs** (des disques bruts, les LUN) sur un réseau de stockage dédié, en Fibre Channel ou en iSCSI : chaque serveur formate et gère lui-même son disque. Le SAN est plus performant et a une latence plus faible ; le NAS est plus simple à utiliser et à administrer, et moins cher.
     2. **Server Message Block** : le protocole client-serveur de partage de fichiers, de dossiers et d'imprimantes de Windows. Il fonctionne sur le port **TCP 445**. Sous Linux, **Samba** le met en œuvre.
-    3. La **cible** est le serveur de stockage qui partage les disques ; l'**initiateur** est le client qui s'y connecte ; une **LUN** est un disque logique présenté par la cible ; un **IQN** est le nom unique d'une cible ou d'un initiateur (`iqn.2026-11.lab.tssr:stockage`).
+    3. La **cible** est le serveur de stockage qui partage les disques ; l'**initiateur** est le client qui s'y connecte ; une **LUN** est un disque logique présenté par la cible ; un **IQN** est le nom unique d'une cible ou d'un initiateur (`iqn.2026-11.test.lab:stockage`).
     4. Pour que seul l'initiateur dont le **nom** est autorisé (`web1`) puisse se connecter au disque. C'est un premier filtre, mais faible : un IQN n'est pas un secret, et n'importe quelle machine peut prendre ce nom (on l'a fait soi-même dans le TP). En production, on ajoute une **authentification CHAP** (identifiant et mot de passe) et on isole le réseau de stockage (réseau ou VLAN dédié).
     5. Le système de fichiers ext4 est géré par **chaque** client, qui garde en mémoire sa propre vision du disque. Deux clients écriraient sans se coordonner et détruiraient le système de fichiers. Il faut un système de fichiers de cluster (VMFS, CSV, GFS2, OCFS2).
     6. Elle indique un **système de fichiers réseau** : le système attend que le réseau soit disponible avant de le monter, et le démonte avant de couper le réseau à l'arrêt. (`nofail`, elle, évite de bloquer le démarrage si le serveur NFS est absent.)

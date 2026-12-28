@@ -117,7 +117,7 @@ Le lab à la fin du jour 2 : le routeur est le seul lien entre le réseau isolé
 1. 🖥️ Créer un **clone lié** de `modele-debian` (instantané `modele-v1`) nommé `routeur`, dans `C:\VM\routeur` (même méthode qu'en [partie 5](05-virtualiser-des-serveurs.md#31-creer-les-clones)). Lui laisser 1 vCPU ; régler sa mémoire sur **512 Mo** (un routeur Linux sans interface graphique n'a pas besoin de plus).
 2. 🖥️ VM `routeur` éteinte, ouvrir **VM > Settings**, cliquer sur **Add…**, choisir **Network Adapter**, puis **Finish**.
 3. Sélectionner le nouveau **Network Adapter 2**, choisir **Custom: Specific virtual network** et, dans la liste, **VMnet2**. Laisser le premier **Network Adapter** en **NAT**. Cliquer sur **OK**.
-4. 🖥️ Démarrer `routeur` et se connecter en `tssr`.
+4. 🖥️ Démarrer `routeur` et se connecter en `adminlab`.
 5. 🐧 **routeur** : donner son identité au clone, puis redémarrer et se reconnecter :
 
     ```bash
@@ -243,7 +243,7 @@ Le réseau `10.10.10.0/24` est inconnu en dehors du routeur : une réponse venan
 
 1. 🐧 **web1** : éteindre la VM (`sudo poweroff`).
 2. 🖥️ Dans **VM > Settings** de `web1`, sélectionner **Network Adapter**, choisir **Custom: Specific virtual network** > **VMnet2**, puis **OK**.
-3. 🖥️ Démarrer `web1` et se connecter en `tssr` **dans la console de Workstation** (plus d'accès SSH direct depuis Windows : le PC n'est pas sur VMnet2 ; voir l'astuce ci-dessous).
+3. 🖥️ Démarrer `web1` et se connecter en `adminlab` **dans la console de Workstation** (plus d'accès SSH direct depuis Windows : le PC n'est pas sur VMnet2 ; voir l'astuce ci-dessous).
 4. 🐧 **web1** : remplacer la configuration DHCP par une adresse fixe :
 
     ```bash
@@ -271,7 +271,7 @@ Le réseau `10.10.10.0/24` est inconnu en dehors du routeur : une réponse venan
     Dans la console de Workstation, pas de copier-coller. Le client SSH de Windows sait **rebondir** par une machine intermédiaire (option `-J`, *jump*) : le PC joint `routeur` (sur VMnet8), qui joint `web1` (sur VMnet2). Dans PowerShell :
 
     ```powershell
-    ssh -J tssr@<adresse ens33 du routeur> tssr@10.10.10.10
+    ssh -J adminlab@<adresse ens33 du routeur> adminlab@10.10.10.10
     ```
 
     Le mot de passe est demandé deux fois (routeur, puis `web1`). Le copier-coller fonctionne alors normalement. En entreprise, ce rôle de machine intermédiaire s'appelle un **bastion**. En cas d'alerte « REMOTE HOST IDENTIFICATION HAS CHANGED », voir l'encadré de la [partie 4](04-partager-les-ressources.md#63-donner-une-identite-propre-au-clone).

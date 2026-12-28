@@ -42,13 +42,13 @@ status: publié
 ---
 
 !!! info "Convention de lecture"
-    🖥️ **PC hôte** (Windows et Workstation) · 🐧 **VM Debian** `debian-tp` (connecté en `tssr`) · ✍️ **exercice** · 🛟 **instantané**. Les [comptes et mots de passe](index.md#comptes-et-mots-de-passe) sont rappelés sur la page d'accueil du parcours.
+    🖥️ **PC hôte** (Windows et Workstation) · 🐧 **VM Debian** `debian-tp` (connecté en `adminlab`) · ✍️ **exercice** · 🛟 **instantané**. Les [comptes et mots de passe](index.md#comptes-et-mots-de-passe) sont rappelés sur la page d'accueil du parcours.
 
 **Prérequis** : la VM `debian-tp` de la [partie 3](03-creer-sa-premiere-vm.md) est installée, avec `sudo` et les outils `open-vm-tools`, et l'instantané `01-installation-terminee` existe.
 
 ## 1. Préparer les outils de mesure
 
-1. 🖥️ Démarrer `debian-tp` et se connecter en `tssr`.
+1. 🖥️ Démarrer `debian-tp` et se connecter en `adminlab`.
 2. 🐧 Installer l'outil **stress-ng**, qui sait charger volontairement le processeur, la mémoire ou le disque :
 
     ```bash
@@ -97,9 +97,9 @@ Le nombre total de vCPU est le **produit** des deux. Pour Linux, `1 × 2` ou `2 
 4. 🐧 À la fin, noter la valeur de la colonne **bogo ops/s** (*real time*) de la ligne `cpu` : c'est le nombre d'opérations de calcul faites par seconde.
 5. 🐧 Éteindre la VM : `sudo poweroff`.
 6. 🖥️ Ouvrir **VM > Settings > Processors**, mettre **Number of processors** à `1` et **Number of cores per processor** à `1`, puis **OK**.
-7. 🖥️ Démarrer la VM, se connecter en `tssr` et refaire les étapes 1 à 4.
+7. 🖥️ Démarrer la VM, se connecter en `adminlab` et refaire les étapes 1 à 4.
 8. 🐧 Éteindre la VM : `sudo poweroff`.
-9. 🖥️ Remettre la VM à **2 vCPU** (**Number of processors** `1`, **Number of cores per processor** `2`), puis la démarrer et se connecter en `tssr`. Les réglages du matériel ne se modifient que VM éteinte : allumée, ils sont grisés.
+9. 🖥️ Remettre la VM à **2 vCPU** (**Number of processors** `1`, **Number of cores per processor** `2`), puis la démarrer et se connecter en `adminlab`. Les réglages du matériel ne se modifient que VM éteinte : allumée, ils sont grisés.
 
 !!! success "Vérifier son lab"
     Avec 2 vCPU, `nproc` affiche `2` ; avec 1 vCPU, il affiche `1`. Le nombre d'opérations par seconde est **à peu près divisé par deux** avec un seul vCPU. Exemple de mesure sur un hôte équipé d'un Intel Core i7-6700K :
@@ -227,7 +227,7 @@ Workstation propose aussi de **découper** le disque en plusieurs fichiers d'au 
 
 ### 4.2 TP : regarder le disque grandir
 
-1. 🖥️ Démarrer `debian-tp` et se connecter en `tssr`.
+1. 🖥️ Démarrer `debian-tp` et se connecter en `adminlab`.
 2. 🖥️ Dans l'Explorateur de fichiers, ouvrir le dossier de la VM (`C:\VM\debian-tp`) et noter la **taille** des fichiers `.vmdk` (sélectionner tous les `.vmdk`, puis clic droit > **Propriétés**).
 3. 🐧 Afficher la place occupée **dans** la VM :
 
@@ -292,7 +292,7 @@ On va faire ce qu'il ne faut **jamais** faire sur un vrai serveur : effacer tout
 3. 🛟 🖥️ VM **éteinte**, prendre un instantané : **VM > Snapshot > Take Snapshot**, nom `02-outils-installes`, description « avant l'erreur volontaire ». Il servira aussi de base aux clones de la [section 6](#6-les-clones) : Workstation ne clone qu'à partir d'un instantané pris VM éteinte.
 4. 🖥️ Regarder le dossier de la VM : un nouveau disque différentiel `debian-tp-000002.vmdk` (ou plusieurs fichiers `-000002-s001.vmdk`…) et un fichier `.vmsn` sont apparus.
 5. 🖥️ Ouvrir **VM > Snapshot > Snapshot Manager** et vérifier que `02-outils-installes` apparaît bien. **Ne pas continuer sans cet instantané.**
-6. 🖥️ Démarrer la VM et se connecter en `tssr` **dans la console de Workstation**.
+6. 🖥️ Démarrer la VM et se connecter en `adminlab` **dans la console de Workstation**.
 7. 🐧 Créer un fichier témoin :
 
     ```bash
@@ -319,7 +319,7 @@ On va faire ce qu'il ne faut **jamais** faire sur un vrai serveur : effacer tout
     ///
 
 10. 🖥️ Revenir à l'instantané : **VM > Snapshot > Revert to Snapshot: 02-outils-installes**, puis confirmer. La VM revient **exactement** à l'état de l'instantané : éteinte, avec tout son système.
-11. 🖥️ Démarrer la VM et se connecter en `tssr`.
+11. 🖥️ Démarrer la VM et se connecter en `adminlab`.
 12. 🐧 Vérifier :
 
     ```bash
@@ -373,7 +373,7 @@ Mesure sur un hôte KVM, à partir d'un disque Debian 13 de 327 Mo (compressé) 
 
 Un clone est une **copie parfaite** : même nom de machine, même identifiant de machine, mêmes clés SSH, même identifiant auprès du serveur DHCP. Workstation génère une **nouvelle adresse MAC** pour la carte réseau du clone, mais le reste doit être changé à la main, sinon deux machines se présentent sous la même identité sur le réseau.
 
-1. 🖥️ Démarrer `debian-clone-lie` et se connecter en `tssr`. 🐧 Le nom affiché est toujours `debian-tp`.
+1. 🖥️ Démarrer `debian-clone-lie` et se connecter en `adminlab`. 🐧 Le nom affiché est toujours `debian-tp`.
 2. 🐧 Changer le nom de la machine :
 
     ```bash

@@ -84,7 +84,7 @@ En pratique, les deux **coexistent** : les conteneurs tournent très souvent **d
 
 ## 2. Démonstration 1 : un conteneur Docker dans `debian-tp`
 
-1. 🖥️ Démarrer `debian-tp` et se connecter en `tssr`.
+1. 🖥️ Démarrer `debian-tp` et se connecter en `adminlab`.
 2. 🐧 Installer Docker depuis les dépôts de Debian (environ 30 secondes) :
 
     ```bash
@@ -151,7 +151,7 @@ En pratique, les deux **coexistent** : les conteneurs tournent très souvent **d
     | **Général** | **CT ID** | `201` |
     | | **Nom d'hôte** | `ct-debian` |
     | | **Conteneur non privilégié** et **Imbriqué** | cochés (par défaut) |
-    | | **Mot de passe** | `Virtu2026!` (deux fois) |
+    | | **Mot de passe** | `TutoVirtu-Lab1!` (deux fois) |
     | **Modèle** | **Stockage** / **Modèle** | `local` / le modèle Debian 13 téléchargé |
     | **Disques** | **Taille du disque (Gio)** | `8` |
     | **Processeur** | **Cœurs** | `1` |
