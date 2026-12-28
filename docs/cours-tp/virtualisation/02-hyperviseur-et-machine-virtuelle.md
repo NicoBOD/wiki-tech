@@ -178,7 +178,7 @@ Workstation Pro est **gratuit** pour tous les usages depuis novembre 2024. S'il 
 ### 5.1 Vérifier la version
 
 1. 🖥️ Lancer **VMware Workstation Pro**. L'onglet **Home** (*Accueil*) s'affiche, avec les boutons **Create a New Virtual Machine** (*Créer une nouvelle machine virtuelle*) et **Open a Virtual Machine** (*Ouvrir une machine virtuelle*).
-2. Ouvrir **Help > About VMware Workstation** (*Aide > À propos*) et noter la **version** et le **numéro de build**. Ce parcours décrit la version **26H1** : le nom indique l'année (20**26**) et le semestre (**H1**, premier semestre).
+2. Ouvrir **Help > About VMware Workstation** (*Aide > À propos*) et noter la **version** et le **numéro de build**. Ce parcours décrit la version **26H1** : le nom indique l'année (20<strong>26</strong>) et le semestre (**H1**, premier semestre).
 
 !!! info "Pourquoi « 26H1 » et pas « 18 » ?"
     Jusqu'en 2025, les versions de Workstation étaient numérotées 15, 16, 17… Depuis la version **25H2** (octobre 2025), Broadcom utilise une numérotation **calendaire** : 25H2, puis 26H1 (mai 2026), puis des mises à jour comme **26H1u1** (*update 1*).

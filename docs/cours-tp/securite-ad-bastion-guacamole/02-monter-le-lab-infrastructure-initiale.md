@@ -46,9 +46,9 @@ status: publié
     1. Ouvrir **Edit > Virtual Network Editor** puis cliquer sur **Change Settings** (droits administrateur).
     2. Vérifier le sous-réseau et la passerelle du réseau **VMnet8 (NAT)** (bouton **NAT Settings**) : sous VMware Workstation, la machine hôte occupe la première adresse **`.1`** et la **passerelle NAT se trouve en `.2`** par défaut (par exemple `192.168.8.2`, contrairement à `.1` sous VirtualBox et QEMU/KVM).
     3. Cliquer sur **Add Network**, choisir **VMnet12** :
-       - Type : **Host-only** ;
-       - Cocher *Connect a host virtual adapter* uniquement si besoin, **décocher impérativement** *Use local DHCP service* : par défaut, le serveur DHCP de VMware prend la dernière adresse du réseau (**`.254`**), ce qui entrerait en conflit direct avec l'IP LAN de `FW-BODAINE` (`192.168.20.254`) en plus de concurrencer le DHCP de `SRV-DC-01` ;
-       - Subnet IP : `192.168.20.0`, masque `255.255.255.0`.
+        - Type : **Host-only** ;
+        - Cocher *Connect a host virtual adapter* uniquement si besoin, **décocher impérativement** *Use local DHCP service* : par défaut, le serveur DHCP de VMware prend la dernière adresse du réseau (**`.254`**), ce qui entrerait en conflit direct avec l'IP LAN de `FW-BODAINE` (`192.168.20.254`) en plus de concurrencer le DHCP de `SRV-DC-01` ;
+        - Subnet IP : `192.168.20.0`, masque `255.255.255.0`.
     4. Répéter l'opération pour **VMnet13** (DMZ) : type **Host-only**, **décocher impérativement** *Use local DHCP service* (pour éviter le conflit sur `172.16.20.254`), Subnet IP `172.16.20.0`, masque `255.255.255.0`.
 
     Référence : [Broadcom / VMware Workstation — Conventions DHCP et NAT pour l'attribution des adresses IP](https://techdocs.broadcom.com/fr/fr/vmware-cis/desktop-hypervisors/workstation-pro/25H2/using-vmware-workstation-pro/configuring-network-connections/assigning-ip-addresses-in-host-only-networks-and-nat-configurations/dhcp-conventions-for-assigning-ip-addresses-in-host-only-and-nat-networks.html).
@@ -106,9 +106,9 @@ status: publié
 
 - **Ressources** : `2 vCPU`, `2 Go RAM` (profil minimal 16 Go : `1 vCPU`, `1 Go RAM`), disque dynamique `20 Go`, firmware **BIOS**.
 - **Trois cartes réseau** (dans cet ordre exact) :
-  1. Carte 1 (`em0`) → **WAN** (`NAT`)
-  2. Carte 2 (`em1`) → **LAN** (`SECUAD-LAN`)
-  3. Carte 3 (`em2`) → **DMZ** (`SECUAD-DMZ`)
+    1. Carte 1 (`em0`) → **WAN** (`NAT`)
+    2. Carte 2 (`em1`) → **LAN** (`SECUAD-LAN`)
+    3. Carte 3 (`em2`) → **DMZ** (`SECUAD-DMZ`)
 - **Modèle de carte réseau** : choisir **Intel e1000** sous KVM/VirtualBox/Proxmox (évite les défauts de somme de contrôle matériel FreeBSD avec `virtio`).
 - Monter l'ISO **Netgate Installer** (`netgate-installer-v1.2-RELEASE-amd64.iso` ou version plus récente).
 
@@ -125,22 +125,22 @@ status: publié
 Au menu console de pfSense :
 
 1. Taper **`1`** (*Assign Interfaces*) :
-   - VLANs : `n` ;
-   - WAN : `em0` ;
-   - LAN : `em1` ;
-   - Optional 1 (DMZ) : `em2` ;
-   - Confirmer (`y`).
+    - VLANs : `n` ;
+    - WAN : `em0` ;
+    - LAN : `em1` ;
+    - Optional 1 (DMZ) : `em2` ;
+    - Confirmer (`y`).
 2. Taper **`2`** (*Set interface(s) IP address*), sélectionner **`3`** (`OPT1`), répondre `n` au DHCP, saisir **`172.16.20.254`** et le masque **`24`**, laisser la passerelle amont vide, `n` pour IPv6, `n` pour DHCP sur OPT1.
 3. Taper **`14`** (*Enable Secure Shell (sshd)*) si l'administration en ligne de commande est souhaitée.
 4. 🌐 Depuis le navigateur d'un poste relié au LAN ou à la DMZ (ou depuis le PC hôte si un adaptateur virtuel existe sur la DMZ), ouvrir `https://192.168.20.254` (identifiants initiaux : `admin` / `pfsense`), parcourir l'assistant :
-   - **Hostname** : `FW-BODAINE`, **Domain** : `ad.bodaine.fr` ;
-   - **Primary DNS** : `1.1.1.1`, **Secondary DNS** : `9.9.9.9` *(ne jamais pointer le DNS amont de pfSense vers `192.168.20.10` car `SRV-DC-01` redirige déjà ses requêtes externes vers pfSense : cela créerait une boucle DNS)* ;
-   - **Time Zone** : `Europe/Paris` ;
-   - **WAN** : décocher *Block private networks and loopback addresses* (indispensable dans un lab où le WAN est en `192.168.8.0/24` !) ;
-   - **Admin Password** : remplacer `pfsense` par **`TutoSecuAD-Lab!`**.
+    - **Hostname** : `FW-BODAINE`, **Domain** : `ad.bodaine.fr` ;
+    - **Primary DNS** : `1.1.1.1`, **Secondary DNS** : `9.9.9.9` *(ne jamais pointer le DNS amont de pfSense vers `192.168.20.10` car `SRV-DC-01` redirige déjà ses requêtes externes vers pfSense : cela créerait une boucle DNS)* ;
+    - **Time Zone** : `Europe/Paris` ;
+    - **WAN** : décocher *Block private networks and loopback addresses* (indispensable dans un lab où le WAN est en `192.168.8.0/24` !) ;
+    - **Admin Password** : remplacer `pfsense` par **`TutoSecuAD-Lab!`**.
 5. Dans **Interfaces > OPT1**, cocher *Enable interface*, renommer la description en **`DMZ`**, puis cliquer sur **Save** et **Apply Changes**.
 6. Dans **Firewall > Rules > DMZ**, ajouter provisoirement une règle autorisant la DMZ à sortir vers Internet (pour l'installation de Docker en partie 8) :
-   - Action : **Pass**, Protocol : **Any**, Source : **DMZ subnets**, Destination : **Invert match** `LAN subnets` (autorise Internet tout en empêchant déjà la DMZ d'atteindre librement le LAN).
+    - Action : **Pass**, Protocol : **Any**, Source : **DMZ subnets**, Destination : **Invert match** `LAN subnets` (autorise Internet tout en empêchant déjà la DMZ d'atteindre librement le LAN).
 
 ![Console pfSense CE 2.9.2 sur FW-BODAINE](images/p02-pfsense-console.png){ loading=lazy }
 /// caption

@@ -80,46 +80,46 @@ Azure Blob Storage est un **stockage objet** : on n'y range pas des fichiers dan
     - garder les performances **Standard** (disques durs, suffisants pour de la sauvegarde) ;
     - choisir la **redondance** : *GRS* dans l'exemple (copie dans une seconde région), *LRS* pour un TP moins cher.
 
-<figure markdown="span">
-  ![Portail Azure, création d'un compte de stockage, onglet Informations de base](images/azure/az-01-compte-stockage-base.png){ loading=lazy }
-  <figcaption>Onglet Informations de base : nom unique, région, performances Standard et redondance.</figcaption>
-</figure>
+    ![Portail Azure, création d'un compte de stockage, onglet Informations de base](images/azure/az-01-compte-stockage-base.png){ loading=lazy }
+    /// caption
+    Onglet Informations de base : nom unique, région, performances Standard et redondance.
+    ///
 
 3. Cliquer sur **Suivant**. Les onglets **Avancé** et **Réseau** peuvent garder leurs valeurs par défaut.
 
-<figure markdown="span">
-  ![Onglet Avancé de la création du compte de stockage, valeurs par défaut](images/azure/az-02-compte-stockage-avance.png){ loading=lazy }
-  <figcaption>Onglet Avancé : valeurs par défaut (HTTPS obligatoire, TLS 1.2 minimum).</figcaption>
-</figure>
+    ![Onglet Avancé de la création du compte de stockage, valeurs par défaut](images/azure/az-02-compte-stockage-avance.png){ loading=lazy }
+    /// caption
+    Onglet Avancé : valeurs par défaut (HTTPS obligatoire, TLS 1.2 minimum).
+    ///
 
-<figure markdown="span">
-  ![Onglet Réseau de la création du compte de stockage, accès public depuis tous les réseaux](images/azure/az-03-compte-stockage-reseau.png){ loading=lazy }
-  <figcaption>Onglet Réseau : l'accès depuis Internet est nécessaire, le serveur Veeam étant hors d'Azure.</figcaption>
-</figure>
+    ![Onglet Réseau de la création du compte de stockage, accès public depuis tous les réseaux](images/azure/az-03-compte-stockage-reseau.png){ loading=lazy }
+    /// caption
+    Onglet Réseau : l'accès depuis Internet est nécessaire, le serveur Veeam étant hors d'Azure.
+    ///
 
 4. Sur l'onglet **Protection des données**, **décocher les cases cochées par défaut** (suppression réversible des blobs, des conteneurs, etc.).
 
-<figure markdown="span">
-  ![Onglet Protection des données avec toutes les options de suppression réversible décochées](images/azure/az-04-protection-donnees.png){ loading=lazy }
-  <figcaption>Onglet Protection des données : options de suppression réversible décochées.</figcaption>
-</figure>
-
-!!! question "Pourquoi désactiver une protection ?"
-    La **suppression réversible** (*soft delete*) d'Azure garde quelque temps les blobs supprimés. Utile en général, elle entre en conflit avec Veeam, qui gère lui-même la rétention et l'immuabilité de ses sauvegardes. Veeam refuse alors d'ajouter le compte de stockage :
-
-    ![Message de Veeam : impossible d'ajouter le compte de stockage, la suppression réversible est activée](images/azure/az-05-erreur-suppression-reversible.png){ loading=lazy width="420" }
+    ![Onglet Protection des données avec toutes les options de suppression réversible décochées](images/azure/az-04-protection-donnees.png){ loading=lazy }
     /// caption
-    Erreur de Veeam quand la suppression réversible est activée
+    Onglet Protection des données : options de suppression réversible décochées.
     ///
 
-    De même, des **instantanés de blobs** présents dans le conteneur empêchent Veeam de lire la configuration d'immuabilité (erreur `SnapshotsPresent`) :
+    !!! question "Pourquoi désactiver une protection ?"
+        La **suppression réversible** (*soft delete*) d'Azure garde quelque temps les blobs supprimés. Utile en général, elle entre en conflit avec Veeam, qui gère lui-même la rétention et l'immuabilité de ses sauvegardes. Veeam refuse alors d'ajouter le compte de stockage :
 
-    ![Message de Veeam : échec de lecture de la configuration d'immuabilité du conteneur, des instantanés de blob sont présents](images/azure/az-06-erreur-immuabilite-instantanes.png){ loading=lazy width="420" }
-    /// caption
-    Erreur de Veeam quand le conteneur contient des instantanés de blobs
-    ///
+        ![Message de Veeam : impossible d'ajouter le compte de stockage, la suppression réversible est activée](images/azure/az-05-erreur-suppression-reversible.png){ loading=lazy width="420" }
+        /// caption
+        Erreur de Veeam quand la suppression réversible est activée
+        ///
 
-    La protection contre la suppression doit donc venir de **Veeam** (option d'immuabilité du dépôt, plus bas), pas des options génériques d'Azure.
+        De même, des **instantanés de blobs** présents dans le conteneur empêchent Veeam de lire la configuration d'immuabilité (erreur `SnapshotsPresent`) :
+
+        ![Message de Veeam : échec de lecture de la configuration d'immuabilité du conteneur, des instantanés de blob sont présents](images/azure/az-06-erreur-immuabilite-instantanes.png){ loading=lazy width="420" }
+        /// caption
+        Erreur de Veeam quand le conteneur contient des instantanés de blobs
+        ///
+
+        La protection contre la suppression doit donc venir de **Veeam** (option d'immuabilité du dépôt, plus bas), pas des options génériques d'Azure.
 
 5. Laisser les onglets suivants par défaut, cliquer sur **Vérifier + créer**, puis sur **Créer**.
 
@@ -174,48 +174,48 @@ Ouvrir **Stockage des données > Conteneurs**, cliquer sur **+ Conteneur**, nomm
 
 1. Dans Veeam, ouvrir **Backup Infrastructure > Backup Repositories > Add Repository**, puis choisir **Object storage**.
 
-<figure markdown="span">
-  ![Assistant Add Backup Repository de la console Veeam, choix Object storage encadré](images/azure/az-12-vbr-ajout-depot-objet.png){ loading=lazy }
-  <figcaption>Ajout d'un dépôt de type stockage objet.</figcaption>
-</figure>
+    ![Assistant Add Backup Repository de la console Veeam, choix Object storage encadré](images/azure/az-12-vbr-ajout-depot-objet.png){ loading=lazy }
+    /// caption
+    Ajout d'un dépôt de type stockage objet.
+    ///
 
 2. Choisir **Microsoft Azure Storage**, puis **Azure Blob Storage** (stockage chaud ou froid). *Azure Archive Storage* sert à l'archivage longue durée et *Azure Data Box* à l'envoi initial de gros volumes par colis.
 
-<figure markdown="span">
-  ![Liste des fournisseurs de stockage objet avec Microsoft Azure Storage encadré](images/azure/az-13-vbr-object-storage.png){ loading=lazy width="560" }
-  <figcaption>Choix du fournisseur de stockage objet.</figcaption>
-</figure>
+    ![Liste des fournisseurs de stockage objet avec Microsoft Azure Storage encadré](images/azure/az-13-vbr-object-storage.png){ loading=lazy width="560" }
+    /// caption
+    Choix du fournisseur de stockage objet.
+    ///
 
-<figure markdown="span">
-  ![Choix du type de stockage Azure avec Azure Blob Storage encadré](images/azure/az-14-vbr-azure-blob.png){ loading=lazy width="560" }
-  <figcaption>Azure Blob Storage pour des sauvegardes récentes.</figcaption>
-</figure>
+    ![Choix du type de stockage Azure avec Azure Blob Storage encadré](images/azure/az-14-vbr-azure-blob.png){ loading=lazy width="560" }
+    /// caption
+    Azure Blob Storage pour des sauvegardes récentes.
+    ///
 
 3. Nommer le dépôt (ici `Cloud_Azure_Repo_4`).
 
-<figure markdown="span">
-  ![Étape Name de l'assistant de dépôt objet](images/azure/az-15-vbr-nom-depot.png){ loading=lazy }
-  <figcaption>Nom et description du dépôt.</figcaption>
-</figure>
+    ![Étape Name de l'assistant de dépôt objet](images/azure/az-15-vbr-nom-depot.png){ loading=lazy }
+    /// caption
+    Nom et description du dépôt.
+    ///
 
 4. À l'étape **Account**, cliquer sur **Add** > **Microsoft Azure storage account (shared key)**, puis saisir le **nom du compte** et la **clé** copiés plus haut. La région reste *Azure Global (Standard)*.
 
-<figure markdown="span">
-  ![Étape Account, menu Add ouvert sur Microsoft Azure storage account (shared key)](images/azure/az-16-vbr-compte-ajout.png){ loading=lazy }
-  <figcaption>Deux méthodes d'authentification : clé partagée ou Entra ID.</figcaption>
-</figure>
+    ![Étape Account, menu Add ouvert sur Microsoft Azure storage account (shared key)](images/azure/az-16-vbr-compte-ajout.png){ loading=lazy }
+    /// caption
+    Deux méthodes d'authentification : clé partagée ou Entra ID.
+    ///
 
-<figure markdown="span">
-  ![Fenêtre Credentials avec le nom du compte de stockage et la clé masquée](images/azure/az-17-vbr-identifiants.png){ loading=lazy }
-  <figcaption>Identifiants du compte de stockage.</figcaption>
-</figure>
+    ![Fenêtre Credentials avec le nom du compte de stockage et la clé masquée](images/azure/az-17-vbr-identifiants.png){ loading=lazy }
+    /// caption
+    Identifiants du compte de stockage.
+    ///
 
 5. Patienter pendant la connexion. À l'étape **Container**, Veeam détecte le conteneur `veeam`. Cliquer sur **Browse**, créer un dossier (ici `Backup_repo_Veeam`) et valider avec ++enter++.
 
-<figure markdown="span">
-  ![Fenêtre Select Folder affichant le conteneur veeam et le nouveau dossier Backup_repo_Veeam](images/azure/az-18-vbr-dossier.png){ loading=lazy }
-  <figcaption>Un dossier dans le conteneur accueillera les sauvegardes.</figcaption>
-</figure>
+    ![Fenêtre Select Folder affichant le conteneur veeam et le nouveau dossier Backup_repo_Veeam](images/azure/az-18-vbr-dossier.png){ loading=lazy }
+    /// caption
+    Un dossier dans le conteneur accueillera les sauvegardes.
+    ///
 
 6. Garder les options par défaut pour ce TP, puis cliquer deux fois sur **Next**.
 
@@ -275,84 +275,84 @@ Veeam installe et pilote l'agent Linux **par SSH** : le service SSH doit être d
 
 1. **Home > Backup Job > Linux computer**.
 
-<figure markdown="span">
-  ![Console Veeam, menu Backup Job ouvert sur Linux computer](images/azure/azj-02-nouveau-job-agent.png){ loading=lazy }
-  <figcaption>Création d'un job de sauvegarde pour un ordinateur Linux.</figcaption>
-</figure>
+    ![Console Veeam, menu Backup Job ouvert sur Linux computer](images/azure/azj-02-nouveau-job-agent.png){ loading=lazy }
+    /// caption
+    Création d'un job de sauvegarde pour un ordinateur Linux.
+    ///
 
 2. **Job Mode** : choisir **Workstation** (Kali est un poste de travail) ou **Server**, et le mode de gestion.
 
-<figure markdown="span">
-  ![Étape Job Mode avec Workstation sélectionné et le mode Managed by agent](images/azure/azj-03-mode-workstation.png){ loading=lazy }
-  <figcaption>Type de machine et mode de gestion.</figcaption>
-</figure>
+    ![Étape Job Mode avec Workstation sélectionné et le mode Managed by agent](images/azure/azj-03-mode-workstation.png){ loading=lazy }
+    /// caption
+    Type de machine et mode de gestion.
+    ///
 
-!!! question "Géré par le serveur ou par l'agent ?"
-    - **Managed by backup server** : le serveur Veeam lance les sauvegardes lui-même. Adapté aux serveurs toujours allumés et joignables.
-    - **Managed by agent** : le serveur pousse une politique, puis l'agent sauvegarde **de lui-même** selon le planning, même si le serveur Veeam n'est pas joignable au moment voulu. Adapté aux postes de travail et aux portables. C'est le mode choisi ici.
+    !!! question "Géré par le serveur ou par l'agent ?"
+        - **Managed by backup server** : le serveur Veeam lance les sauvegardes lui-même. Adapté aux serveurs toujours allumés et joignables.
+        - **Managed by agent** : le serveur pousse une politique, puis l'agent sauvegarde **de lui-même** selon le planning, même si le serveur Veeam n'est pas joignable au moment voulu. Adapté aux postes de travail et aux portables. C'est le mode choisi ici.
 
 3. Nommer le job, puis ajouter l'ordinateur par son **adresse IP** et ses identifiants SSH.
 
-<figure markdown="span">
-  ![Étape Name du job d'agent Linux](images/azure/azj-04-nom.png){ loading=lazy }
-  <figcaption>Nom du job.</figcaption>
-</figure>
+    ![Étape Name du job d'agent Linux](images/azure/azj-04-nom.png){ loading=lazy }
+    /// caption
+    Nom du job.
+    ///
 
-<figure markdown="span">
-  ![Fenêtre Add Computer avec l'adresse IP et le menu des identifiants SSH](images/azure/azj-05-ajout-ordinateur.png){ loading=lazy }
-  <figcaption>Ajout de l'ordinateur par son adresse IP ; identifiants SSH à créer.</figcaption>
-</figure>
+    ![Fenêtre Add Computer avec l'adresse IP et le menu des identifiants SSH](images/azure/azj-05-ajout-ordinateur.png){ loading=lazy }
+    /// caption
+    Ajout de l'ordinateur par son adresse IP ; identifiants SSH à créer.
+    ///
 
 4. Dans la fenêtre des identifiants, renseigner le compte et son mot de passe. Pour un compte qui n'est pas `root`, cocher **Elevate account privileges automatically** ; si `sudo` n'est pas installé (fréquent sur Debian quand un mot de passe `root` a été défini à l'installation), cocher aussi **Use "su" if "sudo" fails** et renseigner le mot de passe `root`.
 
-<figure markdown="span">
-  ![Fenêtre Credentials avec le nom d'utilisateur, le mot de passe et les options d'élévation de privilèges](images/azure/azj-06-identifiants-elevation.png){ loading=lazy }
-  <figcaption>Élévation de privilèges par sudo, ou par su à défaut.</figcaption>
-</figure>
+    ![Fenêtre Credentials avec le nom d'utilisateur, le mot de passe et les options d'élévation de privilèges](images/azure/azj-06-identifiants-elevation.png){ loading=lazy }
+    /// caption
+    Élévation de privilèges par sudo, ou par su à défaut.
+    ///
 
-<figure markdown="span">
-  ![Liste des ordinateurs protégés contenant l'adresse IP de la machine](images/azure/azj-07-ordinateur-ajoute.png){ loading=lazy }
-  <figcaption>L'ordinateur est ajouté au job.</figcaption>
-</figure>
+    ![Liste des ordinateurs protégés contenant l'adresse IP de la machine](images/azure/azj-07-ordinateur-ajoute.png){ loading=lazy }
+    /// caption
+    L'ordinateur est ajouté au job.
+    ///
 
 5. **Backup Mode** : **Entire computer** sauvegarde toute la machine. Pour économiser la bande passante vers le cloud, **File level backup (slower)** ne sauvegarde que des dossiers choisis, par exemple `/home/kali/`, avec des **exclusions** possibles (bouton **Advanced**).
 
-<figure markdown="span">
-  ![Étape Backup Mode avec Entire computer sélectionné](images/azure/azj-08-mode-machine-entiere.png){ loading=lazy }
-  <figcaption>Sauvegarde de la machine entière.</figcaption>
-</figure>
+    ![Étape Backup Mode avec Entire computer sélectionné](images/azure/azj-08-mode-machine-entiere.png){ loading=lazy }
+    /// caption
+    Sauvegarde de la machine entière.
+    ///
 
-<figure markdown="span">
-  ![Étape Backup Mode avec File level backup sélectionné](images/azure/azj-09-mode-fichiers.png){ loading=lazy }
-  <figcaption>Variante : sauvegarde au niveau fichier.</figcaption>
-</figure>
+    ![Étape Backup Mode avec File level backup sélectionné](images/azure/azj-09-mode-fichiers.png){ loading=lazy }
+    /// caption
+    Variante : sauvegarde au niveau fichier.
+    ///
 
-<figure markdown="span">
-  ![Étape Objects avec le dossier /home/kali/ à sauvegarder](images/azure/azj-10-objets.png){ loading=lazy }
-  <figcaption>Choix des dossiers à sauvegarder.</figcaption>
-</figure>
+    ![Étape Objects avec le dossier /home/kali/ à sauvegarder](images/azure/azj-10-objets.png){ loading=lazy }
+    /// caption
+    Choix des dossiers à sauvegarder.
+    ///
 
-<figure markdown="span">
-  ![Fenêtre File Filters avec deux fichiers exclus](images/azure/azj-11-filtres.png){ loading=lazy width="460" }
-  <figcaption>Masques d'inclusion et d'exclusion.</figcaption>
-</figure>
+    ![Fenêtre File Filters avec deux fichiers exclus](images/azure/azj-11-filtres.png){ loading=lazy width="460" }
+    /// caption
+    Masques d'inclusion et d'exclusion.
+    ///
 
 6. **Destination** : **Veeam backup repository**, puis indiquer l'adresse du serveur Veeam et choisir le **dépôt Azure** à l'étape **Storage**.
 
-<figure markdown="span">
-  ![Étape Destination avec Veeam backup repository sélectionné](images/azure/azj-12-destination.png){ loading=lazy }
-  <figcaption>Les sauvegardes passent par un dépôt géré par Veeam.</figcaption>
-</figure>
+    ![Étape Destination avec Veeam backup repository sélectionné](images/azure/azj-12-destination.png){ loading=lazy }
+    /// caption
+    Les sauvegardes passent par un dépôt géré par Veeam.
+    ///
 
-<figure markdown="span">
-  ![Étape Backup Server avec le nom du serveur Veeam](images/azure/azj-13-serveur.png){ loading=lazy }
-  <figcaption>L'agent doit pouvoir résoudre et joindre ce nom ou cette adresse.</figcaption>
-</figure>
+    ![Étape Backup Server avec le nom du serveur Veeam](images/azure/azj-13-serveur.png){ loading=lazy }
+    /// caption
+    L'agent doit pouvoir résoudre et joindre ce nom ou cette adresse.
+    ///
 
-<figure markdown="span">
-  ![Étape Storage avec le dépôt Cloud_Azure_Repo_4 sélectionné et 7 points de restauration](images/azure/azj-14-stockage-azure.png){ loading=lazy }
-  <figcaption>Le dépôt Azure est choisi comme destination.</figcaption>
-</figure>
+    ![Étape Storage avec le dépôt Cloud_Azure_Repo_4 sélectionné et 7 points de restauration](images/azure/azj-14-stockage-azure.png){ loading=lazy }
+    /// caption
+    Le dépôt Azure est choisi comme destination.
+    ///
 
 7. Laisser **Guest Processing** désactivé (pas d'application à préparer), définir un **planning** quotidien, vérifier le **résumé** et terminer.
 
@@ -384,40 +384,40 @@ La démarche de dépannage, à reproduire face à ce type d'échec :
 
 1. **Vérifier le service** de l'agent sur la machine Linux : `sudo systemctl status veeamservice`. Il est arrêté et refuse de démarrer.
 
-<figure markdown="span">
-  ![Terminal : le service veeamservice est inactif et son démarrage échoue](images/azure/azj-19-service-arrete.png){ loading=lazy }
-  <figcaption>Le service de l'agent Veeam ne démarre pas.</figcaption>
-</figure>
+    ![Terminal : le service veeamservice est inactif et son démarrage échoue](images/azure/azj-19-service-arrete.png){ loading=lazy }
+    /// caption
+    Le service de l'agent Veeam ne démarre pas.
+    ///
 
 2. **Lire le message d'erreur** dans les journaux (`journalctl -u veeamservice`) : une bibliothèque partagée est introuvable.
 
-<figure markdown="span">
-  ![Ligne de journal : error while loading shared libraries: libfuse.so.2](images/azure/azj-20-erreur-libfuse.png){ loading=lazy }
-  <figcaption>La bibliothèque libfuse.so.2 est absente.</figcaption>
-</figure>
+    ![Ligne de journal : error while loading shared libraries: libfuse.so.2](images/azure/azj-20-erreur-libfuse.png){ loading=lazy }
+    /// caption
+    La bibliothèque libfuse.so.2 est absente.
+    ///
 
 3. **Installer la dépendance** manquante, puis redémarrer le service.
 
-<figure markdown="span">
-  ![Terminal : installation de libfuse2 et réparation des dépendances avec apt --fix-broken install](images/azure/azj-21-installation-libfuse.png){ loading=lazy }
-  <figcaption>Installation de libfuse2 (après réparation des dépendances).</figcaption>
-</figure>
+    ![Terminal : installation de libfuse2 et réparation des dépendances avec apt --fix-broken install](images/azure/azj-21-installation-libfuse.png){ loading=lazy }
+    /// caption
+    Installation de libfuse2 (après réparation des dépendances).
+    ///
 
-<figure markdown="span">
-  ![Terminal : le service veeamservice est actif](images/azure/azj-22-service-demarre.png){ loading=lazy }
-  <figcaption>Le service démarre enfin.</figcaption>
-</figure>
+    ![Terminal : le service veeamservice est actif](images/azure/azj-22-service-demarre.png){ loading=lazy }
+    /// caption
+    Le service démarre enfin.
+    ///
 
-```bash title="Correctif selon la distribution"
-# Ubuntu 22.04, Debian 12
-sudo apt install libfuse2
-# Ubuntu 24.04, Debian 13 (paquet renommé)
-sudo apt install libfuse2t64
-sudo systemctl restart veeamservice
-```
+    ```bash title="Correctif selon la distribution"
+    # Ubuntu 22.04, Debian 12
+    sudo apt install libfuse2
+    # Ubuntu 24.04, Debian 13 (paquet renommé)
+    sudo apt install libfuse2t64
+    sudo systemctl restart veeamservice
+    ```
 
-!!! question "Pourquoi libfuse ?"
-    **FUSE** (*Filesystem in Userspace*) permet de monter un système de fichiers sans modifier le noyau. L'agent Veeam s'en sert pour **monter le contenu d'une sauvegarde** et restaurer des fichiers. Les distributions récentes installent `libfuse3` par défaut, mais l'agent dépend aussi de l'ancienne version 2. Normalement, l'agent 13.1 installe lui-même ses dépendances pendant le déploiement, dont `libfuse2t64` sur Debian 13 (voir la [partie 6](06-sauvegarder-restaurer-serveur-linux.md#25-ce-que-lagent-a-installe)) : quand la bibliothèque manque, la cause est le plus souvent une machine sans accès correct aux dépôts de paquets au moment du déploiement, ou des paquets cassés (d'où le `apt --fix-broken install` de la capture).
+    !!! question "Pourquoi libfuse ?"
+        **FUSE** (*Filesystem in Userspace*) permet de monter un système de fichiers sans modifier le noyau. L'agent Veeam s'en sert pour **monter le contenu d'une sauvegarde** et restaurer des fichiers. Les distributions récentes installent `libfuse3` par défaut, mais l'agent dépend aussi de l'ancienne version 2. Normalement, l'agent 13.1 installe lui-même ses dépendances pendant le déploiement, dont `libfuse2t64` sur Debian 13 (voir la [partie 6](06-sauvegarder-restaurer-serveur-linux.md#25-ce-que-lagent-a-installe)) : quand la bibliothèque manque, la cause est le plus souvent une machine sans accès correct aux dépôts de paquets au moment du déploiement, ou des paquets cassés (d'où le `apt --fix-broken install` de la capture).
 
 4. **Relancer le rescan** : il réussit, et la sauvegarde vers Azure démarre.
 

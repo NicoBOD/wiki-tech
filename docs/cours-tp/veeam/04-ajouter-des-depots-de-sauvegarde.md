@@ -135,25 +135,25 @@ La règle [3-2-1](01-comprendre-la-sauvegarde.md#31-la-regle-3-2-1) demande **pl
 1. 🌐 Ouvrir l'interface web `https://192.168.19.55/` et se connecter avec `veeamadmin`, le mot de passe `PoPoPo000@@@Lab` et le code MFA.
 2. Dans le menu de gauche, ouvrir **Infrastructure > Repositories**. L'onglet **Backup Repositories** est sélectionné.
 
-<figure markdown="span">
-  ![Liste des dépôts de l'interface web : un seul dépôt, Default Backup Repository, de type Linux, en ligne, hôte vbr, chemin /var/lib/veeam/backup, capacité 206,9 Go](images/04-depots/depot-par-defaut-liste.png){ loading=lazy }
-  <figcaption>Avant tout ajout : un seul dépôt, créé par l'appliance. Type Linux, hôte vbr, chemin /var/lib/veeam/backup, 206,9 Go.</figcaption>
-</figure>
+    ![Liste des dépôts de l'interface web : un seul dépôt, Default Backup Repository, de type Linux, en ligne, hôte vbr, chemin /var/lib/veeam/backup, capacité 206,9 Go](images/04-depots/depot-par-defaut-liste.png){ loading=lazy }
+    /// caption
+    Avant tout ajout : un seul dépôt, créé par l'appliance. Type Linux, hôte vbr, chemin /var/lib/veeam/backup, 206,9 Go.
+    ///
 
-L'appliance a créé **toute seule** ce dépôt, `Default Backup Repository`, sur son **second disque** de 240 Go. Sa description indique « Created by Veeam Backup ». Avec l'appliance, ce premier dépôt n'est donc pas à créer : il suffit de le découvrir.
+    L'appliance a créé **toute seule** ce dépôt, `Default Backup Repository`, sur son **second disque** de 240 Go. Sa description indique « Created by Veeam Backup ». Avec l'appliance, ce premier dépôt n'est donc pas à créer : il suffit de le découvrir.
 
-!!! info "Pourquoi 206,9 Go et pas 240 Go ?"
-    L'appliance partitionne ses disques elle-même, selon un schéma prédéfini. Le second disque ne sert pas qu'au dépôt : il accueille aussi, par exemple, le catalogue des fichiers invités. Le dépôt n'en reçoit donc qu'une partie. La valeur exacte dépend de la taille du disque ; avec un second disque de 240 Go, la capacité affichée est de 206,9 Go.
+    !!! info "Pourquoi 206,9 Go et pas 240 Go ?"
+        L'appliance partitionne ses disques elle-même, selon un schéma prédéfini. Le second disque ne sert pas qu'au dépôt : il accueille aussi, par exemple, le catalogue des fichiers invités. Le dépôt n'en reçoit donc qu'une partie. La valeur exacte dépend de la taille du disque ; avec un second disque de 240 Go, la capacité affichée est de 206,9 Go.
 
 3. Cliquer sur **Add** pour voir les types de dépôts que l'interface web sait créer.
 
-<figure markdown="span">
-  ![Menu du bouton Add de la page Repositories : Microsoft Windows, Linux, Hardened Repository](images/04-depots/menu-ajout-depot.png){ loading=lazy width="560" }
-  <figcaption>Le menu Add de l'interface web 13.1.2 : Microsoft Windows, Linux et Hardened Repository.</figcaption>
-</figure>
+    ![Menu du bouton Add de la page Repositories : Microsoft Windows, Linux, Hardened Repository](images/04-depots/menu-ajout-depot.png){ loading=lazy width="560" }
+    /// caption
+    Le menu Add de l'interface web 13.1.2 : Microsoft Windows, Linux et Hardened Repository.
+    ///
 
-!!! note "Et le SMB, le NFS, le stockage objet ?"
-    Dans ce menu de l'interface web 13.1.2, **aucune entrée SMB ou NFS** n'apparaît : seuls les dépôts Windows, Linux et durcis sont proposés. Les partages réseau se créent dans la **console Windows** (entrée « Network attached storage » de la figure du 1.2). La documentation officielle indique les types disponibles pour chaque interface : une version ultérieure peut ajouter des entrées.
+    !!! note "Et le SMB, le NFS, le stockage objet ?"
+        Dans ce menu de l'interface web 13.1.2, **aucune entrée SMB ou NFS** n'apparaît : seuls les dépôts Windows, Linux et durcis sont proposés. Les partages réseau se créent dans la **console Windows** (entrée « Network attached storage » de la figure du 1.2). La documentation officielle indique les types disponibles pour chaque interface : une version ultérieure peut ajouter des entrées.
 
 4. Appuyer sur ++escape++ pour fermer le menu.
 
@@ -162,10 +162,10 @@ L'appliance a créé **toute seule** ce dépôt, `Default Backup Repository`, su
 1. Cocher la ligne **Default Backup Repository** puis cliquer sur **Edit**.
 2. Cliquer deux fois sur **Next** pour arriver à l'étape **Repository**.
 
-<figure markdown="span">
-  ![Assistant Edit Backup Repository, étape Repository : chemin /var/lib/veeam/backup grisé, cases Use fast cloning on XFS volumes et Prevent accidental deletion for 7 days cochées](images/04-depots/depot-par-defaut-proprietes.png){ loading=lazy }
-  <figcaption>Les deux cases qui comptent : Use fast cloning on XFS volumes (clonage de blocs) et Prevent accidental deletion for 7 days (immuabilité de 7 jours).</figcaption>
-</figure>
+    ![Assistant Edit Backup Repository, étape Repository : chemin /var/lib/veeam/backup grisé, cases Use fast cloning on XFS volumes et Prevent accidental deletion for 7 days cochées](images/04-depots/depot-par-defaut-proprietes.png){ loading=lazy }
+    /// caption
+    Les deux cases qui comptent : Use fast cloning on XFS volumes (clonage de blocs) et Prevent accidental deletion for 7 days (immuabilité de 7 jours).
+    ///
 
 3. Lire les réglages **sans rien modifier**, puis fermer l'assistant avec **Cancel** (et confirmer l'abandon si Veeam le demande). **Ne pas cliquer sur Finish** : rien n'est à changer ici.
 
@@ -290,12 +290,12 @@ Les libellés peuvent varier légèrement selon la version de l'hyperviseur.
 
 === "KVM/libvirt"
 
-    Sur le PC hôte, créer le disque dynamique `qcow2` de 40 Go, puis l'attacher à la VM éteinte (adapter le nom du pool, de la VM et le chemin à votre installation) :
+    Sur le PC hôte, créer le disque dynamique `qcow2` de 40 Go, puis l'attacher à la VM éteinte (adapter les noms du pool et de la VM à votre installation) :
 
     ```bash
     virsh -c qemu:///system vol-create-as lab-veeam veeam-srv-fichiers-2.qcow2 40G --format qcow2 --prealloc-metadata
     virsh -c qemu:///system attach-disk veeam-srv-fichiers \
-      /home/user/VMs/lab-veeam/disks/veeam-srv-fichiers-2.qcow2 sdd \
+      "$(virsh -c qemu:///system vol-path --pool lab-veeam veeam-srv-fichiers-2.qcow2)" sdd \
       --subdriver qcow2 --targetbus sata --config
     ```
 
@@ -360,10 +360,10 @@ Le kit se télécharge **avec le navigateur de `srv-fichiers`**, pour qu'il arri
 2. 🪟🌐 Se connecter avec `veeamadmin`, le mot de passe `PoPoPo000@@@Lab` et le code MFA.
 3. Ouvrir **Infrastructure > Managed Servers**, puis cliquer sur **Create Veeam Deployment Kit**.
 
-<figure markdown="span">
-  ![Page Managed Servers : la liste ne contient que « This server » (le serveur de sauvegarde, Linux) et le bouton Create Veeam Deployment Kit est mis en évidence dans la barre d'outils](images/04-depots/bouton-kit-de-deploiement.png){ loading=lazy }
-  <figcaption>Managed Servers : seul le serveur de sauvegarde est présent. Le bouton Create Veeam Deployment Kit génère le kit.</figcaption>
-</figure>
+    ![Page Managed Servers : la liste ne contient que « This server » (le serveur de sauvegarde, Linux) et le bouton Create Veeam Deployment Kit est mis en évidence dans la barre d'outils](images/04-depots/bouton-kit-de-deploiement.png){ loading=lazy }
+    /// caption
+    Managed Servers : seul le serveur de sauvegarde est présent. Le bouton Create Veeam Deployment Kit génère le kit.
+    ///
 
 4. Edge télécharge un fichier nommé `veeam-deployment-kit-<identifiant>.zip` (environ **21 Mo**) dans le dossier **Téléchargements**. Attendre la fin du téléchargement.
 
@@ -400,18 +400,18 @@ Le zip contient sept fichiers :
     cmd /c InstallDeploymentKit.bat
     ```
 
-Le script termine avec ces lignes :
+    Le script termine avec ces lignes :
 
-```text
-Installing Veeam Installer service
-Importing certificates
-Server certificate installed successfully
-Client certificate installed successfully
-Restarting Veeam Installer service
-```
+    ```text
+    Installing Veeam Installer service
+    Importing certificates
+    Server certificate installed successfully
+    Client certificate installed successfully
+    Restarting Veeam Installer service
+    ```
 
-!!! note "Un message en français à ignorer"
-    Au début, le script peut afficher « Removing existing Veeam Installer service » suivi d'un message de Windows Installer en français (« Cette action est valide uniquement pour les produits déjà installés »). Il signifie seulement qu'il n'y avait **rien à désinstaller** : c'est normal lors d'une première installation.
+    !!! note "Un message en français à ignorer"
+        Au début, le script peut afficher « Removing existing Veeam Installer service » suivi d'un message de Windows Installer en français (« Cette action est valide uniquement pour les produits déjà installés »). Il signifie seulement qu'il n'y avait **rien à désinstaller** : c'est normal lors d'une première installation.
 
 3. Vérifier que le service tourne et que le pare-feu a été configuré :
 
@@ -420,8 +420,8 @@ Restarting Veeam Installer service
     Get-NetFirewallRule | Where-Object DisplayName -match 'Veeam' | Format-Table DisplayName,Enabled,Direction -AutoSize
     ```
 
-!!! success "Résultat attendu"
-    Le service `VeeamDeploySvc` est en **Running** et des règles de pare-feu dont le nom contient « Veeam » sont **activées**. Le kit est installé.
+    !!! success "Résultat attendu"
+        Le service `VeeamDeploySvc` est en **Running** et des règles de pare-feu dont le nom contient « Veeam » sont **activées**. Le kit est installé.
 
 4. Supprimer maintenant le zip et le dossier (voir l'encadré ci-dessus) :
 
@@ -440,34 +440,34 @@ Un **serveur géré** (*managed server*) est une machine que Veeam connaît, adm
 1. 🌐 Dans l'interface web, ouvrir **Infrastructure > Managed Servers**, puis cliquer sur **Add**.
 2. Choisir **Microsoft Windows**.
 
-<figure markdown="span">
-  ![Fenêtre Add Server : Virtualization Platforms, Veeam Infrastructure Appliance, Microsoft Windows, Linux](images/04-depots/menu-ajout-serveur.png){ loading=lazy width="620" }
-  <figcaption>Choisir Microsoft Windows : srv-fichiers est un serveur Windows.</figcaption>
-</figure>
+    ![Fenêtre Add Server : Virtualization Platforms, Veeam Infrastructure Appliance, Microsoft Windows, Linux](images/04-depots/menu-ajout-serveur.png){ loading=lazy width="620" }
+    /// caption
+    Choisir Microsoft Windows : srv-fichiers est un serveur Windows.
+    ///
 
 3. Étape **Name** : saisir **DNS name or IP address** `192.168.19.22` et **Description** `srv-fichiers : serveur de fichiers Windows Server 2025`, puis cliquer sur **Next**.
 
-<figure markdown="span">
-  ![Assistant New Windows Server, étape Name : adresse 192.168.19.22 et description srv-fichiers : serveur de fichiers Windows Server 2025](images/04-depots/serveur-gere-nom.png){ loading=lazy width="620" }
-  <figcaption>Étape Name : l'adresse IP de srv-fichiers et une description.</figcaption>
-</figure>
+    ![Assistant New Windows Server, étape Name : adresse 192.168.19.22 et description srv-fichiers : serveur de fichiers Windows Server 2025](images/04-depots/serveur-gere-nom.png){ loading=lazy width="620" }
+    /// caption
+    Étape Name : l'adresse IP de srv-fichiers et une description.
+    ///
 
 4. Étape **Credentials** : sélectionner **Connect using certificate-based authentication** (« se connecter par certificat »), puis cliquer sur **Next**.
 
-<figure markdown="span">
-  ![Étape Credentials : l'option Connect using certificate-based authentication est sélectionnée ; le texte indique qu'un kit de déploiement doit être préinstallé sur la machine cible](images/04-depots/serveur-gere-certificat.png){ loading=lazy width="620" }
-  <figcaption>Choisir l'authentification par certificat. L'assistant rappelle qu'elle « nécessite un kit de déploiement préinstallé sur la machine cible » (section 5).</figcaption>
-</figure>
+    ![Étape Credentials : l'option Connect using certificate-based authentication est sélectionnée ; le texte indique qu'un kit de déploiement doit être préinstallé sur la machine cible](images/04-depots/serveur-gere-certificat.png){ loading=lazy width="620" }
+    /// caption
+    Choisir l'authentification par certificat. L'assistant rappelle qu'elle « nécessite un kit de déploiement préinstallé sur la machine cible » (section 5).
+    ///
 
-!!! failure "Si le kit n'est pas installé"
-    Sans la section 5, l'assistant ne peut pas se connecter à `srv-fichiers`. Reprendre la [section 5](#5-installer-le-kit-de-deploiement-veeam-sur-srv-fichiers) avant de continuer. Ne pas choisir **Connect using admin credentials** : c'est le chemin qui échoue en section 3.
+    !!! failure "Si le kit n'est pas installé"
+        Sans la section 5, l'assistant ne peut pas se connecter à `srv-fichiers`. Reprendre la [section 5](#5-installer-le-kit-de-deploiement-veeam-sur-srv-fichiers) avant de continuer. Ne pas choisir **Connect using admin credentials** : c'est le chemin qui échoue en section 3.
 
 5. Étape **Review** : Veeam liste les composants à installer sur le serveur. Cliquer sur **Next**.
 
-<figure markdown="span">
-  ![Étape Review : Dell Data Domain Library, Guest Interaction Proxy et HPE StoreOnce Library « will be installed », Veeam Data Mover service « already exist »](images/04-depots/serveur-gere-revue.png){ loading=lazy width="620" }
-  <figcaption>La connexion par certificat fonctionne : Veeam a pu interroger le serveur et affiche ce qu'il va installer. Le Data Mover est déjà présent.</figcaption>
-</figure>
+    ![Étape Review : Dell Data Domain Library, Guest Interaction Proxy et HPE StoreOnce Library « will be installed », Veeam Data Mover service « already exist »](images/04-depots/serveur-gere-revue.png){ loading=lazy width="620" }
+    /// caption
+    La connexion par certificat fonctionne : Veeam a pu interroger le serveur et affiche ce qu'il va installer. Le Data Mover est déjà présent.
+    ///
 
 6. Étape **Summary** : cliquer sur **Finish**. Les composants manquants s'installent sur `srv-fichiers`.
 7. Attendre une minute, puis recharger la page avec ++f5++ : `192.168.19.22` apparaît dans la liste.
@@ -489,44 +489,44 @@ Un **serveur géré** (*managed server*) est une machine que Veeam connaît, adm
 1. 🌐 Ouvrir **Infrastructure > Repositories**, cliquer sur **Add**, puis **Microsoft Windows**.
 2. Étape **Name** : saisir **Name** `Depot-2-srv-fichiers` et **Description** `Dépôt n° 2 : disque F: (ReFS 64 Ko) du serveur de fichiers srv-fichiers`, puis cliquer sur **Next**.
 
-<figure markdown="span">
-  ![Assistant New Backup Repository, étape Name : nom Depot-2-srv-fichiers et description Dépôt n° 2 : disque F: (ReFS 64 Ko) du serveur de fichiers srv-fichiers](images/04-depots/depot-nom.png){ loading=lazy width="620" }
-  <figcaption>Un nom explicite : il apparaîtra dans les jobs et dans les rapports.</figcaption>
-</figure>
+    ![Assistant New Backup Repository, étape Name : nom Depot-2-srv-fichiers et description Dépôt n° 2 : disque F: (ReFS 64 Ko) du serveur de fichiers srv-fichiers](images/04-depots/depot-nom.png){ loading=lazy width="620" }
+    /// caption
+    Un nom explicite : il apparaîtra dans les jobs et dans les rapports.
+    ///
 
 3. Étape **Server** : dans la liste **Repository server**, choisir `192.168.19.22 (srv-fichiers : serveur de fichiers Windows Server 2025)`. Les volumes du serveur s'affichent : `C:`, `E:` et `F:`.
 
-<figure markdown="span">
-  ![Étape Server : Repository server 192.168.19.22 sélectionné ; volumes C: 59 Go, E: 40 Go, F: 39,9 Go](images/04-depots/depot-serveur-volumes.png){ loading=lazy width="620" }
-  <figcaption>Les trois volumes de srv-fichiers. Le dépôt ira sur F: (39,9 Go).</figcaption>
-</figure>
+    ![Étape Server : Repository server 192.168.19.22 sélectionné ; volumes C: 59 Go, E: 40 Go, F: 39,9 Go](images/04-depots/depot-serveur-volumes.png){ loading=lazy width="620" }
+    /// caption
+    Les trois volumes de srv-fichiers. Le dépôt ira sur F: (39,9 Go).
+    ///
 
-!!! failure "La liste « Repository server » est vide : « No options found »"
-    La liste est vide, avec le message **The field is required** sous la zone, tant que le serveur n'est pas déclaré dans **Managed Servers**. Retourner à la [section 6](#6-declarer-srv-fichiers-comme-serveur-gere), puis relancer l'assistant.
+    !!! failure "La liste « Repository server » est vide : « No options found »"
+        La liste est vide, avec le message **The field is required** sous la zone, tant que le serveur n'est pas déclaré dans **Managed Servers**. Retourner à la [section 6](#6-declarer-srv-fichiers-comme-serveur-gere), puis relancer l'assistant.
 
 4. Cliquer sur **Next**. Étape **Repository** : dans **Path to folder**, saisir `F:\RepoVeeam`, puis cliquer sur **Populate**. Veeam affiche la capacité (**39,94 Go**) et l'espace libre (**38,67 Go**). Laisser **Limit maximum concurrent tasks to** `4`, puis cliquer sur **Next**.
 
-<figure markdown="span">
-  ![Étape Repository : chemin F:\RepoVeeam, capacité 39,94 Go, espace libre 38,67 Go, limite de 4 tâches simultanées](images/04-depots/depot-chemin.png){ loading=lazy width="620" }
-  <figcaption>Populate lit la capacité du volume : preuve que Veeam accède bien à F:.</figcaption>
-</figure>
+    ![Étape Repository : chemin F:\RepoVeeam, capacité 39,94 Go, espace libre 38,67 Go, limite de 4 tâches simultanées](images/04-depots/depot-chemin.png){ loading=lazy width="620" }
+    /// caption
+    Populate lit la capacité du volume : preuve que Veeam accède bien à F:.
+    ///
 
-!!! info "Pourquoi pas d'option d'immuabilité ?"
-    Contrairement au dépôt de l'appliance, cet assistant n'offre **aucune case d'immuabilité** : un dépôt Windows en ReFS n'est pas durci. L'immuabilité vient d'un dépôt durci Linux ou d'un stockage objet. C'est une raison de plus de ne pas faire de ce dépôt la seule copie.
+    !!! info "Pourquoi pas d'option d'immuabilité ?"
+        Contrairement au dépôt de l'appliance, cet assistant n'offre **aucune case d'immuabilité** : un dépôt Windows en ReFS n'est pas durci. L'immuabilité vient d'un dépôt durci Linux ou d'un stockage objet. C'est une raison de plus de ne pas faire de ce dépôt la seule copie.
 
 5. Étape **Mount Server** : garder les valeurs proposées, **Windows mount server** `192.168.19.22 (srv-fichiers…)` et **Linux mount server** `vbr (Backup server)`, puis cliquer sur **Next**.
 
-<figure markdown="span">
-  ![Étape Mount Server : serveur de montage Windows 192.168.19.22, serveur de montage Linux vbr (Backup server)](images/04-depots/depot-serveurs-de-montage.png){ loading=lazy width="620" }
-  <figcaption>Serveurs de montage : srv-fichiers pour Windows, l'appliance pour Linux. Ce sont eux qui serviront aux restaurations de fichiers.</figcaption>
-</figure>
+    ![Étape Mount Server : serveur de montage Windows 192.168.19.22, serveur de montage Linux vbr (Backup server)](images/04-depots/depot-serveurs-de-montage.png){ loading=lazy width="620" }
+    /// caption
+    Serveurs de montage : srv-fichiers pour Windows, l'appliance pour Linux. Ce sont eux qui serviront aux restaurations de fichiers.
+    ///
 
 6. Étape **Review** : Veeam liste les composants. Laisser **Search the repository for existing backups and import them automatically** **décoché** (le dépôt est vide), puis cliquer sur **Next**.
 
-<figure markdown="span">
-  ![Étape Review : case d'import automatique décochée et liste de composants dont la plupart « already exists » et un « will be installed » sur 192.168.19.22](images/04-depots/depot-revue.png){ loading=lazy width="620" }
-  <figcaption>Composants nécessaires : presque tous sont déjà présents, un seul reste à installer sur srv-fichiers.</figcaption>
-</figure>
+    ![Étape Review : case d'import automatique décochée et liste de composants dont la plupart « already exists » et un « will be installed » sur 192.168.19.22](images/04-depots/depot-revue.png){ loading=lazy width="620" }
+    /// caption
+    Composants nécessaires : presque tous sont déjà présents, un seul reste à installer sur srv-fichiers.
+    ///
 
 7. Veeam applique alors les réglages (installation du composant manquant sur `srv-fichiers`). Attendre la fin, cliquer sur **Next** pour afficher l'étape **Summary**, vérifier le récapitulatif, puis cliquer **une seule fois** sur **Finish**.
 
@@ -568,10 +568,10 @@ Cliquer sur **No**, vérifier la lettre du lecteur saisie (`F:`) et le formatage
 
 1. 🌐 Recharger **Infrastructure > Repositories** : deux dépôts sont listés.
 
-<figure markdown="span">
-  ![Liste des dépôts : Default Backup Repository (Linux, vbr, /var/lib/veeam/backup, 206,9 Go) et Depot-2-srv-fichiers (Windows, 192.168.19.22, F:\RepoVeeam, 39,9 Go), tous deux Online](images/04-depots/depots-liste-finale.png){ loading=lazy }
-  <figcaption>Résultat final : deux dépôts en ligne. Le n° 2 est un dépôt Windows sur 192.168.19.22, dossier F:\RepoVeeam.</figcaption>
-</figure>
+    ![Liste des dépôts : Default Backup Repository (Linux, vbr, /var/lib/veeam/backup, 206,9 Go) et Depot-2-srv-fichiers (Windows, 192.168.19.22, F:\RepoVeeam, 39,9 Go), tous deux Online](images/04-depots/depots-liste-finale.png){ loading=lazy }
+    /// caption
+    Résultat final : deux dépôts en ligne. Le n° 2 est un dépôt Windows sur 192.168.19.22, dossier F:\RepoVeeam.
+    ///
 
 2. 🪟 Sur `srv-fichiers`, vérifier le volume et le dossier :
 

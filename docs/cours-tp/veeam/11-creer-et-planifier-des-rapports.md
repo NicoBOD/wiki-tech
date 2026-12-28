@@ -80,14 +80,14 @@ Le catalogue regroupe des dizaines de modèles prêts à l'emploi, filtrables pa
 
 1. 🌐 Dans **Catalogue de rapports**, cliquer sur **Active Checkpoints**.
 2. Un panneau latéral **Paramètres du rapport** s'ouvre à droite :
-   - **Étendue** : laisser **Objets d'infrastructure : Virtual Infrastructure** (ou cliquer sur le lien vert pour cibler uniquement `srv-hyperv`).
-   - **Ancienneté du checkpoint, supérieure à** : conserver ou saisir **`1`** (valeur minimale acceptée — `0` est refusé) et choisir l'unité souhaitée (*Hours*, *Days*, *Weeks*). Si le checkpoint créé en partie 10 a moins d'une heure, un aperçu immédiat ressort vide ; il apparaîtra dès qu'il dépassera le seuil choisi.
-   - Laisser cochée la case **Ignorer les VM de réplique créées par les produits Veeam**.
+    - **Étendue** : laisser **Objets d'infrastructure : Virtual Infrastructure** (ou cliquer sur le lien vert pour cibler uniquement `srv-hyperv`).
+    - **Ancienneté du checkpoint, supérieure à** : conserver ou saisir **`1`** (valeur minimale acceptée — `0` est refusé) et choisir l'unité souhaitée (*Hours*, *Days*, *Weeks*). Si le checkpoint créé en partie 10 a moins d'une heure, un aperçu immédiat ressort vide ; il apparaîtra dès qu'il dépassera le seuil choisi.
+    - Laisser cochée la case **Ignorer les VM de réplique créées par les produits Veeam**.
 
-![Panneau Paramètres du rapport Active Checkpoints avec portée Virtual Infrastructure et filtre d'ancienneté](images/11-rapports/02-parametres-active-checkpoints.png){ loading=lazy }
-/// caption
-Chaque modèle de rapport expose ses propres filtres avant exécution.
-///
+     ![Panneau Paramètres du rapport Active Checkpoints avec portée Virtual Infrastructure et filtre d'ancienneté](images/11-rapports/02-parametres-active-checkpoints.png){ loading=lazy }
+     /// caption
+     Chaque modèle de rapport expose ses propres filtres avant exécution.
+     ///
 
 3. Cliquer sur **Enregistrer vers** pour mémoriser ce rapport paramétré dans **Rapports enregistrés > My reports** (pratique pour le relancer en un clic sans re-saisir les filtres).
 
@@ -107,17 +107,17 @@ Le rapport Configuration Assessment évalue automatiquement les bonnes pratiques
 1. 🌐 Dans **Catalogue de rapports**, cliquer sur **Host Configuration**, puis cliquer sur **Aperçu**.
 2. Observer la première page de synthèse (**Total number of hosts : 1**, **VMs per host : 2,00**, **Hosts per datastore : 1,00**) et passer à la page 2 (flèche `>` en haut) pour lire le détail matériel et réseau de `srv-hyperv`.
 
-![Aperçu du rapport Host Configuration affichant 1 hôte, 2 VM par hôte et 1 hôte par datastore](images/11-rapports/04-apercu-host-configuration.png){ loading=lazy }
-/// caption
-Page de synthèse du rapport Host Configuration généré sur le lab.
-///
+    ![Aperçu du rapport Host Configuration affichant 1 hôte, 2 VM par hôte et 1 hôte par datastore](images/11-rapports/04-apercu-host-configuration.png){ loading=lazy }
+    /// caption
+    Page de synthèse du rapport Host Configuration généré sur le lab.
+    ///
 
 3. Dans la barre d'outils en haut du visualiseur, cliquer sur l'icône de disquette (menu **Export**). Trois formats interactifs sont immédiatement proposés : **Excel**, **PDF** et **Word**.
 
-![Menu d'export du visualiseur de rapport proposant Excel, PDF et Word](images/11-rapports/05-menu-export-formats.png){ loading=lazy }
-/// caption
-Export manuel à la demande en Excel, PDF ou Word directement depuis l'aperçu.
-///
+    ![Menu d'export du visualiseur de rapport proposant Excel, PDF et Word](images/11-rapports/05-menu-export-formats.png){ loading=lazy }
+    /// caption
+    Export manuel à la demande en Excel, PDF ou Word directement depuis l'aperçu.
+    ///
 
 4. Cliquer sur **PDF** puis sur **Excel** pour télécharger les deux fichiers et vérifier que les tableaux s'ouvrent proprement.
 
@@ -142,27 +142,27 @@ New-SmbShare -Name Rapports-VeeamONE -Path C:\Rapports-VeeamONE -FullAccess "Adm
 
 1. **Général** : saisir le nom **`Audit Hebdo Hyper-V`** et conserver le dossier **`My reports`** (le rapport est enregistré automatiquement dans *Rapports enregistrés* avant d'être planifié) → **Suivant**.
 
-![Étape Général de l'assistant Ajouter une planification de rapport avec Audit Hebdo Hyper-V](images/11-rapports/06-planification-general.png){ loading=lazy }
-/// caption
-Nommage et classement du rapport dans le dossier My reports.
-///
+    ![Étape Général de l'assistant Ajouter une planification de rapport avec Audit Hebdo Hyper-V](images/11-rapports/06-planification-general.png){ loading=lazy }
+    /// caption
+    Nommage et classement du rapport dans le dossier My reports.
+    ///
 
 2. **Planification** : choisir la fréquence souhaitée — ici **Quotidiennement à : `09:00`** pour les tests du lab (pour un véritable rythme hebdomadaire, cliquer sur *Jours : Tous les jours* et ne cocher que *Lundi* ; on peut aussi choisir *Périodiquement toutes les N heures* ou *Mensuellement*, par exemple le premier lundi du mois) → **Suivant**.
 
-![Étape Planification proposant une exécution périodique, quotidienne ou mensuelle](images/11-rapports/07-planification-horaire.png){ loading=lazy }
-/// caption
-Réglage de la récurrence (périodique, quotidienne ou mensuelle).
-///
+    ![Étape Planification proposant une exécution périodique, quotidienne ou mensuelle](images/11-rapports/07-planification-horaire.png){ loading=lazy }
+    /// caption
+    Réglage de la récurrence (périodique, quotidienne ou mensuelle).
+    ///
 
 3. **Remise** :
-   - **Décocher** *Envoyer par e-mail* (un bandeau jaune rappelle qu'aucun serveur SMTP n'est configuré dans le lab ; en entreprise, cocher cette case ouvre l'étape **Destinataires** pour saisir les adresses e-mail).
-   - **Cocher** **Enregistrer dans un dossier** et **décocher** *Exécuter un script après la génération du rapport*.
-   - Sous **Type de format**, cocher **PDF** (A4, Paysage) **et** **XLSX** (l'export natif Excel introduit en version 13.2 ; les formats *MS Word*, *CSV* et *XML* sont aussi disponibles) → **Suivant**.
+    - **Décocher** *Envoyer par e-mail* (un bandeau jaune rappelle qu'aucun serveur SMTP n'est configuré dans le lab ; en entreprise, cocher cette case ouvre l'étape **Destinataires** pour saisir les adresses e-mail).
+    - **Cocher** **Enregistrer dans un dossier** et **décocher** *Exécuter un script après la génération du rapport*.
+    - Sous **Type de format**, cocher **PDF** (A4, Paysage) **et** **XLSX** (l'export natif Excel introduit en version 13.2 ; les formats *MS Word*, *CSV* et *XML* sont aussi disponibles) → **Suivant**.
 
-![Étape Remise configurée pour enregistrer dans un dossier aux formats PDF et XLSX](images/11-rapports/08-planification-remise.png){ loading=lazy }
-/// caption
-Choix du mode de remise (dossier cible) et des formats PDF + XLSX.
-///
+     ![Étape Remise configurée pour enregistrer dans un dossier aux formats PDF et XLSX](images/11-rapports/08-planification-remise.png){ loading=lazy }
+     /// caption
+     Choix du mode de remise (dossier cible) et des formats PDF + XLSX.
+     ///
 
 4. **Dossier cible** : saisir **`C:\Rapports-VeeamONE`** (ou un partage réseau UNC du type `\\serveur\Rapports-VeeamONE` avec identifiants dédiés si la destination est distante) → cliquer sur **Terminer**.
 
@@ -196,6 +196,7 @@ En Community Edition, la tâche planifiée passe en Error : la livraison automat
     ```
 
     **À retenir pour le choix de licence en entreprise** :
+
     - En **Community Edition**, l'exécution **à la demande** (*Aperçu*) et l'**export manuel** (PDF, Excel, Word) fonctionnent librement.
     - La **livraison planifiée automatique** (dépôt automatique dans un dossier ou envoi programmé par e-mail) s'active dès qu'une licence **Veeam Data Platform Advanced / Premium** ou une **clé d'évaluation 30 jours** est installée dans **Configuration > Informations de licence**.
 

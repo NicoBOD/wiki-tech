@@ -117,16 +117,16 @@ On repart d'un **nouveau** projet, dans son propre dossier, pour ne pas mélange
       app:
     ```
 
-Les différences avec la partie 8 :
+    Les différences avec la partie 8 :
 
-| Ligne | Explication |
-|---|---|
-| **Aucun** `ports:` | Nextcloud ne publie plus rien : seul le proxy le joindra |
-| Volumes `mariadb` et `app` | La base de données et les fichiers de Nextcloud (le volume `app` n'a rien à voir avec le réseau du même nom) |
-| `container_name: nextcloud` | Un nom fixe et court pour le conteneur (au lieu de `nextcloud-proxy-nextcloud-1`), plus pratique à indiquer dans NPM |
-| Réseau `app` | Un réseau réservé à la liaison entre Nextcloud et le proxy |
-| `MYSQL_HOST=mariadb` | Le service de base de données s'appelle maintenant `mariadb` |
-| `REDIS_HOST=redis` | `redis` est le nom du **service** : il reste valable même si le conteneur s'appelle `nextcloud-redis` |
+    | Ligne | Explication |
+    |---|---|
+    | **Aucun** `ports:` | Nextcloud ne publie plus rien : seul le proxy le joindra |
+    | Volumes `mariadb` et `app` | La base de données et les fichiers de Nextcloud (le volume `app` n'a rien à voir avec le réseau du même nom) |
+    | `container_name: nextcloud` | Un nom fixe et court pour le conteneur (au lieu de `nextcloud-proxy-nextcloud-1`), plus pratique à indiquer dans NPM |
+    | Réseau `app` | Un réseau réservé à la liaison entre Nextcloud et le proxy |
+    | `MYSQL_HOST=mariadb` | Le service de base de données s'appelle maintenant `mariadb` |
+    | `REDIS_HOST=redis` | `redis` est le nom du **service** : il reste valable même si le conteneur s'appelle `nextcloud-redis` |
 
 2. 🐧 Lancer le projet :
 

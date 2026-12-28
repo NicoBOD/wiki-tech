@@ -34,6 +34,10 @@ status: publié
 | Logiciels présentés | ChatGPT, Claude, Gemini, Vibe (ex-Le Chat, de Mistral AI), Claude Code, Codex, Antigravity, Kilo Code, Hermes Agent, OpenClaw, Claude Duet, ChatGPT Dots, Multica, Paperclip, ruflo, Skillshare, Obsidian, OpenBao, Infisical, n8n… |
 | Dernière mise à jour | 2026-12-17 |
 
+[:material-file-pdf-box: Télécharger le cours complet en PDF (223 pages · 1,7 Mo)](fichiers/formation-agents-ia.pdf){ .md-button .md-button--primary download="formation-agents-ia.pdf" }
+
+*Support complet hors ligne : cours, travaux pratiques, schémas et corrigés regroupés à la fin.*
+
 ---
 
 ## À qui s'adresse ce cours

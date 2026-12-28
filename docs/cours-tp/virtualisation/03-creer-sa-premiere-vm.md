@@ -64,14 +64,14 @@ Debian est distribué sous forme d'**images ISO** : un fichier qui contient tout
 1. 🖥️ Dans Workstation, ouvrir **File > New Virtual Machine** (*Fichier > Nouvelle machine virtuelle*) ou cliquer sur **Create a New Virtual Machine** dans l'onglet **Home**. L'assistant **New Virtual Machine Wizard** s'ouvre.
 2. Remplir les pages de l'assistant ainsi :
 
-| Page de l'assistant | Réglage | Pourquoi |
-|---|---|---|
-| **Welcome to the New Virtual Machine Wizard** | **Typical (recommended)** | La configuration typique pose peu de questions et choisit des valeurs adaptées au système invité |
-| **Guest Operating System Installation** | **Installer disc image file (iso)**, puis **Browse** et choisir l'ISO de Debian | La VM démarrera sur l'image comme sur un DVD. Workstation peut indiquer qu'il ne reconnaît pas le système de l'image : ce n'est pas grave, on le précise à la page suivante |
-| **Select a Guest Operating System** | **Linux**, puis la version **Debian** la plus récente de la liste en **64-bit** (par exemple *Debian 13.x 64-bit*, ou *Debian 12.x 64-bit* si la 13 n'apparaît pas) | Workstation adapte le matériel virtuel (contrôleur de disque, carte réseau) au système déclaré |
-| **Name the Virtual Machine** | Nom : `debian-tp` ; emplacement : `C:\VM\debian-tp` | Un dossier par VM, dans le dossier choisi en [partie 2](02-hyperviseur-et-machine-virtuelle.md#52-choisir-ou-ranger-les-vm) |
-| **Specify Disk Capacity** | **Maximum disk size** : `20` Go ; garder **Split virtual disk into multiple files** | 20 Go suffisent largement ; le disque est **dynamique** : il ne prendra que la place réellement écrite (voir la [partie 4](04-partager-les-ressources.md#4-le-disque)) |
-| **Ready to Create Virtual Machine** | Cliquer sur **Customize Hardware…** (voir ci-dessous) | Ajuster la mémoire et les processeurs |
+    | Page de l'assistant | Réglage | Pourquoi |
+    |---|---|---|
+    | **Welcome to the New Virtual Machine Wizard** | **Typical (recommended)** | La configuration typique pose peu de questions et choisit des valeurs adaptées au système invité |
+    | **Guest Operating System Installation** | **Installer disc image file (iso)**, puis **Browse** et choisir l'ISO de Debian | La VM démarrera sur l'image comme sur un DVD. Workstation peut indiquer qu'il ne reconnaît pas le système de l'image : ce n'est pas grave, on le précise à la page suivante |
+    | **Select a Guest Operating System** | **Linux**, puis la version **Debian** la plus récente de la liste en **64-bit** (par exemple *Debian 13.x 64-bit*, ou *Debian 12.x 64-bit* si la 13 n'apparaît pas) | Workstation adapte le matériel virtuel (contrôleur de disque, carte réseau) au système déclaré |
+    | **Name the Virtual Machine** | Nom : `debian-tp` ; emplacement : `C:\VM\debian-tp` | Un dossier par VM, dans le dossier choisi en [partie 2](02-hyperviseur-et-machine-virtuelle.md#52-choisir-ou-ranger-les-vm) |
+    | **Specify Disk Capacity** | **Maximum disk size** : `20` Go ; garder **Split virtual disk into multiple files** | 20 Go suffisent largement ; le disque est **dynamique** : il ne prendra que la place réellement écrite (voir la [partie 4](04-partager-les-ressources.md#4-le-disque)) |
+    | **Ready to Create Virtual Machine** | Cliquer sur **Customize Hardware…** (voir ci-dessous) | Ajuster la mémoire et les processeurs |
 
 3. Dans **Customize Hardware** (*personnaliser le matériel*) :
     - **Memory** : `2048` Mo (2 Go) ;
@@ -97,13 +97,13 @@ Une VM, ce n'est **que des fichiers**. C'est ce qui la rend si facile à copier,
 1. 🖥️ Ouvrir le dossier `C:\VM\debian-tp` dans l'Explorateur de fichiers. Afficher les **extensions** des fichiers (menu **Affichage**, cocher **Extensions de noms de fichiers**) et passer en affichage **Détails** pour voir les tailles.
 2. Repérer les fichiers suivants :
 
-| Fichier | Rôle |
-|---|---|
-| `debian-tp.vmx` | Le fichier de **configuration** de la VM : processeurs, mémoire, disques, cartes réseau… C'est un simple fichier texte |
-| `debian-tp.vmdk` | Le **disque virtuel**. Avec l'option « découper en plusieurs fichiers », ce premier fichier est un petit **descripteur** qui pointe vers les morceaux `debian-tp-s001.vmdk`, `debian-tp-s002.vmdk`… (au plus 2 Go chacun) |
-| `debian-tp.vmsd` | La liste des **instantanés** (vide pour l'instant) |
-| `debian-tp.nvram` | La mémoire du **BIOS/UEFI** virtuel (ordre de démarrage, réglages) ; il apparaît au premier démarrage |
-| `vmware.log` | Le **journal** de la VM, très utile en cas de panne ; il apparaît au premier démarrage |
+    | Fichier | Rôle |
+    |---|---|
+    | `debian-tp.vmx` | Le fichier de **configuration** de la VM : processeurs, mémoire, disques, cartes réseau… C'est un simple fichier texte |
+    | `debian-tp.vmdk` | Le **disque virtuel**. Avec l'option « découper en plusieurs fichiers », ce premier fichier est un petit **descripteur** qui pointe vers les morceaux `debian-tp-s001.vmdk`, `debian-tp-s002.vmdk`… (au plus 2 Go chacun) |
+    | `debian-tp.vmsd` | La liste des **instantanés** (vide pour l'instant) |
+    | `debian-tp.nvram` | La mémoire du **BIOS/UEFI** virtuel (ordre de démarrage, réglages) ; il apparaît au premier démarrage |
+    | `vmware.log` | Le **journal** de la VM, très utile en cas de panne ; il apparaît au premier démarrage |
 
 3. 🖥️ Ouvrir `debian-tp.vmx` avec le **Bloc-notes** (clic droit > **Ouvrir avec**), **sans rien modifier**, et y chercher (++ctrl+f++) les lignes qui commencent par `memsize`, `numvcpus`, `cpuid.coresPerSocket`, `guestOS` et `ethernet0.connectionType`. On y retrouve, en clair, ce qui a été choisi dans l'assistant. Fermer le Bloc-notes **sans enregistrer**.
 4. 🖥️ Noter la taille totale des fichiers `.vmdk` : le disque est déclaré à 20 Go, mais il ne pèse pour l'instant que quelques Mo, puisqu'il est vide.

@@ -133,19 +133,19 @@ Matrice des domaines de risque PingCastle 4.1.3 avant durcissement : les cases o
 Pour présenter un plan d'action clair à la direction de l'École BODAINE, les actions sont ordonnées par **impact de réduction du risque** :
 
 1. **Priorité 1 — Couper immédiatement le vecteur d'intrusion réseau (partie 5)** :
-   - désactiver **LLMNR**, **mDNS** et **NBT-NS** (via GPO et option DHCP `MSFT 5.0`) ;
-   - imposer **NTLMv2 uniquement** (`LmCompatibilityLevel = 5`) dans les stratégies de sécurité ;
-   - activer **SMB Signing obligatoire** et **Hardened UNC Paths** (`SYSVOL`/`NETLOGON`) ;
-   - désactiver le **Spouleur d'impression** sur `SRV-DC-01`.
+    - désactiver **LLMNR**, **mDNS** et **NBT-NS** (via GPO et option DHCP `MSFT 5.0`) ;
+    - imposer **NTLMv2 uniquement** (`LmCompatibilityLevel = 5`) dans les stratégies de sécurité ;
+    - activer **SMB Signing obligatoire** et **Hardened UNC Paths** (`SYSVOL`/`NETLOGON`) ;
+    - désactiver le **Spouleur d'impression** sur `SRV-DC-01`.
 2. **Priorité 2 — Durcir les identités, les postes et la détection (partie 6)** :
-   - fixer `ms-DS-MachineAccountQuota = 0` ;
-   - déployer une politique de mots de passe conforme ANSSI (14 car. sans rotation forcée) + **FGPP** (16 car. pour les administrateurs) et renouveler tous les mots de passe faibles ;
-   - activer la **Corbeille AD**, déclarer le sous-réseau `192.168.20.0/24`, vider `Administrateurs du schéma` et protéger les comptes privilégiés contre la délégation ;
-   - déployer **Windows LAPS natif** sur `OU=Postes` et activer la **journalisation avancée** + **PowerShell ScriptBlockLogging**.
+    - fixer `ms-DS-MachineAccountQuota = 0` ;
+    - déployer une politique de mots de passe conforme ANSSI (14 car. sans rotation forcée) + **FGPP** (16 car. pour les administrateurs) et renouveler tous les mots de passe faibles ;
+    - activer la **Corbeille AD**, déclarer le sous-réseau `192.168.20.0/24`, vider `Administrateurs du schéma` et protéger les comptes privilégiés contre la délégation ;
+    - déployer **Windows LAPS natif** sur `OU=Postes` et activer la **journalisation avancée** + **PowerShell ScriptBlockLogging**.
 3. **Priorité 3 — Cloisonner l'administration et les accès (parties 7 à 9)** :
-   - implémenter le **modèle de Tiering (T0/T1/T2)** avec `Protected Users` et GPO de refus de session ;
-   - durcir **OpenSSH** et **UFW** sur `SRV-METIER-01` ;
-   - imposer le passage des prestataires externes par un **bastion Apache Guacamole** en DMZ derrière un **VPN WireGuard**.
+    - implémenter le **modèle de Tiering (T0/T1/T2)** avec `Protected Users` et GPO de refus de session ;
+    - durcir **OpenSSH** et **UFW** sur `SRV-METIER-01` ;
+    - imposer le passage des prestataires externes par un **bastion Apache Guacamole** en DMZ derrière un **VPN WireGuard**.
 
 ---
 

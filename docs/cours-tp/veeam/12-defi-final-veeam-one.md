@@ -78,15 +78,15 @@ Sans suivre de pas-à-pas, réaliser les quatre missions suivantes à l'aide du 
 
 - Ouvrir **Vue d'ensemble des alarmes** (Web Client) et **Alarms** (Veeam ONE Client), identifier toute alarme active ou récente, l'**acquitter** (*Acknowledge*) puis vérifier son passage en **Résolu** une fois l'anomalie corrigée.
 - Dans **Alarm Management**, créer une alarme personnalisée nommée **`Defi - Surcharge CPU Hyper-V`** ciblant `srv-hyperv` :
-  - niveau **Warning** dès **50 %** d'utilisation CPU pendant **1 minute** ;
-  - niveau **Error** dès **75 %** d'utilisation CPU pendant **1 minute**.
+    - niveau **Warning** dès **50 %** d'utilisation CPU pendant **1 minute** ;
+    - niveau **Error** dès **75 %** d'utilisation CPU pendant **1 minute**.
 
 ### Mission 3 — Nettoyer les checkpoints oubliés et produire les preuves
 
 - Repérer tous les checkpoints présents sur `vm-app`, puis supprimer le checkpoint **`maintenance-oubliee`** (en conservant un état propre).
 - Générer dans le **Veeam ONE Web Client** deux rapports standards :
-  1. **`Host Configuration`** (exporté manuellement au format **PDF**) ;
-  2. **`Configuration Assessment`** (exporté manuellement au format **Excel**).
+    1. **`Host Configuration`** (exporté manuellement au format **PDF**) ;
+    2. **`Configuration Assessment`** (exporté manuellement au format **Excel**).
 - Relever le pourcentage de critères en *Passed* et en *Warning* dans *Configuration Assessment*, et formuler **deux recommandations concrètes** pour la direction.
 
 ### Mission 4 — Préparer la planification mensuelle pour la direction
@@ -107,11 +107,11 @@ Sans suivre de pas-à-pas, réaliser les quatre missions suivantes à l'aide du 
     ### Mission 1 — Diagnostic et remise en service
 
     1. **Veeam ONE Client** → **Virtual Infrastructure > srv-hyperv > Infrastructure Objects** (ou **Web Client > Tableaux de bord > Hyper-V Infrastructure**) :
-       - `vm-web` apparaît avec l'icône éteinte (*Powered Off*), et *Powered-On VMs* tombe à `1` sur `2`.
-       - `vm-app` reste démarrée (*Healthy*).
+        - `vm-web` apparaît avec l'icône éteinte (*Powered Off*), et *Powered-On VMs* tombe à `1` sur `2`.
+        - `vm-app` reste démarrée (*Healthy*).
     2. **Veeam ONE Client** → **srv-hyperv > Performance > CPU** :
-       - Le graphique montre un pic net de *Total Run Time* pendant les 3 minutes de charge (valeurs relevées dans le tableau *Performance Chart Legend* en `%` et en `GHz`).
-       - L'onglet **Memory** affiche une consommation stable autour de **60–65 %** sur un hôte de 4 Go (ou **75–85 %** en profil léger de 3 Go).
+        - Le graphique montre un pic net de *Total Run Time* pendant les 3 minutes de charge (valeurs relevées dans le tableau *Performance Chart Legend* en `%` et en `GHz`).
+        - L'onglet **Memory** affiche une consommation stable autour de **60–65 %** sur un hôte de 4 Go (ou **75–85 %** en profil léger de 3 Go).
     3. Remise en service sur `srv-hyperv` :
        ```powershell
        Start-VM -Name vm-web
@@ -123,12 +123,12 @@ Sans suivre de pas-à-pas, réaliser les quatre missions suivantes à l'aide du 
 
     1. Dans **Supervision > Vue d'ensemble des alarmes** (Web Client) ou **Virtual Infrastructure > srv-hyperv > Alarms** (Client), les alarmes actives se consultent avec leur cause et leur résolution. Un clic droit → **Acknowledge** marque la prise en charge ; une fois l'anomalie corrigée, les alarmes à résolution automatique repassent en **Resolved**.
     2. Création de l'alarme personnalisée dans **Veeam ONE Client > Alarm Management** :
-       - Dérouler **Microsoft Hyper-V > Host**.
-       - Cliquer sur **New...** dans le volet *Actions*.
-       - Nom : `Defi - Surcharge CPU Hyper-V`.
-       - Onglet **Rules** → **Add...** → **CPU usage** → **Warning : `50 %`**, **Error : `75 %`**, durée **`1 minute`**.
-       - Onglet **Assignment** → sélectionner **`srv-hyperv`**.
-       - Cliquer sur **Save**.
+        - Dérouler **Microsoft Hyper-V > Host**.
+        - Cliquer sur **New...** dans le volet *Actions*.
+        - Nom : `Defi - Surcharge CPU Hyper-V`.
+        - Onglet **Rules** → **Add...** → **CPU usage** → **Warning : `50 %`**, **Error : `75 %`**, durée **`1 minute`**.
+        - Onglet **Assignment** → sélectionner **`srv-hyperv`**.
+        - Cliquer sur **Save**.
 
     ### Mission 3 — Nettoyage des checkpoints et rapports d'audit
 
@@ -139,21 +139,21 @@ Sans suivre de pas-à-pas, réaliser les quatre missions suivantes à l'aide du 
        ```
        (Le checkpoint `checkpoint-avant-maj` créé en partie 10 apparaît aussi dans la liste : le supprimer également si l'on souhaite repartir d'une VM sans aucun instantané.)
     2. Dans **Veeam ONE Web Client** (`https://veeam-one:1239`) → **Conformité > Catalogue de rapports** :
-       - Ouvrir **Host Configuration** → **Aperçu** → icône disquette (**Export**) → **PDF**.
-       - Ouvrir **Configuration Assessment** → **Aperçu** → icône disquette (**Export**) → **Excel**.
+        - Ouvrir **Host Configuration** → **Aperçu** → icône disquette (**Export**) → **PDF**.
+        - Ouvrir **Configuration Assessment** → **Aperçu** → icône disquette (**Export**) → **Excel**.
     3. Exemples de recommandations concrètes issues de *Configuration Assessment* et de la topologie du lab :
-       - Séparer le stockage système (`C:`) du stockage des VM (disque dédié ou stockage partagé CSV) et prévoir une redondance d'hôtes (cluster à 2 nœuds minimum) pour éliminer le point de défaillance unique (*SPOF*).
-       - Mettre en place une politique de surveillance et de purge des checkpoints (alerte au-delà de 24–48 h) et configurer un serveur SMTP pour recevoir les alarmes critiques en temps réel.
+        - Séparer le stockage système (`C:`) du stockage des VM (disque dédié ou stockage partagé CSV) et prévoir une redondance d'hôtes (cluster à 2 nœuds minimum) pour éliminer le point de défaillance unique (*SPOF*).
+        - Mettre en place une politique de surveillance et de purge des checkpoints (alerte au-delà de 24–48 h) et configurer un serveur SMTP pour recevoir les alarmes critiques en temps réel.
 
     ### Mission 4 — Planification mensuelle et argumentaire licence
 
     1. Ouvrir **Catalogue de rapports > Configuration Assessment** → **Planifier** :
-       - **Général** : nom `Audit Direction Mensuel`, dossier `My reports`.
-       - **Planification** : choisir **Mensuellement**, **Démarrer à : `08:00`**, tous les mois, **Le : `Premier` `Lundi`**.
-       - **Remise** : décocher *Envoyer par e-mail* (faute de SMTP en lab) et *Exécuter un script*, cocher **Enregistrer dans un dossier**, formats **PDF** et **XLSX**.
-       - **Dossier cible** : `C:\Rapports-VeeamONE` → **Terminer**.
+        - **Général** : nom `Audit Direction Mensuel`, dossier `My reports`.
+        - **Planification** : choisir **Mensuellement**, **Démarrer à : `08:00`**, tous les mois, **Le : `Premier` `Lundi`**.
+        - **Remise** : décocher *Envoyer par e-mail* (faute de SMTP en lab) et *Exécuter un script*, cocher **Enregistrer dans un dossier**, formats **PDF** et **XLSX**.
+        - **Dossier cible** : `C:\Rapports-VeeamONE` → **Terminer**.
     2. **Argumentaire licence pour la direction** :
-       - *Veeam ONE Community Edition* permet de superviser jusqu'à 10 workloads et d'exporter manuellement les rapports, mais bloque l'exécution automatique des rapports planifiés et limite l'historique de performance à 7 jours (24 h dans les rapports). Pour recevoir automatiquement les rapports mensuels d'audit et conserver un historique de tendance sur l'année, il faut passer sur une licence **Veeam Data Platform Advanced** (ou activer une licence d'évaluation 30 jours pour valider le dispositif).
+        - *Veeam ONE Community Edition* permet de superviser jusqu'à 10 workloads et d'exporter manuellement les rapports, mais bloque l'exécution automatique des rapports planifiés et limite l'historique de performance à 7 jours (24 h dans les rapports). Pour recevoir automatiquement les rapports mensuels d'audit et conserver un historique de tendance sur l'année, il faut passer sur une licence **Veeam Data Platform Advanced** (ou activer une licence d'évaluation 30 jours pour valider le dispositif).
 
 ---
 

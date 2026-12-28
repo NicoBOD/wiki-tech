@@ -105,10 +105,10 @@ Message clé : au-delà du résumé, l'agent propose une liste d'actions classé
 Un briefing utile ne se contente pas de lister : il **propose**. À partir de vos mails, de votre agenda et de votre liste de tâches, l'agent suggère un ordre de priorité et des actions précises.
 
 !!! example "Exemple concret"
-    *« Je vous propose pour ce matin :*
-    *1. Répondre au client qui attend un devis (brouillon prêt, 2 minutes).*
-    *2. Envoyer les relevés au comptable (je peux les retrouver dans votre Drive).*
-    *3. Valider la commande de matériel (brouillon prêt, à relire).*
+    *« Je vous propose pour ce matin :*<br>
+    *1. Répondre au client qui attend un devis (brouillon prêt, 2 minutes).*<br>
+    *2. Envoyer les relevés au comptable (je peux les retrouver dans votre Drive).*<br>
+    *3. Valider la commande de matériel (brouillon prêt, à relire).*<br>
     *Répondez « 1 », « 2 » ou « 3 » : je vous montre le brouillon avant tout envoi. »*
 
 Vous gardez la décision : vous répondez en un mot, puis vous relisez le brouillon avant de dire oui. C'est le principe central de cette page, détaillé plus bas : **il propose, vous disposez**.

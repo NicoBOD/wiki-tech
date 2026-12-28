@@ -31,6 +31,10 @@ status: publié
 | Version décrite | Veeam Backup & Replication **13.1.2.57** et Veeam ONE **13.2.0.8221** |
 | Dernière mise à jour | 2026-12-02 |
 
+[:material-file-pdf-box: Télécharger le cours complet en PDF (267 pages · 14,6 Mo)](fichiers/veeam.pdf){ .md-button .md-button--primary download="veeam.pdf" }
+
+*Support complet hors ligne : cours, travaux pratiques, schémas et corrigés regroupés à la fin.*
+
 <!-- NOTE DE RÉDACTION (non affichée) : Ce qui a changé par rapport à la version 1.5 du support (juin 2024)
 - Le support décrivait **Veeam Backup & Replication 12** installé sur un **Windows Server**. Le parcours utilise désormais la **Veeam Software Appliance 13.1**, le serveur de sauvegarde Linux durci que Veeam livre prêt à installer. L'installation et le dépôt local ont été réécrits en conséquence.
 - Toutes les parties pratiques ont été **rejouées dans un lab réel** en novembre 2026 ; les captures d'écran viennent de ce lab.
@@ -82,7 +86,7 @@ Les durées sont indicatives : la première installation de l'appliance prend à
 
 <figure markdown="span">
   ![Topologie du lab : Internet, WAN 192.168.8.0/24, cluster pfSense avec la VIP LAN 192.168.19.21, LAN 192.168.19.0/24 avec le PC hôte en .1, l'appliance vbr en .55, srv-fichiers en .22 et srv-debian en .170](images/schema-topologie-lab-veeam.svg){ loading=lazy }
-  <figcaption>Topologie initiale du lab Veeam Backup &amp; Replication (parties 3 à 6). Les parties 9 à 12 ajoutent `veeam-one` (.56) et `srv-hyperv` (.57) sur ce même LAN (schéma détaillé en partie 9).</figcaption>
+  <figcaption>Topologie initiale du lab Veeam Backup &amp; Replication (parties 3 à 6). Les parties 9 à 12 ajoutent <code>veeam-one</code> (.56) et <code>srv-hyperv</code> (.57) sur ce même LAN (schéma détaillé en partie 9).</figcaption>
 </figure>
 
 Le rôle de chaque composant Veeam dans ce lab est détaillé dans la [partie 2](02-decouvrir-veeam-data-platform.md#48-les-composants-dans-le-lab-des-tp).

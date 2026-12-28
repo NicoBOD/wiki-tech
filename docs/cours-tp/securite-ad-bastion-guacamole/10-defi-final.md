@@ -234,9 +234,9 @@ Avant d'ouvrir le corrigé, cocher chaque preuve obtenue :
     4. Lancer la session SSH `SRV-METIER-01`, exécuter `id && hostname`, puis fermer la session.
     5. 🏰 Sur `SRV-BASTION-01`, vérifier la présence du fichier d'enregistrement :
 
-    ```bash
-    ls -lth /opt/guacamole/recordings/ | head -n 5
-    ```
+        ```bash
+        ls -lth /opt/guacamole/recordings/ | head -n 5
+        ```
 
     6. 🌐 En tant que `guacadmin`, ouvrir **Paramètres > Historique** et vérifier la ligne correspondant à `prestataire.audit` ainsi que le lien de lecture (*Voir*).
 

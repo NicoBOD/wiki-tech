@@ -36,6 +36,10 @@ status: publié
 | Version décrite | Windows Server **2025 Standard**, Windows **11 Professionnel**, Debian **13.7**, pfSense CE **2.9.2**, Kali Linux **2025.3**, PingCastle **4.1.3**, Apache Guacamole **1.6.0**, NetExec **1.5.1** |
 | Dernière mise à jour | 2026-12-17 |
 
+[:material-file-pdf-box: Télécharger le cours complet en PDF (93 pages · 2,5 Mo)](fichiers/securite-ad-bastion-guacamole.pdf){ .md-button .md-button--primary download="securite-ad-bastion-guacamole.pdf" }
+
+*Support complet hors ligne : cours, travaux pratiques, schémas et corrigés regroupés à la fin.*
+
 <!-- NOTE DE RÉDACTION (non affichée) : Parcours entièrement refondu et modernisé à partir d'un projet d'audit AD + bastion Guacamole (scénario original remplacé par École BODAINE / ad.bodaine.fr). Corrections majeures apportées : Docker Compose Guacamole 1.6.0 sur Debian 13 + Nginx HTTPS au lieu de Tomcat 9 / FrankenDebian en HTTP clair ; filtrage pfSense strict VPN WireGuard → DMZ:443 (blocage VPN→LAN) ; remplacement de CrackMapExec par NetExec ; suppression de la rotation forcée de mot de passe à 90 jours (alignement ANSSI / NIST SP 800-63B) ; compte de service LDAP dédié en lecture seule (svc-guacamole) ; comptes Tiering dédiés et Protected Users. Toutes les parties pratiques (2 à 9) et toutes les captures ont été rejouées dans un lab KVM complet sur ad.bodaine.fr en décembre 2026. Les onglets VMware Workstation, VirtualBox et Proxmox VE sont rédigés d'après les documentations officielles (non exécutés sur ces trois hyperviseurs). -->
 
 ---
