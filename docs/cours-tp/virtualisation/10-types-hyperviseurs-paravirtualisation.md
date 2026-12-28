@@ -114,7 +114,7 @@ Depuis l'arrivée de VT-x et d'AMD-V (2005-2006), tous les hyperviseurs utilisen
     ///
 
 4. **Location and Time Zone selection** : taper `France` dans **Country** : le fuseau passe à **Europe/Paris** et le clavier (**Keyboard Layout**) à **French** tout seul. Le clavier de l'installateur passe aussitôt en **AZERTY**.
-5. **Administration Password and Email Address** : mot de passe `Virtu2026!` (deux fois) et une adresse e-mail, obligatoire (par exemple `admin@lab.test`) : Proxmox y enverra ses alertes.
+5. **Administration Password and Email Address** : mot de passe `TutoVirtu-Lab1!` (deux fois) et une adresse e-mail, obligatoire (par exemple `admin@lab.test`) : Proxmox y enverra ses alertes.
 6. **Management Network Configuration** :
     - **Management Interface** : la seule carte proposée (`nic0`) ;
     - **Hostname (FQDN)** : `pve.lab.test` ;
@@ -135,7 +135,7 @@ Depuis l'arrivée de VT-x et d'AMD-V (2005-2006), tous les hyperviseurs utilisen
 ### 2.4 Se connecter à l'interface web
 
 1. 🌐 Dans le navigateur du PC, ouvrir `https://192.168.x.80:8006`. Le navigateur affiche un **avertissement de sécurité** : Proxmox utilise un certificat **auto-signé**. Dans un lab, continuer vers le site (**Paramètres avancés > Continuer**).
-2. 🌐 Sur l'écran de connexion, choisir d'abord la **Langue** **Français - français**, puis : **Nom d'utilisateur** `root`, **Mot de passe** `Virtu2026!`, **Royaume** **Linux PAM standard authentication**, puis **Connexion**.
+2. 🌐 Sur l'écran de connexion, choisir d'abord la **Langue** **Français - français**, puis : **Nom d'utilisateur** `root`, **Mot de passe** `TutoVirtu-Lab1!`, **Royaume** **Linux PAM standard authentication**, puis **Connexion**.
 
     ![Fenêtre Connexion au serveur Proxmox VE en français : nom d'utilisateur root, royaume Linux PAM standard authentication, langue Français](images/10/215-connexion.png){ loading=lazy }
     /// caption
@@ -215,7 +215,7 @@ Pour gagner du temps, on n'installe pas Debian : on **importe** l'image disque o
       --net0 e1000,bridge=vmbr0 \
       --ide0 local-lvm:0,import-from=/root/debian-13-generic-amd64.qcow2 \
       --ide2 local-lvm:cloudinit --boot order=ide0 \
-      --ciuser tssr --cipassword 'Virtu2026!' \
+      --ciuser adminlab --cipassword 'TutoVirtu-Lab1!' \
       --ipconfig0 ip=192.168.x.81/24,gw=192.168.x.2 --nameserver 192.168.x.2
     ```
 
@@ -226,7 +226,7 @@ Pour gagner du temps, on n'installe pas Debian : on **importe** l'image disque o
       --net0 virtio,bridge=vmbr0 --scsihw virtio-scsi-single \
       --scsi0 local-lvm:0,import-from=/root/debian-13-generic-amd64.qcow2,iothread=1 \
       --ide2 local-lvm:cloudinit --boot order=scsi0 \
-      --ciuser tssr --cipassword 'Virtu2026!' \
+      --ciuser adminlab --cipassword 'TutoVirtu-Lab1!' \
       --ipconfig0 ip=192.168.x.82/24,gw=192.168.x.2 --nameserver 192.168.x.2
     ```
 
@@ -246,7 +246,21 @@ Dans l'assistant **Créer une VM**, le modèle de carte réseau se choisit dans 
 
 ### 3.2 Observer ce que voit chaque VM
 
-1. 🌐 Ouvrir la **Console** de la VM 101 (sélectionner la VM dans l'arbre, puis **Console**) et se connecter en `tssr` / `Virtu2026!`. Faire de même, dans un autre onglet, pour la VM 102.
+1. 🌐 Ouvrir la **Console** de la VM 101 (sélectionner la VM dans l'arbre, puis **Console**) et se connecter en `adminlab` / `TutoVirtu-Lab1!`. Faire de même, dans un autre onglet, pour la VM 102.
+
+    !!! warning "Ces deux VM ont un clavier QWERTY"
+        L'image Debian téléchargée n'est pas réglée sur le clavier français, contrairement à `debian-tp`. Sur un clavier **AZERTY**, appuyer sur les touches suivantes :
+
+        | Pour obtenir | Appuyer sur |
+        |---|---|
+        | `a` | touche `q` |
+        | `m` | touche `,` |
+        | `-` | touche `)` |
+        | `1` | touche `1`, **sans** ++shift++ |
+        | `!` | touche `1`, **avec** ++shift++ |
+
+        Pour `adminlab`, on tape donc `qd,inlqb`. Vérifier l'identifiant à l'écran avant de valider : le mot de passe, lui, ne s'affiche pas.
+
 2. 🐧 Dans chaque VM, installer les deux petits outils d'inventaire, puis observer :
 
     ```bash

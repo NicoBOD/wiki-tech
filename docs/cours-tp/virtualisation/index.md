@@ -34,7 +34,7 @@ status: publié
 
 | Propriété | Valeur |
 |-----------|--------|
-| Public | Techniciens supérieurs systèmes et réseaux (TSSR) en formation : savoir utiliser Windows et taper quelques commandes suffit |
+| Public | Administrateurs et techniciens systèmes et réseaux : savoir utiliser Windows et taper quelques commandes suffit |
 | Durée totale | 5 jours de 7 h (35 h) |
 | Version décrite | VMware Workstation Pro **26H1** sur Windows 10 ou 11, Debian **13.7** « trixie » |
 | Dernière mise à jour | 2026-11-16 |
@@ -43,7 +43,7 @@ status: publié
 
 *Support complet hors ligne : cours, travaux pratiques, schémas et corrigés regroupés à la fin.*
 
-<!-- NOTE DE RÉDACTION (non affichée) : Parcours construit en novembre 2026 à partir des supports du formateur : présentation « La Virtualisation » (pptx), « QCM virtu avec réponses », « Configuration des paramètres réseau de VMware Workstation », notes « Virtualisation.docx », cours EFORT « Virtualisation de serveur », TP3 KVM/QEMU, et du syllabus du centre de formation (2 jours de concepts + 3 jours de technologies). Référentiel : REAC TSSR 2026, activité « Exploiter des serveurs dans une infrastructure virtualisée » (connaissance de la notion de conteneur, des architectures IaaS/PaaS/SaaS, des offres des principaux opérateurs de cloud, veille technologique, documentation de l'environnement de virtualisation).
+<!-- NOTE DE RÉDACTION (non affichée) : Parcours construit en novembre 2026 à partir des supports du formateur : présentation « La Virtualisation » (pptx), « QCM virtu avec réponses », « Configuration des paramètres réseau de VMware Workstation », notes « Virtualisation.docx », cours EFORT « Virtualisation de serveur », TP3 KVM/QEMU, et du syllabus du centre de formation (2 jours de concepts + 3 jours de technologies). Thèmes couverts : exploitation de serveurs dans une infrastructure virtualisée (connaissance de la notion de conteneur, des architectures IaaS/PaaS/SaaS, des offres des principaux opérateurs de cloud, veille technologique, documentation de l'environnement de virtualisation).
 Écarts avec les supports : Workstation Pro gratuit depuis le 11/11/2024 (le QCM disait « payant ») ; FreeNAS renommé TrueNAS ; « vSphere/WebSphere » corrigé (WebSphere est un produit IBM sans rapport) ; iSCSI est un protocole standard (RFC 7143), pas une option VMware ; TP Azure avec compte remplacé par un TP sans compte (décision du formateur) ; chiffre EFORT « 4 t de CO2 par serveur » non repris (non sourcé).
 Les commandes et mesures (disque fin, RAM, vCPU, instantanés, clones, rm -rf) ont été vérifiées sur un hyperviseur KVM avec Debian 13.7 ; les écrans de Workstation sont décrits d'après la documentation Broadcom 26H1. -->
 
@@ -60,7 +60,7 @@ Les commandes et mesures (disque fin, RAM, vCPU, instantanés, clones, rm -rf) o
 - utiliser les **instantanés** et les **clones** à bon escient, et savoir pourquoi un instantané n'est pas une sauvegarde ;
 - expliquer la virtualisation des **serveurs**, du **réseau** et du **stockage** et les mettre en œuvre dans un petit lab ;
 - comparer les grandes **technologies** (hyperviseurs, conteneurs, stockage et réseau définis par logiciel, virtualisation des applications) et les offres **cloud** (IaaS, PaaS, SaaS) ;
-- faire une **veille** et documenter un environnement virtualisé, comme le demande le métier de TSSR.
+- faire une **veille** et documenter un environnement virtualisé.
 
 ## Plan du parcours
 
@@ -105,7 +105,7 @@ Chaque partie dure entre 1 h 30 et 2 h et mêle cours, activités et pratique. L
 | Partie | Type | Durée | Contenu | Machines allumées |
 |:---:|---|---|---|---|
 | [15. Le cloud : IaaS, PaaS, SaaS](15-le-cloud.md) | Cours et TP sans compte | 2 h | Définition du NIST, modèles de service, responsabilité partagée, acteurs et souveraineté, calculatrices de prix | Aucune |
-| [16. Tendances et métier](16-tendances-et-metier.md) | Cours et débat | 1 h 30 | Kubernetes, serverless, edge, NFV, GPU, informatique confidentielle, énergie, impact sur le métier de TSSR | Aucune |
+| [16. Tendances et métier](16-tendances-et-metier.md) | Cours et débat | 1 h 30 | Kubernetes, serverless, edge, NFV, GPU, informatique confidentielle, énergie, impact sur les métiers des systèmes et réseaux | Aucune |
 | [17. Défi final](17-defi-final.md) | Projet, diagnostic et QCM | 3 h | Projet de migration d'une PME, quatre incidents, QCM de vingt questions | Au choix |
 
 Les [annexes](annexes.md) rassemblent le dépannage, les raccourcis de Workstation, un aide-mémoire des commandes et le glossaire.
@@ -153,12 +153,12 @@ Ce lab est **pédagogique** : les mots de passe sont écrits ici volontairement 
 
 | Où | Compte | Mot de passe | Créé en |
 |---|---|---|---|
-| VM Debian (`debian-tp` et ses clones) | `root` (administrateur) | `Virtu2026!` | Partie 3 |
-| VM Debian (`debian-tp` et ses clones) | `tssr` (utilisateur, membre du groupe `sudo`) | `Virtu2026!` | Partie 3 |
+| VM Debian (`debian-tp` et ses clones) | `root` (administrateur) | `TutoVirtu-Lab1!` | Partie 3 |
+| VM Debian (`debian-tp` et ses clones) | `adminlab` (utilisateur, membre du groupe `sudo`) | `TutoVirtu-Lab1!` | Partie 3 |
 | Portail Broadcom (téléchargement de Workstation) | Compte personnel | Choisi par chacun | [Annexes](annexes.md#11-telecharger-et-installer-vmware-workstation-pro) |
 
 !!! warning "Le clavier de la VM"
-    Le mot de passe contient un **point d'exclamation** et des **chiffres**. Pendant l'installation, l'installateur Debian passe en **AZERTY** dès que la disposition « Français » est choisie : sur un clavier AZERTY, les chiffres demandent la touche ++shift++, et `!` se tape **sans** ++shift++ sur la touche juste à gauche de la touche ++shift++ de droite (après `,` `;` `:`). L'option **Afficher le mot de passe en clair** de l'installateur permet de vérifier ce qui a été tapé.
+    Le mot de passe contient un **tiret**, un **chiffre** et un **point d'exclamation**. Pendant l'installation, l'installateur Debian passe en **AZERTY** dès que la disposition « Français » est choisie : sur un clavier AZERTY, le `1` demande la touche ++shift++, le tiret `-` se tape **sans** ++shift++ sur la touche ++6++, et `!` se tape **sans** ++shift++ sur la touche juste à gauche de la touche ++shift++ de droite (après `,` `;` `:`). L'option **Afficher le mot de passe en clair** de l'installateur permet de vérifier ce qui a été tapé.
 
 ## Dimensionnement des machines virtuelles
 
@@ -223,10 +223,8 @@ Les menus de Workstation sont écrits **en gras, en anglais**, comme dans la doc
 
 - [Documentation de VMware Workstation Pro 26H1](https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/26H1/using-vmware-workstation-pro.html) — guide officiel de l'utilisateur (en anglais).
 - [Guide d'installation de Debian 13](https://www.debian.org/releases/trixie/amd64/) — le manuel officiel, en français.
-- [Référentiel du titre professionnel TSSR](https://www.francecompetences.fr/recherche/rncp/37682/) — la fiche RNCP du titre, avec ses compétences.
 *[vCPU]: processeur virtuel
 *[SSD]: Solid State Drive — disque à mémoire flash
-*[TSSR]: Technicien supérieur systèmes et réseaux
 *[NAT]: Network Address Translation — traduction d'adresses
 *[DHCP]: Dynamic Host Configuration Protocol — attribution automatique d'adresses IP
 *[VM]: Virtual Machine — machine virtuelle

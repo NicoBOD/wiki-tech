@@ -101,7 +101,7 @@ Un bon modèle est une VM **propre, à jour et généralisée** : on ne garde de
 
 ### 2.2 Écrire le script de personnalisation
 
-1. 🖥️ Démarrer `modele-debian` et se connecter en `tssr`.
+1. 🖥️ Démarrer `modele-debian` et se connecter en `adminlab`.
 2. 🐧 **modele-debian** : mettre le système à jour :
 
     ```bash
@@ -147,7 +147,7 @@ Un bon modèle est une VM **propre, à jour et généralisée** : on ne garde de
     - `set -e` arrête le script à la **première erreur**, au lieu de continuer sur un système à moitié modifié.
     - `$1` est le **premier argument** de la commande : le nouveau nom. Sans argument, ou sans `sudo` (`id -u` vaut alors autre chose que `0`), le script affiche son mode d'emploi et s'arrête.
     - Chaque ligne suivante reprend une étape faite à la main en partie 4 : nom dans `/etc/hosts` (`\b` désigne une limite de mot, pour ne remplacer que le nom exact), nom de la machine, identifiant de machine, clés SSH, identifiant DHCP.
-    - Un script, c'est une procédure **écrite une fois et relancée à volonté, sans erreur** : c'est la base de l'**automatisation**, une compétence attendue d'un TSSR.
+    - Un script, c'est une procédure **écrite une fois et relancée à volonté, sans erreur** : c'est la base de l'**automatisation**, une compétence attendue dans tous les métiers des systèmes et réseaux.
 
 ### 2.3 Figer le modèle
 
@@ -176,7 +176,7 @@ Pour chacun des noms `web1`, `web2` et `web3` :
 
 Pour **chaque** serveur (`web1`, puis `web2`, puis `web3`), **un à la fois** : ne démarrer le suivant qu'une fois le précédent personnalisé et redémarré (avant le script, les clones se présentent au DHCP avec la même identité et peuvent recevoir la même adresse IP) :
 
-1. 🖥️ Démarrer la VM et se connecter en `tssr`.
+1. 🖥️ Démarrer la VM et se connecter en `adminlab`.
 2. 🐧 **web1** : donner son identité au serveur (remplacer `web1` par le nom du serveur en cours), puis redémarrer :
 
     ```bash
@@ -257,4 +257,3 @@ Pour **chaque** serveur (`web1`, puis `web2`, puis `web3`), **un à la fois** : 
 *[DHCP]: Dynamic Host Configuration Protocol — attribution automatique d'adresses IP
 *[SSH]: Secure Shell — protocole d'administration à distance chiffré
 *[IP]: Internet Protocol — adresse d'une machine sur le réseau
-*[TSSR]: Technicien supérieur systèmes et réseaux

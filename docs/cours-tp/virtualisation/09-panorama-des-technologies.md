@@ -16,7 +16,7 @@ status: publié
 !!! abstract "Résumé"
     Les jours 1 et 2 ont fait manipuler la virtualisation des serveurs, du réseau et du stockage avec un seul outil. Cette partie prend de la hauteur : elle dresse la **carte** des technologies de virtualisation, les **compare** entre elles (ce qu'elles virtualisent, comment, pour quel usage) et prépare les jours 3 à 5, qui détaillent chacune d'elles.
 
-    Le cœur de la séquence est un **atelier de recherche** : chacun prépare une **fiche technologie** sourcée, puis la présente. On apprend ainsi à faire une **veille technologique** fiable, une activité que le référentiel du titre TSSR demande explicitement (« assurer la veille technologique sur les différentes offres et techniques »).
+    Le cœur de la séquence est un **atelier de recherche** : chacun prépare une **fiche technologie** sourcée, puis la présente. On apprend ainsi à faire une **veille technologique** fiable, une activité courante dans les métiers des systèmes et réseaux.
 
 | Propriété | Valeur |
 |-----------|--------|
@@ -105,7 +105,7 @@ Modèle de fiche (une page au maximum) :
 | **Avantages** | Trois avantages |
 | **Limites** | Trois limites ou risques |
 | **Cas d'usage** | Une entreprise type qui l'utiliserait, et pourquoi |
-| **Pour le TSSR** | Ce qu'un technicien doit savoir faire avec (installer, surveiller, sauvegarder…) |
+| **En exploitation** | Ce qu'il faut savoir faire avec (installer, surveiller, sauvegarder…) |
 | **Sources** | Au moins **deux** sources, dont la **documentation officielle** de l'éditeur, avec leur date |
 
 ### 3.2 Bien chercher : les règles de la veille
@@ -118,7 +118,7 @@ Modèle de fiche (une page au maximum) :
     - **Se méfier** des comparatifs non datés, des pages commerciales et des réponses d'IA générative non sourcées : toujours remonter à la source.
 
 !!! info "Organiser sa veille"
-    S'abonner aux flux RSS ou aux lettres d'information des éditeurs utilisés (notes de version, avis de sécurité), suivre les avis du CERT-FR pour les failles des hyperviseurs, et noter chaque semaine, dans un document partagé, ce qui change. C'est ce que le référentiel du TSSR appelle « assurer la veille technologique sur les différentes offres et techniques ».
+    S'abonner aux flux RSS ou aux lettres d'information des éditeurs utilisés (notes de version, avis de sécurité), suivre les avis du CERT-FR pour les failles des hyperviseurs, et noter chaque semaine, dans un document partagé, ce qui change.
 
 ### 3.3 Grille pour évaluer une fiche
 
@@ -129,7 +129,7 @@ Modèle de fiche (une page au maximum) :
 | Avantages **et** limites sont présents, sans ton commercial | |
 | La documentation officielle est citée, avec une date | |
 | Les versions, licences et prix sont à jour (moins d'un an) | |
-| La rubrique « Pour le TSSR » décrit des tâches concrètes | |
+| La rubrique « En exploitation » décrit des tâches concrètes | |
 
 ??? success "Exemple de fiche : Proxmox VE"
     | Rubrique | Contenu |
@@ -142,7 +142,7 @@ Modèle de fiche (une page au maximum) :
     | Avantages | Gratuit et complet ; VM et conteneurs dans la même interface ; cluster, sauvegarde (Proxmox Backup Server) et stockage distribué intégrés |
     | Limites | Support officiel payant ; écosystème de partenaires plus petit que celui de VMware ; demande des compétences Linux |
     | Cas d'usage | Une PME qui quitte VMware après la hausse de ses licences et veut garder un cluster de trois serveurs avec haute disponibilité |
-    | Pour le TSSR | Installer un nœud, créer des VM et des conteneurs, configurer le réseau et le stockage, planifier les sauvegardes, appliquer les mises à jour |
+    | En exploitation | Installer un nœud, créer des VM et des conteneurs, configurer le réseau et le stockage, planifier les sauvegardes, appliquer les mises à jour |
     | Sources | Documentation officielle (pve.proxmox.com), notes de version de la dernière version ; un article de presse spécialisée daté |
 
 ## 4. Questions de révision
@@ -179,7 +179,6 @@ Modèle de fiche (une page au maximum) :
 *[VDI]: Virtual Desktop Infrastructure — postes de travail virtuels
 *[KVM]: Kernel-based Virtual Machine — hyperviseur intégré au noyau Linux
 *[LXC]: Linux Containers — conteneurs Linux
-*[TSSR]: Technicien supérieur systèmes et réseaux
 *[ANSSI]: Agence nationale de la sécurité des systèmes d'information
 *[CERT-FR]: centre gouvernemental de veille et de réponse aux attaques informatiques
 *[RSS]: format de flux d'actualités

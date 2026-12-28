@@ -171,23 +171,23 @@ Dès que la disposition **Français** est validée, le clavier de la VM est en *
 |---|---|---|
 | **Configurer le réseau** | **Nom de machine** | `debian-tp` (remplacer `debian`, proposé par défaut) |
 | **Configurer le réseau** | **Domaine** | laisser **vide** (si `localdomain` est proposé, l'effacer ou le garder : c'est sans conséquence pour le TP) |
-| **Créer les utilisateurs et choisir les mots de passe** | **Mot de passe du superutilisateur (« root »)** et sa confirmation | `Virtu2026!` |
-| idem | **Nom complet du nouvel utilisateur** | `Technicien TSSR` |
-| idem | **Identifiant pour le compte utilisateur** | `tssr` (l'installateur propose `technicien` : **le remplacer**) |
-| idem | **Mot de passe pour le nouvel utilisateur** et sa confirmation | `Virtu2026!` |
+| **Créer les utilisateurs et choisir les mots de passe** | **Mot de passe du superutilisateur (« root »)** et sa confirmation | `TutoVirtu-Lab1!` |
+| idem | **Nom complet du nouvel utilisateur** | `Technicien du lab` |
+| idem | **Identifiant pour le compte utilisateur** | `adminlab` (l'installateur propose `technicien` : **le remplacer**) |
+| idem | **Mot de passe pour le nouvel utilisateur** et sa confirmation | `TutoVirtu-Lab1!` |
 
 ![Écran du mot de passe du superutilisateur root, avec les cases « Afficher le mot de passe en clair » cochées](images/03/070-mot-de-passe-root.png){ loading=lazy }
 /// caption
-Cocher « Afficher le mot de passe en clair » permet de vérifier la saisie au clavier AZERTY
+Cocher « Afficher le mot de passe en clair » permet de vérifier la saisie au clavier AZERTY (la capture montre un autre mot de passe)
 ///
 
-![Écran Identifiant pour le compte utilisateur, rempli avec tssr](images/03/085-identifiant.png){ loading=lazy }
+![Écran Identifiant pour le compte utilisateur, avec un champ à remplir](images/03/085-identifiant.png){ loading=lazy }
 /// caption
-L'installateur propose un identifiant tiré du nom complet : le remplacer par tssr
+L'installateur propose un identifiant tiré du nom complet : le remplacer par `adminlab` (la capture montre un autre identifiant)
 ///
 
 !!! question "Pourquoi un compte root ET un compte utilisateur ?"
-    `root` est le **superutilisateur** : il a tous les droits, y compris celui de tout casser. On travaille au quotidien avec un compte **ordinaire** (`tssr`) et on ne prend les droits d'administrateur que **quand c'est nécessaire**. Comme un mot de passe root est défini, l'installateur **n'installe pas** l'outil `sudo` : on l'ajoutera en [section 5](#5-premier-demarrage-sudo-et-outils-dintegration). Si l'on laissait le mot de passe root **vide**, le compte root serait bloqué et `tssr` recevrait directement les droits `sudo` : c'est l'autre façon de faire, proposée par l'installateur lui-même.
+    `root` est le **superutilisateur** : il a tous les droits, y compris celui de tout casser. On travaille au quotidien avec un compte **ordinaire** (`adminlab`) et on ne prend les droits d'administrateur que **quand c'est nécessaire**. Comme un mot de passe root est défini, l'installateur **n'installe pas** l'outil `sudo` : on l'ajoutera en [section 5](#5-premier-demarrage-sudo-et-outils-dintegration). Si l'on laissait le mot de passe root **vide**, le compte root serait bloqué et `adminlab` recevrait directement les droits `sudo` : c'est l'autre façon de faire, proposée par l'installateur lui-même.
 
 Il n'y a pas de question sur le fuseau horaire : la France n'en ayant qu'un, l'installateur applique **Europe/Paris**.
 
@@ -265,7 +265,7 @@ Le menu **GNU GRUB** s'affiche quelques secondes, puis Debian démarre et affich
 
 ### 5.1 Se connecter et installer sudo
 
-1. 🐧 Se connecter en `tssr` (le mot de passe ne s'affiche pas pendant la saisie, c'est normal).
+1. 🐧 Se connecter en `adminlab` (le mot de passe ne s'affiche pas pendant la saisie, c'est normal).
 2. 🐧 Afficher l'adresse IP de la VM et la noter :
 
     ```bash
@@ -274,24 +274,24 @@ Le menu **GNU GRUB** s'affiche quelques secondes, puis Debian démarre et affich
 
     La carte réseau (souvent nommée `ens33`) a une adresse en `192.168.x.128` ou au-dessus, distribuée par le DHCP de Workstation.
 
-3. 🐧 Devenir `root`, installer `sudo`, les outils d'intégration et deux outils d'inventaire du matériel (`dmidecode`, `pciutils`, utilisés en section 6), puis donner les droits `sudo` à `tssr` :
+3. 🐧 Devenir `root`, installer `sudo`, les outils d'intégration et deux outils d'inventaire du matériel (`dmidecode`, `pciutils`, utilisés en section 6), puis donner les droits `sudo` à `adminlab` :
 
     ```bash
-    su -                                  # mot de passe de root : Virtu2026!
+    su -                                  # mot de passe de root : TutoVirtu-Lab1!
     apt update
     apt install -y sudo open-vm-tools dmidecode pciutils
-    usermod -aG sudo tssr                 # ajoute tssr au groupe sudo
+    usermod -aG sudo adminlab             # ajoute adminlab au groupe sudo
     exit                                  # quitte la session root
     ```
 
-4. 🐧 Se **déconnecter** (`exit`) puis se **reconnecter** en `tssr` : l'appartenance à un nouveau groupe ne compte qu'à la connexion suivante.
+4. 🐧 Se **déconnecter** (`exit`) puis se **reconnecter** en `adminlab` : l'appartenance à un nouveau groupe ne compte qu'à la connexion suivante.
 5. 🐧 Vérifier :
 
     ```bash
     sudo whoami
     ```
 
-    Après le mot de passe de `tssr`, la réponse est `root`.
+    Après le mot de passe de `adminlab`, la réponse est `root`.
 
 ### 5.2 Les outils d'intégration open-vm-tools
 
@@ -317,7 +317,7 @@ vmware-toolbox-cmd -v
     Taper des commandes dans la console de Workstation n'est pas très confortable (pas de copier-coller, clavier capturé). Comme le **serveur SSH** est installé et que le PC a une adresse sur le réseau VMnet8, on peut se connecter depuis **PowerShell** ou le **Terminal Windows** :
 
     ```powershell
-    ssh tssr@192.168.x.y      # adresse IP de la VM, notée à l'étape 5.1
+    ssh adminlab@192.168.x.y  # adresse IP de la VM, notée à l'étape 5.1
     ```
 
     Répondre `yes` à la question sur l'empreinte de la machine, puis saisir le mot de passe. Le copier-coller fonctionne alors normalement. C'est ainsi qu'on administre les serveurs Linux en entreprise : à distance, sans écran.
@@ -369,7 +369,7 @@ Cet instantané permettra de repartir d'une Debian propre à tout moment. La [pa
 1. Qu'est-ce qu'une image ISO *netinst*, et pourquoi faut-il un accès à Internet pour l'utiliser ?
 2. À quoi sert la vérification de l'empreinte SHA256 d'une image téléchargée ?
 3. Quel fichier contient la configuration d'une VM Workstation ? Et son disque ?
-4. Pourquoi l'installateur n'installe-t-il pas `sudo` dans ce TP ? Comment donner les droits d'administration à `tssr` ?
+4. Pourquoi l'installateur n'installe-t-il pas `sudo` dans ce TP ? Comment donner les droits d'administration à `adminlab` ?
 5. À quoi servent les open-vm-tools ? Citer trois fonctions.
 6. Citer deux moyens, depuis l'intérieur d'une VM Linux, de savoir qu'elle est virtualisée.
 
@@ -377,7 +377,7 @@ Cet instantané permettra de repartir d'une Debian propre à tout moment. La [pa
     1. Une image **netinst** ne contient que le minimum pour démarrer l'installateur et installer le système de base. Les autres paquets (logiciels choisis, mises à jour) sont **téléchargés** pendant l'installation depuis un miroir Debian : sans Internet, l'installation reste très limitée.
     2. Elle prouve que le fichier téléchargé est **identique** à celui publié par Debian : il n'est ni abîmé ni modifié par un tiers. Une seule différence d'octet donnerait une empreinte complètement différente.
     3. La configuration est dans le fichier texte **`.vmx`** ; le disque est le ou les fichiers **`.vmdk`**.
-    4. Parce qu'un **mot de passe root** a été défini : l'installateur considère qu'on administrera avec `root`. On installe `sudo` en tant que root (`su -`, puis `apt install sudo`) et on ajoute `tssr` au groupe `sudo` (`usermod -aG sudo tssr`), puis on se reconnecte.
+    4. Parce qu'un **mot de passe root** a été défini : l'installateur considère qu'on administrera avec `root`. On installe `sudo` en tant que root (`su -`, puis `apt install sudo`) et on ajoute `adminlab` au groupe `sudo` (`usermod -aG sudo adminlab`), puis on se reconnecte.
     5. Pilotes paravirtualisés (réseau, disque, affichage), ballon mémoire, synchronisation de l'heure avec l'hôte, arrêt et redémarrage propres depuis l'hyperviseur, envoi de l'adresse IP et de l'état de la VM à l'hyperviseur, réduction des disques.
     6. `systemd-detect-virt` (répond `vmware`), `lscpu` (ligne **Fabricant de l'hyperviseur**), `sudo dmidecode -s system-manufacturer` (`VMware, Inc.`), ou `lspci` (composants au nom de VMware).
 

@@ -169,7 +169,7 @@ La direction veut virtualiser ces 12 serveurs sur des **hôtes neufs** de **32 c
 - **Stockage partagé à protéger** : pour déplacer les VM d'un hôte à l'autre, tous les hôtes doivent accéder au **même stockage**. Il devient critique et doit être sécurisé et redondant.
 - **Coûts et compétences** : licences des hyperviseurs (voir le changement de modèle de VMware en 2023), stockage partagé, formation des équipes. La virtualisation fait économiser du matériel mais demande des compétences.
 - **Légère perte de performance** : la couche de virtualisation consomme un peu de ressources, et certains usages (temps réel, très gros calculs graphiques) s'y prêtent mal.
-- **Prolifération des VM** : créer une VM est si facile qu'on finit par en avoir des dizaines oubliées, non mises à jour et non documentées. La **documentation** de l'environnement virtualisé fait partie du métier de TSSR.
+- **Prolifération des VM** : créer une VM est si facile qu'on finit par en avoir des dizaines oubliées, non mises à jour et non documentées. La **documentation** de l'environnement virtualisé fait partie du métier d'administrateur comme de technicien.
 
 ## 6. 💬 Débat : faut-il tout virtualiser ?
 
@@ -245,4 +245,3 @@ Le mot « virtualisation » désigne plusieurs techniques. Par défaut, il dési
 *[KVM]: Kernel-based Virtual Machine — hyperviseur intégré au noyau Linux
 *[EC2]: Elastic Compute Cloud — location de VM chez Amazon
 *[ESX]: hyperviseur de type 1 de VMware (aujourd'hui ESXi)
-*[TSSR]: Technicien supérieur systèmes et réseaux
