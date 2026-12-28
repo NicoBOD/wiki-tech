@@ -25,7 +25,7 @@ status: publié
 
 ## Contexte
 
-Dans la pratique professionnelle (TSSR, administrations système), on déploie rarement un seul conteneur isolé. Les applications modernes nécessitent souvent une base de données, un backend, un frontend, un cache, etc. Lancer chaque conteneur manuellement avec de longues commandes `docker run` devient vite fastidieux et source d'erreurs.
+Dans la pratique professionnelle (administration systèmes et réseaux), on déploie rarement un seul conteneur isolé. Les applications modernes nécessitent souvent une base de données, un backend, un frontend, un cache, etc. Lancer chaque conteneur manuellement avec de longues commandes `docker run` devient vite fastidieux et source d'erreurs.
 
 **Docker Compose** résout ce problème en vous permettant de déclarer toute votre infrastructure dans un seul fichier : `docker-compose.yml`. Une seule commande suffit ensuite pour tout démarrer, interconnecter les conteneurs et configurer les volumes.
 

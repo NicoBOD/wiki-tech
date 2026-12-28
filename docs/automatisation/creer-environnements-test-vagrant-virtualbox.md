@@ -26,7 +26,7 @@ status: publié
 
 ## Contexte
 
-Dans le cadre de l'apprentissage (TSSR, AIS) ou pour tester des architectures, il est fréquent d'avoir besoin de déployer plusieurs machines virtuelles (VMs). Créer ces VMs manuellement via l'interface graphique de VirtualBox est fastidieux, chronophage et sujet aux erreurs. Vagrant résout ce problème en permettant de définir l'infrastructure comme du code (Infrastructure as Code) via un simple fichier `Vagrantfile`.
+Pour apprendre l'administration systèmes et réseaux ou pour tester des architectures, il est fréquent d'avoir besoin de déployer plusieurs machines virtuelles (VMs). Créer ces VMs manuellement via l'interface graphique de VirtualBox est fastidieux, chronophage et sujet aux erreurs. Vagrant résout ce problème en permettant de définir l'infrastructure comme du code (Infrastructure as Code) via un simple fichier `Vagrantfile`.
 
 ## Prérequis
 

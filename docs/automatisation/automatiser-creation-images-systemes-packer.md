@@ -26,7 +26,7 @@ status: publié
 
 ## Contexte
 
-La création manuelle d'images systèmes (installer l'OS, faire les mises à jour, installer les prérequis de base, nettoyer l'image) est une tâche chronophage et source d'erreurs. Pour des étudiants ou des professionnels (TSSR, Administrateur Système), l'automatisation de cette tâche est indispensable. Packer permet de définir l'infrastructure sous forme de code (Infrastructure as Code - IaC) et de générer des templates fiables et reproductibles pour VMware, Proxmox, AWS, ou même Docker.
+La création manuelle d'images systèmes (installer l'OS, faire les mises à jour, installer les prérequis de base, nettoyer l'image) est une tâche chronophage et source d'erreurs. Pour les administrateurs et techniciens systèmes et réseaux, l'automatisation de cette tâche est indispensable. Packer permet de définir l'infrastructure sous forme de code (Infrastructure as Code - IaC) et de générer des templates fiables et reproductibles pour VMware, Proxmox, AWS, ou même Docker.
 
 ## Prérequis
 
