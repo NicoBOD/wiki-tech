@@ -69,6 +69,14 @@ Tous les TP se déroulent dans un **laboratoire virtuel** : les captures d'écra
 
     [:octicons-arrow-right-24: Commencer le parcours](docker/index.md)
 
+- :material-switch:{ .lg .middle } __Switch et routeur__
+
+    ---
+
+    Comprendre le rôle du hub, du switch et du routeur, puis construire ses réseaux dans Cisco Packet Tracer : table MAC, adresses IP, routes statiques, VLAN et trunk, routage inter-VLAN, switch de niveau 3, DHCP, Spanning Tree, sécurité des ports et NAT. Maquettes, corrigés, huit pannes à trouver et un défi final, à suivre en autonomie.
+
+    [:octicons-arrow-right-24: Commencer le parcours](switch-routeur/index.md)
+
 - :material-test-tube:{ .lg .middle } __Les tests en informatique__
 
     ---
