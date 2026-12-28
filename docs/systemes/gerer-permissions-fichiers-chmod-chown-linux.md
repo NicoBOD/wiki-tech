@@ -26,11 +26,13 @@ status: publié
 ## Contexte
 
 Sous Linux, la sécurité et la gestion des accès reposent sur un système de droits attribués aux fichiers et aux répertoires. Chaque fichier appartient à un **propriétaire** et à un **groupe**. Pour chaque fichier, trois types de permissions sont définis :
+
 - **Lecture (r - read)**
 - **Écriture (w - write)**
 - **Exécution (x - execute)**
 
 Ces permissions sont attribuées à trois catégories d'utilisateurs :
+
 - Le propriétaire (User - u)
 - Le groupe propriétaire (Group - g)
 - Les autres utilisateurs (Others - o)
@@ -88,6 +90,7 @@ chmod a+r document.pdf
 
 Le mode octal utilise des nombres pour définir les droits. C'est souvent plus rapide.
 Chaque droit a une valeur :
+
 - **4** = Lecture (r)
 - **2** = Écriture (w)
 - **1** = Exécution (x)

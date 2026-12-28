@@ -109,6 +109,7 @@ Cette commande va créer un fichier `seed.iso` contenant un système de fichiers
 ### Étape 5 : Démarrer la VM
 
 La dernière étape dépend de votre hyperviseur. Vous devez :
+
 1. Attacher le disque dur principal (l'image Cloud Ubuntu).
 2. Attacher le fichier `seed.iso` comme lecteur CD/DVD.
 

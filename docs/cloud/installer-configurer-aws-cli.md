@@ -87,6 +87,7 @@ L'outil vous demandera 4 informations de manière interactive :
 
 !!! note "Où sont stockées ces informations ?"
     L'AWS CLI crée un dossier `.aws` dans votre répertoire utilisateur (`~/.aws/` sous Linux/macOS, `%USERPROFILE%\.aws\` sous Windows).
+
     - Les clés secrètes vont dans `~/.aws/credentials`.
     - La région et le format vont dans `~/.aws/config`.
 

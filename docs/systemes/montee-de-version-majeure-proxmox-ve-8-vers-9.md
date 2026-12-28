@@ -63,6 +63,7 @@ Proxmox VE repose sur Debian en y adjoignant des couches applicatives spécialis
 Sur de nombreux serveurs dédiés physiques, le système est partitionné sur deux disques miroités via le module noyau `mdadm` (RAID1 logiciel). Pour des raisons historiques de compatibilité avec les anciens chargeurs d'amorce, la partition `/boot` est fréquemment dimensionnée à une taille restreinte (ex: **512 Mo**).
 
 Or, chaque installation de noyau Linux Proxmox génère deux fichiers volumineux dans `/boot` :
+
 1. L'image exécutable du noyau compressée : `vmlinuz-*` (~15 Mo).
 2. Le système de fichiers racine temporaire en RAM : `initramfs-*` (~60 à 75 Mo).
 

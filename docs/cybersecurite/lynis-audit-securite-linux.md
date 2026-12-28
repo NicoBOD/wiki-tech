@@ -78,6 +78,7 @@ Pendant l'analyse, l'écran va défiler. Attendez simplement que l'audit soit te
 3. **Hardening Index :** C'est un score sur 100 indiquant le niveau de sécurité global de votre système. Il est rare d'avoir 100/100, l'objectif est d'améliorer ce score progressivement.
 
 Les logs et rapports de l'audit sont sauvegardés dans :
+
 - Fichier de log détaillé : `/var/log/lynis.log`
 - Fichier de rapport (pour parsing) : `/var/log/lynis-report.dat`
 

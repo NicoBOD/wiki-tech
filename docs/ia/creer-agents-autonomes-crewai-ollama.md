@@ -69,6 +69,7 @@ pip install crewai langchain-community
 ### Étape 3 : Création du script de l'équipe (Crew)
 
 Nous allons créer un scénario simple : 
+
 - Un **Chercheur** (Researcher) chargé de trouver des informations sur un sujet technique.
 - Un **Rédacteur** (Writer) chargé de synthétiser ces informations en un court paragraphe.
 

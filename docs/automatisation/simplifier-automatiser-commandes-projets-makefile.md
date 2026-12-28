@@ -26,6 +26,7 @@ status: publié
 ## Contexte
 
 Dans la plupart des projets informatiques modernes (développement, infrastructure as code, data science), on accumule rapidement des commandes complexes :
+
 - Démarrer l'environnement : `docker compose -f docker-compose.yml up -d`
 - Lancer les tests : `pytest --cov=src tests/`
 - Nettoyer les caches : `find . -type d -name "__pycache__" -exec rm -rf {} +`

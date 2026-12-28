@@ -68,6 +68,7 @@ Une fois installé, lancez Windows Terminal.
 4. Cliquez sur **Paramètres** (ou faites ++ctrl+,++).
 
 Dans l'onglet **Démarrage**, vous pouvez définir :
+
 - Le profil par défaut (celui qui s'ouvre avec le bouton `+`).
 - Le comportement au démarrage (ouvrir un nouvel onglet, restaurer la session précédente).
 
@@ -79,9 +80,9 @@ L'un des grands atouts est de pouvoir créer un profil pour se connecter directe
 2. En bas à gauche, cliquez sur **Ajouter un nouveau profil**.
 3. Choisissez **Nouveau profil vide**.
 4. Configurez-le ainsi :
-   - **Nom** : `Serveur Web (Ubuntu)` (par exemple).
-   - **Ligne de commande** : `ssh utilisateur@adresse_ip_du_serveur`
-   - **Icône** : Vous pouvez choisir une icône intégrée, ou laisser vide (une icône Tux s'affichera souvent pour les serveurs Linux).
+    - **Nom** : `Serveur Web (Ubuntu)` (par exemple).
+    - **Ligne de commande** : `ssh utilisateur@adresse_ip_du_serveur`
+    - **Icône** : Vous pouvez choisir une icône intégrée, ou laisser vide (une icône Tux s'affichera souvent pour les serveurs Linux).
 5. Cliquez sur **Enregistrer**.
 
 Désormais, un simple clic dans le menu déroulant ouvrira un onglet et lancera directement la connexion SSH vers ce serveur.
@@ -89,6 +90,7 @@ Désormais, un simple clic dans le menu déroulant ouvrira un onglet et lancera 
 ### Étape 4 : Personnalisation de l'apparence
 
 Windows Terminal est hautement personnalisable. Dans les paramètres d'un profil (onglet **Apparence**), vous pouvez modifier :
+
 - Le thème (sombre, clair).
 - La police de caractères (très utile pour des polices avec ligatures comme *Caskaydia Cove Nerd Font*).
 - L'opacité de l'arrière-plan (effet acrylique/translucide).

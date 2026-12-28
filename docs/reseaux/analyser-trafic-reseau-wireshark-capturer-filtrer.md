@@ -61,6 +61,7 @@ Lorsque vous rencontrez des problèmes de communication entre deux machines, les
 === "Windows"
 
     Téléchargez l'installateur depuis le site officiel :
+
     1. Rendez-vous sur [wireshark.org](https://www.wireshark.org/download.html).
     2. Téléchargez et lancez le *Windows Installer*.
     3. Cochez bien l'installation de **Npcap** lorsqu'elle est proposée (c'est le pilote de capture pour Windows).

@@ -114,6 +114,7 @@ echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 ### Étape 6 : Optimiser l'utilisation du Swap (Swappiness)
 
 Le paramètre `swappiness` définit la propension du système à utiliser le Swap plutôt que la RAM. La valeur va de 0 à 100 :
+
 - `100` : le système utilisera le Swap de manière très agressive.
 - `0` ou `10` : le système privilégiera la RAM jusqu'au dernier moment.
 

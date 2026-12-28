@@ -26,6 +26,7 @@ status: publié
 ## Contexte
 
 Dès lors que vous écrivez des scripts, des fichiers de configuration ou du code (comme des manifestes Docker ou Ansible), vous avez besoin d'un outil pour :
+
 - **Conserver un historique** de toutes les modifications.
 - **Revenir en arrière** si une modification casse votre application.
 - **Collaborer** facilement avec d'autres personnes via des plateformes comme GitHub ou GitLab.

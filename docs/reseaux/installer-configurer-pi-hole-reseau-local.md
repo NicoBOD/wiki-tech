@@ -78,11 +78,13 @@ Entrez et confirmez votre nouveau mot de passe.
 L'installation est terminée, mais vos appareils doivent maintenant interroger Pi-hole au lieu du serveur DNS de votre FAI.
 
 **Méthode 1 : Via votre box internet/routeur (Recommandé)**
+
 1. Connectez-vous à l'interface d'administration de votre box.
 2. Cherchez les paramètres **DHCP**.
 3. Remplacez le serveur DNS primaire par l'adresse IP de votre machine Pi-hole.
 
 **Méthode 2 : Manuellement sur un poste (Pour tester)**
+
 1. Sur Windows : `Paramètres > Réseau > Modifier les options d'adaptateur > IPv4 > Serveur DNS`.
 2. Entrez l'IP de votre serveur Pi-hole.
 

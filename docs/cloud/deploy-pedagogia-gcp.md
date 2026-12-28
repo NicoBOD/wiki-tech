@@ -46,10 +46,10 @@ Cloud Run nécessitant une base de données externe, nous allons utiliser le tie
 1. Créez un nouveau cluster gratuit (**M0 Free Tier**) sur MongoDB Atlas.
 2. Choisissez **Google Cloud (GCP)** comme fournisseur et sélectionnez votre région (ex: `europe-west1`).
 3. Dans l'onglet **Network Access** (à gauche), ajoutez une IP Whitelist pour autoriser l'accès depuis Cloud Run (IP dynamiques) :
-   - Adresse : `0.0.0.0/0`
+    - Adresse : `0.0.0.0/0`
 4. Dans **Database Access**, créez un utilisateur et générez un mot de passe fort.
 5. Cliquez sur **Connect** > **Drivers** et récupérez la chaîne de connexion (Connection String). Elle ressemblera à ceci :
-   `mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority`
+    `mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority`
 
 ### Étape 2 : Préparer le stockage persistant (Cloud Storage)
 
@@ -57,12 +57,14 @@ Les livrables générés par PedagogIA (fichiers PowerPoint, images) seraient pe
 
 1. Allez dans GCP > **Cloud Storage** > **Buckets**.
 2. Créez un nouveau bucket (ex: `pedagogia-fichiers-generes`).
-   !!! tip "Rester dans le Free Tier"
-       Pour que les 5 Go soient 100% gratuits, vous devez absolument choisir le type d'emplacement **Région** et l'une de ces trois régions US : `us-central1`, `us-east1`, ou `us-west1`.
+
+    !!! tip "Rester dans le Free Tier"
+        Pour que les 5 Go soient 100% gratuits, vous devez absolument choisir le type d'emplacement **Région** et l'une de ces trois régions US : `us-central1`, `us-east1`, ou `us-west1`.
+
 3. Décochez la protection contre l'accès public pour permettre au frontend d'afficher les URL.
 4. Une fois créé, allez dans **Autorisations** > **Accorder l'accès** :
-   - Nouveaux comptes : `allUsers`
-   - Rôle : `Cloud Storage` > `Lecteur des objets de l'espace de stockage`
+    - Nouveaux comptes : `allUsers`
+    - Rôle : `Cloud Storage` > `Lecteur des objets de l'espace de stockage`
 
 ### Étape 3 : Adapter le code source (Cloud Build & GCS)
 
@@ -77,10 +79,10 @@ L'application doit être préparée pour le déploiement GCP. Créez une branche
 2. Choisissez **Déployer en continu à partir d'un dépôt**. Reliez votre compte GitHub et sélectionnez votre dépôt et la branche `google-cloud-run-deploy`.
 3. Dans **Authentification**, cochez *Autoriser les appels non authentifiés* (pour que le site soit public).
 4. Dépliez la section **Variables et secrets**. Ajoutez les variables d'environnement nécessaires au projet :
-   - `MONGO_URL` : Votre chaîne de connexion Atlas (remplacez username/password, sans les chevrons `<>`).
-   - `DB_NAME` : Le nom de la base de données.
-   - `GCS_BUCKET_NAME` : Le nom de votre bucket (ex: `pedagogia-fichiers-generes`).
-   - *Toutes les autres clés secrètes de l'application (JWT_SECRET, LLM APIs, etc.).*
+    - `MONGO_URL` : Votre chaîne de connexion Atlas (remplacez username/password, sans les chevrons `<>`).
+    - `DB_NAME` : Le nom de la base de données.
+    - `GCS_BUCKET_NAME` : Le nom de votre bucket (ex: `pedagogia-fichiers-generes`).
+    - *Toutes les autres clés secrètes de l'application (JWT_SECRET, LLM APIs, etc.).*
 5. Cliquez sur **Créer/Déployer**.
 
 ### Étape 5 : Domaine personnalisé gratuit (Optionnel)
@@ -90,8 +92,8 @@ Cloud Run permet d'attacher votre propre domaine (ex: `pedagogia.bodaine.fr`) av
 1. Dans Cloud Run, menu de gauche > **Mappages de domaines**.
 2. Ajoutez un mappage pour votre service et validez votre domaine via Google Search Console.
 3. Chez votre hébergeur DNS (OVH, Gandi...), créez une entrée :
-   - Type : `CNAME`
-   - Cible : `ghs.googlehosted.com.`
+    - Type : `CNAME`
+    - Cible : `ghs.googlehosted.com.`
 4. N'oubliez pas de mettre à jour la variable `FRONTEND_URL` de votre Cloud Run avec votre nouvelle URL HTTPS.
 
 ## Vérification
@@ -112,6 +114,7 @@ Comment vérifier que l'infrastructure fonctionne correctement :
 
 **Solution**
 Cela signifie que l'application a "planté" en silence avant de pouvoir ouvrir le port 8080.
+
 1. Allez dans *Explorateur de journaux* (Logs Explorer).
 2. **Supprimez le filtre `severity="ERROR"`** de la barre de recherche. Python logue souvent ses crashs sous forme de texte classique (`INFO` ou `DEFAULT`).
 3. Cherchez la ligne `Traceback`. Si le processus reste bloqué indéfiniment, vérifiez la configuration IP `0.0.0.0/0` sur le firewall MongoDB Atlas.

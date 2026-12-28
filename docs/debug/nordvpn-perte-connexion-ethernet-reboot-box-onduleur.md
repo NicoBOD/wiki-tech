@@ -38,6 +38,7 @@ status: publié
 Dans une installation informatique domestique ou professionnelle, il est fréquent de protéger l'unité centrale par un onduleur (UPS) pour parer aux coupures d'électricité. La box Internet (Freebox, Livebox, SFR Box, Bbox, etc.) est quant à elle souvent branchée sur une prise murale standard.
 
 Lors d'un incident électrique :
+
 1. Le PC reste alimenté et continue de tourner grâce à la batterie de l'onduleur.
 2. La box Internet s'éteint brutalement.
 3. Au rétablissement du secteur, la box redémarre électriquement.
@@ -173,6 +174,7 @@ NordVPN désactivant IPv6 au niveau du noyau (`net.ipv6.conf.all.disable_ipv6 = 
 ## Procédure de résolution
 
 La résolution s'articule en deux actions :
+
 1. Harmoniser la méthode IPv6 pour assainir les journaux système.
 2. Déployer un script NetworkManager Dispatcher pour redémarrer automatiquement le VPN en cas de désynchronisation consécutive à un reboot de box.
 

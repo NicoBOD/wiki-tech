@@ -47,6 +47,7 @@ root    ALL=(ALL:ALL) ALL
 ```
 
 Décortiquons cette syntaxe :
+
 1. **`root`** : L'utilisateur concerné.
 2. **`ALL=`** : Sur quels hôtes cette règle s'applique (généralement `ALL`).
 3. **`(ALL:ALL)`** : En tant que quel utilisateur/groupe la commande peut être lancée.

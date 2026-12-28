@@ -57,6 +57,7 @@ sudo apt update && sudo apt install desktop-file-utils
 Pour les outils sans interface graphique native, la bonne pratique consiste à concevoir un script wrapper en Bash qui s'exécute dans un terminal (`Terminal=true`).
 
 Ce script remplit deux rôles :
+
 1. **Mode interactif** : Afficher un en-tête soigné, un résumé de santé en un coup d'œil, et un menu d'options chiffrées avec mise en pause avant fermeture.
 2. **Mode direct (paramètres en ligne de commande)** : Permettre aux actions rapides de bureau (clic droit) d'exécuter directement une tâche spécifique.
 
@@ -212,43 +213,43 @@ GNOME utilise le thème d'icônes XDG situé dans `~/.local/share/icons/hicolor/
 
 1. Créez l'arborescence des icônes vectorielles :
 
-```bash
-mkdir -p ~/.local/share/icons/hicolor/scalable/apps
-```
+    ```bash
+    mkdir -p ~/.local/share/icons/hicolor/scalable/apps
+    ```
 
 2. Déposez votre fichier SVG nommé d'après l'application (ex: `docker.svg`) :
 
-```xml title="~/.local/share/icons/hicolor/scalable/apps/docker.svg"
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <defs>
-    <linearGradient id="docBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1d63ed"/>
-      <stop offset="100%" stop-color="#0b43b3"/>
-    </linearGradient>
-  </defs>
-  <rect width="128" height="128" rx="28" fill="url(#docBg)"/>
-  <!-- Conteneurs -->
-  <rect x="52" y="36" width="10" height="8" rx="1.5" fill="#ffffff" opacity="0.95"/>
-  <rect x="40" y="46" width="10" height="8" rx="1.5" fill="#ffffff" opacity="0.95"/>
-  <rect x="52" y="46" width="10" height="8" rx="1.5" fill="#ffffff" opacity="0.95"/>
-  <rect x="64" y="46" width="10" height="8" rx="1.5" fill="#ffffff" opacity="0.95"/>
-  <rect x="28" y="56" width="10" height="8" rx="1.5" fill="#ffffff" opacity="0.95"/>
-  <rect x="40" y="56" width="10" height="8" rx="1.5" fill="#ffffff" opacity="0.95"/>
-  <rect x="52" y="56" width="10" height="8" rx="1.5" fill="#ffffff" opacity="0.95"/>
-  <rect x="64" y="56" width="10" height="8" rx="1.5" fill="#ffffff" opacity="0.95"/>
-  <rect x="76" y="56" width="10" height="8" rx="1.5" fill="#ffffff" opacity="0.95"/>
-  <!-- Silhouette baleine -->
-  <path d="M18 66 C22 66 26 68 28 68 C34 68 38 68 86 68 C98 68 108 76 110 86 C110 87 106 91 96 93 C80 96 46 96 28 86 C21 82 18 74 18 66 Z" fill="#ffffff"/>
-  <circle cx="98" cy="80" r="2.5" fill="#0b43b3"/>
-  <path d="M18 66 C15 62 10 56 6 56 C7 62 10 68 14 72 Z" fill="#ffffff"/>
-</svg>
-```
+    ```xml title="~/.local/share/icons/hicolor/scalable/apps/docker.svg"
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+      <defs>
+        <linearGradient id="docBg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1d63ed"/>
+          <stop offset="100%" stop-color="#0b43b3"/>
+        </linearGradient>
+      </defs>
+      <rect width="128" height="128" rx="28" fill="url(#docBg)"/>
+      <!-- Conteneurs -->
+      <rect x="52" y="36" width="10" height="8" rx="1.5" fill="#ffffff" opacity="0.95"/>
+      <rect x="40" y="46" width="10" height="8" rx="1.5" fill="#ffffff" opacity="0.95"/>
+      <rect x="52" y="46" width="10" height="8" rx="1.5" fill="#ffffff" opacity="0.95"/>
+      <rect x="64" y="46" width="10" height="8" rx="1.5" fill="#ffffff" opacity="0.95"/>
+      <rect x="28" y="56" width="10" height="8" rx="1.5" fill="#ffffff" opacity="0.95"/>
+      <rect x="40" y="56" width="10" height="8" rx="1.5" fill="#ffffff" opacity="0.95"/>
+      <rect x="52" y="56" width="10" height="8" rx="1.5" fill="#ffffff" opacity="0.95"/>
+      <rect x="64" y="56" width="10" height="8" rx="1.5" fill="#ffffff" opacity="0.95"/>
+      <rect x="76" y="56" width="10" height="8" rx="1.5" fill="#ffffff" opacity="0.95"/>
+      <!-- Silhouette baleine -->
+      <path d="M18 66 C22 66 26 68 28 68 C34 68 38 68 86 68 C98 68 108 76 110 86 C110 87 106 91 96 93 C80 96 46 96 28 86 C21 82 18 74 18 66 Z" fill="#ffffff"/>
+      <circle cx="98" cy="80" r="2.5" fill="#0b43b3"/>
+      <path d="M18 66 C15 62 10 56 6 56 C7 62 10 68 14 72 Z" fill="#ffffff"/>
+    </svg>
+    ```
 
 3. Mettez à jour le cache d'icônes utilisateur :
 
-```bash
-gtk-update-icon-cache -f ~/.local/share/icons/hicolor/ 2>/dev/null || true
-```
+    ```bash
+    gtk-update-icon-cache -f ~/.local/share/icons/hicolor/ 2>/dev/null || true
+    ```
 
 ---
 
@@ -304,17 +305,17 @@ Exec=/home/user/.local/bin/docker-gestion --prune
 
 1. **Valider la syntaxe XDG** avec l'utilitaire `desktop-file-validate` :
 
-```bash
-desktop-file-validate ~/.local/share/applications/docker-gestion.desktop
-```
+    ```bash
+    desktop-file-validate ~/.local/share/applications/docker-gestion.desktop
+    ```
 
-Si la commande ne renvoie aucun message, le fichier respecte scrupuleusement le standard.
+    Si la commande ne renvoie aucun message, le fichier respecte scrupuleusement le standard.
 
 2. **Mettre à jour la base de données des applications** :
 
-```bash
-update-desktop-database ~/.local/share/applications/
-```
+    ```bash
+    update-desktop-database ~/.local/share/applications/
+    ```
 
 ---
 
@@ -451,32 +452,32 @@ TTY (Teletypewriter)
 
 1. **Vérifier la bonne résolution linguistique avec Python et GLib** :
 
-```bash
-python3 -c "
-import gi
-gi.require_version('Gio', '2.0')
-from gi.repository import Gio
+    ```bash
+    python3 -c "
+    import gi
+    gi.require_version('Gio', '2.0')
+    from gi.repository import Gio
 
-app = Gio.DesktopAppInfo.new('docker-gestion.desktop')
-if app:
-    print('Nom :', app.get_display_name())
-    print('Description :', app.get_description())
-else:
-    print('Fichier introuvable')
-"
-```
-
-!!! success "Résultat attendu"
-    ```text
-    Nom : Docker — Gestion des Conteneurs
-    Description : Tableau de bord, statistiques en direct, Lazydocker et nettoyage Docker
+    app = Gio.DesktopAppInfo.new('docker-gestion.desktop')
+    if app:
+        print('Nom :', app.get_display_name())
+        print('Description :', app.get_description())
+    else:
+        print('Fichier introuvable')
+    "
     ```
+
+    !!! success "Résultat attendu"
+        ```text
+        Nom : Docker — Gestion des Conteneurs
+        Description : Tableau de bord, statistiques en direct, Lazydocker et nettoyage Docker
+        ```
 
 2. **Tester le lancement effectif dans l'environnement graphique** :
 
-```bash
-gtk-launch docker-gestion.desktop
-```
+    ```bash
+    gtk-launch docker-gestion.desktop
+    ```
 
 Une fenêtre de terminal s'ouvre avec l'interface interactive de Docker, ses couleurs, son statut de démon et son menu d'options.
 

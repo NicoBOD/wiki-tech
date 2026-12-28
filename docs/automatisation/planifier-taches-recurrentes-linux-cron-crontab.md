@@ -27,6 +27,7 @@ status: publié
 ## Contexte
 
 La gestion d'un serveur ou d'une machine sous Linux nécessite souvent d'exécuter des actions répétitives :
+
 - Effectuer une sauvegarde de base de données toutes les nuits à 2h00.
 - Vider un dossier temporaire chaque week-end.
 - Exécuter un script de surveillance toutes les 5 minutes.
@@ -54,6 +55,7 @@ Chaque ligne d'une crontab est composée de 6 champs séparés par des espaces. 
 ```
 
 **Caractères spéciaux :**
+
 - `*` (astérisque) : "chaque" (ex: chaque minute, chaque heure).
 - `,` (virgule) : liste de valeurs (ex: `15,45` pour les minutes 15 et 45).
 - `-` (tiret) : plage de valeurs (ex: `1-5` du lundi au vendredi).
@@ -127,6 +129,7 @@ Si vous souhaitez totalement ignorer les retours d'une commande (déconseillé p
 
 **Raccourcis utiles :**
 Certaines versions de cron supportent des chaînes pré-définies (à la place des 5 étoiles) :
+
 - `@reboot` : S'exécute une seule fois au démarrage de la machine.
 - `@hourly` : Toutes les heures (`0 * * * *`).
 - `@daily` : Tous les jours à minuit (`0 0 * * *`).

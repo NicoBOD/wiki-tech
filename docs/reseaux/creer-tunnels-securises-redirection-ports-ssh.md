@@ -13,6 +13,7 @@ status: publié
 Le protocole SSH (Secure Shell) est universellement utilisé pour l'administration sécurisée de serveurs à distance. Cependant, SSH possède une autre fonctionnalité très puissante souvent méconnue : la **redirection de ports** (*Port Forwarding*).
 
 Cela permet de créer un tunnel chiffré à l'intérieur de votre connexion SSH pour rediriger le trafic réseau d'un port vers un autre. C'est particulièrement utile pour :
+
 - Sécuriser l'accès à un service non chiffré (comme VNC, une base de données MySQL sans TLS, etc.).
 - Contourner un pare-feu ou un routeur NAT qui bloque certains ports.
 - Accéder à un service réseau interne non exposé sur Internet.
@@ -87,6 +88,7 @@ Votre machine locale va écouter sur le port `9090`.
 
 **Configuration du navigateur :**
 Il faut ensuite configurer votre navigateur web (ex: Firefox) pour utiliser un proxy :
+
 - Proxy SOCKS v5
 - Hôte : `localhost`
 - Port : `9090`
