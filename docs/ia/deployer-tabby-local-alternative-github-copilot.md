@@ -105,10 +105,10 @@ Pour tester l'efficacité de la complétion :
 1. Créez un nouveau fichier `app.py` (ou `app.js`).
 2. Écrivez un commentaire ou le début d'une fonction, par exemple :
 
-```python
-# Fonction pour calculer la suite de Fibonacci
-def fibonacci(n):
-```
+    ```python
+    # Fonction pour calculer la suite de Fibonacci
+    def fibonacci(n):
+    ```
 
 3. Attendez quelques secondes. L'IA devrait vous proposer la suite du code en gris (`ghost text`).
 4. Appuyez sur ++tab++ pour accepter la suggestion.

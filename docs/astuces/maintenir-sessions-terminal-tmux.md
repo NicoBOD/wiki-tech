@@ -79,13 +79,16 @@ Dans Tmux, toutes les actions au clavier commencent par une combinaison de touch
 2. Appuyez sur une autre touche pour déclencher une action.
 
 **Diviser l'écran :**
+
 - ++ctrl+b++ puis ++"++ : Divise le panneau actuel **horizontalement** (haut/bas).
 - ++ctrl+b++ puis ++%++ : Divise le panneau actuel **verticalement** (gauche/droite).
 
 **Naviguer entre les panneaux :**
+
 - ++ctrl+b++ puis utiliser les **flèches directionnelles** pour passer d'un panneau à l'autre.
 
 **Fermer un panneau :**
+
 - Tapez `exit` ou utilisez le raccourci ++ctrl+d++ pour fermer le panneau actif.
 
 ### Étape 4 : Détacher et rattacher une session

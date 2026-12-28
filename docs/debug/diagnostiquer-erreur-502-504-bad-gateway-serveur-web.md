@@ -29,6 +29,7 @@ status: publié
 Lorsque vous hébergez des applications web, vous utilisez souvent un serveur "frontal" (reverse proxy) comme Nginx ou HAProxy qui redirige le trafic vers une application en arrière-plan (Node.js, PHP-FPM, Gunicorn, Tomcat, etc.). 
 
 Si le lien entre le frontal et l'application casse, vous obtenez généralement l'une de ces deux erreurs :
+
 - **502 Bad Gateway** : Le proxy a pu contacter l'application, mais il a reçu une réponse invalide ou inattendue, ou bien la connexion a été refusée (service éteint).
 - **504 Gateway Timeout** : Le proxy a contacté l'application, mais n'a pas reçu de réponse dans le temps imparti (l'application est bloquée ou surchargée).
 
@@ -88,6 +89,7 @@ sudo ss -tulpn | grep 8080
 ### Étape 4 : Diagnostiquer les lenteurs (Erreur 504)
 
 Si le problème est une **504 Gateway Timeout**, le backend est vivant mais trop lent. Cela peut être causé par :
+
 - Une base de données surchargée (requête très longue).
 - Un appel à une API externe distante qui ne répond pas.
 - Une boucle infinie dans le code de l'application.
@@ -118,6 +120,7 @@ sudo systemctl reload nginx
 ## Vérification
 
 Pour vérifier qu'une erreur 502/504 est résolue :
+
 1. Lancez une requête vers votre serveur en utilisant `curl` :
 ```bash
 curl -I https://votresite.com

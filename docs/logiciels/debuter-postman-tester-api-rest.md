@@ -52,6 +52,7 @@ Nous allons tester l'API publique **JSONPlaceholder**, très pratique pour simul
 4. Cliquez sur le bouton bleu **Send**.
 
 Dans la partie inférieure de l'écran (la section "Response"), vous verrez :
+
 - Le **Statut** (`200 OK`, indiquant que la requête a réussi).
 - Le **Temps** de réponse (ex: `120 ms`).
 - Le **Corps** (*Body*) de la réponse, qui affiche une liste d'utilisateurs au format JSON.
@@ -68,13 +69,13 @@ La méthode GET sert à récupérer des données. Pour en envoyer ou en créer, 
 6. À droite, un menu déroulant apparaît avec le mot "Text". Cliquez dessus et choisissez **JSON**.
 7. Dans la grande zone de texte, copiez le code JSON suivant :
 
-```json
-{
-  "title": "Mon premier test Postman",
-  "body": "Ceci est le contenu de mon article test envoyé via l'API.",
-  "userId": 1
-}
-```
+    ```json
+    {
+      "title": "Mon premier test Postman",
+      "body": "Ceci est le contenu de mon article test envoyé via l'API.",
+      "userId": 1
+    }
+    ```
 
 8. Cliquez sur **Send**.
 

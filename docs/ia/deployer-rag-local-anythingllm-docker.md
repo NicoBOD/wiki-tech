@@ -78,8 +78,8 @@ Une fois le conteneur démarré, l'interface est accessible depuis votre navigat
 Lors de la première connexion, un assistant de configuration s'affiche :
 
 1. **LLM Provider** : Choisissez **Ollama**.
-   - Entrez l'URL de l'API d'Ollama (par défaut : `http://host.docker.internal:11434` ou `http://<IP_DE_LA_MACHINE>:11434`).
-   - Sélectionnez un modèle pré-téléchargé (par ex. `llama3` ou `mistral`).
+    - Entrez l'URL de l'API d'Ollama (par défaut : `http://host.docker.internal:11434` ou `http://<IP_DE_LA_MACHINE>:11434`).
+    - Sélectionnez un modèle pré-téléchargé (par ex. `llama3` ou `mistral`).
 2. **Vector Database** : Laissez la valeur par défaut (**LanceDB**), elle est intégrée à AnythingLLM et très performante pour un usage local.
 3. **Embedding Model** : Choisissez le modèle d'embedding par défaut (AnythingLLM embarque son propre modèle léger, ce qui est parfait pour commencer).
 
@@ -89,7 +89,7 @@ Lors de la première connexion, un assistant de configuration s'affiche :
 2. Cliquez sur l'icône de document (Upload) dans la barre latérale.
 3. Glissez-déposez un fichier PDF ou un document Word.
 4. Cliquez sur **Move to Workspace** puis sur **Save and Embed**.
-   - *L'IA va découper votre document et le transformer en vecteurs.*
+    - *L'IA va découper votre document et le transformer en vecteurs.*
 5. Retournez sur le chat du Workspace. Vous pouvez désormais poser des questions dont la réponse se trouve dans le document : AnythingLLM citera même ses sources !
 
 ## Vérification

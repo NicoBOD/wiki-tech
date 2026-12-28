@@ -45,12 +45,12 @@ Cette méthode est la plus simple et la plus sûre. Elle ne nécessite pas d'acc
 4. Localisez le champ de saisie nommé **CSS brut** (`rawscss`).
 5. Copiez et collez le code suivant à la fin du champ :
 
-```css
-/* Masquer le bandeau de publicité Conecti.me Partners */
-.conectime-partners-banner {
-    display: none !important;
-}
-```
+    ```css
+    /* Masquer le bandeau de publicité Conecti.me Partners */
+    .conectime-partners-banner {
+        display: none !important;
+    }
+    ```
 
 6. Cliquez sur le bouton **Enregistrer les modifications** en bas de page.
 7. Allez dans **Administration du site** > **Développement** > **Vider les caches** pour appliquer immédiatement le changement.
@@ -115,8 +115,8 @@ Pour vérifier que la suppression ou le masquage a réussi :
 1. Accédez à la page d'administration : `https://<votre-moodle>/admin/index.php`.
 2. Inspectez la page (touche ++f12++ sur votre navigateur).
 3. Recherchez l'élément avec la classe `.conectime-partners-banner`.
-   * **Avec la Méthode 1** : L'élément est présent mais possède la propriété CSS `display: none`.
-   * **Avec la Méthode 2** : L'élément n'apparaît plus du tout dans le code source de la page (le DOM).
+    * **Avec la Méthode 1** : L'élément est présent mais possède la propriété CSS `display: none`.
+    * **Avec la Méthode 2** : L'élément n'apparaît plus du tout dans le code source de la page (le DOM).
 
 ---
 

@@ -62,6 +62,7 @@ cd stable-diffusion-webui
 ### Étape 3 : Lancer l'installation et le serveur
 
 L'avantage d'Automatic1111 est que tout le processus d'installation Python est géré par un script bash appelé `webui.sh`. Ce script va :
+
 1. Créer un environnement virtuel Python local (`venv`).
 2. Télécharger toutes les dépendances lourdes (PyTorch, torchvision, etc.).
 3. Télécharger le modèle de base par défaut (Stable Diffusion v1.5, environ 4 Go) s'il n'y a aucun modèle présent.
@@ -120,6 +121,7 @@ export COMMANDLINE_ARGS="--medvram"
 
 Le modèle v1.5 de base est très bien, mais des modèles spécialisés (photoréalisme, anime, architecture...) existent. 
 Pour en ajouter :
+
 1. Téléchargez des modèles (au format `.safetensors`) depuis des sites comme [Civitai](https://civitai.com/) ou [Hugging Face](https://huggingface.co/).
 2. Placez les fichiers dans le dossier `models/Stable-diffusion/`.
 3. Sur l'interface web, cliquez sur l'icône de rafraîchissement bleue à côté de la liste déroulante *Stable Diffusion checkpoint* en haut à gauche.

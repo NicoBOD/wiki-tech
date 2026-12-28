@@ -26,6 +26,7 @@ status: publié
 ## Contexte
 
 Dans les environnements Linux, la ligne de commande fonctionne sur un principe de flux (streams). Par défaut, une commande possède trois flux standard :
+
 1. **L'entrée standard (stdin) - descripteur 0 :** Les données envoyées à la commande (souvent le clavier).
 2. **La sortie standard (stdout) - descripteur 1 :** Le résultat normal de la commande.
 3. **La sortie d'erreur (stderr) - descripteur 2 :** Les messages d'erreur.

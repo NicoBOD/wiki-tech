@@ -101,8 +101,8 @@ Console: http://172.17.0.2:9001 http://127.0.0.1:9001
 
 1. Depuis votre navigateur, ouvrez `http://<IP_DE_LA_MACHINE>:9001`.
 2. Connectez-vous avec :
-   - **Identifiant** : `admin`
-   - **Mot de passe** : celui défini dans `MINIO_ROOT_PASSWORD`.
+    - **Identifiant** : `admin`
+    - **Mot de passe** : celui défini dans `MINIO_ROOT_PASSWORD`.
 
 !!! tip "Accès depuis un lab isolé"
     Si votre VM n'a pas d'IP joignable depuis votre poste, ajoutez dans votre fichier local `/etc/hosts` une ligne `192.168.x.x minio.lan` et utilisez `http://minio.lan:9001`.
@@ -124,18 +124,18 @@ Pour la sécurité, on évite d'utiliser le compte `admin` dans les applications
 2. `Access Key` : `app-tp`, `Secret Key` : générez-en un robuste (ou laissez MinIO le proposer), notez-le.
 3. Console → **Identity** → **Policies** → **Create Policy**, collez ceci (accès lecture/écriture au seul bucket `tp-minio`) :
 
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
+    ```json
     {
-      "Effect": "Allow",
-      "Action": ["s3:GetObject", "s3:PutObject", "s3:ListBucket"],
-      "Resource": ["arn:aws:s3:::tp-minio", "arn:aws:s3:::tp-minio/*"]
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": ["s3:GetObject", "s3:PutObject", "s3:ListBucket"],
+          "Resource": ["arn:aws:s3:::tp-minio", "arn:aws:s3:::tp-minio/*"]
+        }
+      ]
     }
-  ]
-}
-```
+    ```
 
 4. Nommez la politique `tp-minio-rw`, enregistrez, puis assignez-la à l'utilisateur `app-tp`.
 

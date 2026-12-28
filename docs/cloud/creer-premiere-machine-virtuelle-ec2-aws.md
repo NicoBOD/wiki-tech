@@ -70,9 +70,9 @@ Dans la section **Paramètres réseau**, cliquez sur **Modifier** pour afficher 
 3. **Pare-feu (groupes de sécurité)** :
    Sélectionnez *Créer un groupe de sécurité*. Nommez-le (ex: `sg-web-ssh`).
 4. Ajoutez les règles suivantes pour autoriser le trafic entrant :
-   - **Type** : `SSH` | **Port** : `22` | **Source** : `N'importe où` (0.0.0.0/0) ou idéalement `Mon adresse IP` (pour plus de sécurité).
-   - Cliquez sur **Ajouter une règle de groupe de sécurité** :
-   - **Type** : `HTTP` | **Port** : `80` | **Source** : `N'importe où` (0.0.0.0/0).
+    - **Type** : `SSH` | **Port** : `22` | **Source** : `N'importe où` (0.0.0.0/0) ou idéalement `Mon adresse IP` (pour plus de sécurité).
+    - Cliquez sur **Ajouter une règle de groupe de sécurité** :
+    - **Type** : `HTTP` | **Port** : `80` | **Source** : `N'importe où` (0.0.0.0/0).
 
 ### Étape 5 : Lancer l'instance
 

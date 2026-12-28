@@ -85,6 +85,7 @@ gpg --full-generate-key
 ```
 
 **2. Répondre aux questions de l'assistant :**
+
 - **Type de clé** : Choisissez `(1) RSA et RSA` (par défaut).
 - **Taille de la clé** : Tapez `4096` pour une sécurité maximale.
 - **Validité** : Par exemple, `1y` (valable 1 an) ou `0` (n'expire jamais, déconseillé en prod).

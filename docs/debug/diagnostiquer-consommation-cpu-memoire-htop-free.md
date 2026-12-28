@@ -100,17 +100,17 @@ htop
 L'écran est divisé en deux parties principales :
 
 1. **En haut (l'en-tête) :**
-   - **Barres numérotées (1, 2, 3...) :** L'utilisation de chaque cœur du processeur.
-   - **Mem :** La consommation de RAM (code couleur : vert = utilisé par les processus, bleu = buffers, jaune = cache).
-   - **Swp :** L'utilisation du fichier d'échange (Swap).
-   - **Load average :** La charge moyenne du système sur les 1, 5 et 15 dernières minutes. Si ce chiffre dépasse durablement le nombre de cœurs de votre processeur, le serveur est surchargé.
+    - **Barres numérotées (1, 2, 3...) :** L'utilisation de chaque cœur du processeur.
+    - **Mem :** La consommation de RAM (code couleur : vert = utilisé par les processus, bleu = buffers, jaune = cache).
+    - **Swp :** L'utilisation du fichier d'échange (Swap).
+    - **Load average :** La charge moyenne du système sur les 1, 5 et 15 dernières minutes. Si ce chiffre dépasse durablement le nombre de cœurs de votre processeur, le serveur est surchargé.
 
 2. **En bas (la liste des processus) :**
-   - **PID :** L'identifiant unique du processus.
-   - **USER :** L'utilisateur qui a lancé le processus.
-   - **%CPU :** Le pourcentage de processeur utilisé par le processus.
-   - **%MEM :** Le pourcentage de mémoire vive utilisé.
-   - **Command :** Le nom de l'application ou la ligne de commande exécutée.
+    - **PID :** L'identifiant unique du processus.
+    - **USER :** L'utilisateur qui a lancé le processus.
+    - **%CPU :** Le pourcentage de processeur utilisé par le processus.
+    - **%MEM :** Le pourcentage de mémoire vive utilisé.
+    - **Command :** Le nom de l'application ou la ligne de commande exécutée.
 
 ### 4. Naviguer et filtrer dans `htop`
 

@@ -140,6 +140,7 @@ terraform apply
 
 Terraform réaffiche le plan et vous demande de confirmer. Tapez `yes` et validez.
 Terraform va alors :
+
 1. Télécharger l'image Nginx.
 2. Démarrer le conteneur Nginx avec la redirection du port 8080 vers le port 80.
 
@@ -158,18 +159,19 @@ Confirmez avec `yes`. Terraform arrêtera et supprimera le conteneur ainsi que l
 Entre l'étape 5 (apply) et l'étape 6 (destroy), vous pouvez vérifier que votre infrastructure est bien en place.
 
 1. **Vérifier via Docker** :
-   ```bash
-   docker ps
-   ```
-   Vous devriez voir un conteneur nommé `mon_serveur_web_terraform` en cours d'exécution.
+    ```bash
+    docker ps
+    ```
+    Vous devriez voir un conteneur nommé `mon_serveur_web_terraform` en cours d'exécution.
 
 2. **Vérifier le serveur web** :
-   Ouvrez un navigateur sur `http://localhost:8080` ou faites un `curl` :
-   ```bash
-   curl http://localhost:8080
-   ```
-   !!! success "Résultat attendu"
-       Le code HTML de la page d'accueil par défaut de Nginx s'affiche ("Welcome to nginx!").
+    Ouvrez un navigateur sur `http://localhost:8080` ou faites un `curl` :
+    ```bash
+    curl http://localhost:8080
+    ```
+
+    !!! success "Résultat attendu"
+        Le code HTML de la page d'accueil par défaut de Nginx s'affiche ("Welcome to nginx!").
 
 ## Aide-mémoire
 

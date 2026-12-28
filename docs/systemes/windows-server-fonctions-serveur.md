@@ -2729,6 +2729,7 @@ catch {
 
 !!! note "Lire avant d’exécuter"
     Le formateur explique :
+
     - une variable ;
     - le pipeline `|` ;
     - `Select-Object` ;

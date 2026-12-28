@@ -40,6 +40,7 @@ Dans une infrastructure cloud hybride, il est crucial de disposer d'une vue unif
 - Historiser les données pour des analyses rétrospectives
 
 Prometheus et Grafana forment une stack de monitoring populaire et puissante :
+
 - **Prometheus** est un système de collecte et d'alerte de métriques open-source
 - **Grafana** est une plateforme de visualisation de données avec de nombreux dashboards intégrés
 
@@ -202,8 +203,8 @@ Vérifiez que les targets sont UP :
 1. Connectez-vous à l'interface Prometheus
 2. Cliquez sur **Status** → **Targets**
 3. Vous devriez voir deux targets UP :
-   - `prometheus` (localhost:9090)
-   - `node_exporter` (localhost:9100)
+    - `prometheus` (localhost:9090)
+    - `node_exporter` (localhost:9100)
 
 ### Étape 4 : Installer Grafana
 
@@ -238,16 +239,16 @@ sudo systemctl status grafana-server --no-pager
 ### Étape 5 : Configurer la source de données Prometheus dans Grafana
 
 1. Connectez-vous à Grafana sur `http://<IP_DU_SERVEUR>:3000`
-   - Par défaut : utilisateur `admin`, mot de passe `admin`
-   - Changez immédiatement le mot de passe
+    - Par défaut : utilisateur `admin`, mot de passe `admin`
+    - Changez immédiatement le mot de passe
 
 2. Cliquez sur **Configuration** (roue dentée) → **Data sources**
 3. Cliquez sur **Add data source**
 4. Sélectionnez **Prometheus**
 5. Configurez :
-   - **Name** : `Prometheus`
-   - **URL** : `http://localhost:9090` (ou l'IP du serveur Prometheus)
-   - **Access** : `Server (default)`
+    - **Name** : `Prometheus`
+    - **URL** : `http://localhost:9090` (ou l'IP du serveur Prometheus)
+    - **Access** : `Server (default)`
 6. Cliquez sur **Save & test**
 7. Vous devriez voir un message vert "Data source is working"
 
@@ -316,23 +317,23 @@ sudo systemctl restart prometheus
 2. Cliquez sur **Add visualization**
 3. Ajoutez un graphique pour visualiser l'utilisation du CPU
 
-   - **Query Editor** (metrics) :
-     ```
-     rate(node_cpu_seconds_total{mode="user"}[5m]) * 100
-     ```
+    - **Query Editor** (metrics) :
+        ```
+        rate(node_cpu_seconds_total{mode="user"}[5m]) * 100
+        ```
 
-   - **Time range** : `Last 5 minutes`
+    - **Time range** : `Last 5 minutes`
 
 4. Configurez le graphique :
-   - **Title** : `Utilisation CPU par cœur`
-   - **Unit** : `percent`
+    - **Title** : `Utilisation CPU par cœur`
+    - **Unit** : `percent`
 
 5. Ajoutez une nouvelle visualisation pour la mémoire :
 
-   - **Query Editor** (metrics) :
-     ```
-     (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100
-     ```
+    - **Query Editor** (metrics) :
+        ```
+        (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100
+        ```
 
 6. Cliquez sur **Dashboard settings** (roue dentée) → **Settings**
 7. **Dashboard name** : `Infrastructure Monitoring`

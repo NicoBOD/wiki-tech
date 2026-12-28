@@ -99,6 +99,7 @@ Ouvrez un second terminal (ou utilisez tmux/screen), puis exécutez le script :
 ```
 
 Revenez sur le premier terminal où tourne `aa-genprof` et appuyez sur **S** (Scan). L'outil va lire les logs et vous poser des questions sur les accès que le script a tentés :
+
 - Exécution de `/bin/bash`
 - Lecture de `/etc/hostname`
 - Exécution de `/usr/bin/date`
@@ -133,6 +134,7 @@ Vous devriez voir quelque chose comme :
 ```
 
 Les lettres en fin de ligne indiquent les droits :
+
 - `r` : read (lecture)
 - `w` : write (écriture)
 - `ix` : inherit execute (exécution dans le même profil)

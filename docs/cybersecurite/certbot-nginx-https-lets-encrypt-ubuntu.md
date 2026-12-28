@@ -106,6 +106,7 @@ sudo certbot --nginx -d site.exemple.com -d www.site.exemple.com
 ```
 
 Certbot va vous poser quelques questions :
+
 1. **Adresse e-mail** : Entrez une adresse e-mail valide pour recevoir les alertes de renouvellement et les avis de sécurité.
 2. **Conditions d'utilisation** : Acceptez les conditions (`A`).
 3. **Partage d'e-mail** : Choisissez si vous souhaitez partager votre e-mail avec l'EFF (`Y` ou `N`).

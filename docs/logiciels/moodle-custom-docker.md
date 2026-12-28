@@ -29,6 +29,7 @@ status: publié
 Pendant de nombreuses années, Bitnami a fourni des images Docker prêtes à l'emploi pour Moodle. Cependant, Bitnami a cessé de publier et de maintenir ces images (figées à la version 5.0.2). Pour des raisons évidentes de **sécurité** et de **pérennité applicative**, il était impératif de migrer vers une solution alternative stable et maintenable.
 
 La solution mise en place repose sur :
+
 1. Une **image Docker sur-mesure** basée sur l'image officielle `php:8.2-apache`.
 2. Une **sécurisation stricte** : le code PHP de l'application est figé en lecture seule dans l'image.
 3. Un **orchestrateur de production** : la pile est déclarée sous forme de service Docker Compose autonome et gérée depuis l'interface web de **Coolify** pour simplifier la supervision, la sauvegarde et les redémarrages.
@@ -186,6 +187,7 @@ docker build --build-arg MOODLE_BRANCH=MOODLE_500_STABLE -t moodle-custom:latest
 ### Étape 2 : Configuration de la Persistance et du Docker Compose
 
 Les fichiers de configuration opérationnelle sont regroupés sur l'hôte dans `/opt/docker/moodle-custom/` :
+
 - `docker-compose.yml` : Fichier de description des conteneurs.
 - `.env` : Fichier de variables d'environnement.
 - `secrets/` : Mots de passe de production isolés.
@@ -317,25 +319,25 @@ Dans un conteneur standard, le dossier `/var/www/html` n'est pas persistant (il 
 
 1. **Extraction** : Téléchargez et extrayez le plugin ou thème sur l'hôte dans `/home/nicolas-bodaine/moodle-custom-build/`.
 2. **Nommage et structure du dossier** : Respectez strictement la structure attendue par Moodle.
-   - Par exemple, pour un plugin local nommé `local_tutotech`, le dossier de build doit être `tutotech/` et copié vers `/var/www/html/local/tutotech`.
-   - Pour un thème comme `theme_moove`, le dossier de build doit être `theme/moove/` et copié vers `/var/www/html/theme/moove`.
-   - Pour un bloc comme `block_xp`, le dossier de build doit être `blocks/xp/` et copié vers `/var/www/html/blocks/xp`.
+    - Par exemple, pour un plugin local nommé `local_tutotech`, le dossier de build doit être `tutotech/` et copié vers `/var/www/html/local/tutotech`.
+    - Pour un thème comme `theme_moove`, le dossier de build doit être `theme/moove/` et copié vers `/var/www/html/theme/moove`.
+    - Pour un bloc comme `block_xp`, le dossier de build doit être `blocks/xp/` et copié vers `/var/www/html/blocks/xp`.
 3. **Déclaration de copie** : Ajoutez les instructions de copie dans le `Dockerfile` (voir Étape 1) :
-   ```dockerfile
-   COPY tutotech /var/www/html/local/tutotech
-   COPY theme/moove /var/www/html/theme/moove
-   COPY blocks/xp /var/www/html/blocks/xp
-   ```
+    ```dockerfile
+    COPY tutotech /var/www/html/local/tutotech
+    COPY theme/moove /var/www/html/theme/moove
+    COPY blocks/xp /var/www/html/blocks/xp
+    ```
 4. **Build** : Compilez la nouvelle image locale en exécutant le script `./build.sh` dans `/home/nicolas-bodaine/moodle-custom-build/`.
 5. **Déploiement** : Lancez une redéploiement forcé du service dans Coolify pour instancier les nouveaux conteneurs avec l'image fraîchement construite.
 6. **Mise à niveau de la base de données** : Indiquez à Moodle d'appliquer les schémas et configurations en base :
-   ```bash
-   docker exec moodle-hk1pkqqots65e6occy3wfmhn php /var/www/html/admin/cli/upgrade.php --non-interactive
-   ```
+    ```bash
+    docker exec moodle-hk1pkqqots65e6occy3wfmhn php /var/www/html/admin/cli/upgrade.php --non-interactive
+    ```
 7. **Purge du Cache** :
-   ```bash
-   docker exec moodle-hk1pkqqots65e6occy3wfmhn php /var/www/html/admin/cli/purge_caches.php
-   ```
+    ```bash
+    docker exec moodle-hk1pkqqots65e6occy3wfmhn php /var/www/html/admin/cli/purge_caches.php
+    ```
 
 ---
 
@@ -344,14 +346,15 @@ Dans un conteneur standard, le dossier `/var/www/html` n'est pas persistant (il 
 Le thème **Moove** (`theme_moove`) a été personnalisé pour retirer un bandeau publicitaire indésirable de "Conecti.me Partners" faisant la promotion de services tiers (ReadSpeaker, etc.) sur la page d'administration.
 
 **Détails de la modification réalisée sur le thème :**
+
 1. **Fichier modifié** : `theme/moove/classes/output/core/admin_renderer.php`
 2. **Changements de code** :
-   - Retrait de l'appel `$output .= $this->conectime_partners_content();` dans la fonction `admin_notifications_page(...)`.
-   - Suppression complète de la définition de la méthode privée `conectime_partners_content(): string` qui affichait le bandeau Mustache.
+    - Retrait de l'appel `$output .= $this->conectime_partners_content();` dans la fonction `admin_notifications_page(...)`.
+    - Suppression complète de la définition de la méthode privée `conectime_partners_content(): string` qui affichait le bandeau Mustache.
 3. **Fichiers supprimés** (pour nettoyer le dépôt et les ressources inutilisées) :
-   - Le template mustache : `theme/moove/templates/moove/conectime_partners_banner.mustache`
-   - Le logo SVG partenaire : `theme/moove/pix/partner-readspeaker.svg`
-   - Les traductions associées dans `theme/moove/lang/en/theme_moove.php`.
+    - Le template mustache : `theme/moove/templates/moove/conectime_partners_banner.mustache`
+    - Le logo SVG partenaire : `theme/moove/pix/partner-readspeaker.svg`
+    - Les traductions associées dans `theme/moove/lang/en/theme_moove.php`.
 
 Ce thème épuré est directement intégré à l'image via l'étape de copie dans le `Dockerfile`.
 

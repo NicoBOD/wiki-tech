@@ -46,6 +46,7 @@ sudo systemctl status ssh
 ```
 
 Cette commande vous donne plusieurs informations précieuses :
+
 - **Loaded** : indique si le fichier de configuration du service est bien chargé en mémoire.
 - **Active** : indique si le service est actuellement en cours d'exécution (`active (running)`), arrêté (`inactive (dead)`), ou en erreur (`failed`).
 - **Main PID** : le numéro de processus principal du service.

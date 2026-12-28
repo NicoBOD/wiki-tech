@@ -104,6 +104,7 @@ whisper interview.mp3 --model small
 #### Choisir le bon modèle
 
 Whisper propose plusieurs tailles de modèles : `tiny`, `base`, `small`, `medium`, `large`.
+
 - Les petits modèles (`tiny`, `base`) sont très rapides mais peuvent faire des erreurs sur des accents ou du bruit de fond.
 - Les grands modèles (`large`, `large-v3`) sont très précis, gèrent de nombreuses langues mais exigent plus de mémoire RAM/VRAM et de puissance de calcul.
 

@@ -77,7 +77,9 @@ La configuration réseau est cruciale pour pouvoir accéder à votre base :
 
 1. **Virtual Private Cloud (VPC)** : Utilisez le *Default VPC*.
 2. **Accès public** (Public access) : Sélectionnez **Oui** (Yes).
-   > *Note : En production, on place généralement la base en accès privé (Non) et on s'y connecte via une machine relais (bastion) ou un tunnel VPN. Pour ce TP d'apprentissage, l'accès public facilite les tests.*
+
+    > *Note : En production, on place généralement la base en accès privé (Non) et on s'y connecte via une machine relais (bastion) ou un tunnel VPN. Pour ce TP d'apprentissage, l'accès public facilite les tests.*
+
 3. **Groupe de sécurité VPC** (VPC security group) : Sélectionnez *Create new* (Créer nouveau) et nommez-le `rds-public-sg`.
 4. **Zone de disponibilité** : Aucune préférence.
 5. **Port de la base de données** : Laissez la valeur par défaut de PostgreSQL : `5432`.
@@ -99,10 +101,10 @@ Même avec l'option "Accès public" activée, AWS bloque le trafic entrant par d
 3. Dans la même section, sous *Groupes de sécurité VPC*, cliquez sur le groupe `rds-public-sg`.
 4. Dans la fenêtre EC2 qui s'ouvre, sélectionnez l'onglet **Règles entrantes** (Inbound rules) en bas, puis cliquez sur **Modifier les règles entrantes**.
 5. Ajoutez une règle :
-   - Type : `PostgreSQL`
-   - Protocole : `TCP`
-   - Plage de ports : `5432`
-   - Source : Sélectionnez **Mon IP** (My IP). Cela limitera l'accès à votre adresse IP actuelle.
+    - Type : `PostgreSQL`
+    - Protocole : `TCP`
+    - Plage de ports : `5432`
+    - Source : Sélectionnez **Mon IP** (My IP). Cela limitera l'accès à votre adresse IP actuelle.
 6. Cliquez sur **Enregistrer les règles**.
 
 ## Vérification

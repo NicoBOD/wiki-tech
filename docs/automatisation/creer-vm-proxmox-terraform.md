@@ -43,6 +43,7 @@ En utilisant **Terraform**, vous pouvez décrire vos machines virtuelles sous fo
 Plutôt que d'utiliser le mot de passe `root`, il est recommandé de créer un utilisateur dédié et un token d'API pour Terraform.
 
 Connectez-vous à l'interface web de Proxmox ou via SSH, et configurez les accès (exemple via interface web) :
+
 1. Allez dans **Datacenter > Permissions > Users** et créez un utilisateur `terraform@pve`.
 2. Allez dans **Datacenter > Permissions > API Tokens** et créez un token pour l'utilisateur `terraform@pve`. Nommez-le `tf-token`. **Notez le Secret (UUID)**, il ne sera affiché qu'une seule fois.
 3. Allez dans **Datacenter > Permissions**, ajoutez une permission sur le path `/` avec le rôle `Administrator` (ou un rôle sur mesure) pour l'utilisateur ou le token `terraform@pve!tf-token`.
@@ -174,6 +175,7 @@ Tapez `yes` pour confirmer. Terraform va communiquer avec l'API de Proxmox, clon
 ## Vérification
 
 Pour vérifier que tout s'est bien passé :
+
 1. Allez sur l'interface web de Proxmox : vous devriez voir la VM `ubuntu-tf-vm` démarrée sur le nœud défini.
 2. Ouvrez la console ou connectez-vous en SSH directement depuis votre terminal :
 

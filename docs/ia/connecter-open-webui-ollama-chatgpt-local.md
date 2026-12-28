@@ -70,6 +70,7 @@ http://<IP_DE_VOTRE_SERVEUR>:3000
 *(Si vous êtes en local, utilisez `http://localhost:3000` ou `http://127.0.0.1:3000`)*
 
 Lors de votre première connexion :
+
 1. Cliquez sur **"Sign Up"** (S'inscrire).
 2. Remplissez le formulaire (Nom, Email, Mot de passe). 
 3. **Le premier compte créé devient automatiquement l'Administrateur** de l'instance Open WebUI.
