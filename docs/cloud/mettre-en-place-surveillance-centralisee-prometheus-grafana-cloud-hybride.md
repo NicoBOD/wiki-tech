@@ -203,8 +203,8 @@ Vérifiez que les targets sont UP :
 1. Connectez-vous à l'interface Prometheus
 2. Cliquez sur **Status** → **Targets**
 3. Vous devriez voir deux targets UP :
-   - `prometheus` (localhost:9090)
-   - `node_exporter` (localhost:9100)
+    - `prometheus` (localhost:9090)
+    - `node_exporter` (localhost:9100)
 
 ### Étape 4 : Installer Grafana
 

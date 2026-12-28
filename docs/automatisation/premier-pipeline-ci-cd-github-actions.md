@@ -138,11 +138,11 @@ jobs:
 
 1. Ajoutez le workflow, commitez et poussez les changements vers GitHub :
 
-```bash
-git add .github/workflows/ci.yml
-git commit -m "ci: ajout du workflow github actions"
-git push origin main
-```
+    ```bash
+    git add .github/workflows/ci.yml
+    git commit -m "ci: ajout du workflow github actions"
+    git push origin main
+    ```
 
 2. Rendez-vous sur la page de votre dépôt sur le site GitHub.
 3. Cliquez sur l'onglet **Actions** en haut.

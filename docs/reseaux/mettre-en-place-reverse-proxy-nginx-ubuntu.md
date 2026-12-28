@@ -46,23 +46,23 @@ Si vous avez déjà un conteneur ou une application (ex: qui tourne sur le port 
 
 1. Créez un dossier et une page de test :
 
-```bash
-mkdir -p ~/test-app
-echo "<h1>Bonjour depuis l'application interne sur le port 8080 !</h1>" > ~/test-app/index.html
-cd ~/test-app
-```
+    ```bash
+    mkdir -p ~/test-app
+    echo "<h1>Bonjour depuis l'application interne sur le port 8080 !</h1>" > ~/test-app/index.html
+    cd ~/test-app
+    ```
 
 2. Lancez un serveur web basique en Python sur le port `8080`, en tâche de fond :
 
-```bash
-python3 -m http.server 8080 &
-```
+    ```bash
+    python3 -m http.server 8080 &
+    ```
 
-Vous pouvez vérifier que l'application tourne localement depuis votre serveur :
+    Vous pouvez vérifier que l'application tourne localement depuis votre serveur :
 
-```bash
-curl http://localhost:8080
-```
+    ```bash
+    curl http://localhost:8080
+    ```
 
 ### Étape 2 : Installer Nginx
 
@@ -87,29 +87,29 @@ Dans Nginx, la configuration des différents sites web (Virtual Hosts ou Server 
 
 1. Créez un nouveau fichier de configuration pour votre application :
 
-```bash
-sudo nano /etc/nginx/sites-available/mon-app
-```
+    ```bash
+    sudo nano /etc/nginx/sites-available/mon-app
+    ```
 
 2. Collez la configuration suivante (adaptez `server_name` avec votre nom de domaine, ou l'IP si vous n'avez pas de domaine) :
 
-```nginx
-server {
-    listen 80;
-    server_name mon-app.local; # Remplacez par votre domaine, ex: app.mondomaine.fr
+    ```nginx
+    server {
+        listen 80;
+        server_name mon-app.local; # Remplacez par votre domaine, ex: app.mondomaine.fr
 
-    location / {
-        # L'adresse locale et le port de votre application
-        proxy_pass http://127.0.0.1:8080;
+        location / {
+            # L'adresse locale et le port de votre application
+            proxy_pass http://127.0.0.1:8080;
         
-        # Transmission des en-têtes d'origine (très important pour les logs et le bon fonctionnement des apps)
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
+            # Transmission des en-têtes d'origine (très important pour les logs et le bon fonctionnement des apps)
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
     }
-}
-```
+    ```
 
 3. Sauvegardez et quittez (`Ctrl+O`, `Entrée`, `Ctrl+X`).
 
@@ -117,35 +117,35 @@ server {
 
 1. Pour activer ce site, créez un lien symbolique vers le dossier `sites-enabled/` :
 
-```bash
-sudo ln -s /etc/nginx/sites-available/mon-app /etc/nginx/sites-enabled/
-```
+    ```bash
+    sudo ln -s /etc/nginx/sites-available/mon-app /etc/nginx/sites-enabled/
+    ```
 
 2. Testez la syntaxe de votre configuration Nginx pour éviter de casser le serveur :
 
-```bash
-sudo nginx -t
-```
-
-!!! success "Résultat attendu"
-    ```text
-    nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
-    nginx: configuration file /etc/nginx/nginx.conf test is successful
+    ```bash
+    sudo nginx -t
     ```
+
+    !!! success "Résultat attendu"
+        ```text
+        nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+        nginx: configuration file /etc/nginx/nginx.conf test is successful
+        ```
 
 3. Si le test est réussi, rechargez Nginx pour appliquer les changements en douceur :
 
-```bash
-sudo systemctl reload nginx
-```
+    ```bash
+    sudo systemctl reload nginx
+    ```
 
 ## Vérification
 
 1. Si vous avez utilisé un vrai nom de domaine, accédez à `http://votre-domaine.fr` dans un navigateur.
 2. Si vous avez utilisé `mon-app.local` (comme dans le TP), vous devez dire à votre propre ordinateur client (celui depuis lequel vous travaillez) comment trouver ce domaine. 
-   - Sous **Windows**, modifiez le fichier `C:\Windows\System32\drivers\etc\hosts` (en tant qu'administrateur avec le Bloc-notes).
-   - Sous **Linux / macOS**, modifiez `/etc/hosts` en root.
-   - Ajoutez la ligne : `<VOTRE_IP_SERVEUR> mon-app.local`
+    - Sous **Windows**, modifiez le fichier `C:\Windows\System32\drivers\etc\hosts` (en tant qu'administrateur avec le Bloc-notes).
+    - Sous **Linux / macOS**, modifiez `/etc/hosts` en root.
+    - Ajoutez la ligne : `<VOTRE_IP_SERVEUR> mon-app.local`
 
 En naviguant sur `http://mon-app.local`, vous ne devriez plus voir la page d'accueil Nginx par défaut, mais bien :
 `Bonjour depuis l'application interne sur le port 8080 !`

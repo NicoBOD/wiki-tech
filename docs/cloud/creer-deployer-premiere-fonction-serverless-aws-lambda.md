@@ -81,11 +81,11 @@ Pour vérifier que la fonction se comporte comme prévu, nous allons simuler un 
 2. Nommez l'événement `TestAvecNom`.
 3. Dans la zone de texte JSON, insérez le contenu suivant :
 
-```json
-{
-  "nom": "Nicolas"
-}
-```
+    ```json
+    {
+      "nom": "Nicolas"
+    }
+    ```
 
 4. Cliquez sur **Enregistrer** (Save).
 5. Cliquez sur le bouton bleu **Test** en haut de la page.

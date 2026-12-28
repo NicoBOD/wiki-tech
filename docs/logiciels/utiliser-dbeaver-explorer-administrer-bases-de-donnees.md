@@ -87,6 +87,7 @@ Votre nouvelle connexion apparaît maintenant dans le panneau de gauche (**Navig
     - **Propriétés** : Pour voir la structure de la table (les colonnes, les types de données, les contraintes, les clés étrangères).
     - **Données** : Pour afficher le contenu sous forme de tableur.
 3. Depuis l'onglet **Données**, vous pouvez directement modifier une cellule, ajouter une nouvelle ligne (avec les icônes en bas de l'écran) ou en supprimer une.
+
     !!! warning "Attention à l'enregistrement"
         Toute modification visuelle ne modifie pas immédiatement la base. Vous devez cliquer sur le bouton **Enregistrer** (l'icône `Save` en bas) pour exécuter les requêtes `UPDATE` ou `INSERT` générées par vos actions, ou annuler avec **Revert**.
 

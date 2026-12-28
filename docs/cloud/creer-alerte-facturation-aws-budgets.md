@@ -57,8 +57,8 @@ Pour travailler sereinement lors de vos labs ou TPs, la toute première étape s
 2. Cliquez sur le bouton orange **Créer un budget** (Create budget).
 3. Par défaut, AWS vous propose une **Configuration simplifiée** (Simplified). Laissez cette option cochée.
 4. Dans le panneau de configuration rapide, choisissez **Budget à montant fixe nul** (Zero spend budget) ou **Budget mensuel** (Monthly cost budget) :
-   - *Budget à dépense nulle* : Vous alertera dès que le compte dépassera les limites du niveau gratuit (0.01$). Très pratique pour un compte exclusivement "Lab étudiant".
-   - *Budget mensuel des coûts* : Si vous prévoyez une petite dépense, vous pouvez saisir par exemple `5$` dans le champ **Montant budgété** (Budgeted amount).
+    - *Budget à dépense nulle* : Vous alertera dès que le compte dépassera les limites du niveau gratuit (0.01$). Très pratique pour un compte exclusivement "Lab étudiant".
+    - *Budget mensuel des coûts* : Si vous prévoyez une petite dépense, vous pouvez saisir par exemple `5$` dans le champ **Montant budgété** (Budgeted amount).
 5. Saisissez l'adresse email sur laquelle vous souhaitez recevoir les alertes (Email recipients). Vous pouvez en séparer plusieurs par des virgules.
 6. Cliquez sur le bouton en bas à droite : **Créer le budget** (Create budget).
 
