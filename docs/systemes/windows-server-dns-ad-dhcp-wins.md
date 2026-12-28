@@ -4,7 +4,6 @@ date: 2026-05-09
 author: Nicolas BODAINE
 tags:
   - windows-server
-  - tssr
   - active-directory
   - dns
   - dhcp
@@ -36,7 +35,7 @@ status: brouillon
 
 | Propriété | Valeur |
 |-----------|--------|
-| Public | Techniciens Supérieurs en Systèmes et Réseaux — niveau Bac +2 |
+| Public | Administrateurs et techniciens systèmes et réseaux |
 | Difficulté | Débutant |
 | Durée | 3 jours × 7 heures, soit 21 heures pédagogiques |
 | OS serveur | Windows Server 2025 Standard avec Expérience de bureau |
@@ -49,7 +48,7 @@ status: brouillon
     - Une commande indiquée **sur le serveur** s'exécute sur `SRV-DC01`.
     - Une commande indiquée **sur le client** s'exécute sur `CLT-01` ou `CLT-02`.
     - Les commandes d'administration s'exécutent dans **Windows PowerShell 5.1 en tant qu'administrateur**, sauf indication contraire.
-    - Le domaine du laboratoire se nomme **`tssr.lan`** (nom NetBIOS `TSSR`). Le choix de `.lan` évite d'utiliser `.local`, réservé en pratique à la résolution multicast (mDNS) et déconseillé par Microsoft pour un domaine Active Directory.
+    - Le domaine du laboratoire se nomme **`lab.test`** (nom NetBIOS `LAB`). Le suffixe `.test` est réservé aux essais (RFC 2606 et RFC 6761) : il n'existera jamais sur Internet. Ce choix évite aussi `.local`, réservé en pratique à la résolution multicast (mDNS) et déconseillé par Microsoft pour un domaine Active Directory.
     - Les noms de menus peuvent légèrement varier selon la langue et les mises à jour de Windows.
 
 ---
@@ -186,7 +185,7 @@ Un service d'infrastructure n'est validé que si :
 ```text
               Hôte de virtualisation
                        |
-            Réseau virtuel LAB-TSSR-AD
+             Réseau virtuel LAB-AD
            /            |              \
    SRV-DC01         CLT-01            CLT-02
 192.168.60.10   192.168.60.20    DHCP (plus tard)
@@ -198,7 +197,7 @@ Un service d'infrastructure n'est validé que si :
 | Préfixe | `/24` | `/24` | `/24` |
 | DNS préféré | `127.0.0.1` puis lui-même | `192.168.60.10` | Fourni par DHCP |
 | Groupe de travail initial | `WORKGROUP` | `WORKGROUP` | `WORKGROUP` |
-| Domaine cible | `tssr.lan` | `tssr.lan` (à partir du TD 3) | `tssr.lan` (à partir du jour 2) |
+| Domaine cible | `lab.test` | `lab.test` (à partir du TD 3) | `lab.test` (à partir du jour 2) |
 
 !!! danger "Une adresse IP fixe pour le contrôleur de domaine"
     L'adresse IP de `SRV-DC01` doit rester fixe et connue de tous les postes. Un contrôleur de domaine dont l'adresse change perturbe la résolution DNS, l'authentification et la réplication.
@@ -243,7 +242,7 @@ Nom_Prenom_WindowsServer_DNS_AD_DHCP_WINS
 Les machines communiquent par adresses IP, mais les humains retiennent plus facilement des noms.
 
 ```text
-Utilisateur → tape "srv-dc01" ou "http://intranet.tssr.lan"
+Utilisateur → tape "srv-dc01" ou "http://intranet.lab.test"
                     ↓
               Résolution de noms
                     ↓
@@ -261,15 +260,15 @@ Le **DNS** (Domain Name System) organise les noms en arborescence :
 ```text
                     . (racine)
                      |
-                   lan (exemple pédagogique)
+                   test (réservé aux essais)
                      |
-                  tssr.lan
+                  lab.test
                  /         \
           srv-dc01      clt-01
-       .tssr.lan       .tssr.lan
+       .lab.test       .lab.test
 ```
 
-Un nom complet, comme `srv-dc01.tssr.lan`, est appelé **FQDN** (Fully Qualified Domain Name).
+Un nom complet, comme `srv-dc01.lab.test`, est appelé **FQDN** (Fully Qualified Domain Name).
 
 ### 5.3 Les enregistrements DNS courants
 
@@ -361,8 +360,8 @@ Get-Service DNS
 
 ```powershell
 Add-DnsServerPrimaryZone `
-    -Name "tssr.lan" `
-    -ZoneFile "tssr.lan.dns" `
+    -Name "lab.test" `
+    -ZoneFile "lab.test.dns" `
     -DynamicUpdate None
 ```
 
@@ -390,7 +389,7 @@ Add-DnsServerPrimaryZone `
 
 ```powershell
 Add-DnsServerResourceRecordA `
-    -ZoneName "tssr.lan" `
+    -ZoneName "lab.test" `
     -Name "srv-dc01" `
     -IPv4Address "192.168.60.10" `
     -CreatePtr
@@ -402,15 +401,15 @@ Ajouter un alias pour un futur usage web :
 
 ```powershell
 Add-DnsServerResourceRecordCName `
-    -ZoneName "tssr.lan" `
+    -ZoneName "lab.test" `
     -Name "intranet" `
-    -HostNameAlias "srv-dc01.tssr.lan"
+    -HostNameAlias "srv-dc01.lab.test"
 ```
 
 Vérifier :
 
 ```powershell
-Get-DnsServerResourceRecord -ZoneName "tssr.lan"
+Get-DnsServerResourceRecord -ZoneName "lab.test"
 Get-DnsServerResourceRecord -ZoneName "60.168.192.in-addr.arpa"
 ```
 
@@ -441,15 +440,15 @@ Set-DnsClientServerAddress `
 Sur le client :
 
 ```powershell
-Resolve-DnsName srv-dc01.tssr.lan
-Resolve-DnsName intranet.tssr.lan
+Resolve-DnsName srv-dc01.lab.test
+Resolve-DnsName intranet.lab.test
 nslookup 192.168.60.10
 ```
 
 Résultat attendu : les trois commandes renvoient une correspondance cohérente avec `192.168.60.10`.
 
 !!! failure "Erreur fréquente : nom court sans suffixe"
-    `Resolve-DnsName srv-dc01` peut échouer si le suffixe DNS `tssr.lan` n'est pas configuré sur le client. Utiliser le FQDN complet lève l'ambiguïté pendant cette phase du cours.
+    `Resolve-DnsName srv-dc01` peut échouer si le suffixe DNS `lab.test` n'est pas configuré sur le client. Utiliser le FQDN complet lève l'ambiguïté pendant cette phase du cours.
 
 ### Étape 9 — Observer le service depuis le serveur
 
@@ -470,7 +469,7 @@ Dans `01-dns-autonome.md` :
 ### Vérification
 
 - [ ] Le rôle DNS est installé.
-- [ ] La zone `tssr.lan` existe.
+- [ ] La zone `lab.test` existe.
 - [ ] La zone inverse existe.
 - [ ] L'enregistrement A et le PTR correspondant existent.
 - [ ] Le client résout correctement les deux noms testés.
@@ -531,7 +530,7 @@ Avec un seul DC, celui-ci détient automatiquement les cinq rôles. Ce point ser
 |--------|--------------|--------------------|
 | Stocké sur | Une seule machine | Le contrôleur de domaine |
 | Utilisable sur | Cette machine uniquement | Tous les postes joints au domaine |
-| Format de connexion | `NomMachine\utilisateur` | `TSSR\utilisateur` ou `utilisateur@tssr.lan` |
+| Format de connexion | `NomMachine\utilisateur` | `LAB\utilisateur` ou `utilisateur@lab.test` |
 | Gestion centralisée | Non | Oui |
 
 !!! warning "Un domaine ne supprime pas les comptes locaux"
@@ -546,7 +545,7 @@ Avec un seul DC, celui-ci détient automatiquement les cinq rôles. Ce point ser
 ### Objectifs
 
 - Installer le rôle AD DS.
-- Promouvoir `SRV-DC01` en premier contrôleur de domaine d'une nouvelle forêt `tssr.lan`.
+- Promouvoir `SRV-DC01` en premier contrôleur de domaine d'une nouvelle forêt `lab.test`.
 - Vérifier la création automatique des zones DNS nécessaires à Active Directory.
 
 !!! danger "Point de non-retour pédagogique"
@@ -570,8 +569,8 @@ $motDePasseRestauration = Read-Host `
     -AsSecureString
 
 Install-ADDSForest `
-    -DomainName "tssr.lan" `
-    -DomainNetbiosName "TSSR" `
+    -DomainName "lab.test" `
+    -DomainNetbiosName "LAB" `
     -InstallDns `
     -SafeModeAdministratorPassword $motDePasseRestauration `
     -Force
@@ -594,7 +593,7 @@ Le serveur redémarre automatiquement à la fin de l'opération.
 Après redémarrage, la session s'ouvre désormais avec un compte de domaine :
 
 ```text
-TSSR\Administrateur
+LAB\Administrateur
 ```
 
 ### Étape 4 — Vérifier la promotion
@@ -626,28 +625,28 @@ Cette commande est volontairement verbeuse. Rechercher en particulier les lignes
 Get-DnsServerZone
 ```
 
-Résultat attendu : en plus de `tssr.lan` et de la zone inverse déjà créées au TD 1, apparaissent notamment :
+Résultat attendu : en plus de `lab.test` et de la zone inverse déjà créées au TD 1, apparaissent notamment :
 
 | Zone | Rôle |
 |------|------|
-| `_msdcs.tssr.lan` | Localisation des contrôleurs de domaine et des services associés |
-| `tssr.lan` (mise à jour) | Contient désormais des enregistrements SRV supplémentaires |
+| `_msdcs.lab.test` | Localisation des contrôleurs de domaine et des services associés |
+| `lab.test` (mise à jour) | Contient désormais des enregistrements SRV supplémentaires |
 
 Explorer :
 
 ```powershell
-Get-DnsServerResourceRecord -ZoneName "_msdcs.tssr.lan" -RRType Srv
-Get-DnsServerResourceRecord -ZoneName "tssr.lan" -RRType Srv
+Get-DnsServerResourceRecord -ZoneName "_msdcs.lab.test" -RRType Srv
+Get-DnsServerResourceRecord -ZoneName "lab.test" -RRType Srv
 ```
 
 Repérer notamment un enregistrement SRV pour le service LDAP :
 
 ```powershell
-Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.tssr.lan
+Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.lab.test
 ```
 
 !!! success "Résultat attendu"
-    Cette requête renvoie une réponse pointant vers `srv-dc01.tssr.lan`. C'est ainsi qu'un poste client localise un contrôleur de domaine sans connaître son adresse IP à l'avance : **Active Directory dépend structurellement du DNS**.
+    Cette requête renvoie une réponse pointant vers `srv-dc01.lab.test`. C'est ainsi qu'un poste client localise un contrôleur de domaine sans connaître son adresse IP à l'avance : **Active Directory dépend structurellement du DNS**.
 
 ### Étape 7 — Vérifier les rôles FSMO
 
@@ -690,7 +689,7 @@ Une fois le domaine en place, il devient pertinent d'autoriser les **mises à jo
 
 ```powershell
 Set-DnsServerPrimaryZone `
-    -Name "tssr.lan" `
+    -Name "lab.test" `
     -DynamicUpdate Secure
 ```
 
@@ -726,12 +725,12 @@ Set-DnsClientServerAddress `
 ```
 
 !!! danger "Cause n°1 d'échec de jonction au domaine"
-    Un client configuré avec un serveur DNS public ou incorrect ne pourra pas localiser le contrôleur de domaine et échouera systématiquement à rejoindre `tssr.lan`. Ce point doit être vérifié avant toute tentative.
+    Un client configuré avec un serveur DNS public ou incorrect ne pourra pas localiser le contrôleur de domaine et échouera systématiquement à rejoindre `lab.test`. Ce point doit être vérifié avant toute tentative.
 
 ### Étape 2 — Vérifier la localisation du contrôleur de domaine
 
 ```powershell
-Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.tssr.lan
+Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.lab.test
 Test-NetConnection 192.168.60.10 -Port 389
 ```
 
@@ -739,8 +738,8 @@ Test-NetConnection 192.168.60.10 -Port 389
 
 ```powershell
 Add-Computer `
-    -DomainName "tssr.lan" `
-    -Credential (Get-Credential "TSSR\Administrateur") `
+    -DomainName "lab.test" `
+    -Credential (Get-Credential "LAB\Administrateur") `
     -Restart
 ```
 
@@ -748,7 +747,7 @@ Une fenêtre demande le mot de passe du compte administrateur du domaine.
 
 ### Étape 4 — Vérifier après redémarrage
 
-Sur l'écran de connexion, sélectionner le domaine `TSSR` et se connecter avec `Administrateur`.
+Sur l'écran de connexion, sélectionner le domaine `LAB` et se connecter avec `Administrateur`.
 
 ```powershell
 Get-ComputerInfo | Select-Object CsDomain, CsPartOfDomain
@@ -758,7 +757,7 @@ whoami
 Résultat attendu :
 
 ```text
-CsDomain       : tssr.lan
+CsDomain       : lab.test
 CsPartOfDomain : True
 ```
 
@@ -820,7 +819,7 @@ Pour chacune, identifier en une phrase à quoi elle sert.
 ### Étape 2 — Explorer la structure par défaut
 
 ```powershell
-Get-ADObject -SearchBase "DC=tssr,DC=lan" -Filter * -SearchScope OneLevel |
+Get-ADObject -SearchBase "DC=lab,DC=test" -Filter * -SearchScope OneLevel |
     Select-Object Name, ObjectClass
 ```
 
@@ -860,7 +859,7 @@ Repérer notamment les attributs `whenCreated`, `memberOf`, `distinguishedName`.
 Expliquer, en une phrase, ce qu'est un **nom distinctif (DN)** :
 
 ```text
-CN=Administrateur,CN=Users,DC=tssr,DC=lan
+CN=Administrateur,CN=Users,DC=lab,DC=test
 ```
 
 ### Livrable
@@ -895,8 +894,8 @@ Une **unité d'organisation (OU)** permet de :
 ### 12.2 Structure retenue pour le laboratoire
 
 ```text
-tssr.lan
-└── OU TSSR-Entreprise
+lab.test
+└── OU LAB-Entreprise
     ├── OU Comptabilite
     ├── OU Direction
     └── OU Ordinateurs
@@ -960,16 +959,16 @@ Un compte utilisateur AD DS porte notamment :
 ### Étape 1 — Créer les unités d'organisation
 
 ```powershell
-New-ADOrganizationalUnit -Name "TSSR-Entreprise" -Path "DC=tssr,DC=lan"
+New-ADOrganizationalUnit -Name "LAB-Entreprise" -Path "DC=lab,DC=test"
 
 New-ADOrganizationalUnit -Name "Comptabilite" `
-    -Path "OU=TSSR-Entreprise,DC=tssr,DC=lan"
+    -Path "OU=LAB-Entreprise,DC=lab,DC=test"
 
 New-ADOrganizationalUnit -Name "Direction" `
-    -Path "OU=TSSR-Entreprise,DC=tssr,DC=lan"
+    -Path "OU=LAB-Entreprise,DC=lab,DC=test"
 
 New-ADOrganizationalUnit -Name "Ordinateurs" `
-    -Path "OU=TSSR-Entreprise,DC=tssr,DC=lan"
+    -Path "OU=LAB-Entreprise,DC=lab,DC=test"
 ```
 
 Vérifier :
@@ -994,8 +993,8 @@ New-ADUser `
     -GivenName "Aline" `
     -Surname "Durand" `
     -SamAccountName "aline.durand" `
-    -UserPrincipalName "aline.durand@tssr.lan" `
-    -Path "OU=Comptabilite,OU=TSSR-Entreprise,DC=tssr,DC=lan" `
+    -UserPrincipalName "aline.durand@lab.test" `
+    -Path "OU=Comptabilite,OU=LAB-Entreprise,DC=lab,DC=test" `
     -AccountPassword $politiqueMotDePasse `
     -ChangePasswordAtLogon $true `
     -Enabled $true
@@ -1005,8 +1004,8 @@ New-ADUser `
     -GivenName "Bruno" `
     -Surname "Martin" `
     -SamAccountName "bruno.martin" `
-    -UserPrincipalName "bruno.martin@tssr.lan" `
-    -Path "OU=Comptabilite,OU=TSSR-Entreprise,DC=tssr,DC=lan" `
+    -UserPrincipalName "bruno.martin@lab.test" `
+    -Path "OU=Comptabilite,OU=LAB-Entreprise,DC=lab,DC=test" `
     -AccountPassword $politiqueMotDePasse `
     -ChangePasswordAtLogon $true `
     -Enabled $true
@@ -1016,8 +1015,8 @@ New-ADUser `
     -GivenName "Chloe" `
     -Surname "Leroy" `
     -SamAccountName "chloe.leroy" `
-    -UserPrincipalName "chloe.leroy@tssr.lan" `
-    -Path "OU=Direction,OU=TSSR-Entreprise,DC=tssr,DC=lan" `
+    -UserPrincipalName "chloe.leroy@lab.test" `
+    -Path "OU=Direction,OU=LAB-Entreprise,DC=lab,DC=test" `
     -AccountPassword $politiqueMotDePasse `
     -ChangePasswordAtLogon $true `
     -Enabled $true
@@ -1033,13 +1032,13 @@ New-ADGroup `
     -Name "GG_Comptabilite" `
     -GroupScope Global `
     -GroupCategory Security `
-    -Path "OU=Comptabilite,OU=TSSR-Entreprise,DC=tssr,DC=lan"
+    -Path "OU=Comptabilite,OU=LAB-Entreprise,DC=lab,DC=test"
 
 New-ADGroup `
     -Name "GG_Direction" `
     -GroupScope Global `
     -GroupCategory Security `
-    -Path "OU=Direction,OU=TSSR-Entreprise,DC=tssr,DC=lan"
+    -Path "OU=Direction,OU=LAB-Entreprise,DC=lab,DC=test"
 ```
 
 Ajouter les membres :
@@ -1060,7 +1059,7 @@ Get-ADGroupMember -Identity "GG_Direction"
 
 ```powershell
 Get-ADComputer -Identity "CLT-01" |
-    Move-ADObject -TargetPath "OU=Ordinateurs,OU=TSSR-Entreprise,DC=tssr,DC=lan"
+    Move-ADObject -TargetPath "OU=Ordinateurs,OU=LAB-Entreprise,DC=lab,DC=test"
 ```
 
 Vérifier :
@@ -1075,7 +1074,7 @@ Get-ADComputer -Identity "CLT-01" -Properties DistinguishedName |
 
 ### Étape 5 — Tester la connexion avec un compte de domaine
 
-Sur `CLT-01`, se déconnecter puis ouvrir une session avec `TSSR\aline.durand`.
+Sur `CLT-01`, se déconnecter puis ouvrir une session avec `LAB\aline.durand`.
 
 Le changement de mot de passe est demandé, conformément à `ChangePasswordAtLogon`.
 
@@ -1175,14 +1174,14 @@ Set-GPRegistryValue `
     -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System" `
     -ValueName "LegalNoticeCaption" `
     -Type String `
-    -Value "Acces reserve - TSSR"
+    -Value "Acces reserve - LAB"
 
 Set-GPRegistryValue `
     -Name "GPO_Message_Connexion" `
     -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System" `
     -ValueName "LegalNoticeText" `
     -Type String `
-    -Value "Ce poste appartient au domaine tssr.lan. Toute utilisation est tracee."
+    -Value "Ce poste appartient au domaine lab.test. Toute utilisation est tracee."
 ```
 
 Ce paramètre étant une configuration **ordinateur**, il faut lier la GPO à une OU **contenant des objets ordinateur**.
@@ -1192,7 +1191,7 @@ Ce paramètre étant une configuration **ordinateur**, il faut lier la GPO à un
 ```powershell
 New-GPLink `
     -Name "GPO_Message_Connexion" `
-    -Target "OU=Ordinateurs,OU=TSSR-Entreprise,DC=tssr,DC=lan"
+    -Target "OU=Ordinateurs,OU=LAB-Entreprise,DC=lab,DC=test"
 ```
 
 ### Étape 4 — Appliquer et vérifier sur le client
@@ -1232,7 +1231,7 @@ Ce paramètre étant une configuration **utilisateur**, il doit être lié à un
 ```powershell
 New-GPLink `
     -Name "GPO_Restriction_PanneauConfig" `
-    -Target "OU=Comptabilite,OU=TSSR-Entreprise,DC=tssr,DC=lan"
+    -Target "OU=Comptabilite,OU=LAB-Entreprise,DC=lab,DC=test"
 ```
 
 ### Étape 6 — Tester la différenciation par utilisateur
@@ -1348,7 +1347,7 @@ Restart-Service DHCPServer
 ### Étape 3 — Autoriser le serveur dans Active Directory
 
 ```powershell
-Add-DhcpServerInDC -DnsName "srv-dc01.tssr.lan" -IPAddress "192.168.60.10"
+Add-DhcpServerInDC -DnsName "srv-dc01.lab.test" -IPAddress "192.168.60.10"
 
 Get-DhcpServerInDC
 ```
@@ -1357,7 +1356,7 @@ Get-DhcpServerInDC
 
 ```powershell
 Add-DhcpServerv4Scope `
-    -Name "Scope-LAN-TSSR" `
+    -Name "Scope-LAN-LAB" `
     -StartRange "192.168.60.100" `
     -EndRange "192.168.60.150" `
     -SubnetMask "255.255.255.0" `
@@ -1370,7 +1369,7 @@ Add-DhcpServerv4Scope `
 Set-DhcpServerv4OptionValue `
     -ScopeId "192.168.60.0" `
     -DnsServer "192.168.60.10" `
-    -DnsDomain "tssr.lan"
+    -DnsDomain "lab.test"
 ```
 
 !!! note "Absence de passerelle dans ce laboratoire"
@@ -1418,13 +1417,13 @@ Identifier le bail attribué au client, son adresse MAC, et sa date d'expiration
 Si le client a mis à jour son enregistrement DNS automatiquement :
 
 ```powershell
-Resolve-DnsName clt-02.tssr.lan
+Resolve-DnsName clt-02.lab.test
 ```
 
 Sur le serveur :
 
 ```powershell
-Get-DnsServerResourceRecord -ZoneName "tssr.lan" -Name "clt-02"
+Get-DnsServerResourceRecord -ZoneName "lab.test" -Name "clt-02"
 ```
 
 !!! note "DHCP peut inscrire le client dans le DNS à sa place"
@@ -1571,7 +1570,7 @@ Avant la généralisation du DNS dans les réseaux Windows, les machines se dés
 
 ```text
 Nom NetBIOS :  SRV-DC01
-Nom DNS      :  srv-dc01.tssr.lan
+Nom DNS      :  srv-dc01.lab.test
 ```
 
 Le nom NetBIOS reste présent aujourd'hui pour des raisons de compatibilité, même si la résolution DNS est désormais privilégiée.
@@ -1675,7 +1674,7 @@ Le formateur peut, à titre de démonstration sur une VM isolée du domaine, ret
 ### Étape 6 — Positionner WINS par rapport au DNS
 
 ```powershell
-Resolve-DnsName clt-02.tssr.lan
+Resolve-DnsName clt-02.lab.test
 nbtstat -a CLT-02
 ```
 
@@ -1761,7 +1760,7 @@ Sur le client :
 
 ```powershell
 Get-DnsClientServerAddress -AddressFamily IPv4
-Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.tssr.lan
+Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.lab.test
 ```
 
 La deuxième commande doit échouer, orientant immédiatement le diagnostic vers la configuration DNS plutôt que vers l'annuaire lui-même.
@@ -1838,7 +1837,7 @@ Corriger :
 
 ```powershell
 Get-ADComputer -Identity "CLT-01" |
-    Move-ADObject -TargetPath "OU=Ordinateurs,OU=TSSR-Entreprise,DC=tssr,DC=lan"
+    Move-ADObject -TargetPath "OU=Ordinateurs,OU=LAB-Entreprise,DC=lab,DC=test"
 ```
 
 Revalider avec `gpupdate /force` puis `gpresult /r`.
@@ -1898,7 +1897,7 @@ La direction souhaite une recette complète de l'infrastructure avant sa mise en
 ### Mission 1 — Vérifier le socle (20 min)
 
 - `SRV-DC01` répond aux requêtes DNS ;
-- `SRV-DC01` est bien contrôleur de domaine du domaine `tssr.lan` ;
+- `SRV-DC01` est bien contrôleur de domaine du domaine `lab.test` ;
 - les cinq rôles FSMO sont détenus par `SRV-DC01`.
 
 ### Mission 2 — Recetter l'annuaire (25 min)
@@ -2027,7 +2026,7 @@ Get-NetIPConfiguration
 ### Problème — Le client ne trouve pas le domaine lors de la jonction
 
 ```powershell
-Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.tssr.lan
+Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.lab.test
 Get-DnsClientServerAddress -AddressFamily IPv4
 ```
 
@@ -2042,7 +2041,7 @@ Test-ComputerSecureChannel -Verbose
 Si le résultat est `False` :
 
 ```powershell
-Test-ComputerSecureChannel -Repair -Credential (Get-Credential "TSSR\Administrateur")
+Test-ComputerSecureChannel -Repair -Credential (Get-Credential "LAB\Administrateur")
 ```
 
 Vérifier également la concordance de l'heure entre le poste et le contrôleur de domaine.

@@ -1,10 +1,9 @@
 ---
-title: "Découvrir les fonctions serveur de Windows Server — Cours et travaux dirigés TSSR"
+title: "Découvrir les fonctions serveur de Windows Server — Cours et travaux dirigés"
 date: 2026-05-02
 author: Nicolas BODAINE
 tags:
   - windows-server
-  - tssr
   - administration-systeme
   - virtualisation
   - travaux-diriges
@@ -37,7 +36,7 @@ status: brouillon
 
 | Propriété | Valeur |
 |-----------|--------|
-| Public | Techniciens Supérieurs en Systèmes et Réseaux — niveau Bac +2 |
+| Public | Administrateurs et techniciens systèmes et réseaux |
 | Difficulté | Débutant |
 | Durée | 3 jours × 7 heures, soit 21 heures pédagogiques |
 | OS serveur | Windows Server 2025 Standard avec Expérience de bureau |
@@ -218,7 +217,7 @@ Exemples :
 ```text
               Hôte de virtualisation
                        |
-            Réseau virtuel LAB-TSSR
+              Réseau virtuel LAB
                  /             \
                 /               \
        SRV-FIC01                 CLT-01
@@ -670,14 +669,14 @@ $mdpAlice = Read-Host "Mot de passe de laboratoire pour alice" -AsSecureString
 New-LocalUser -Name "alice" `
     -Password $mdpAlice `
     -FullName "Alice Consultation" `
-    -Description "Compte de test TSSR - lecture"
+    -Description "Compte de test LAB - lecture"
 
 $mdpBruno = Read-Host "Mot de passe de laboratoire pour bruno" -AsSecureString
 
 New-LocalUser -Name "bruno" `
     -Password $mdpBruno `
     -FullName "Bruno Contribution" `
-    -Description "Compte de test TSSR - modification"
+    -Description "Compte de test LAB - modification"
 ```
 
 Les mots de passe doivent respecter la politique locale.
@@ -748,8 +747,8 @@ Set-ItemProperty `
     -Value 1
 
 New-NetFirewallRule `
-    -Name "TSSR-RDP-Client" `
-    -DisplayName "TSSR - RDP depuis CLT-01" `
+    -Name "LAB-RDP-Client" `
+    -DisplayName "LAB - RDP depuis CLT-01" `
     -Direction Inbound `
     -Action Allow `
     -Protocol TCP `
@@ -1133,7 +1132,7 @@ icacls "D:\Partages\Compta"
 
 ```powershell
 @"
-Documents comptables - laboratoire TSSR
+Documents comptables - laboratoire
 Alice doit pouvoir lire ce fichier.
 Bruno doit pouvoir le modifier.
 "@ | Set-Content -Path "D:\Partages\Compta\consignes.txt" -Encoding UTF8
@@ -1174,8 +1173,8 @@ Get-SmbShareAccess -Name Compta
 
 ```powershell
 New-NetFirewallRule `
-    -Name "TSSR-SMB-Client" `
-    -DisplayName "TSSR - SMB depuis CLT-01" `
+    -Name "LAB-SMB-Client" `
+    -DisplayName "LAB - SMB depuis CLT-01" `
     -Direction Inbound `
     -Action Allow `
     -Protocol TCP `
@@ -1640,7 +1639,7 @@ Aucune messagerie n’est nécessaire pour cet exercice.
 
 ```powershell
 New-FsrmFileGroup `
-    -Name "TSSR-Extensions-interdites" `
+    -Name "LAB-Extensions-interdites" `
     -IncludePattern @("*.mp3", "*.mp4", "*.exe")
 ```
 
@@ -1649,7 +1648,7 @@ New-FsrmFileGroup `
 ```powershell
 New-FsrmFileScreen `
     -Path "D:\Partages\Compta" `
-    -IncludeGroup "TSSR-Extensions-interdites" `
+    -IncludeGroup "LAB-Extensions-interdites" `
     -Active `
     -Description "Filtrage pédagogique des extensions"
 ```
@@ -1876,10 +1875,10 @@ New-Item -Path "D:\Web\Intranet" -ItemType Directory -Force
 <html lang="fr">
 <head>
     <meta charset="utf-8">
-    <title>Intranet TSSR</title>
+    <title>Intranet du laboratoire</title>
 </head>
 <body>
-    <h1>Bienvenue sur l’intranet TSSR</h1>
+    <h1>Bienvenue sur l’intranet du laboratoire</h1>
     <p>Cette page est publiée par Windows Server et IIS.</p>
     <ul>
         <li>Serveur : SRV-FIC01</li>
@@ -1904,18 +1903,18 @@ if (Test-Path "IIS:\Sites\Default Web Site") {
 Créer un pool dédié :
 
 ```powershell
-New-WebAppPool -Name "TSSR-Pool"
+New-WebAppPool -Name "LAB-Pool"
 ```
 
 Créer le site :
 
 ```powershell
 New-Website `
-    -Name "Intranet-TSSR" `
+    -Name "Intranet-LAB" `
     -IPAddress "192.168.50.10" `
     -Port 80 `
     -PhysicalPath "D:\Web\Intranet" `
-    -ApplicationPool "TSSR-Pool"
+    -ApplicationPool "LAB-Pool"
 ```
 
 ### Étape 4 — Utiliser l’identité du pool pour l’accès anonyme
@@ -1927,7 +1926,7 @@ Nous choisissons ici l’identité du pool afin d’attribuer les droits à une 
 ```powershell
 Set-WebConfigurationProperty `
     -PSPath "IIS:\" `
-    -Location "Intranet-TSSR" `
+    -Location "Intranet-LAB" `
     -Filter "system.webServer/security/authentication/anonymousAuthentication" `
     -Name "userName" `
     -Value ""
@@ -1936,7 +1935,7 @@ Set-WebConfigurationProperty `
 Dans le Gestionnaire IIS, vérifier :
 
 ```text
-Intranet-TSSR
+Intranet-LAB
 └── Authentification
     └── Authentification anonyme
         └── Modifier
@@ -1949,7 +1948,7 @@ Intranet-TSSR
 icacls "D:\Web\Intranet" /grant:r `
     '*S-1-5-18:(OI)(CI)(F)' `
     '*S-1-5-32-544:(OI)(CI)(F)' `
-    'IIS AppPool\TSSR-Pool:(OI)(CI)(RX)'
+    'IIS AppPool\LAB-Pool:(OI)(CI)(RX)'
 
 icacls "D:\Web\Intranet" /inheritance:r
 ```
@@ -1969,7 +1968,7 @@ Le pool peut lire la page. Il ne doit pas pouvoir la modifier.
 
 Dans le Gestionnaire IIS :
 
-1. sélectionner `Intranet-TSSR` ;
+1. sélectionner `Intranet-LAB` ;
 2. ouvrir **Document par défaut** ;
 3. vérifier que `index.html` figure dans la liste ;
 4. l’ajouter si nécessaire.
@@ -1978,8 +1977,8 @@ Dans le Gestionnaire IIS :
 
 ```powershell
 New-NetFirewallRule `
-    -Name "TSSR-HTTP-Client" `
-    -DisplayName "TSSR - HTTP depuis CLT-01" `
+    -Name "LAB-HTTP-Client" `
+    -DisplayName "LAB - HTTP depuis CLT-01" `
     -Direction Inbound `
     -Action Allow `
     -Protocol TCP `
@@ -1993,12 +1992,12 @@ Comme pour SMB, vérifier qu’une règle installée avec IIS n’autorise pas u
 ### Étape 8 — Démarrer et contrôler
 
 ```powershell
-Start-WebAppPool -Name "TSSR-Pool"
-Start-Website -Name "Intranet-TSSR"
+Start-WebAppPool -Name "LAB-Pool"
+Start-Website -Name "Intranet-LAB"
 
 Get-Website
-Get-WebBinding -Name "Intranet-TSSR"
-Get-WebAppPoolState -Name "TSSR-Pool"
+Get-WebBinding -Name "Intranet-LAB"
+Get-WebAppPoolState -Name "LAB-Pool"
 Get-Service W3SVC, WAS
 ```
 
@@ -2045,7 +2044,7 @@ C:\inetpub\logs\LogFiles\W3SVC<identifiant-du-site>
 Trouver l’identifiant :
 
 ```powershell
-Get-Website -Name "Intranet-TSSR" |
+Get-Website -Name "Intranet-LAB" |
     Select-Object Name, ID, State, PhysicalPath
 ```
 
@@ -2153,7 +2152,7 @@ Sur le serveur :
 ```powershell
 Get-Service W3SVC, WAS
 Get-Website
-Get-WebAppPoolState -Name "TSSR-Pool"
+Get-WebAppPoolState -Name "LAB-Pool"
 ```
 
 Sur le client :
@@ -2372,7 +2371,7 @@ Ouvrir **Sauvegarde Windows Server** depuis les outils du Gestionnaire de serveu
 $fichierPreuve = "D:\Partages\Compta\preuve-restauration.txt"
 
 @"
-Fichier de preuve TSSR
+Fichier de preuve du laboratoire
 Créé le : $(Get-Date -Format "yyyy-MM-dd HH:mm:ss")
 Ce contenu doit être récupéré après suppression.
 "@ | Set-Content -Path $fichierPreuve -Encoding UTF8
@@ -2774,25 +2773,25 @@ $principal = New-ScheduledTaskPrincipal `
     -RunLevel Highest
 
 Register-ScheduledTask `
-    -TaskName "TSSR-Controle-Quotidien" `
+    -TaskName "LAB-Controle-Quotidien" `
     -Action $action `
     -Trigger $declencheur `
     -Principal $principal `
-    -Description "Rapport local de contrôle du serveur TSSR"
+    -Description "Rapport local de contrôle du serveur de laboratoire"
 ```
 
 ### Étape 5 — Déclencher sans attendre
 
 ```powershell
-Start-ScheduledTask -TaskName "TSSR-Controle-Quotidien"
+Start-ScheduledTask -TaskName "LAB-Controle-Quotidien"
 ```
 
 Après quelques secondes :
 
 ```powershell
-Get-ScheduledTask -TaskName "TSSR-Controle-Quotidien"
+Get-ScheduledTask -TaskName "LAB-Controle-Quotidien"
 
-Get-ScheduledTaskInfo -TaskName "TSSR-Controle-Quotidien" |
+Get-ScheduledTaskInfo -TaskName "LAB-Controle-Quotidien" |
     Select-Object LastRunTime, LastTaskResult, NextRunTime
 ```
 
@@ -3338,7 +3337,7 @@ Une restauration peut être techniquement réussie tout en ayant utilisé la mau
 
 ### IIS
 
-- [ ] Site `Intranet-TSSR` démarré.
+- [ ] Site `Intranet-LAB` démarré.
 - [ ] Pool dédié.
 - [ ] Identité et permissions cohérentes.
 - [ ] Page accessible depuis le client.

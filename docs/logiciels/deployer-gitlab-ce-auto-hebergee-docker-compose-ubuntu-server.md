@@ -27,7 +27,7 @@ status: publié
 
 ## Contexte
 
-Dans le cadre d'un apprentissage des outils DevOps (stagiaires TIP/TSSR, étudiants AIS) ou d'un projet collectif, il est fréquent de vouloir disposer d'une forge logicielle privée. **GitLab CE** répond à ce besoin en proposant le clonage Git, le suivi des tickets (issues) et la CI/CD le tout depuis une seule instance. L'**auto-hébergement** reste pertinent pour héberger ses dépôts en interne, maîtriser ses données et mettre en œuvre des pipelines CI/CD sans dépendance externe.
+Dans le cadre d'un apprentissage des outils DevOps ou d'un projet collectif, il est fréquent de vouloir disposer d'une forge logicielle privée. **GitLab CE** répond à ce besoin en proposant le clonage Git, le suivi des tickets (issues) et la CI/CD le tout depuis une seule instance. L'**auto-hébergement** reste pertinent pour héberger ses dépôts en interne, maîtriser ses données et mettre en œuvre des pipelines CI/CD sans dépendance externe.
 
 L'image Docker officielle **`gitlab/gitlab-ce:latest`** embarque l'ensemble des composants de GitLab (front-end web Puma, Nginx interne, Sidekiq, PostgreSQL, Redis, Prometheus) dans un seul conteneur, ce qui rend le déploiement particulièrement adapté à Docker Compose.
 
