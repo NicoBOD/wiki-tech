@@ -48,6 +48,10 @@ status: publié
 | Organisation | Travail individuel, sur un PC disposant d'au moins 8 Go de RAM |
 | Dernière mise à jour | 2026-11-07 |
 
+[:material-file-pdf-box: Télécharger le cours complet en PDF (95 pages · 5,6 Mo)](fichiers/pfsense-ha.pdf){ .md-button .md-button--primary download="pfsense-ha.pdf" }
+
+*Support complet hors ligne : cours, travaux pratiques, schémas et corrigés regroupés à la fin.*
+
 <!-- NOTE DE RÉDACTION (non affichée) : Ce qui a changé par rapport à l'article d'origine (article unique de la catégorie Réseaux, 12-13 octobre 2026)
 - L'article unique (~1 600 lignes) a été découpé en un accueil, huit parties et une page d'annexes, sur le modèle du parcours Veeam. Les étapes et les explications sont reprises telles quelles ; seules les références internes (« étape 10.5 », « partie 15.3 »…) ont été renumérotées.
 - Ajouts : repères visuels 🖥️ / 1️⃣ / 2️⃣, questions de révision avec corrigé à la fin de chaque partie, noms d'instantanés, vrais mots de passe du lab (lab-secrets.json) à la place de « un mot de passe robuste ».

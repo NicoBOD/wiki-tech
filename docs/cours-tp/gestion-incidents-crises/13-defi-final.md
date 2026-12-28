@@ -47,7 +47,7 @@ status: publié
 ??? success "Corrigé : déroulé attendu et points de contrôle"
     **Partie technique**
 
-    1-3. Même déroulé que la partie 3, puis :
+    **1 à 3.** Même déroulé que la partie 3, puis :
     ```text
     root@incidents-attaquante:~# ssh support@192.168.8.100
     support@incidents-cible:~$ exit
@@ -58,22 +58,24 @@ status: publié
     ```
     Cette technique correspond à **T1098.004 — SSH Authorized Keys** (sous-technique de T1098 Account Manipulation), tactiques Persistence et Privilege Escalation.
 
-    4. La règle `cmd_utilisateur` (qui journalise l'exécution de toute commande par un compte `auid>=1000`) capture bien le `cat` qui écrit dans `authorized_keys` — mais seulement comme « le compte `support` a exécuté `cat` », sans dire *quel fichier* a été modifié. Aucune des quatre règles ne surveille **spécifiquement** `~/.ssh/authorized_keys` comme `cron_modif` surveille `/var/spool/cron/crontabs` : la modification du fichier lui-même reste invisible, seule l'exécution de la commande l'est. C'est un **angle mort volontaire** de ce parcours, pour illustrer qu'une préparation (partie 2) n'est jamais exhaustive — et que « une commande a été exécutée » n'est pas la même preuve que « ce fichier précis a été modifié ».
+    **4.** La règle `cmd_utilisateur` (qui journalise l'exécution de toute commande par un compte `auid>=1000`) capture bien le `cat` qui écrit dans `authorized_keys` — mais seulement comme « le compte `support` a exécuté `cat` », sans dire *quel fichier* a été modifié. Aucune des quatre règles ne surveille **spécifiquement** `~/.ssh/authorized_keys` comme `cron_modif` surveille `/var/spool/cron/crontabs` : la modification du fichier lui-même reste invisible, seule l'exécution de la commande l'est. C'est un **angle mort volontaire** de ce parcours, pour illustrer qu'une préparation (partie 2) n'est jamais exhaustive — et que « une commande a été exécutée » n'est pas la même preuve que « ce fichier précis a été modifié ».
 
-    5. Une règle supplémentaire comble ce blanc :
+    **5.** Une règle supplémentaire comble ce blanc :
     ```text
     root@incidents-cible:~# echo '-w /home/support/.ssh/authorized_keys -p wa -k ssh_cles_modif' >> /etc/audit/rules.d/50-lab-incident.rules
     root@incidents-cible:~# augenrules --load
     ```
     Une nouvelle tentative d'écriture sur ce fichier apparaît alors avec `ausearch --input /var/log/audit/audit.log -k ssh_cles_modif -i`.
 
-    6. Confinement : verrouiller `support`, bloquer l'adresse de l'attaquant. Preuves : copier `authorized_keys`, l'extrait d'`auth.log`, et l'événement `ssh_cles_modif` une fois la règle ajoutée. Éradication : retirer la ligne ajoutée dans `authorized_keys` (pas tout le fichier). Restauration : nouveau mot de passe conforme. Surveillance : conserver la nouvelle règle d'audit en plus de `fail2ban`.
+    **6.** Confinement : verrouiller `support`, bloquer l'adresse de l'attaquant. Preuves : copier `authorized_keys`, l'extrait d'`auth.log`, et l'événement `ssh_cles_modif` une fois la règle ajoutée. Éradication : retirer la ligne ajoutée dans `authorized_keys` (pas tout le fichier). Restauration : nouveau mot de passe conforme. Surveillance : conserver la nouvelle règle d'audit en plus de `fail2ban`.
 
     **Partie crise**
 
-    7. Contenu minimal attendu (RGPD art. 33(3)) : nature de la violation (accès à un fichier de données clients via un compte compromis), catégories et nombre approximatif de personnes concernées (5 clients fictifs), point de contact, conséquences probables, mesures prises.
-    8. Une activation de la cellule de crise se justifie si des données personnelles sont confirmées lues par un tiers non autorisé et que les délais réglementaires commencent à courir — ce qui est le cas ici dès que la lecture du fichier est confirmée (comme à l'inject 2 de la partie 11).
-    9. Même structure qu'à la partie 12, avec cette fois une section « Impact » qui mentionne l'exposition potentielle de données personnelles, et des recommandations qui incluent la couverture des règles d'audit (point 5 ci-dessus).
+    **7.** Contenu minimal attendu (RGPD art. 33(3)) : nature de la violation (accès à un fichier de données clients via un compte compromis), catégories et nombre approximatif de personnes concernées (5 clients fictifs), point de contact, conséquences probables, mesures prises.
+
+    **8.** Une activation de la cellule de crise se justifie si des données personnelles sont confirmées lues par un tiers non autorisé et que les délais réglementaires commencent à courir — ce qui est le cas ici dès que la lecture du fichier est confirmée (comme à l'inject 2 de la partie 11).
+
+    **9.** Même structure qu'à la partie 12, avec cette fois une section « Impact » qui mentionne l'exposition potentielle de données personnelles, et des recommandations qui incluent la couverture des règles d'audit (point 5 ci-dessus).
 
     Un point qui distingue une bonne réponse d'une réponse excellente : avoir **cherché soi-même** la limite des règles d'audit de la partie 2 (point 4), plutôt que de supposer qu'elles couvraient tout parce qu'elles avaient suffi aux parties précédentes.
 

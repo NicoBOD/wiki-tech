@@ -21,6 +21,8 @@ Tous les TP se déroulent dans un **laboratoire virtuel** : les captures d'écra
 
     [:octicons-arrow-right-24: Commencer le parcours](securite-ad-bastion-guacamole/index.md)
 
+    [:material-file-pdf-box: Télécharger le cours en PDF (93 pages)](securite-ad-bastion-guacamole/fichiers/securite-ad-bastion-guacamole.pdf){ download="securite-ad-bastion-guacamole.pdf" }
+
 - :material-robot:{ .lg .middle } __Formation agents IA : des chatbots aux équipes d'agents autonomes__
 
     ---
@@ -28,6 +30,8 @@ Tous les TP se déroulent dans un **laboratoire virtuel** : les captures d'écra
     Un cours théorique en 6 modules et 21 pages (environ 7 h de lecture), sans prérequis technique. Comprendre ce qu'est un modèle de langage, bien demander et bien vérifier, puis distinguer un chatbot (ChatGPT, Claude, Gemini, Vibe), un agent à la demande (Claude Code, Codex, Antigravity, Kilo Code), un agent proactif (Hermes, Claude Duet, ChatGPT Dots) et une équipe d'agents (Multica, Paperclip). Où ils tournent, comment ils se paient, comment leur donner des skills, une mémoire partagée et l'accès à vos applications, comment garder vos secrets hors de la conversation, et les règles de sécurité à connaître avant de laisser un agent agir.
 
     [:octicons-arrow-right-24: Commencer le parcours](formation-agents-ia/index.md)
+
+    [:material-file-pdf-box: Télécharger le cours en PDF (223 pages)](formation-agents-ia/fichiers/formation-agents-ia.pdf){ download="formation-agents-ia.pdf" }
 
 - :material-backup-restore:{ .lg .middle } __Veeam Backup & Replication 13.1 et Veeam ONE 13.2__
 
@@ -37,6 +41,8 @@ Tous les TP se déroulent dans un **laboratoire virtuel** : les captures d'écra
 
     [:octicons-arrow-right-24: Commencer le parcours](veeam/index.md)
 
+    [:material-file-pdf-box: Télécharger le cours en PDF (267 pages)](veeam/fichiers/veeam.pdf){ download="veeam.pdf" }
+
 - :material-wall-fire:{ .lg .middle } __Cluster pfSense en haute disponibilité__
 
     ---
@@ -44,6 +50,8 @@ Tous les TP se déroulent dans un **laboratoire virtuel** : les captures d'écra
     Construire un cluster actif/passif de deux pare-feux pfSense : adresses IP virtuelles CARP, synchronisation pfsync et XML-RPC, tests de bascule, agrégation LACP et mise à jour du cluster sans interruption de service.
 
     [:octicons-arrow-right-24: Commencer le parcours](pfsense-ha/index.md)
+
+    [:material-file-pdf-box: Télécharger le cours en PDF (95 pages)](pfsense-ha/fichiers/pfsense-ha.pdf){ download="pfsense-ha.pdf" }
 
 - :material-shield-alert:{ .lg .middle } __Gestion des incidents et des crises de cybersécurité__
 
@@ -53,6 +61,8 @@ Tous les TP se déroulent dans un **laboratoire virtuel** : les captures d'écra
 
     [:octicons-arrow-right-24: Commencer le parcours](gestion-incidents-crises/index.md)
 
+    [:material-file-pdf-box: Télécharger le cours en PDF (68 pages)](gestion-incidents-crises/fichiers/gestion-incidents-crises.pdf){ download="gestion-incidents-crises.pdf" }
+
 - :material-server-network:{ .lg .middle } __Virtualisation en 5 jours__
 
     ---
@@ -61,6 +71,8 @@ Tous les TP se déroulent dans un **laboratoire virtuel** : les captures d'écra
 
     [:octicons-arrow-right-24: Commencer le parcours](virtualisation/index.md)
 
+    [:material-file-pdf-box: Télécharger le cours en PDF (155 pages)](virtualisation/fichiers/virtualisation.pdf){ download="virtualisation.pdf" }
+
 - :material-docker:{ .lg .middle } __Docker en 5 jours__
 
     ---
@@ -68,6 +80,8 @@ Tous les TP se déroulent dans un **laboratoire virtuel** : les captures d'écra
     Installer Docker sur Debian, lancer et dépanner des conteneurs, les gérer avec Portainer et LazyDocker, garder leurs données, les brancher sur le réseau, publier des services derrière un reverse proxy en HTTPS, puis construire ses images et monter un cluster Swarm. Un parcours pensé pour les administrateurs systèmes et réseaux.
 
     [:octicons-arrow-right-24: Commencer le parcours](docker/index.md)
+
+    [:material-file-pdf-box: Télécharger le cours en PDF (226 pages)](docker/fichiers/docker.pdf){ download="docker.pdf" }
 
 - :material-switch:{ .lg .middle } __Switch et routeur__
 
@@ -86,6 +100,8 @@ Tous les TP se déroulent dans un **laboratoire virtuel** : les captures d'écra
     Comprendre pourquoi et comment on teste, du script à l'infrastructure : tests unitaires avec pytest et Pester, tests de charge avec JMeter, tests de sécurité (scan, test d'intrusion, Nmap, OpenVAS, ZAP), puis automatisation de tous les tests dans un pipeline CI/CD avec Jenkins. Un cours de 1 h 40, sans installation.
 
     [:octicons-arrow-right-24: Commencer le parcours](tests/index.md)
+
+    [:material-file-pdf-box: Télécharger le cours en PDF (42 pages)](tests/fichiers/tests.pdf){ download="tests.pdf" }
 
 - :material-scale-balance:{ .lg .middle } __Conformité : ANSSI, RGPD et RGAA__
 

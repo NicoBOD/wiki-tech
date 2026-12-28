@@ -39,6 +39,10 @@ status: publié
 | Version décrite | VMware Workstation Pro **26H1** sur Windows 10 ou 11, Debian **13.7** « trixie » |
 | Dernière mise à jour | 2026-11-16 |
 
+[:material-file-pdf-box: Télécharger le cours complet en PDF (155 pages · 3,0 Mo)](fichiers/virtualisation.pdf){ .md-button .md-button--primary download="virtualisation.pdf" }
+
+*Support complet hors ligne : cours, travaux pratiques, schémas et corrigés regroupés à la fin.*
+
 <!-- NOTE DE RÉDACTION (non affichée) : Parcours construit en novembre 2026 à partir des supports du formateur : présentation « La Virtualisation » (pptx), « QCM virtu avec réponses », « Configuration des paramètres réseau de VMware Workstation », notes « Virtualisation.docx », cours EFORT « Virtualisation de serveur », TP3 KVM/QEMU, et du syllabus du centre de formation (2 jours de concepts + 3 jours de technologies). Référentiel : REAC TSSR 2026, activité « Exploiter des serveurs dans une infrastructure virtualisée » (connaissance de la notion de conteneur, des architectures IaaS/PaaS/SaaS, des offres des principaux opérateurs de cloud, veille technologique, documentation de l'environnement de virtualisation).
 Écarts avec les supports : Workstation Pro gratuit depuis le 11/11/2024 (le QCM disait « payant ») ; FreeNAS renommé TrueNAS ; « vSphere/WebSphere » corrigé (WebSphere est un produit IBM sans rapport) ; iSCSI est un protocole standard (RFC 7143), pas une option VMware ; TP Azure avec compte remplacé par un TP sans compte (décision du formateur) ; chiffre EFORT « 4 t de CO2 par serveur » non repris (non sourcé).
 Les commandes et mesures (disque fin, RAM, vCPU, instantanés, clones, rm -rf) ont été vérifiées sur un hyperviseur KVM avec Debian 13.7 ; les écrans de Workstation sont décrits d'après la documentation Broadcom 26H1. -->

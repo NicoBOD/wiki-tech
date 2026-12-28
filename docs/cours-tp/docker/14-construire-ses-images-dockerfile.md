@@ -477,7 +477,7 @@ Puis : construire l'image, démarrer un conteneur `debian-ssh-container` qui pub
 
 ## 5. TP guidé : une pile LAMP avec WordPress dans une seule image
 
-Une pile **LAMP**, c'est **L**inux, **A**pache, **M**ariaDB (ou MySQL) et **P**HP : la base de très nombreux sites web, dont WordPress. Ce TP met **les quatre** dans une seule image, avec un petit script de démarrage. C'est un bon exercice pour comprendre `ENTRYPOINT` et un script d'initialisation ; la section 5.5 explique pourquoi on ne fait pas ainsi en production.
+Une pile **LAMP**, c'est <strong>L</strong>inux, <strong>A</strong>pache, <strong>M</strong>ariaDB (ou MySQL) et <strong>P</strong>HP : la base de très nombreux sites web, dont WordPress. Ce TP met **les quatre** dans une seule image, avec un petit script de démarrage. C'est un bon exercice pour comprendre `ENTRYPOINT` et un script d'initialisation ; la section 5.5 explique pourquoi on ne fait pas ainsi en production.
 
 ### 5.1 Le Dockerfile
 

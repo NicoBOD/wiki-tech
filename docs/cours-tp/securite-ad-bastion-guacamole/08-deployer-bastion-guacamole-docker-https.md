@@ -268,9 +268,9 @@ Règles pare-feu DMZ sur `FW-BODAINE` : seuls les flux explicites depuis `172.16
 - **Mode de sécurité** : `NLA (Network Level Authentication)`, cocher **Ignorer le certificat serveur** (certificat RDP auto-signé du DC) ;
 - **Méthode de redimensionnement** : `Mise à jour de l'affichage (display-update)` ;
 - **Enregistrement d'écran** :
-  - Chemin d'enregistrement : **`/record/${HISTORY_UUID}`** ;
-  - Nom d'enregistrement : **`${GUAC_USERNAME}-${GUAC_DATE}-${GUAC_TIME}`** ;
-  - Cocher **Créer automatiquement le chemin d'enregistrement** et **Inclure les événements clés**.
+    - Chemin d'enregistrement : **`/record/${HISTORY_UUID}`** ;
+    - Nom d'enregistrement : **`${GUAC_USERNAME}-${GUAC_DATE}-${GUAC_TIME}`** ;
+    - Cocher **Créer automatiquement le chemin d'enregistrement** et **Inclure les événements clés**.
 
 ![Paramètres réseau et sécurité NLA de la connexion RDP SRV-DC-01 dans Guacamole](images/p08-guacamole-connexion-rdp.png){ loading=lazy }
 /// caption
@@ -289,9 +289,9 @@ Paramétrage de l'enregistrement d'écran dans Guacamole : chemin `/record/${HIS
 - **Nom d'utilisateur** : `adminlab`, **Clé privée** : coller le contenu complet de la clé privée SSH autorisée sur `SRV-METIER-01` en partie 7 ;
 - **Enregistrement d'écran** : mêmes paramètres `/record/${HISTORY_UUID}` et `${GUAC_USERNAME}-${GUAC_DATE}-${GUAC_TIME}` ;
 - **Typescript (enregistrement texte)** :
-  - Chemin Typescript : **`/record/${HISTORY_UUID}`** ;
-  - Nom Typescript : **`${GUAC_USERNAME}-${GUAC_DATE}-${GUAC_TIME}.txt`** ;
-  - Cocher **Créer automatiquement le chemin Typescript**.
+    - Chemin Typescript : **`/record/${HISTORY_UUID}`** ;
+    - Nom Typescript : **`${GUAC_USERNAME}-${GUAC_DATE}-${GUAC_TIME}.txt`** ;
+    - Cocher **Créer automatiquement le chemin Typescript**.
 
 ![Accueil Apache Guacamole 1.6.0 avec les deux connexions configurées](images/p08-guacamole-accueil.png){ loading=lazy }
 /// caption
@@ -303,10 +303,10 @@ Portail web Apache Guacamole 1.6.0 en HTTPS affichant les deux connexions admini
 1. Cliquer sur **`SRV-METIER-01 (SSH Admin)`** : le terminal SSH s'ouvre dans le navigateur grâce à la clé privée Ed25519 (sans mot de passe).
 2. Exécuter `hostname; id; ls -la /srv/scolarite-rh`, puis quitter proprement avec `exit`.
 
-![Session SSH en direct sur SRV-METIER-01 dans le navigateur Apache Guacamole](images/p08-guacamole-ssh-session.png){ loading=lazy }
-/// caption
-Session SSH en direct sur `SRV-METIER-01` authentifiée par clé via Apache Guacamole 1.6.0.
-///
+    ![Session SSH en direct sur SRV-METIER-01 dans le navigateur Apache Guacamole](images/p08-guacamole-ssh-session.png){ loading=lazy }
+    /// caption
+    Session SSH en direct sur `SRV-METIER-01` authentifiée par clé via Apache Guacamole 1.6.0.
+    ///
 
 3. Ouvrir **Paramètres > Historique** : la session apparaît avec sa durée, l'adresse IP distante (transmise par Nginx grâce à `REMOTE_IP_VALVE_ENABLED=true`) et le bouton bleu **`Voir ▶`** permettant de rejouer la vidéo de la session directement dans le navigateur !
 

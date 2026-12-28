@@ -209,32 +209,32 @@ L'appliance s'installe en **UEFI** (ses disques sont partitionnés en GPT) : ré
 
 1. 🖥️ Démarrer la VM `vbr`. Le menu de démarrage de l'ISO s'affiche (en cas de Secure Boot, il démarre sans erreur). Appuyer sur **Entrée** pour entrer dans le menu d'installation.
 
-!!! failure "Piège : l'entrée sélectionnée par défaut est « Reinstall »"
-    Le menu propose deux entrées :
+    !!! failure "Piège : l'entrée sélectionnée par défaut est « Reinstall »"
+        Le menu propose deux entrées :
 
-    - **Install** : installation neuve, **efface tout** (y compris les sauvegardes locales) ;
-    - **Reinstall** : conserve les sauvegardes, efface les réglages et réinstalle le système.
+        - **Install** : installation neuve, **efface tout** (y compris les sauvegardes locales) ;
+        - **Reinstall** : conserve les sauvegardes, efface les réglages et réinstalle le système.
 
-    L'entrée sélectionnée au départ est **Reinstall**. Sur une machine neuve, elle ne convient pas : il n'y a rien à conserver.
+        L'entrée sélectionnée au départ est **Reinstall**. Sur une machine neuve, elle ne convient pas : il n'y a rien à conserver.
 
-![Menu de démarrage de la Veeam Software Appliance : l'entrée Reinstall est mise en évidence](images/03-installation/grub-entree-reinstall-par-defaut.png){ loading=lazy }
-/// caption
-L'entrée **Reinstall** (en blanc) est sélectionnée par défaut.
-///
+    ![Menu de démarrage de la Veeam Software Appliance : l'entrée Reinstall est mise en évidence](images/03-installation/grub-entree-reinstall-par-defaut.png){ loading=lazy }
+    /// caption
+    L'entrée **Reinstall** (en blanc) est sélectionnée par défaut.
+    ///
 
 2. 📦 Appuyer sur la **flèche haut** pour sélectionner **Install** (« Install - fresh install, wipes everything (including local backups) »), puis sur **Entrée**.
 
-![Menu de démarrage : l'entrée Install est maintenant sélectionnée](images/03-installation/grub-entree-install.png){ loading=lazy }
-/// caption
-Après la flèche haut, **Install** est sélectionnée.
-///
+    ![Menu de démarrage : l'entrée Install est maintenant sélectionnée](images/03-installation/grub-entree-install.png){ loading=lazy }
+    /// caption
+    Après la flèche haut, **Install** est sélectionnée.
+    ///
 
 3. 📦 Patienter **quelques minutes** : l'installeur graphique démarre. Il affiche une **confirmation d'effacement des disques** : « Proceeding with the installation will irreversibly wipe all data currently residing on the drives… ». Vérifier qu'il s'agit bien de la bonne VM, puis cliquer sur **Yes**.
 
-![Boîte de confirmation de l'effacement des disques avec les boutons Yes et No](images/03-installation/confirmation-effacement-disques.png){ loading=lazy }
-/// caption
-La confirmation d'effacement : sans danger sur une VM neuve.
-///
+    ![Boîte de confirmation de l'effacement des disques avec les boutons Yes et No](images/03-installation/confirmation-effacement-disques.png){ loading=lazy }
+    /// caption
+    La confirmation d'effacement : sans danger sur une VM neuve.
+    ///
 
 4. 📦 Laisser l'installation se dérouler seule : partitionnement, puis installation d'environ **774 paquets**. Dans le lab elle a pris **une trentaine de minutes**, et jusqu'à **1 h** selon la vitesse du disque. La VM **redémarre toute seule** à la fin.
 
@@ -262,18 +262,18 @@ L'étape **License** : lire les contrats puis valider **[Accept]**. Il s'agit du
 1. 📦 Sur l'étape **Hostname**, effacer le nom proposé avec **Retour arrière** et saisir `vbr`.
 2. 📦 Appuyer sur **Ctrl+K** (*Keyboard*) pour changer la **disposition du clavier** : taper `fr` dans le champ de recherche, sélectionner la disposition française (AZERTY) avec les flèches, puis **[OK]**. Le clavier **AZERTY** est alors actif pour les saisies suivantes. Les captures de ce TP montrent la disposition **US** d'origine.
 
-![Étape Hostname de l'assistant : nom vbr saisi](images/03-installation/assistant-nom-hote.png){ loading=lazy }
-/// caption
-Le nom d'hôte `vbr`.
-///
+    ![Étape Hostname de l'assistant : nom vbr saisi](images/03-installation/assistant-nom-hote.png){ loading=lazy }
+    /// caption
+    Le nom d'hôte `vbr`.
+    ///
 
-![Fenêtre Keyboard Layout ouverte par Ctrl+K, avec un champ de recherche et une liste de dispositions](images/03-installation/assistant-disposition-clavier.png){ loading=lazy }
-/// caption
-**Ctrl+K** ouvre la liste des dispositions : chercher `fr` pour l'AZERTY.
-///
+    ![Fenêtre Keyboard Layout ouverte par Ctrl+K, avec un champ de recherche et une liste de dispositions](images/03-installation/assistant-disposition-clavier.png){ loading=lazy }
+    /// caption
+    **Ctrl+K** ouvre la liste des dispositions : chercher `fr` pour l'AZERTY.
+    ///
 
-!!! warning "Choisir le clavier avant de taper les mots de passe"
-    Les mots de passe contiennent des `@`. Avec un clavier mal réglé, ils seront saisis différemment de ce qui est affiché, et on ne pourra plus se connecter. Régler le clavier **maintenant**, puis cocher **Show password** (au besoin) pour vérifier ce qui est tapé.
+    !!! warning "Choisir le clavier avant de taper les mots de passe"
+        Les mots de passe contiennent des `@`. Avec un clavier mal réglé, ils seront saisis différemment de ce qui est affiché, et on ne pourra plus se connecter. Régler le clavier **maintenant**, puis cocher **Show password** (au besoin) pour vérifier ce qui est tapé.
 
 3. 📦 Valider avec **[Next]**.
 
@@ -386,10 +386,10 @@ La fenêtre MFA. La clé secrète affichée sur la ligne du dessus a été **flo
 
 1. 📦 L'étape **Summary** récapitule la configuration : nom d'hôte `vbr`, adresse `192.168.19.55`, serveur NTP, administrateur `veeamadmin`. Vérifier, puis sélectionner **[Finish]**.
 
-![Résumé de l'assistant : nom d'hôte vbr, adresse IPv4 192.168.19.55, serveur NTP et administrateur veeamadmin](images/03-installation/assistant-resume.png){ loading=lazy }
-/// caption
-Le résumé avant d'appliquer la configuration.
-///
+    ![Résumé de l'assistant : nom d'hôte vbr, adresse IPv4 192.168.19.55, serveur NTP et administrateur veeamadmin](images/03-installation/assistant-resume.png){ loading=lazy }
+    /// caption
+    Le résumé avant d'appliquer la configuration.
+    ///
 
 2. 📦 L'appliance applique alors la configuration en **14 étapes** (génération du certificat, démarrage des services…). Compter **quelques minutes** (environ 3 minutes dans le lab, puis le temps que l'interface web réponde).
 3. 📦 À la fin, l'**écran final** affiche les adresses d'accès. Les noter, ainsi que les **empreintes de certificat** (*Certificate thumbprint*) :
@@ -485,15 +485,15 @@ La page **License Information** : vérifier que le statut est **Valid** et noter
 2. 🌐 Se connecter avec `veeamadmin` et `PoPoPo000@@@Lab`.
 3. 🌐 La page suivante demande le **code MFA** : ouvrir l'application d'authentification et saisir le code à 6 chiffres affiché pour l'appliance, puis **Sign in**.
 
-![Page de connexion de Veeam Host Management](images/03-installation/hm-connexion.png){ loading=lazy width="420" }
-/// caption
-Connexion à Host Management : identifiant et mot de passe.
-///
+    ![Page de connexion de Veeam Host Management](images/03-installation/hm-connexion.png){ loading=lazy width="420" }
+    /// caption
+    Connexion à Host Management : identifiant et mot de passe.
+    ///
 
-![Page Confirm Multi-Factor Authentication (MFA) de Host Management avec le champ du code](images/03-installation/hm-code-mfa.png){ loading=lazy width="420" }
-/// caption
-Le code MFA à 6 chiffres, calculé par l'application d'authentification.
-///
+    ![Page Confirm Multi-Factor Authentication (MFA) de Host Management avec le champ du code](images/03-installation/hm-code-mfa.png){ loading=lazy width="420" }
+    /// caption
+    Le code MFA à 6 chiffres, calculé par l'application d'authentification.
+    ///
 
 4. 🌐 La page **Overview** résume le système : type d'appliance, serveur SSH (**Disabled**), empreintes des certificats, réseau (`enp1s0`, `192.168.19.55`), heure et serveur NTP, charge CPU et mémoire. À gauche, le menu : **Network**, **Time**, **Storage**, **Remote Access**, **Users and Roles**, **Certificates**, **Backup Infrastructure**, **Updates**, **Logs and Services**…
 
@@ -518,34 +518,34 @@ Le compte `veeamso` a été créé à l'assistant avec un mot de passe **proviso
 2. 🌐 Se connecter avec **`veeamso`** et **`PoPoPo111@@@Lab`** (le mot de passe de l'assistant).
 3. 🌐 **Étape Password** : l'assistant impose de changer le mot de passe (« You must change your password now »). Saisir **`PoPoPo555@@@Lab`** deux fois, puis **Next**.
 
-![Assistant Security Officer, étape Password : champs de nouveau mot de passe et de confirmation](images/03-installation/so-nouveau-mot-de-passe.png){ loading=lazy }
-/// caption
-Première connexion de `veeamso` : le mot de passe provisoire doit être remplacé.
-///
+    ![Assistant Security Officer, étape Password : champs de nouveau mot de passe et de confirmation](images/03-installation/so-nouveau-mot-de-passe.png){ loading=lazy }
+    /// caption
+    Première connexion de `veeamso` : le mot de passe provisoire doit être remplacé.
+    ///
 
 4. 🌐 **Étape Multi-Factor Authentication (MFA)** : ajouter **un nouveau compte** dans l'application d'authentification en scannant le QR code de **cette** page (c'est un second secret, distinct de celui de `veeamadmin`), puis saisir le code à 6 chiffres dans **Enter the one-time code shown in the app**. Cliquer sur **Next**.
 
-![Assistant Security Officer, étape MFA : QR code (flouté), clé manuelle (floutée) et champ du code](images/03-installation/so-mfa-qr-floute.png){ loading=lazy }
-/// caption
-Le QR code et la clé de cet écran ont été **floutés** : chaque appliance génère les siens. Scanner le QR code de **votre** écran.
-///
+    ![Assistant Security Officer, étape MFA : QR code (flouté), clé manuelle (floutée) et champ du code](images/03-installation/so-mfa-qr-floute.png){ loading=lazy }
+    /// caption
+    Le QR code et la clé de cet écran ont été **floutés** : chaque appliance génère les siens. Scanner le QR code de **votre** écran.
+    ///
 
 5. 🌐 **Étape Recovery Token** : l'assistant affiche un **jeton de récupération** (une suite de caractères du type `xxxxxxxx-xxxx-…`) qui permet de **retrouver l'accès** au compte si le mot de passe ou le MFA sont perdus. **L'écrire sur papier ou l'enregistrer dans un gestionnaire de mots de passe**, puis **Next**.
 
-![Assistant Security Officer, étape Recovery Token : le jeton de récupération (flouté) et le bouton Copy](images/03-installation/so-jeton-recuperation-floute.png){ loading=lazy }
-/// caption
-Le jeton de récupération (flouté ici) s'affiche **une seule fois**. À conserver hors de l'appliance.
-///
+    ![Assistant Security Officer, étape Recovery Token : le jeton de récupération (flouté) et le bouton Copy](images/03-installation/so-jeton-recuperation-floute.png){ loading=lazy }
+    /// caption
+    Le jeton de récupération (flouté ici) s'affiche **une seule fois**. À conserver hors de l'appliance.
+    ///
 
-!!! danger "Le jeton de récupération ne se réaffiche pas"
-    Il est montré une seule fois. Sans lui, il peut devenir impossible de rouvrir le compte du Security Officer si le mot de passe ou le MFA sont perdus. Host Management propose, dans ses **Quick Actions**, l'entrée **Create password recovery token** pour en créer un nouveau.
+    !!! danger "Le jeton de récupération ne se réaffiche pas"
+        Il est montré une seule fois. Sans lui, il peut devenir impossible de rouvrir le compte du Security Officer si le mot de passe ou le MFA sont perdus. Host Management propose, dans ses **Quick Actions**, l'entrée **Create password recovery token** pour en créer un nouveau.
 
 6. 🌐 **Étape Configuration Backup** : l'assistant demande une **phrase secrète de sauvegarde de configuration** (*passphrase*) et un indice (*hint*). Saisir `PoPoPo666@@@Lab`, avec l'indice `Phrase secrete du lab Veeam`, puis **Finish**.
 
-![Assistant Security Officer, étape Configuration Backup : champs Passphrase et Hint remplis](images/03-installation/so-phrase-secrete.png){ loading=lazy }
-/// caption
-La phrase secrète de sauvegarde de configuration, avec son indice. Elle protège les mots de passe et clés de chiffrement contenus dans la sauvegarde de configuration.
-///
+    ![Assistant Security Officer, étape Configuration Backup : champs Passphrase et Hint remplis](images/03-installation/so-phrase-secrete.png){ loading=lazy }
+    /// caption
+    La phrase secrète de sauvegarde de configuration, avec son indice. Elle protège les mots de passe et clés de chiffrement contenus dans la sauvegarde de configuration.
+    ///
 
 7. 🌐 Vérifier le résultat : dans Host Management, le menu **Configuration** du Security Officer affiche **Configuration Backup**, la date de création, l'indice **Phrase secrete du lab Veeam** et le lien **Change Passphrase**.
 
@@ -634,8 +634,8 @@ La phrase secrète est enregistrée (date, indice).
     Rename-Computer -NewName SRV-FICHIERS -Restart
     ```
 
-!!! question "Pourquoi un profil réseau privé et le ping autorisé ?"
-    Windows classe un réseau inconnu en **Public** et y bloque presque tout, y compris le ping. Sur un LAN de confiance, le profil **Privé** s'applique à un pare-feu moins strict, et la règle ICMP permet de tester la connexion depuis les autres machines (`ping 192.168.19.22`). Sans elle, la vérification de fin de partie échoue sans qu'il y ait de véritable panne.
+    !!! question "Pourquoi un profil réseau privé et le ping autorisé ?"
+        Windows classe un réseau inconnu en **Public** et y bloque presque tout, y compris le ping. Sur un LAN de confiance, le profil **Privé** s'applique à un pare-feu moins strict, et la règle ICMP permet de tester la connexion depuis les autres machines (`ping 192.168.19.22`). Sans elle, la vérification de fin de partie échoue sans qu'il y ait de véritable panne.
 
 3. 🪟 Après redémarrage, ouvrir une session et vérifier : `ipconfig` doit afficher `192.168.19.22`, et `ping 192.168.19.21` doit répondre.
 
@@ -699,37 +699,37 @@ La **console Windows** (Veeam Backup & Replication Console) est le programme his
 1. 🪟 Ouvrir **Microsoft Edge** sur `srv-fichiers`, aller sur `https://192.168.19.55`, accepter l'avertissement de certificat ([étape 7.1](#71-ouvrir-linterface-web)).
 2. 🪟 Sur la page de connexion, cliquer sur le lien **Download Windows-based backup console for full experience** (en bas). Le fichier `VeeamBackup&ReplicationConsole_13.1.2.57.exe` (environ **2 Go**) est téléchargé dans le dossier **Téléchargements**. Dans le lab, la copie a pris moins d'une minute sur le réseau local.
 
-![Explorateur de fichiers de srv-fichiers : dossier Téléchargements avec l'installeur VeeamBackup&ReplicationConsole_13.1.2.57.exe d'environ 1,9 Go](images/03-installation/win-installeur-console-telecharge.png){ loading=lazy }
-/// caption
-L'installeur de la console, téléchargé depuis l'appliance.
-///
+    ![Explorateur de fichiers de srv-fichiers : dossier Téléchargements avec l'installeur VeeamBackup&ReplicationConsole_13.1.2.57.exe d'environ 1,9 Go](images/03-installation/win-installeur-console-telecharge.png){ loading=lazy }
+    /// caption
+    L'installeur de la console, téléchargé depuis l'appliance.
+    ///
 
 3. 🪟 Double-cliquer sur le fichier. Dans l'assistant : accepter le contrat (**I Accept**), laisser le programme **vérifier la configuration** (il active les composants Windows manquants), puis **Install**. L'installation a pris environ **7 minutes** dans le lab. Terminer avec **Finish**. Si un redémarrage est demandé, l'accepter et relancer l'installeur.
 4. 🪟 Lancer **Veeam Backup & Replication Console** depuis le menu **Démarrer**.
 5. 🪟 Dans **Specify backup server**, saisir `192.168.19.55` à la place de `localhost`, puis **Connect**.
 
-![Console Windows, fenêtre Specify backup server avec localhost et le bouton Connect](images/03-installation/console-choix-serveur.png){ loading=lazy width="420" }
-/// caption
-Remplacer `localhost` par `192.168.19.55`.
-///
+    ![Console Windows, fenêtre Specify backup server avec localhost et le bouton Connect](images/03-installation/console-choix-serveur.png){ loading=lazy width="420" }
+    /// caption
+    Remplacer `localhost` par `192.168.19.55`.
+    ///
 
 6. 🪟 Une fenêtre **Untrusted server certificate** apparaît : « Server 192.168.19.55 has an untrusted certificate ». **Avant** de cliquer sur **Yes**, vérifier l'empreinte : passer la souris sur **Copy fingerprints to clipboard** ou **View certificate** pour afficher l'**empreinte SHA256**, puis la **comparer** à celle de l'écran final de l'appliance (étape 6.8). Les premiers caractères doivent correspondre (`A263ED…` dans le lab).
 
-![Fenêtre Untrusted server certificate de la console, avec l'empreinte SHA256 du serveur affichée en infobulle](images/03-installation/console-empreinte-certificat.png){ loading=lazy }
-/// caption
-L'empreinte SHA256 (`A263ED…E552` dans le lab) est **identique** à celle de l'écran final de l'appliance : on parle bien à `vbr`.
-///
+    ![Fenêtre Untrusted server certificate de la console, avec l'empreinte SHA256 du serveur affichée en infobulle](images/03-installation/console-empreinte-certificat.png){ loading=lazy }
+    /// caption
+    L'empreinte SHA256 (`A263ED…E552` dans le lab) est **identique** à celle de l'écran final de l'appliance : on parle bien à `vbr`.
+    ///
 
-!!! question "Pourquoi comparer l'empreinte ?"
-    Le certificat est **auto-signé**, la console ne peut donc pas le vérifier seule. Si un intrus se plaçait entre `srv-fichiers` et l'appliance (attaque de l'homme du milieu), il présenterait un **autre certificat**, donc une **autre empreinte**. Comparer les deux empreintes, c'est l'équivalent de vérifier une pièce d'identité. En lab on la contrôle une fois par principe ; en production, c'est un vrai contrôle de sécurité.
+    !!! question "Pourquoi comparer l'empreinte ?"
+        Le certificat est **auto-signé**, la console ne peut donc pas le vérifier seule. Si un intrus se plaçait entre `srv-fichiers` et l'appliance (attaque de l'homme du milieu), il présenterait un **autre certificat**, donc une **autre empreinte**. Comparer les deux empreintes, c'est l'équivalent de vérifier une pièce d'identité. En lab on la contrôle une fois par principe ; en production, c'est un vrai contrôle de sécurité.
 
 7. 🪟 Cliquer sur **Yes**, puis se connecter avec `veeamadmin` et `PoPoPo000@@@Lab` (**Sign in**).
 8. 🪟 La console demande une **mise à jour de ses modules** (« Plug-ins update is required ») : cliquer sur **Update** (environ **164 Mo** dans le lab, suite à la mise à jour critique de l'appliance). La console revient à l'écran de connexion : se reconnecter avec les mêmes identifiants.
 
-![Console Windows, fenêtre Plug-ins update is required avec le bouton Update et la taille du téléchargement](images/03-installation/console-maj-modules.png){ loading=lazy width="420" }
-/// caption
-Les modules de la console doivent correspondre à la version de l'appliance.
-///
+    ![Console Windows, fenêtre Plug-ins update is required avec le bouton Update et la taille du téléchargement](images/03-installation/console-maj-modules.png){ loading=lazy width="420" }
+    /// caption
+    Les modules de la console doivent correspondre à la version de l'appliance.
+    ///
 
 9. 🪟 La console s'ouvre sur l'écran **Home**. Une fenêtre peut rappeler l'expiration de la licence d'essai : cliquer sur **OK**.
 
@@ -805,10 +805,10 @@ La console ouverte sur `vbr` depuis `srv-fichiers`.
     ping -c 2 deb.debian.org
     ```
 
-![Écran de connexion de srv-debian : « Debian GNU/Linux 13 srv-debian tty1 »](images/03-installation/debian-premier-demarrage.png){ loading=lazy }
-/// caption
-Le premier démarrage de `srv-debian` : l'invite de connexion indique la version 13 et le nom `srv-debian`.
-///
+    ![Écran de connexion de srv-debian : « Debian GNU/Linux 13 srv-debian tty1 »](images/03-installation/debian-premier-demarrage.png){ loading=lazy }
+    /// caption
+    Le premier démarrage de `srv-debian` : l'invite de connexion indique la version 13 et le nom `srv-debian`.
+    ///
 
 2. 🖥️ Depuis un terminal du PC hôte (ou, sous Proxmox, depuis `srv-fichiers` si l'outil `ssh` y est présent), se connecter en SSH :
 

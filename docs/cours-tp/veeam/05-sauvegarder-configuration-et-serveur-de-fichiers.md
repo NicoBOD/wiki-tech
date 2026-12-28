@@ -274,35 +274,35 @@ Pour sauvegarder un serveur physique ou une machine virtuelle **sans passer par 
 2. Dans le menu de gauche, ouvrir **Inventory** > **Protection Groups**, puis cliquer sur **Add New**.
 3. Choisir **Individual Computers** : un groupe où l'on liste les machines une par une, adapté aux petits parcs sans annuaire. L'autre choix, **Microsoft Active Directory Objects**, suit dynamiquement des unités d'organisation d'un domaine Active Directory ; ce lab est en groupe de travail.
 
-<figure markdown="span">
-  ![Fenêtre Add Protection Group proposant Individual Computers et Microsoft Active Directory Objects](images/05-fichiers/groupe-protection-type.png){ loading=lazy }
-  <figcaption>Le type de groupe. <strong>Individual Computers</strong> convient aux petits parcs, sans Active Directory.</figcaption>
-</figure>
+    ![Fenêtre Add Protection Group proposant Individual Computers et Microsoft Active Directory Objects](images/05-fichiers/groupe-protection-type.png){ loading=lazy }
+    /// caption
+    Le type de groupe. <strong>Individual Computers</strong> convient aux petits parcs, sans Active Directory.
+    ///
 
 4. À l'étape **Name**, saisir :
     - **Name** : `GP-srv-fichiers`
     - **Description** : `Groupe de protection du serveur de fichiers Windows (agent Veeam)`
 
-<figure markdown="span">
-  ![Assistant Add Protection Group, étape Name, avec le nom GP-srv-fichiers et sa description](images/05-fichiers/groupe-protection-nom.png){ loading=lazy }
-  <figcaption>Étape <strong>Name</strong> : un nom explicite (« GP » pour groupe de protection, puis la machine).</figcaption>
-</figure>
+    ![Assistant Add Protection Group, étape Name, avec le nom GP-srv-fichiers et sa description](images/05-fichiers/groupe-protection-nom.png){ loading=lazy }
+    /// caption
+    Étape <strong>Name</strong> : un nom explicite (« GP » pour groupe de protection, puis la machine).
+    ///
 
 5. Cliquer sur **Next**, puis sur **Add** pour ajouter un ordinateur.
 6. Saisir `192.168.19.22` dans **Hostname or IP address**, puis choisir **Connect using certificate-based authentication** (« se connecter par certificat »), et cliquer sur **OK**.
 
-<figure markdown="span">
-  ![Fenêtre Add Computer avec l'adresse 192.168.19.22 et l'option d'authentification par certificat sélectionnée](images/05-fichiers/groupe-protection-ajout-ordinateur-certificat.png){ loading=lazy }
-  <figcaption>L'option par certificat s'appuie sur le <em>deployment kit</em> déjà présent sur la machine : aucun mot de passe à saisir.</figcaption>
-</figure>
+    ![Fenêtre Add Computer avec l'adresse 192.168.19.22 et l'option d'authentification par certificat sélectionnée](images/05-fichiers/groupe-protection-ajout-ordinateur-certificat.png){ loading=lazy }
+    /// caption
+    L'option par certificat s'appuie sur le <em>deployment kit</em> déjà présent sur la machine : aucun mot de passe à saisir.
+    ///
 
-!!! question "Pourquoi l'authentification par certificat ?"
-    La seconde option, **Connect using admin credentials**, demande un compte administrateur de la machine. Le choix par certificat évite de saisir un mot de passe, et l'ordinateur est déjà **connu** de l'appliance : `srv-fichiers` a été ajouté comme **serveur géré** en partie 4, ce qui a installé le *Veeam Deployment Service* (le service `VeeamDeploySvc` tourne sur le serveur). La colonne **Account** de la liste indique d'ailleurs « Veeam Deployment Service ». Si la machine n'avait pas ce service, il faudrait passer par le compte administrateur (`Administrateur`, `Popopo222@@@`).
+    !!! question "Pourquoi l'authentification par certificat ?"
+        La seconde option, **Connect using admin credentials**, demande un compte administrateur de la machine. Le choix par certificat évite de saisir un mot de passe, et l'ordinateur est déjà **connu** de l'appliance : `srv-fichiers` a été ajouté comme **serveur géré** en partie 4, ce qui a installé le *Veeam Deployment Service* (le service `VeeamDeploySvc` tourne sur le serveur). La colonne **Account** de la liste indique d'ailleurs « Veeam Deployment Service ». Si la machine n'avait pas ce service, il faudrait passer par le compte administrateur (`Administrateur`, `Popopo222@@@`).
 
-<figure markdown="span">
-  ![Étape Computers de l'assistant avec 192.168.19.22 ajouté et le compte Veeam Deployment Service](images/05-fichiers/groupe-protection-ordinateur-ajoute.png){ loading=lazy }
-  <figcaption>L'ordinateur est ajouté. Le <em>Veeam Deployment Service</em> joue le rôle de compte de déploiement.</figcaption>
-</figure>
+    ![Étape Computers de l'assistant avec 192.168.19.22 ajouté et le compte Veeam Deployment Service](images/05-fichiers/groupe-protection-ordinateur-ajoute.png){ loading=lazy }
+    /// caption
+    L'ordinateur est ajouté. Le <em>Veeam Deployment Service</em> joue le rôle de compte de déploiement.
+    ///
 
 7. Cliquer sur **Next**. À l'étape **Options**, **garder les valeurs par défaut** :
 
@@ -316,17 +316,17 @@ Pour sauvegarder un serveur physique ou une machine virtuelle **sans passer par 
     | **Auto-update backup agents** | Coché | Met l'agent à jour automatiquement |
     | **Reboot automatically if required** | Décoché | Évite un redémarrage inattendu d'un serveur en production |
 
-<figure markdown="span">
-  ![Étape Options de l'assistant : planification du rescan à 21:00, serveur de distribution vbr, installation de l'agent cochée](images/05-fichiers/groupe-protection-options.png){ loading=lazy }
-  <figcaption>Les options par défaut conviennent : l'agent est installé depuis <code>vbr</code> et mis à jour automatiquement.</figcaption>
-</figure>
+    ![Étape Options de l'assistant : planification du rescan à 21:00, serveur de distribution vbr, installation de l'agent cochée](images/05-fichiers/groupe-protection-options.png){ loading=lazy }
+    /// caption
+    Les options par défaut conviennent : l'agent est installé depuis <code>vbr</code> et mis à jour automatiquement.
+    ///
 
 8. Cliquer sur **Next** : l'étape **Review** annonce que le composant **Veeam Distribution Service** « sera installé » sur la machine. Cliquer encore sur **Next**.
 
-<figure markdown="span">
-  ![Étape Review annonçant que Veeam Distribution Service sera installé sur la machine](images/05-fichiers/groupe-protection-revue.png){ loading=lazy }
-  <figcaption>L'étape <strong>Review</strong> : le composant qui permettra à l'appliance d'installer l'agent sera mis en place sur la machine.</figcaption>
-</figure>
+    ![Étape Review annonçant que Veeam Distribution Service sera installé sur la machine](images/05-fichiers/groupe-protection-revue.png){ loading=lazy }
+    /// caption
+    L'étape <strong>Review</strong> : le composant qui permettra à l'appliance d'installer l'agent sera mis en place sur la machine.
+    ///
 
 9. À l'étape **Summary**, laisser coché **Run discovery when I click Finish** (« lancer la découverte à la fin »), puis cliquer sur **Finish**.
 
@@ -375,22 +375,22 @@ Le job indique **quoi** sauvegarder, **où**, **quand** et **combien de temps** 
 2. Cliquer sur **New Job**, puis choisir **Agent Backup Job**.
 3. Choisir le mode **Server job**.
 
-<figure markdown="span">
-  ![Fenêtre New Agent Backup Job proposant Server job, Failover cluster job, Server policy et Workstation policy](images/05-fichiers/job-type-serveur.png){ loading=lazy }
-  <figcaption>Le mode du job : <strong>Server job</strong> est géré par le serveur de sauvegarde ; les <em>policy</em> sont gérées par l'agent local.</figcaption>
-</figure>
+    ![Fenêtre New Agent Backup Job proposant Server job, Failover cluster job, Server policy et Workstation policy](images/05-fichiers/job-type-serveur.png){ loading=lazy }
+    /// caption
+    Le mode du job : <strong>Server job</strong> est géré par le serveur de sauvegarde ; les <em>policy</em> sont gérées par l'agent local.
+    ///
 
-!!! question "Server job ou Server policy ?"
-    Dans un **Server job**, c'est le **serveur de sauvegarde** qui commande l'agent : il convient aux serveurs **toujours allumés et joignables**, comme `srv-fichiers`. Une **policy** donne à l'agent ses réglages : l'agent sauvegarde ensuite seul, même si le serveur est injoignable. C'est le bon choix pour des postes ou des portables **nomades**. Le **Failover cluster job** protège un cluster Windows : hors du sujet ici.
+    !!! question "Server job ou Server policy ?"
+        Dans un **Server job**, c'est le **serveur de sauvegarde** qui commande l'agent : il convient aux serveurs **toujours allumés et joignables**, comme `srv-fichiers`. Une **policy** donne à l'agent ses réglages : l'agent sauvegarde ensuite seul, même si le serveur est injoignable. C'est le bon choix pour des postes ou des portables **nomades**. Le **Failover cluster job** protège un cluster Windows : hors du sujet ici.
 
 4. À l'étape **Name**, saisir :
     - **Name** : `Sauvegarde-Documents-importants-srv-fichiers`
     - **Description** : `Sauvegarde au niveau fichiers du dossier E:\Documents-importants de srv-fichiers`
 
-<figure markdown="span">
-  ![Assistant New Agent Backup Job, étape Name, avec le nom du job et sa description](images/05-fichiers/job-nom.png){ loading=lazy }
-  <figcaption>Le nom du job dit ce qui est sauvegardé et d'où : il reste lisible des mois plus tard.</figcaption>
-</figure>
+    ![Assistant New Agent Backup Job, étape Name, avec le nom du job et sa description](images/05-fichiers/job-nom.png){ loading=lazy }
+    /// caption
+    Le nom du job dit ce qui est sauvegardé et d'où : il reste lisible des mois plus tard.
+    ///
 
 5. À l'étape **Workloads**, cliquer sur **Add**, cocher le groupe **`GP-srv-fichiers`** puis valider. Le groupe apparaît avec le type **Physical infrastructure**.
 
@@ -443,23 +443,23 @@ Sélectionner **File-level backup (slower)**, puis **Next**.
 
 1. Cliquer sur **Select** et choisir **`Default Backup Repository`** (l'appliance), pas `Depot-2-srv-fichiers`.
 
-<figure markdown="span">
-  ![Fenêtre Select Backup Repository avec Default Backup Repository (206,9 Go) et Depot-2-srv-fichiers (39,9 Go)](images/05-fichiers/job-choix-depot.png){ loading=lazy }
-  <figcaption>Les deux dépôts du lab. Ici, on choisit celui de l'appliance : <strong>Default Backup Repository</strong>.</figcaption>
-</figure>
+    ![Fenêtre Select Backup Repository avec Default Backup Repository (206,9 Go) et Depot-2-srv-fichiers (39,9 Go)](images/05-fichiers/job-choix-depot.png){ loading=lazy }
+    /// caption
+    Les deux dépôts du lab. Ici, on choisit celui de l'appliance : <strong>Default Backup Repository</strong>.
+    ///
 
-!!! question "Pourquoi le dépôt de l'appliance, et pas celui de srv-fichiers ?"
-    Les documents à protéger **sont sur `srv-fichiers`**. Les sauvegarder sur `F:` du même serveur laisserait les données et leur copie sur **la même machine** : un incendie, un vol ou un rançongiciel emporterait les deux. En les envoyant sur l'appliance, les données se trouvent sur **deux machines différentes**. De plus, ce dépôt est **immuable** (7 jours dans ce lab, voir la [partie 4](04-ajouter-des-depots-de-sauvegarde.md)) : même un attaquant qui contrôle Veeam ne peut pas supprimer les fichiers de sauvegarde pendant cette durée. À l'inverse, le dépôt n° 2 reçoit la sauvegarde de **configuration** de Veeam, pour la raison inverse : celle-ci doit se trouver **hors** de l'appliance.
+    !!! question "Pourquoi le dépôt de l'appliance, et pas celui de srv-fichiers ?"
+        Les documents à protéger **sont sur `srv-fichiers`**. Les sauvegarder sur `F:` du même serveur laisserait les données et leur copie sur **la même machine** : un incendie, un vol ou un rançongiciel emporterait les deux. En les envoyant sur l'appliance, les données se trouvent sur **deux machines différentes**. De plus, ce dépôt est **immuable** (7 jours dans ce lab, voir la [partie 4](04-ajouter-des-depots-de-sauvegarde.md)) : même un attaquant qui contrôle Veeam ne peut pas supprimer les fichiers de sauvegarde pendant cette durée. À l'inverse, le dépôt n° 2 reçoit la sauvegarde de **configuration** de Veeam, pour la raison inverse : celle-ci doit se trouver **hors** de l'appliance.
 
 2. Laisser **Retention policy** à **7 days**.
 
-<figure markdown="span">
-  ![Étape Storage avec Default Backup Repository, 205,39 Go libres sur 206,9 Go, et une rétention de 7 jours](images/05-fichiers/job-stockage.png){ loading=lazy }
-  <figcaption>Dépôt et rétention : on garde <strong>7 jours</strong> de points de restauration.</figcaption>
-</figure>
+    ![Étape Storage avec Default Backup Repository, 205,39 Go libres sur 206,9 Go, et une rétention de 7 jours](images/05-fichiers/job-stockage.png){ loading=lazy }
+    /// caption
+    Dépôt et rétention : on garde <strong>7 jours</strong> de points de restauration.
+    ///
 
-!!! question "Que signifie une rétention de 7 jours ?"
-    Veeam conserve les points de restauration des **7 derniers jours** et supprime les plus anciens. Chaque sauvegarde étant planifiée une fois par jour, cela revient à pouvoir **remonter une semaine en arrière**. Cette durée est alignée sur celle de l'immuabilité du dépôt (7 jours) : un point plus ancien que 7 jours peut être supprimé, un point plus récent est verrouillé. Dans un vrai projet, la rétention découle des **besoins métier et réglementaires** (30 jours, 12 mois…). Le lien **Configure…** (*Keep certain full backups longer for archival purposes*) permet d'ajouter des sauvegardes complètes à long terme.
+    !!! question "Que signifie une rétention de 7 jours ?"
+        Veeam conserve les points de restauration des **7 derniers jours** et supprime les plus anciens. Chaque sauvegarde étant planifiée une fois par jour, cela revient à pouvoir **remonter une semaine en arrière**. Cette durée est alignée sur celle de l'immuabilité du dépôt (7 jours) : un point plus ancien que 7 jours peut être supprimé, un point plus récent est verrouillé. Dans un vrai projet, la rétention découle des **besoins métier et réglementaires** (30 jours, 12 mois…). Le lien **Configure…** (*Keep certain full backups longer for archival purposes*) permet d'ajouter des sauvegardes complètes à long terme.
 
 3. Ne pas toucher à **Advanced settings** et cliquer sur **Next**.
 
@@ -561,10 +561,10 @@ L'**empreinte** (*hash*) SHA-256 est une signature calculée à partir du conten
 1. 🌐 Dans l'interface web, ouvrir **Home** > **Backups**.
 2. Déplier la ligne `Sauvegarde-Documents-importants-srv-fichiers` et sélectionner la machine **SRV-FICHIERS**.
 
-<figure markdown="span">
-  ![Liste des sauvegardes avec la machine SRV-FICHIERS sélectionnée sous le job Sauvegarde-Documents-importants-srv-fichiers](images/05-fichiers/restauration-selection-machine.png){ loading=lazy }
-  <figcaption>Sélectionner la <strong>machine</strong> (sous le nom du job) : la barre d'outils propose alors <strong>Restore Guest Files</strong>.</figcaption>
-</figure>
+    ![Liste des sauvegardes avec la machine SRV-FICHIERS sélectionnée sous le job Sauvegarde-Documents-importants-srv-fichiers](images/05-fichiers/restauration-selection-machine.png){ loading=lazy }
+    /// caption
+    Sélectionner la <strong>machine</strong> (sous le nom du job) : la barre d'outils propose alors <strong>Restore Guest Files</strong>.
+    ///
 
 3. Cliquer sur **Restore Guest Files** (« restaurer des fichiers invités »).
 4. Dans la fenêtre **Select Restore Point**, choisir le point de restauration (ici, un seul : *latest*, de type **Full**) puis cliquer sur **Select**.
@@ -604,16 +604,16 @@ La recherche renvoie un seul fichier : `factures-2026.csv`, de type **File**, d'
 1. **Cocher** le fichier `factures-2026.csv`.
 2. Cliquer sur **Restore** : un menu propose trois choix.
 
-| Choix | Effet |
-|---|---|
-| **Overwrite** | **Remplace** le fichier actuel par celui de la sauvegarde, à son emplacement d'origine |
-| **Keep** | **Conserve** le fichier actuel et enregistre celui de la sauvegarde **à côté**, dans le même dossier. S'il existe déjà un fichier de même nom, la copie restaurée reçoit le suffixe `_RESTORED_AAAAMMJJ_HHMMSS` (date et heure de la restauration) |
-| **Permissions only** | Ne restaure **que les droits d'accès** (NTFS) du fichier, pas son contenu ; le fichier doit exister |
+    | Choix | Effet |
+    |---|---|
+    | **Overwrite** | **Remplace** le fichier actuel par celui de la sauvegarde, à son emplacement d'origine |
+    | **Keep** | **Conserve** le fichier actuel et enregistre celui de la sauvegarde **à côté**, dans le même dossier. S'il existe déjà un fichier de même nom, la copie restaurée reçoit le suffixe `_RESTORED_AAAAMMJJ_HHMMSS` (date et heure de la restauration) |
+    | **Permissions only** | Ne restaure **que les droits d'accès** (NTFS) du fichier, pas son contenu ; le fichier doit exister |
 
-<figure markdown="span">
-  ![Menu Restore déroulé avec les trois choix Overwrite, Keep et Permissions only](images/05-fichiers/restauration-menu-restore.png){ loading=lazy }
-  <figcaption>Le menu <strong>Restore</strong> : <strong>Overwrite</strong>, <strong>Keep</strong>, <strong>Permissions only</strong>.</figcaption>
-</figure>
+    ![Menu Restore déroulé avec les trois choix Overwrite, Keep et Permissions only](images/05-fichiers/restauration-menu-restore.png){ loading=lazy }
+    /// caption
+    Le menu <strong>Restore</strong> : <strong>Overwrite</strong>, <strong>Keep</strong>, <strong>Permissions only</strong>.
+    ///
 
 3. Choisir **Keep**.
 

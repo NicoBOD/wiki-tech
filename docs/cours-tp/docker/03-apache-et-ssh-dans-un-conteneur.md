@@ -81,7 +81,7 @@ Status: Downloaded newer image for debian:latest
 | Option | Explication |
 |---|---|
 | `--name debian` | Nom du conteneur |
-| `-dit` | Trois options en une : **d**étaché (arrière-plan), **i**nteractif (entrée clavier gardée ouverte), **t**erminal |
+| `-dit` | Trois options en une : <strong>d</strong>étaché (arrière-plan), <strong>i</strong>nteractif (entrée clavier gardée ouverte), <strong>t</strong>erminal |
 | `-p8080:80` | Le port 80 du conteneur (Apache) est joignable sur le port 8080 de la VM |
 | `-p2222:22` | Le port 22 du conteneur (SSH) est joignable sur le port 2222 de la VM |
 | `debian:latest` | L'image officielle Debian, dans sa dernière version (Debian 13 aujourd'hui). Pour un essai jetable comme celui-ci, `latest` convient ; pour un service durable, on écrirait `debian:13` (partie 2) |

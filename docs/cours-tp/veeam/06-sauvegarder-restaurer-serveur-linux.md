@@ -132,13 +132,13 @@ Un **groupe de protection** (*protection group*) est une liste de machines que V
 1. Sur l'étape **Computers**, cliquer sur **Add**, saisir l'adresse `192.168.19.170` dans **Hostname or IP address**.
 2. Sous **Connect using admin credentials**, ouvrir le menu **Add** à côté de la liste des comptes : il propose cinq façons de se connecter. Choisir **Stored SSH credentials** (identifiants SSH enregistrés).
 
-<figure markdown="span">
-  ![Menu Add des identifiants : Standard account, Single-use SSH credentials, Single-use SSH private key, Stored SSH credentials, Stored SSH private key](images/06-linux/gp-02-menu-identifiants.png){ loading=lazy }
-  <figcaption>Cinq types d'identifiants. « Standard account » vise Windows ; pour Linux, on prend « Stored SSH credentials ».</figcaption>
-</figure>
+    ![Menu Add des identifiants : Standard account, Single-use SSH credentials, Single-use SSH private key, Stored SSH credentials, Stored SSH private key](images/06-linux/gp-02-menu-identifiants.png){ loading=lazy }
+    /// caption
+    Cinq types d'identifiants. « Standard account » vise Windows ; pour Linux, on prend « Stored SSH credentials ».
+    ///
 
-!!! question "Pourquoi « Stored » plutôt que « Single-use » ?"
-    *Single-use* (« à usage unique ») sert à ouvrir une session SSH le temps du déploiement, puis **oublie** le mot de passe. *Stored* le **range** dans la base de l'appliance : Veeam peut alors **mettre à jour l'agent** ou **réanalyser** la machine plus tard sans qu'on le ressaisisse. En production, on préfère une **clé SSH** (*Stored SSH private key*) à un mot de passe.
+    !!! question "Pourquoi « Stored » plutôt que « Single-use » ?"
+        *Single-use* (« à usage unique ») sert à ouvrir une session SSH le temps du déploiement, puis **oublie** le mot de passe. *Stored* le **range** dans la base de l'appliance : Veeam peut alors **mettre à jour l'agent** ou **réanalyser** la machine plus tard sans qu'on le ressaisisse. En production, on préfère une **clé SSH** (*Stored SSH private key*) à un mot de passe.
 
 3. Renseigner la boîte **Credentials** :
 
@@ -150,10 +150,10 @@ Un **groupe de protection** (*protection group*) est une liste de machines que V
     | Elevate account privileges automatically | **cochée** |
     | Description | `Compte user (sudo) de srv-debian` |
 
-    <figure markdown="span">
-      ![Boîte Credentials : utilisateur user, mot de passe masqué, case Elevate account privileges automatically cochée](images/06-linux/gp-03-identifiants-ssh.png){ loading=lazy width="420" }
-      <figcaption>Identifiants SSH enregistrés. La case « Elevate… » est indispensable : voir ci-dessous.</figcaption>
-    </figure>
+    ![Boîte Credentials : utilisateur user, mot de passe masqué, case Elevate account privileges automatically cochée](images/06-linux/gp-03-identifiants-ssh.png){ loading=lazy width="420" }
+    /// caption
+    Identifiants SSH enregistrés. La case « Elevate… » est indispensable : voir ci-dessous.
+    ///
 
 4. Cliquer sur **OK**. Le compte apparaît sélectionné ; cliquer à nouveau sur **OK** pour ajouter l'ordinateur.
 
@@ -240,15 +240,15 @@ Le journal d'installation de Debian montre aussi que l'agent a fait installer, p
 1. 🌐 Ouvrir **Home > Jobs**, cliquer sur **New Job** et choisir **Linux Computer**.
 2. La boîte **New Agent Backup Job** demande qui gère la sauvegarde. Choisir **Server job**.
 
-<figure markdown="span">
-  ![Boîte New Agent Backup Job : trois choix, Server job, Server policy et Workstation policy](images/06-linux/job-01-type-agent.png){ loading=lazy }
-  <figcaption>« Server job » : le serveur Veeam déclenche la sauvegarde. Les deux autres choix laissent l'agent décider seul (postes qui s'éteignent).</figcaption>
-</figure>
+    ![Boîte New Agent Backup Job : trois choix, Server job, Server policy et Workstation policy](images/06-linux/job-01-type-agent.png){ loading=lazy }
+    /// caption
+    « Server job » : le serveur Veeam déclenche la sauvegarde. Les deux autres choix laissent l'agent décider seul (postes qui s'éteignent).
+    ///
 
-!!! question "Server job, server policy ou workstation policy ?"
-    - **Server job** : c'est l'appliance qui lance la sauvegarde et en réclame le résultat. Adapté à un **serveur toujours allumé**, comme `srv-debian`.
-    - **Server policy** : la configuration est donnée par l'appliance, mais l'agent sauvegarde **seul** selon le planning. Pour des serveurs distants ou des liaisons intermittentes.
-    - **Workstation policy** : l'agent sauvegarde quand le **poste est disponible** (portable, PC éteint la nuit).
+    !!! question "Server job, server policy ou workstation policy ?"
+        - **Server job** : c'est l'appliance qui lance la sauvegarde et en réclame le résultat. Adapté à un **serveur toujours allumé**, comme `srv-debian`.
+        - **Server policy** : la configuration est donnée par l'appliance, mais l'agent sauvegarde **seul** selon le planning. Pour des serveurs distants ou des liaisons intermittentes.
+        - **Workstation policy** : l'agent sauvegarde quand le **poste est disponible** (portable, PC éteint la nuit).
 
 3. Saisir le **nom** `Sauvegarde-srv-debian-machine-entiere` et la **description** `Sauvegarde complète (machine entière) du serveur Debian 13 srv-debian`. Laisser **High priority** décochée. **Next**.
 
@@ -256,10 +256,10 @@ Le journal d'installation de Debian montre aussi que l'agent a fait installer, p
 
 1. Sur l'étape **Workloads**, cliquer sur **Add**, dérouler la liste : on choisit le **groupe de protection** et non la machine isolée. Cocher `GP-srv-debian`, puis **Add**.
 
-<figure markdown="span">
-  ![Panneau Add Objects : arbre Everything avec GP-srv-debian coché, GP-srv-fichiers et Manually Added](images/06-linux/job-02-objets.png){ loading=lazy width="560" }
-  <figcaption>On cible le groupe : toute machine ajoutée plus tard au groupe sera sauvegardée sans toucher au job.</figcaption>
-</figure>
+    ![Panneau Add Objects : arbre Everything avec GP-srv-debian coché, GP-srv-fichiers et Manually Added](images/06-linux/job-02-objets.png){ loading=lazy width="560" }
+    /// caption
+    On cible le groupe : toute machine ajoutée plus tard au groupe sera sauvegardée sans toucher au job.
+    ///
 
 2. **Next**. À l'étape **Backup Mode**, garder le premier choix, **Entire machine backup**.
 
@@ -278,27 +278,27 @@ Le journal d'installation de Debian montre aussi que l'agent a fait installer, p
 
 1. Étape **Storage** : le dépôt proposé est `Default Backup Repository (Created by Veeam Backup)`, la **rétention** 7 jours. Garder ces valeurs.
 
-<figure markdown="span">
-  ![Étape Storage : Default Backup Repository sélectionné, rétention de 7 jours](images/06-linux/job-04-stockage.png){ loading=lazy }
-  <figcaption>Le dépôt par défaut de l'appliance (immuable 7 jours), avec 7 jours de rétention.</figcaption>
-</figure>
+    ![Étape Storage : Default Backup Repository sélectionné, rétention de 7 jours](images/06-linux/job-04-stockage.png){ loading=lazy }
+    /// caption
+    Le dépôt par défaut de l'appliance (immuable 7 jours), avec 7 jours de rétention.
+    ///
 
-!!! question "Que signifie « 7 jours » de rétention ?"
-    Veeam garde les **points de restauration** des 7 derniers jours, puis supprime les plus anciens. Elle s'accorde avec l'**immuabilité** de 7 jours du dépôt : un point récent ne peut pas être effacé avant d'avoir eu 7 jours.
+    !!! question "Que signifie « 7 jours » de rétention ?"
+        Veeam garde les **points de restauration** des 7 derniers jours, puis supprime les plus anciens. Elle s'accorde avec l'**immuabilité** de 7 jours du dépôt : un point récent ne peut pas être effacé avant d'avoir eu 7 jours.
 
 2. Étape **Guest Processing** : laisser les deux interrupteurs **désactivés**. Ils servent à l'analyse d'applications (bases de données) et à l'indexation des fichiers, inutiles pour un Debian vierge.
 
-<figure markdown="span">
-  ![Étape Guest Processing : application-aware processing et indexation des fichiers désactivés](images/06-linux/job-05-traitement-invite.png){ loading=lazy }
-  <figcaption>Aucun traitement applicatif sur ce serveur.</figcaption>
-</figure>
+    ![Étape Guest Processing : application-aware processing et indexation des fichiers désactivés](images/06-linux/job-05-traitement-invite.png){ loading=lazy }
+    /// caption
+    Aucun traitement applicatif sur ce serveur.
+    ///
 
 3. Étape **Schedule** : laisser **Run job on schedule** activé, **Daily at this time 22:00, Every day**, et les **nouvelles tentatives automatiques** (3 tentatives à 10 minutes d'intervalle).
 
-<figure markdown="span">
-  ![Étape Schedule : exécution quotidienne à 22:00, nouvelles tentatives automatiques 3 fois toutes les 10 minutes](images/06-linux/job-06-planification.png){ loading=lazy }
-  <figcaption>Une sauvegarde par jour à 22:00 : c'est ce qui fixe l'objectif de point de reprise (RPO), voir les questions de révision.</figcaption>
-</figure>
+    ![Étape Schedule : exécution quotidienne à 22:00, nouvelles tentatives automatiques 3 fois toutes les 10 minutes](images/06-linux/job-06-planification.png){ loading=lazy }
+    /// caption
+    Une sauvegarde par jour à 22:00 : c'est ce qui fixe l'objectif de point de reprise (RPO), voir les questions de révision.
+    ///
 
 4. **Next** : l'étape **Summary** récapitule le job (nom, dépôt `/var/lib/veeam/backup`, type *Agent backup job*, mode *Entire machine backup*, portée `GP-srv-debian (Agent)`). Cocher **Run the job after I click Finish**, puis **Finish**.
 
@@ -680,15 +680,15 @@ Le support démarre **sans réseau utilisable** : il faut lui redonner l'adresse
 1. Choisir **Configure network**. L'outil texte `nmtui` (*NetworkManager Text User Interface*) s'ouvre ; choisir **Edit a connection**, puis **Wired connection 1**, **Edit…**.
 2. Placer le curseur sur **IPv4 CONFIGURATION `<Automatic>`**, ouvrir la liste et choisir **Manual**, puis **`<Show>`** pour déplier les champs.
 
-<figure markdown="span">
-  ![Écran Edit Connection de nmtui : IPv4 CONFIGURATION en Automatic](images/06-linux/rec-05-nmtui-connexion.png){ loading=lazy }
-  <figcaption>Avant : IPv4 en « Automatic » (DHCP).</figcaption>
-</figure>
+    ![Écran Edit Connection de nmtui : IPv4 CONFIGURATION en Automatic](images/06-linux/rec-05-nmtui-connexion.png){ loading=lazy }
+    /// caption
+    Avant : IPv4 en « Automatic » (DHCP).
+    ///
 
-<figure markdown="span">
-  ![Écran Edit Connection de nmtui : IPv4 en Manual, champs Addresses, Gateway, DNS servers à remplir](images/06-linux/rec-06-ipv4-manuel.png){ loading=lazy }
-  <figcaption>Après avoir choisi « Manual » : les champs apparaissent, vides.</figcaption>
-</figure>
+    ![Écran Edit Connection de nmtui : IPv4 en Manual, champs Addresses, Gateway, DNS servers à remplir](images/06-linux/rec-06-ipv4-manuel.png){ loading=lazy }
+    /// caption
+    Après avoir choisi « Manual » : les champs apparaissent, vides.
+    ///
 
 3. Renseigner :
 
@@ -700,10 +700,10 @@ Le support démarre **sans réseau utilisable** : il faut lui redonner l'adresse
 
     Pour saisir une valeur dans une ligne `<Add...>`, appuyer sur **Entrée**, taper, puis **Tab**.
 
-<figure markdown="span">
-  ![Écran Edit Connection : adresse 192.168.19.170/24, passerelle 192.168.19.21, DNS 192.168.19.21](images/06-linux/rec-07-adresse-passerelle-dns.png){ loading=lazy }
-  <figcaption>Adresse d'origine du serveur, avec le préfixe /24, passerelle et DNS de pfSense.</figcaption>
-</figure>
+    ![Écran Edit Connection : adresse 192.168.19.170/24, passerelle 192.168.19.21, DNS 192.168.19.21](images/06-linux/rec-07-adresse-passerelle-dns.png){ loading=lazy }
+    /// caption
+    Adresse d'origine du serveur, avec le préfixe /24, passerelle et DNS de pfSense.
+    ///
 
 4. Descendre jusqu'à **`<OK>`** (en bas, **Tab** plusieurs fois) et valider. Appuyer ensuite sur **Échap** autant de fois que nécessaire pour quitter `nmtui` et retrouver le menu principal.
 5. Vérifier depuis 🖥️ le PC hôte : `ping 192.168.19.170` doit répondre, normalement dès la validation de **OK**.
@@ -716,15 +716,15 @@ Le support de récupération doit se **connecter à l'appliance** pour lire la s
 2. Sélectionner la ligne `Sauvegarde-srv-debian-machine-entiere` (case à cocher).
 3. Cliquer sur **Create Recovery Token** dans la barre d'outils, puis sur **Create**.
 
-<figure markdown="span">
-  ![Page Backups : boîte Create Recovery Token avant génération, champ Recovery token vide et bouton Create](images/06-linux/tok-01-creer-jeton.png){ loading=lazy width="420" }
-  <figcaption>La boîte s'ouvre avec le champ vide ; cliquer sur Create.</figcaption>
-</figure>
+    ![Page Backups : boîte Create Recovery Token avant génération, champ Recovery token vide et bouton Create](images/06-linux/tok-01-creer-jeton.png){ loading=lazy width="420" }
+    /// caption
+    La boîte s'ouvre avec le champ vide ; cliquer sur Create.
+    ///
 
-<figure markdown="span">
-  ![Boîte Create Recovery Token : un jeton est affiché, flouté, avec la date d'expiration 24 heures plus tard](images/06-linux/tok-02-jeton-cree.png){ loading=lazy width="420" }
-  <figcaption>Le jeton (flouté ici) et sa date d'expiration : le lendemain à la même heure, soit 24 heures plus tard.</figcaption>
-</figure>
+    ![Boîte Create Recovery Token : un jeton est affiché, flouté, avec la date d'expiration 24 heures plus tard](images/06-linux/tok-02-jeton-cree.png){ loading=lazy width="420" }
+    /// caption
+    Le jeton (flouté ici) et sa date d'expiration : le lendemain à la même heure, soit 24 heures plus tard.
+    ///
 
 4. Noter le jeton (**Copy to Clipboard**) : on le recopie à la main dans le support de récupération (pas de copier-coller possible dans une VM en mode texte). Il se compose de **quatre groupes de quatre caractères séparés par des tirets**, sur le modèle `XXXX-XXXX-XXXX-XXXX`, et mélange **chiffres, majuscules et minuscules** : recopier chaque caractère en respectant la casse, et se méfier des confusions `0`/`O` et `1`/`l`/`I`.
 
@@ -735,17 +735,17 @@ Le support de récupération doit se **connecter à l'appliance** pour lire la s
 
 1. 💿 Dans le menu principal, choisir **Restore volumes**. L'écran **Select backup location** propose cinq emplacements. Choisir **Add Veeam backup repository…** (troisième descente depuis *Mount local disk…*).
 
-<figure markdown="span">
-  ![Écran Select backup location : Mount local disk, Add object storage repository, Add shared folder, Add Veeam backup repository, Add Cloud Connect provider](images/06-linux/rec-08-choix-emplacement.png){ loading=lazy width="520" }
-  <figcaption>La sauvegarde est sur l'appliance : on ajoute un « Veeam backup repository » (dépôt Veeam).</figcaption>
-</figure>
+    ![Écran Select backup location : Mount local disk, Add object storage repository, Add shared folder, Add Veeam backup repository, Add Cloud Connect provider](images/06-linux/rec-08-choix-emplacement.png){ loading=lazy width="520" }
+    /// caption
+    La sauvegarde est sur l'appliance : on ajoute un « Veeam backup repository » (dépôt Veeam).
+    ///
 
 2. Dans **Connect to a backup server**, saisir l'**adresse** `192.168.19.55`, laisser le **port** `10006`, choisir **Recovery token** (touche **Espace** sur le bouton radio), puis taper le **jeton** et valider avec **[Next]**.
 
-<figure markdown="span">
-  ![Formulaire Connect to a backup server : adresse 192.168.19.55, port 10006, Recovery token coché, jeton flouté](images/06-linux/rec-09-connexion-vbr.png){ loading=lazy width="420" }
-  <figcaption>Adresse de l'appliance, port 10006, authentification par jeton (flouté).</figcaption>
-</figure>
+    ![Formulaire Connect to a backup server : adresse 192.168.19.55, port 10006, Recovery token coché, jeton flouté](images/06-linux/rec-09-connexion-vbr.png){ loading=lazy width="420" }
+    /// caption
+    Adresse de l'appliance, port 10006, authentification par jeton (flouté).
+    ///
 
 3. Une fenêtre **Certificate details** montre le certificat de l'appliance : *Self-signed certificate*, émetteur et sujet `/CN=vbr`, et son **empreinte SHA-256**. Comparer l'empreinte avec celle de l'appliance (dans le lab : `A263ED1B…E552`, identique à ce que montre l'écran de `vbr`), puis choisir **[Accept]**.
 
@@ -786,10 +786,10 @@ L'écran suivant compare à gauche le **système actuel** (*Current system*) et 
 1. Appuyer sur **Tab** pour passer à la colonne de droite et sélectionner le **disque de la sauvegarde** (`vda`), puis sur **Entrée**.
 2. Dans le petit menu, choisir **Restore to…** (l'autre entrée, **Close**, ferme le menu).
 
-<figure markdown="span">
-  ![Menu contextuel du disque vda de la sauvegarde : Restore to…, Close, taille 20 Go, table GPT](images/06-linux/rec-13-restore-to.png){ loading=lazy }
-  <figcaption>Restore to… demande vers quel disque restaurer ; la table de partitions est GPT (démarrage UEFI).</figcaption>
-</figure>
+    ![Menu contextuel du disque vda de la sauvegarde : Restore to…, Close, taille 20 Go, table GPT](images/06-linux/rec-13-restore-to.png){ loading=lazy }
+    /// caption
+    Restore to… demande vers quel disque restaurer ; la table de partitions est GPT (démarrage UEFI).
+    ///
 
 3. Choisir le **disque cible** (`vda`, 20 Go : le disque vierge) puis **Entrée**. Le tableau de gauche se remplit : la colonne **Restore** associe maintenant chaque partition au disque vierge.
 
@@ -806,17 +806,17 @@ L'écran suivant compare à gauche le **système actuel** (*Current system*) et 
 1. En bas de l'écran, les raccourcis sont rappelés : **S** (*Start Restore*, démarrer la restauration), **Z** (annuler une correspondance). Appuyer sur **S**.
 2. Un **résumé** (*Recovery summary*) liste exactement ce qui va se passer : création de la table GPT et des trois partitions, restauration de `vda1` (vfat) et de `vda2` (ext4).
 
-<figure markdown="span">
-  ![Résumé de la restauration : création de la table GPT et des partitions vda1, vda2, vda3, restauration des systèmes de fichiers vfat et ext4](images/06-linux/rec-15-resume.png){ loading=lazy }
-  <figcaption>Recovery summary : six actions, de la table de partitions aux deux systèmes de fichiers. La partition d'échange est recréée, pas copiée.</figcaption>
-</figure>
+    ![Résumé de la restauration : création de la table GPT et des partitions vda1, vda2, vda3, restauration des systèmes de fichiers vfat et ext4](images/06-linux/rec-15-resume.png){ loading=lazy }
+    /// caption
+    Recovery summary : six actions, de la table de partitions aux deux systèmes de fichiers. La partition d'échange est recréée, pas copiée.
+    ///
 
 3. Appuyer sur **Entrée** (*Start Recovery*). La barre de progression avance ; l'écran affiche en direct les actions, avec les volumes restaurés.
 
-<figure markdown="span">
-  ![Progression de la restauration à 66 %, vda1 restaurée à 3,1 Go/s, vda2 en cours à 1,1 Go/s](images/06-linux/rec-16-en-cours.png){ loading=lazy }
-  <figcaption>Restauration en cours : le débit dépend du disque et du réseau (ici, une machine virtuelle sur disque local).</figcaption>
-</figure>
+    ![Progression de la restauration à 66 %, vda1 restaurée à 3,1 Go/s, vda2 en cours à 1,1 Go/s](images/06-linux/rec-16-en-cours.png){ loading=lazy }
+    /// caption
+    Restauration en cours : le débit dépend du disque et du réseau (ici, une machine virtuelle sur disque local).
+    ///
 
 4. À la fin, le statut passe à **Success** (100 %). Dans le lab, la restauration a duré **environ 30 secondes**. Le détail indique notamment `vda1 restored 966 MB`, `vda2 restored 18 GB`, `Restore EFI volume: /dev/vda1` et `Restore EFI boot manager entry: debian` : l'entrée de démarrage UEFI est **recréée**.
 
@@ -832,10 +832,10 @@ L'écran suivant compare à gauche le **système actuel** (*Current system*) et 
 
 1. Appuyer sur **Échap** pour revenir au menu principal, puis choisir **Reboot** (ou **Shutdown**, comme sur la capture).
 
-<figure markdown="span">
-  ![Menu principal avec l'entrée Shutdown sélectionnée](images/06-linux/rec-18-eteindre.png){ loading=lazy width="360" }
-  <figcaption>Éteindre le support (ici Shutdown) pour pouvoir retirer l'ISO.</figcaption>
-</figure>
+    ![Menu principal avec l'entrée Shutdown sélectionnée](images/06-linux/rec-18-eteindre.png){ loading=lazy width="360" }
+    /// caption
+    Éteindre le support (ici Shutdown) pour pouvoir retirer l'ISO.
+    ///
 
 2. 🖥️ Une fois la VM **éteinte**, **retirer l'ISO** du lecteur (ou le mettre en dernier dans l'ordre de démarrage) et, si on l'avait ajouté, **supprimer le clavier USB** temporaire.
 

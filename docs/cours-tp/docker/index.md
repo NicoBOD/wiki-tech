@@ -37,6 +37,10 @@ status: publié
 | Version décrite | Debian **13.7** « trixie », Docker Engine **29.10** (et son mode Swarm), Docker Compose **5.8**, Portainer CE **2.45 LTS**, registre `registry:3` |
 | Dernière mise à jour | 2026-11-24 |
 
+[:material-file-pdf-box: Télécharger le cours complet en PDF (226 pages · 4,2 Mo)](fichiers/docker.pdf){ .md-button .md-button--primary download="docker.pdf" }
+
+*Support complet hors ligne : cours, travaux pratiques, schémas et corrigés regroupés à la fin.*
+
 <!-- NOTE DE RÉDACTION (non affichée) : Parcours construit en novembre 2026 à partir des supports du formateur (dossier « docker » : 00 Théorie Docker, TD 01 à 14) et de ses notes d'idées (Conteneurisation/Docker). Public visé : administrateurs et techniciens systèmes et réseaux, pas développeurs : Dockerfile et Docker Hub reportés au jour 5 (demande du formateur), théorie répartie dans les TP. Play with Docker, prévu en ouverture, est fermé depuis le 1er mars 2026 (avis affiché sur labs.play-with-docker.com) : remplacé par un démarrage direct dans la VM et une mention de Killercoda. Moodle (images Bitnami plus mises à jour depuis août 2025) remplacé par l'agent Hermes (décision du formateur). Toutes les commandes du jour 1 ont été exécutées sur une VM Debian 13.7 (KVM) avec Docker 29.10.0 ; les écrans de Workstation et de VirtualBox sont décrits d'après leur documentation. -->
 
 ---

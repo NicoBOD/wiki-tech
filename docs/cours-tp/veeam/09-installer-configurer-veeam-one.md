@@ -228,38 +228,38 @@ vm-web Running              1      536870912 00:00:03.3120000
 
 1. Sur l'écran de bienvenue **Veeam ONE — Version: 13**, cliquer sur **INSTALL**.
 
-![Écran d'accueil du programme d'installation de Veeam ONE 13 avec le bouton vert INSTALL](images/09-installation/01-lanceur-veeam-one.png){ loading=lazy }
-/// caption
-Lanceur principal de Veeam ONE 13.2.
-///
+    ![Écran d'accueil du programme d'installation de Veeam ONE 13 avec le bouton vert INSTALL](images/09-installation/01-lanceur-veeam-one.png){ loading=lazy }
+    /// caption
+    Lanceur principal de Veeam ONE 13.2.
+    ///
 
 2. Choisir **Install Veeam ONE** (la seconde option *Install Veeam ONE Client* sert uniquement à déployer le client lourd sur un autre poste administrateur).
 
-![Choix entre Install Veeam ONE et Install Veeam ONE Client](images/09-installation/02-choix-composant.png){ loading=lazy }
-/// caption
-Sélectionner Install Veeam ONE pour installer la plateforme complète sur le serveur.
-///
+    ![Choix entre Install Veeam ONE et Install Veeam ONE Client](images/09-installation/02-choix-composant.png){ loading=lazy }
+    /// caption
+    Sélectionner Install Veeam ONE pour installer la plateforme complète sur le serveur.
+    ///
 
 3. Lire le contrat de licence (**License Agreement**) puis cliquer sur **I Accept**.
 
-![Écran License Agreement de Veeam ONE avec le bouton I Accept](images/09-installation/03-contrat-licence.png){ loading=lazy }
-/// caption
-Acceptation des accords de licence Veeam et des composants tiers.
-///
+    ![Écran License Agreement de Veeam ONE avec le bouton I Accept](images/09-installation/03-contrat-licence.png){ loading=lazy }
+    /// caption
+    Acceptation des accords de licence Veeam et des composants tiers.
+    ///
 
 4. À l'étape **License**, ne fournir aucun fichier `.lic` : l'assistant indique automatiquement **`Community edition, 10 instances, limited functionality & personal use only`**. Cliquer sur **Next**. (Si une licence d'évaluation 30 jours est disponible, il est possible de la charger ici via **Browse to local license file**.)
 
-![Écran License montrant le mode Community edition par défaut sans fichier de licence](images/09-installation/04-licence-community.png){ loading=lazy }
-/// caption
-Sans fichier de licence, Veeam ONE démarre automatiquement en Community Edition (10 instances).
-///
+    ![Écran License montrant le mode Community edition par défaut sans fichier de licence](images/09-installation/04-licence-community.png){ loading=lazy }
+    /// caption
+    Sans fichier de licence, Veeam ONE démarre automatiquement en Community Edition (10 instances).
+    ///
 
 5. À l'étape **Service Account**, conserver le compte administrateur local `VEEAM-ONE\Administrateur`, saisir le mot de passe `Popopo222@@@`, puis cliquer sur **Next**.
 
-![Écran Service Account avec VEEAM-ONE\Administrateur et le champ mot de passe](images/09-installation/05-compte-service.png){ loading=lazy }
-/// caption
-Compte de service utilisé par les services Windows de Veeam ONE et pour l'accès aux bases de données locales.
-///
+    ![Écran Service Account avec VEEAM-ONE\Administrateur et le champ mot de passe](images/09-installation/05-compte-service.png){ loading=lazy }
+    /// caption
+    Compte de service utilisé par les services Windows de Veeam ONE et pour l'accès aux bases de données locales.
+    ///
 
 6. L'étape **System Configuration Check** vérifie les prérequis système et **active automatiquement** les fonctionnalités Windows manquantes (IIS, modules .NET 10, *Application Request Routing*, *URL Rewrite*). Patienter 2 à 4 minutes jusqu'à l'écran **Ready to Install**.
 
@@ -280,32 +280,32 @@ Cliquer sur **Customize Settings** en bas à gauche pour vérifier les bases de 
 1. **Components** : laisser les trois composants cochés (*Veeam ONE Server*, *Veeam ONE Web Services*, *Veeam ONE Client*) → **Next**.
 2. **Monitoring Database** : laisser **Install new instance of SQL Server (`localhost\VEEAMSQL2017`)**, base `VeeamONE` → **Next**.
 
-![Écran Monitoring Database proposant l'installation locale de SQL Server Express VEEAMSQL2017](images/09-installation/07-base-sql-server.png){ loading=lazy }
-/// caption
-Base principale Microsoft SQL Server (configuration, alarmes et métriques).
-///
+    ![Écran Monitoring Database proposant l'installation locale de SQL Server Express VEEAMSQL2017](images/09-installation/07-base-sql-server.png){ loading=lazy }
+    /// caption
+    Base principale Microsoft SQL Server (configuration, alarmes et métriques).
+    ///
 
 3. **Reporting Database** : laisser **Install new instance** de **PostgreSQL** (`VEEAM-ONE:5432`, base `VeeamONEWarehouse`) → **Next**.
 
-![Écran Reporting Database proposant l'installation locale de PostgreSQL sur le port 5432](images/09-installation/08-base-postgresql.png){ loading=lazy }
-/// caption
-Base PostgreSQL 17 dédiée au moteur de rapports HTML5 de la version 13.
-///
+    ![Écran Reporting Database proposant l'installation locale de PostgreSQL sur le port 5432](images/09-installation/08-base-postgresql.png){ loading=lazy }
+    /// caption
+    Base PostgreSQL 17 dédiée au moteur de rapports HTML5 de la version 13.
+    ///
 
 4. **Data Locations** : conserver les chemins par défaut (`C:\Program Files\Veeam\Veeam ONE` et `C:\PerfCache`) → **Next**.
 5. **Data Collection Mode** : sélectionner la **deuxième option**, **`Veeam backup data and virtual infrastructure performance monitoring`**, puis cliquer sur **Next**.
 
-![Écran Data Collection Mode avec la deuxième option sélectionnée pour la supervision virtuelle et sauvegarde](images/09-installation/09-mode-collecte-donnees.png){ loading=lazy }
-/// caption
-Sélection indispensable pour superviser les performances d'Hyper-V et de VMware en plus de VBR.
-///
+    ![Écran Data Collection Mode avec la deuxième option sélectionnée pour la supervision virtuelle et sauvegarde](images/09-installation/09-mode-collecte-donnees.png){ loading=lazy }
+    /// caption
+    Sélection indispensable pour superviser les performances d'Hyper-V et de VMware en plus de VBR.
+    ///
 
 6. **Port Configuration** : vérifier les ports par défaut (**2714** Monitoring, **2742** Reporting, **2741** Web API, **1239** Website HTTPS, **2805** Analytics, **2743** Caching) et le certificat autosigné → **Next**.
 
-![Écran Port Configuration listant les six ports TCP et la génération du certificat autosigné](images/09-installation/10-configuration-ports.png){ loading=lazy }
-/// caption
-Les ports par défaut et le certificat autosigné conviennent pour le lab.
-///
+    ![Écran Port Configuration listant les six ports TCP et la génération du certificat autosigné](images/09-installation/10-configuration-ports.png){ loading=lazy }
+    /// caption
+    Les ports par défaut et le certificat autosigné conviennent pour le lab.
+    ///
 
 7. De retour sur **Ready to Install**, vérifier que la ligne affiche bien **`Data collection mode: Backup data and virtual infrastructure performance`**, puis cliquer sur **Install**.
 
@@ -342,10 +342,10 @@ Installation terminée avec succès ; les deux interfaces (client lourd et clien
 1. En bas de la page de connexion, cliquer sur **English** et choisir **Français** : toute l'interface web passe en français.
 2. Saisir **`VEEAM-ONE\Administrateur`** et **`Popopo222@@@`**, puis cliquer sur **Se connecter**.
 
-![Page de connexion du Veeam ONE Web Client passée en français](images/09-installation/13-web-client-connexion-fr.png){ loading=lazy }
-/// caption
-Le Veeam ONE Web Client 13.2 propose nativement le français dès l'écran de connexion.
-///
+    ![Page de connexion du Veeam ONE Web Client passée en français](images/09-installation/13-web-client-connexion-fr.png){ loading=lazy }
+    /// caption
+    Le Veeam ONE Web Client 13.2 propose nativement le français dès l'écran de connexion.
+    ///
 
 3. Valider la fenêtre *Proactive Support* (**OK**) et passer le tour de bienvenue (**Ignorer**).
 4. L'écran d'accueil indique *L'infrastructure est manquante* : cliquer sur **Ajouter des sources de données**.
@@ -359,24 +359,24 @@ Assistant d'ajout de sources de données dans Configuration > Collecte de donné
 
 1. Dans la fenêtre **Ajouter un serveur**, cliquer sur **Microsoft Hyper-V**.
 2. À l'étape **Connexion** :
-   - **Nom DNS ou adresse IP du serveur** : `srv-hyperv` (ou `192.168.19.57`) ;
-   - **Type de serveur** : sélectionner **`Hôte Hyper-V`** (ne pas laisser *Serveur SCVMM* par défaut !).
-   - Cliquer sur **Suivant**.
+    - **Nom DNS ou adresse IP du serveur** : `srv-hyperv` (ou `192.168.19.57`) ;
+    - **Type de serveur** : sélectionner **`Hôte Hyper-V`** (ne pas laisser *Serveur SCVMM* par défaut !).
+    - Cliquer sur **Suivant**.
 
-![Étape Connexion de l'ajout Microsoft Hyper-V avec srv-hyperv et Hôte Hyper-V sélectionnés](images/09-installation/15-ajout-hyperv-connexion.png){ loading=lazy }
-/// caption
-Sélectionner impérativement « Hôte Hyper-V » pour un serveur autonome.
-///
+     ![Étape Connexion de l'ajout Microsoft Hyper-V avec srv-hyperv et Hôte Hyper-V sélectionnés](images/09-installation/15-ajout-hyperv-connexion.png){ loading=lazy }
+     /// caption
+     Sélectionner impérativement « Hôte Hyper-V » pour un serveur autonome.
+     ///
 
 3. À l'étape **Informations d'identification**, cliquer sur **+ Ajouter des informations d'identification** → **Compte standard** → **Suivant**, puis saisir :
-   - **Nom d'utilisateur** : `SRV-HYPERV\Administrateur` ;
-   - **Mot de passe** : `Popopo222@@@` ;
-   - Cliquer sur **Terminer**, vérifier que le compte est sélectionné dans la liste déroulante, puis cliquer sur **Suivant**.
+    - **Nom d'utilisateur** : `SRV-HYPERV\Administrateur` ;
+    - **Mot de passe** : `Popopo222@@@` ;
+    - Cliquer sur **Terminer**, vérifier que le compte est sélectionné dans la liste déroulante, puis cliquer sur **Suivant**.
 
-![Étape Informations d'identification avec le compte local SRV-HYPERV\Administrateur sélectionné](images/09-installation/16-ajout-hyperv-identifiants.png){ loading=lazy }
-/// caption
-En hors-domaine, toujours préfixer le compte local par le nom de la machine distante (HÔTE\UTILISATEUR).
-///
+     ![Étape Informations d'identification avec le compte local SRV-HYPERV\Administrateur sélectionné](images/09-installation/16-ajout-hyperv-identifiants.png){ loading=lazy }
+     /// caption
+     En hors-domaine, toujours préfixer le compte local par le nom de la machine distante (HÔTE\UTILISATEUR).
+     ///
 
 4. À l'étape **Récapitulatif**, cliquer sur **Terminer**.
 5. Ouvrir l'onglet **Infrastructure virtuelle** : après quelques secondes de traitement, `srv-hyperv` passe au statut vert **Sain**.
@@ -397,10 +397,10 @@ Si le lab des parties 3 à 6 est disponible, raccorder maintenant l'appliance **
 1. 🌐 **Dans le Veeam ONE Web Client**, ouvrir **Configuration** (icône engrenage en haut à droite) → **Collecte de données > Veeam Backup & Replication**, puis cliquer sur **Source de données > Ajouter un serveur > Veeam Backup & Replication**.
 2. Saisir **`192.168.19.55`**, laisser **Serveur Veeam Backup & Replication**, **Installer Veeam Analytics Service**, **Autoriser Veeam Backup & Replication à afficher les données analytiques** et le port **443** cochés, puis cliquer sur **Suivant**.
 
-![Étape Connexion de l'ajout VBR avec 192.168.19.55 et le port 443](images/09-installation/18-ajout-vbr-connexion.png){ loading=lazy }
-/// caption
-Veeam ONE 13.2 se connecte à l'appliance VBR 13.1 sur le port HTTPS 443.
-///
+    ![Étape Connexion de l'ajout VBR avec 192.168.19.55 et le port 443](images/09-installation/18-ajout-vbr-connexion.png){ loading=lazy }
+    /// caption
+    Veeam ONE 13.2 se connecte à l'appliance VBR 13.1 sur le port HTTPS 443.
+    ///
 
 3. À l'étape **Déploiement de Veeam Analytics Service**, ajouter les identifiants `veeamadmin` / `PoPoPo000@@@Lab`, cliquer sur **Suivant**, puis approuver le certificat autosigné (**Approuver et continuer**).
 
@@ -419,18 +419,18 @@ C'est exactement le mécanisme des **quatre yeux** vu en partie 2 et en partie 3
 2. Dans le menu de gauche, ouvrir **Integration > Backup Infrastructure**.
 3. Dans la carte **Data Collection** (*Accept remote connections for the next 60 minutes*), cliquer sur **Submit Request** puis **OK** : le statut passe à **`Waiting for approval`**.
 
-![Console Host Management de vbr avec la demande Data Collection en attente d'approbation](images/09-installation/20-vbr-hm-demande-data-collection.png){ loading=lazy }
-/// caption
-Demande d'autorisation temporaire (60 minutes) soumise par veeamadmin.
-///
+    ![Console Host Management de vbr avec la demande Data Collection en attente d'approbation](images/09-installation/20-vbr-hm-demande-data-collection.png){ loading=lazy }
+    /// caption
+    Demande d'autorisation temporaire (60 minutes) soumise par veeamadmin.
+    ///
 
 4. 🌐 Toujours dans **Host Management** (`https://192.168.19.55:10443/`), se déconnecter puis se connecter avec le compte **Security Officer** **`veeamso`** (`PoPoPo555@@@Lab` + code MFA).
 5. Dans **Overview**, sélectionner la ligne *User veeamadmin requests integration components installation.* et cliquer sur **Approve**.
 
-![Console Host Management sous le compte Security Officer veeamso prêt à approuver la demande](images/09-installation/21-vbr-hm-approbation-so.png){ loading=lazy }
-/// caption
-Approbation de la demande par le Security Officer (veeamso).
-///
+    ![Console Host Management sous le compte Security Officer veeamso prêt à approuver la demande](images/09-installation/21-vbr-hm-approbation-so.png){ loading=lazy }
+    /// caption
+    Approbation de la demande par le Security Officer (veeamso).
+    ///
 
 6. 🌐 Revenir dans l'assistant du **Veeam ONE Web Client** et cliquer sur **Suivant** puis **Terminer** : l'appliance `192.168.19.55` apparaît dans la liste et Veeam ONE téléverse le paquet *Veeam Analytics Service*.
 

@@ -79,7 +79,7 @@ La norme internationale ISO/IEC 27035 (parties 1 et 2, édition 2023) décrit un
 
 La partie 2 de la norme (27035-2) détaille spécifiquement comment préparer la capacité de réponse à incident (phase 1) et comment organiser le retour d'expérience (phase 5).
 
-Un parcours équivalent, plus ancien et très répandu dans la communauté (notamment nord-américaine), est le modèle **SANS PICERL**, en six étapes dont l'acronyme reprend les initiales : **P**reparation, **I**dentification, **C**ontainment, **E**radication, **R**ecovery, **L**essons Learned. Il n'a pas le statut d'une norme, mais sert souvent de repère mnémotechnique.
+Un parcours équivalent, plus ancien et très répandu dans la communauté (notamment nord-américaine), est le modèle **SANS PICERL**, en six étapes dont l'acronyme reprend les initiales : <strong>P</strong>reparation, <strong>I</strong>dentification, <strong>C</strong>ontainment, <strong>E</strong>radication, <strong>R</strong>ecovery, <strong>L</strong>essons Learned. Il n'a pas le statut d'une norme, mais sert souvent de repère mnémotechnique.
 
 Ce parcours ne cherche pas à faire choisir entre ces cadres : ils décrivent la même réalité avec un découpage un peu différent. Le schéma et le tableau ci-dessous les font correspondre.
 

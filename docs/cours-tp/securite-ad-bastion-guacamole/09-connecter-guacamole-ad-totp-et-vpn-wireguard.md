@@ -153,10 +153,10 @@ sudo docker logs --tail 25 guacamole | grep -i Extension
 1. Guacamole vérifie le mot de passe en **LDAPS 636** auprès de `SRV-DC-01`, puis affiche immédiatement l'écran d'**enrôlement MFA TOTP**.
 2. Scanner le QR code avec une application TOTP (Aegis, FreeOTP, Microsoft/Google Authenticator) et saisir le code à 6 chiffres.
 
-![Enrôlement MFA TOTP lors de la première connexion de prestataire.backup](images/p09-guacamole-totp-enrolement.png){ loading=lazy }
-/// caption
-Enrôlement MFA TOTP imposé par Guacamole 1.6.0 dès la première connexion AD de `prestataire.backup` (QR code volontairement flouté).
-///
+    ![Enrôlement MFA TOTP lors de la première connexion de prestataire.backup](images/p09-guacamole-totp-enrolement.png){ loading=lazy }
+    /// caption
+    Enrôlement MFA TOTP imposé par Guacamole 1.6.0 dès la première connexion AD de `prestataire.backup` (QR code volontairement flouté).
+    ///
 
 3. Une fois le code validé, le prestataire accède **uniquement** aux deux connexions attribuées au groupe `GG_Prestataires`, sans accès aux paramètres d'administration du bastion :
 
@@ -178,21 +178,21 @@ Pour éviter d'exposer le port HTTPS du bastion directement sur Internet, le pre
 1. **System > Package Manager > Available Packages** : rechercher et installer **`WireGuard`** (`pfSense-pkg-WireGuard`).
 2. **VPN > WireGuard > Settings** : cocher **Enable WireGuard**, puis **Save**.
 3. **VPN > WireGuard > Tunnels > Add Tunnel** :
-   - **Description** : `VPN Prestataires Bastion` ;
-   - **Listen Port** : **`51820`** ;
-   - **Interface Keys** : cliquer sur **Generate** (copier la **clé publique** de `FW-BODAINE` pour le client) ;
-   - Cliquer sur **Save Tunnel** (crée l'interface **`tun_wg0`**).
+    - **Description** : `VPN Prestataires Bastion` ;
+    - **Listen Port** : **`51820`** ;
+    - **Interface Keys** : cliquer sur **Generate** (copier la **clé publique** de `FW-BODAINE` pour le client) ;
+    - Cliquer sur **Save Tunnel** (crée l'interface **`tun_wg0`**).
 4. **Interfaces > Assignments** : assigner `tun_wg0`, cliquer sur la nouvelle interface (`OPT2`), cocher **Enable interface**, renseigner :
-   - **Description** : **`WG_PRESTA`** ;
-   - **IPv4 Configuration Type** : `Static IPv4` ;
-   - **IPv4 Address** : **`10.10.20.1 / 24`** ;
-   - **Save** puis **Apply Changes**.
+    - **Description** : **`WG_PRESTA`** ;
+    - **IPv4 Configuration Type** : `Static IPv4` ;
+    - **IPv4 Address** : **`10.10.20.1 / 24`** ;
+    - **Save** puis **Apply Changes**.
 5. **VPN > WireGuard > Peers > Add Peer** :
-   - **Tunnel** : `tun_wg0` ;
-   - **Description** : `Poste externe prestataire.backup` ;
-   - **Public Key** : coller la clé publique générée sur le poste externe (`wg genkey | tee private.key | wg pubkey`) ;
-   - **Allowed IPs** : **`10.10.20.2 / 32`** ;
-   - **Save Peer**, puis **Apply Changes**.
+    - **Tunnel** : `tun_wg0` ;
+    - **Description** : `Poste externe prestataire.backup` ;
+    - **Public Key** : coller la clé publique générée sur le poste externe (`wg genkey | tee private.key | wg pubkey`) ;
+    - **Allowed IPs** : **`10.10.20.2 / 32`** ;
+    - **Save Peer**, puis **Apply Changes**.
 
 ![Tunnel WireGuard tun_wg0 configuré sur pfSense CE 2.9.2](images/p09-pfsense-wireguard-tunnel.png){ loading=lazy }
 /// caption

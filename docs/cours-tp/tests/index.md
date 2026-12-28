@@ -36,6 +36,10 @@ status: publié
 | Outils présentés | pytest, Pester, JMeter, Nmap, OpenVAS, Nessus, ZAP, Burp Suite, Lynis, Jenkins |
 | Dernière mise à jour | 2026-11-25 |
 
+[:material-file-pdf-box: Télécharger le cours complet en PDF (42 pages · 0,4 Mo)](fichiers/tests.pdf){ .md-button .md-button--primary download="tests.pdf" }
+
+*Support complet hors ligne : cours, travaux pratiques, schémas et corrigés regroupés à la fin.*
+
 ---
 
 ## Objectifs du parcours
