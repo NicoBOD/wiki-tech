@@ -67,6 +67,7 @@
 * **Git & PR :**
   * Worktree isolé, branche `feat/<ticket-id>-<slug>` ou `fix/<ticket-id>-<slug>`, jamais de push direct sur `main` ni sur `gh-pages`, jamais de `git push --force` (`--force-with-lease` uniquement après rebase).
   * Commits *Conventional Commits* en français ; inclure `Closes <TICKET-ID>`.
+* **Issues GitHub :** un agent qui crée une issue (`gh issue create`, API) suit le formulaire de son type dans `.github/ISSUE_TEMPLATE/` (`bug.yml`, `evolution.yml` ou `entretien.yml`) : mêmes étiquettes (`labels`), et chaque rubrique obligatoire sous un titre `### <label exact>`. Pour une liste, recopier une des options telle quelle. Une rubrique dont l'information manque reste vide : l'import Multica marque alors le ticket `a-completer`.
 * **Rôles Multica :**
   * **`Architecte` (Spec) :** lit `AGENTS.md` + `mkdocs.yml`, vérifie la structure de navigation et les liens internes, rédige la spec sans modifier de fichiers.
   * **`Codeur` (Build) :** rédige/édite en worktree isolé, valide `.venv/bin/mkdocs build --strict` + `playwright-mcp` si rendu visuel impacté (max 5 essais sinon `Blocked`), ouvre la PR. Ne fusionne jamais.
