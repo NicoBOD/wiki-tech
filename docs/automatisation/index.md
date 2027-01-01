@@ -37,6 +37,10 @@ Ansible, n8n, scripts bash, CI/CD et tâches planifiées (cron/timers).
 - [Planifier des tâches récurrentes simplement sous Linux avec cron (crontab)](planifier-taches-recurrentes-linux-cron-crontab.md) — Utiliser l'outil standard pour automatiser l'exécution de scripts à intervalles réguliers.
 - [Planifier un script avec un timer systemd sous Linux](planifier-script-timer-systemd-linux.md) — Remplacer le classique cron par des timers plus flexibles et observables.
 
+## Maintenance & Sécurité
+
+- [Automatiser les mises à jour de sécurité sous Debian 13 avec unattended-upgrades](automatiser-mises-a-jour-securite-debian-unattended-upgrades.md) — Appliquer automatiquement les correctifs de sécurité, tester en dry-run et lire les journaux.
+
 ## Workflows & No-Code
 
 - [Les bases de n8n](bases-n8n.md) — Comprendre et manipuler les noeuds pour automatiser des flux de travail complexes.
